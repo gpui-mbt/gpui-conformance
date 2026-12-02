@@ -1,0 +1,7 @@
+{"id":"top-left","contains":true}
+{"id":"inside","contains":true}
+{"id":"right-edge","contains":false}
+{"id":"bottom-edge","contains":false}
+{"id":"bottom-right","contains":false}
+{"id":"outside-left","contains":false}
+{"id":"zero-width","contains":false}

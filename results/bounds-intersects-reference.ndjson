@@ -1,0 +1,9 @@
+{"id":"overlap","intersects":true}
+{"id":"disjoint","intersects":false}
+{"id":"self","intersects":true}
+{"id":"touch-right","intersects":false}
+{"id":"touch-bottom","intersects":false}
+{"id":"touch-corner","intersects":false}
+{"id":"interior-zero-width","intersects":true}
+{"id":"zero-width-on-edge","intersects":false}
+{"id":"negative-origin-fractional-overlap","intersects":true}

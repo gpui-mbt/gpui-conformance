@@ -1,0 +1,54 @@
+name: Pinned upstream frontier
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RUSTUP_TOOLCHAIN: 1.99.1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: zed-industries/zed
+          ref: 990565e563c9973425dac6dd72606b0d2dd9e21f
+          path: _build/zed
+          sparse-checkout: crates/gpui
+          persist-credentials: false
+      - name: Install the recorded source-slice compiler
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - name: Verify upstream inventory against Git objects
+        run: python3 scripts/build_upstream_frontier.py --zed _build/zed --check
+      - name: Execute original Rust assertions and compare live reference observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          for family in intersects join contains; do
+            python3 adapters/bounds_intersects_rust.py --upstream-source _build/zed \
+              --family "$family" --cases "bounds_${family}_cases.json" > "$RUNNER_TEMP/$family.ndjson"
+            diff -u "results/bounds-$family-reference.ndjson" "$RUNNER_TEMP/$family.ndjson"
+          done
+      - name: Rebuild the retained reports from recorded candidate observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          for snapshot in frontier/history/*; do
+            revision=${snapshot##*/}
+            [[ -d "$snapshot" && "$revision" =~ ^[0-9a-f]{40}$ ]]
+            output="$RUNNER_TEMP/frontier/$revision"
+            python3 scripts/frontier_report.py --reports "$snapshot" \
+              --candidate-revision "$revision" --output "$output"
+            diff -u "$snapshot/report.json" "$output/report.json"
+            diff -u "$snapshot/report.md" "$output/report.md"
+          done

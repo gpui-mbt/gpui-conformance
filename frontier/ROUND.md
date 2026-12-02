@@ -1,0 +1,58 @@
+# First portable frontier round
+
+The question for this lane is how many discovered upstream Rust test declarations have corresponding observations on each portable MoonBit target. It is not how many assertions pass in the existing headless or native suite.
+
+## Audit and integration
+
+| Repository | Audit checkout |
+|---|---|
+| gpui-mbt/gpui.mbt | `4d542f6595043788d267680b457fea1158c1e4f7` |
+| gpui-mbt/gpui-conformance | `711584ee421157f6f9fab86f76ed9b7277ea5bc5` |
+| zed-industries/zed | `990565e563c9973425dac6dd72606b0d2dd9e21f` (oracle pin) |
+| f4ah6o/duckdb.mbt | `1f6e319d89cf6f23d350980cfd64925af3c37590` |
+
+During implementation Zed advanced to `1a3f9de444956e28a311aba3ed87ccc0086626eb` without changing `crates/gpui`; DuckDB advanced to `c68b3f875565d1ca670d16669aa94aaff7806ed8`. Neither silently changes this round's pin. [Candidate PR 224](https://github.com/gpui-mbt/gpui.mbt/pull/224) was open, not merged, at `8186e19efc3cefc8bcdc6b9be8a8773e868760a0`. The release ledger on main still has twelve pending gates. This lane does not certify release readiness or require merging that branch.
+
+The existing catalog, layout/scene adapters, retained platform evidence and native runners retain their own revisions. Discovery links matching example paths to the catalog, not to a new PASS. Layout replay requires a renderer tree and platform setup; rectangle algebra does not. A source-sliced Rust runner compiles the actual pinned geometry methods and two original test functions. It does not substitute a Python model or claim a full GPUI build. The candidate's adapter invokes production methods. Neither is a production dependency.
+
+DuckDB's cumulative SQLLogicTest ledger keeps imported steps even when unsupported. Its expectation recorder rejects disappearing files and pass drops; rendering a report cannot bless a new expectation. This lane takes those two mechanisms, not the SQL parser: stable upstream declaration IDs define the denominator and candidate PRs replay previously recorded inputs against immutable oracle output. Recording is separate from replay. Vendored input and reference digests bind repositories without pulling a moving branch into the PR path.
+
+## First behavior change
+
+Closed geometry intentionally accepts a point on the far edge. Pointer dispatch does not. Before the fix, pressing a button at `(180,50)` with bounds `(20,30,160,40)` armed it. The regression failed on JS before sharing the half-open pointer predicate between button and element code. This is a candidate button regression verified against an upstream geometry contract, not a Rust button parity claim.
+
+Strict overlap is also distinct from nonempty closed intersection. Empty bounds are identities for `join`, not for `union`. The candidate keeps its original geometry operations. The two imported test declarations correspond to 17 probes; seven additional contains probes exercise a source contract, not a third upstream test. No pre-fix trace was retained for the two missing methods; their baseline is not counted as a measured mismatch.
+
+## Reproduce
+
+See [reference procedure](../BOUNDS_REFERENCE.md) and [discovery scope](INVENTORY.md). For a clean candidate, run from the suite root with a sibling candidate checkout:
+
+```sh
+set -eu
+rev=$(git -C ../gpui.mbt rev-parse HEAD)
+out=_build/frontier/$rev
+for family in intersects join contains; do
+  for target in native js wasm wasm-gc; do
+    python3 ../gpui.mbt/scripts/replay_bounds_intersects.py --target "$target" \
+      --family "bounds-$family" --report "$out/$target-$family.json"
+  done
+done
+python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" --output "$out"
+```
+
+Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator.
+
+## Measured result at `7fa16ef`
+
+| Target | PASS | MISMATCH | NOT_RUN | Probes |
+|---|---:|---:|---:|---:|
+| native | 2 | 0 | 635 | 24 |
+| js | 2 | 0 | 635 | 24 |
+| wasm | 2 | 0 | 635 | 24 |
+| wasm-gc | 2 | 0 | 635 | 24 |
+
+Compatibility is 2/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them.
+
+## Next frontier
+
+`test_pixels_to_i32` is discovered, classified portable with a scalar-math capability, and still NOT_RUN: the candidate has no pixel quantization type. `crates/gpui/src/util.rs` declares three rounding and device-pixel tests that the candidate's private layout helper partially implements. `crates/gpui/src/tab_stop.rs` declares nine ordering tests whose candidate analogue is focus traversal. Those are the next reachable families; none of them changes the count above until a live reference observation exists.
