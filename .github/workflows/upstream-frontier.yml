@@ -49,7 +49,7 @@ jobs:
           set -euo pipefail
           for snapshot in frontier/history/*; do
             revision=${snapshot##*/}
-            [[ -d "$snapshot" && "$revision" =~ ^[0-9a-f]{40}$ ]]
+            if [[ ! -d "$snapshot" || ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then continue; fi
             output="$RUNNER_TEMP/frontier/$revision"
             python3 scripts/frontier_report.py --reports "$snapshot" \
               --candidate-revision "$revision" --output "$output"
