@@ -116,9 +116,16 @@ def main():
               'discovered': inv['counts'], 'targets': {}, 'corpus': {},
               'supplemental': {}}
     toolchains = set()
+    # A snapshot states its own scope by the reports it retains.  A missing
+    # family is unexecuted, not silently dropped: it still appears as
+    # NOT_RUN in the denominator.
+    families = [f for f in (*REFERENCES, *SYMBOL_PROBES)
+                if any((args.reports / f'{t}-{f}.json').is_file() for t in TARGETS)]
+    if not families:
+        raise ValueError(f'{args.reports}: no replay reports')
     for target in TARGETS:
         verdicts, evidence = {}, {}
-        for family in (*REFERENCES, *SYMBOL_PROBES):
+        for family in families:
             source = REFERENCES.get(family) or SYMBOL_PROBES[family]
             declaration, cases_name, reference_name = source
             cases = ROOT / cases_name
@@ -148,8 +155,9 @@ def main():
         'unexecuted': ['UNSUPPORTED', 'NOT_RUN', 'SKIP'],
         'notes': 'symbol-level probes are reported separately and excluded from compatibility',
     }
+    check_progression(report)
     render(args.output, report)
-    append_progression(args.output, report)
+    append_progression(report)
 
 
 def render(output, report):
@@ -193,18 +201,32 @@ def render(output, report):
     (output / 'report.md').write_text('\n'.join(lines))
 
 
-def append_progression(output, report):
+def ledger_entry(report):
+    return {'candidate_revision': report['candidate_revision'],
+            'upstream': report['upstream'], 'toolchain': report['toolchain'],
+            'targets': {t: report['targets'][t]['counts'] for t in TARGETS}}
+
+
+def existing_rows():
+    ledger = ROOT / 'frontier/history/progression.jsonl'
+    return [json.loads(line) for line in ledger.read_text().splitlines()] if ledger.is_file() else []
+
+
+def check_progression(report):
+    """A retained revision may never report different results on replay."""
+    entry = ledger_entry(report)
+    for row in existing_rows():
+        if row['candidate_revision'] == entry['candidate_revision'] and row != entry:
+            raise ValueError('candidate revision already has different recorded results')
+
+
+def append_progression(report):
     """Keep an append-only, revision-keyed history; never rewrite an entry."""
     ledger = ROOT / 'frontier/history/progression.jsonl'
-    entry = {'candidate_revision': report['candidate_revision'],
-             'upstream': report['upstream'], 'toolchain': report['toolchain'],
-             'targets': {t: report['targets'][t]['counts'] for t in TARGETS}}
-    existing = [json.loads(line) for line in ledger.read_text().splitlines()] if ledger.is_file() else []
-    for row in existing:
-        if row['candidate_revision'] == entry['candidate_revision']:
-            if row != entry:
-                raise ValueError('candidate revision already has different recorded results')
-            return
+    entry = ledger_entry(report)
+    existing = existing_rows()
+    if any(row['candidate_revision'] == entry['candidate_revision'] for row in existing):
+        return
     ledger.parent.mkdir(parents=True, exist_ok=True)
     with ledger.open('a') as stream:
         stream.write(json.dumps(entry, sort_keys=True) + '\n')
