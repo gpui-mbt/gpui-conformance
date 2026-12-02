@@ -42,7 +42,7 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator.
 
-## Measured result at `6ea456b`
+## Measured result at `f066aa8`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
@@ -51,7 +51,7 @@ Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target 
 | wasm | 3 | 0 | 634 | 31 |
 | wasm-gc | 3 | 0 | 634 | 31 |
 
-Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The prior snapshot at `7fa16ef` recorded 2/637 with 24 probes per target and remains in `frontier/history/`.
+Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The join tests added at `f066aa8` do not change the count: the snapshot records the same 3/637, which is the intended flat result for a test-only commit. The prior snapshots at `6ea456b` (3/637) and `7fa16ef` (2/637) remain in `frontier/history/`.
 
 ## Second ingestion
 
