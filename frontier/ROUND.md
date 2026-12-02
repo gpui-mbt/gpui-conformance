@@ -46,13 +46,19 @@ Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target 
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 2 | 0 | 635 | 24 |
-| js | 2 | 0 | 635 | 24 |
-| wasm | 2 | 0 | 635 | 24 |
-| wasm-gc | 2 | 0 | 635 | 24 |
+| native | 3 | 0 | 634 | 31 |
+| js | 3 | 0 | 634 | 31 |
+| wasm | 3 | 0 | 634 | 31 |
+| wasm-gc | 3 | 0 | 634 | 31 |
 
-Compatibility is 2/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them.
+Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them.
+
+## Second ingestion
+
+After the bounds fix landed and was replayed, `test_pixels_to_i32` was added as a third family. The upstream method is `f32 as i32`, which saturates and maps NaN to zero. The candidate adapter calls the MoonBit `Double::to_int` conversion it would use, and all seven upstream cases agree on all four targets. The pinned Rust test binary runs the original body before the probes.
+
+The candidate still needs an explicit pixel type; this result covers the conversion contract, not a `Pixels` wrapper. That gap stays in the table as 634 NOT_RUN declarations until a wrapper exists.
 
 ## Next frontier
 
-`test_pixels_to_i32` is discovered, classified portable with a scalar-math capability, and still NOT_RUN: the candidate has no pixel quantization type. `crates/gpui/src/util.rs` declares three rounding and device-pixel tests that the candidate's private layout helper partially implements. `crates/gpui/src/tab_stop.rs` declares nine ordering tests whose candidate analogue is focus traversal. Those are the next reachable families; none of them changes the count above until a live reference observation exists.
+`crates/gpui/src/util.rs` declares three rounding and device-pixel tests that the candidate's private layout helper partially implements. `crates/gpui/src/tab_stop.rs` declares nine ordering tests whose candidate analogue is focus traversal. Those are the next reachable families; none of them changes the count above until a live reference observation exists.

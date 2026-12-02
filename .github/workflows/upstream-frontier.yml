@@ -40,6 +40,9 @@ jobs:
               --family "$family" --cases "bounds_${family}_cases.json" > "$RUNNER_TEMP/$family.ndjson"
             diff -u "results/bounds-$family-reference.ndjson" "$RUNNER_TEMP/$family.ndjson"
           done
+          python3 adapters/pixels_to_i32_rust.py --upstream-source _build/zed \
+            --cases pixels_to_i32_cases.json > "$RUNNER_TEMP/pixels.ndjson"
+          diff -u results/pixels-to-i32-reference.ndjson "$RUNNER_TEMP/pixels.ndjson"
       - name: Rebuild the retained reports from recorded candidate observations
         shell: bash
         run: |

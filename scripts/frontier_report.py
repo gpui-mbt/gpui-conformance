@@ -17,12 +17,20 @@ STATES = 'PASS MISMATCH UNSUPPORTED INTENTIONAL_DEVIATION SKIP TIMEOUT HARNESS_E
 # as executed: a refusal is not a pass and a missing run is not a failure.
 EXECUTED = ('PASS', 'MISMATCH', 'TIMEOUT', 'HARNESS_ERROR')
 ROOT = Path(__file__).resolve().parents[1]
+# family -> (upstream declaration id, case file, reference file)
 REFERENCES = {
-    'intersects': 'test:crates/gpui/src/geometry.rs::test_bounds_intersects',
-    'join': 'test:crates/gpui/src/geometry.rs::test_bounds_join',
+    'intersects': ('test:crates/gpui/src/geometry.rs::test_bounds_intersects',
+                   'bounds_intersects_cases.json', 'results/bounds-intersects-reference.ndjson'),
+    'join': ('test:crates/gpui/src/geometry.rs::test_bounds_join',
+             'bounds_join_cases.json', 'results/bounds-join-reference.ndjson'),
+    'pixels-to-i32': ('test:crates/gpui/src/geometry.rs::test_pixels_to_i32',
+                      'pixels_to_i32_cases.json', 'results/pixels-to-i32-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
-SYMBOL_PROBES = {'contains': 'symbol:crates/gpui/src/geometry.rs::Bounds::contains'}
+SYMBOL_PROBES = {
+    'contains': ('symbol:crates/gpui/src/geometry.rs::Bounds::contains',
+                 'bounds_contains_cases.json', 'results/bounds-contains-reference.ndjson'),
+}
 
 
 def counts(rows):
@@ -61,7 +69,7 @@ def load_replay(path, target, family, revision, upstream_revision, cases, ref):
                     candidate_revision=revision, cases_sha256=sha(cases),
                     reference_sha256=sha(ref))
     if family in REFERENCES:
-        required['upstream_test'] = REFERENCES[family]
+        required['upstream_test'] = REFERENCES[family][0]
     if any(r.get(k) != v for k, v in required.items()):
         raise ValueError(f'{path}: evidence does not bind to the released corpus')
     if r.get('candidate_dirty') is not False:
@@ -80,8 +88,14 @@ def verify_rows(family, cases, ref, rows):
     if any([x['id'] for x in seq] != ids for seq in (oracle, rows)):
         raise ValueError(f'{cases}: incomplete, reordered or extended trace')
     for x, o in zip(rows, oracle):
-        expected = o['intersects'] if family == 'intersects' else (
-            o['contains'] if family == 'contains' else {k: o[k] for k in ('join', 'union')})
+        if family == 'intersects':
+            expected = o['intersects']
+        elif family == 'contains':
+            expected = o['contains']
+        elif family == 'pixels-to-i32':
+            expected = o['i32']
+        else:
+            expected = {k: o[k] for k in ('join', 'union')}
         if x.get('expected') != expected:
             raise ValueError(f'{cases}: expected observation drifted from recording')
         if type(x.get('match')) is not bool:
@@ -105,8 +119,10 @@ def main():
     for target in TARGETS:
         verdicts, evidence = {}, {}
         for family in (*REFERENCES, *SYMBOL_PROBES):
-            cases = ROOT / f'bounds_{family}_cases.json'
-            ref = ROOT / f'results/bounds-{family}-reference.ndjson'
+            source = REFERENCES.get(family) or SYMBOL_PROBES[family]
+            declaration, cases_name, reference_name = source
+            cases = ROOT / cases_name
+            ref = ROOT / reference_name
             r = load_replay(args.reports / f'{target}-{family}.json', target, family,
                             args.candidate_revision, inv['upstream']['revision'], cases, ref)
             toolchains.add(r['toolchain'])
@@ -116,10 +132,10 @@ def main():
             snapshot = dict(probes=len(ids), inputs=sha(cases), reference=sha(ref),
                             replay=sha(args.reports / f'{target}-{family}.json'))
             if family in REFERENCES:
-                verdicts[REFERENCES[family]] = 'PASS' if passed else 'MISMATCH'
-                report['corpus'][REFERENCES[family]] = snapshot
+                verdicts[declaration] = 'PASS' if passed else 'MISMATCH'
+                report['corpus'][declaration] = snapshot
             else:
-                report['supplemental'][SYMBOL_PROBES[family]] = {
+                report['supplemental'][declaration] = {
                     **snapshot, 'status': 'PASS' if passed else 'MISMATCH'}
             evidence[family] = sha(args.reports / f'{target}-{family}.json')
         report['targets'][target] = {**summarize(inv, verdicts), 'replay_sha256': evidence}
