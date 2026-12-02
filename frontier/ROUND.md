@@ -42,7 +42,7 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator.
 
-## Measured result at `7fa16ef`
+## Measured result at `6ea456b`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
@@ -51,13 +51,13 @@ Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target 
 | wasm | 3 | 0 | 634 | 31 |
 | wasm-gc | 3 | 0 | 634 | 31 |
 
-Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them.
+Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The prior snapshot at `7fa16ef` recorded 2/637 with 24 probes per target and remains in `frontier/history/`.
 
 ## Second ingestion
 
 After the bounds fix landed and was replayed, `test_pixels_to_i32` was added as a third family. The upstream method is `f32 as i32`, which saturates and maps NaN to zero. The candidate adapter calls the MoonBit `Double::to_int` conversion it would use, and all seven upstream cases agree on all four targets. The pinned Rust test binary runs the original body before the probes.
 
-The candidate still needs an explicit pixel type; this result covers the conversion contract, not a `Pixels` wrapper. That gap stays in the table as 634 NOT_RUN declarations until a wrapper exists.
+The candidate still needs an explicit pixel type; this result covers the conversion contract, not a `Pixels` wrapper. The remaining 634 declarations, including the missing wrapper, stay NOT_RUN.
 
 ## Next frontier
 
