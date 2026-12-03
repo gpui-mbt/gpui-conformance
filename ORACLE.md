@@ -62,6 +62,14 @@ GPUI's app runtime, not only geometry.
 `test_entity_creation` sequence: create an entity with count 42, read it, update
 it by one, and read 43. That family is counted in compatibility.
 
+## Linux-only platform evidence
+
+`platform::tests` is compiled only on Linux. `.github/workflows/platform-window-linux.yml`
+checks out the same pinned Zed revision on `ubuntu-24.04`, installs the recorded
+Rust toolchain and Zed's Linux dependencies, records `platform-window`, uploads
+the reference/provenance, and diffs them once committed. The macOS job skips this
+family; the report records both hosts.
+
 ## Test-assertion recordings
 
 A few upstream behaviors are only reachable inside the crate. `tab_stop.rs` keeps
