@@ -5,3 +5,8 @@
 {"id":"keymap-bindings:4","value":[{"actions":[],"pending":true}]}
 {"id":"keymap-bindings:5","value":[{"actions":[],"pending":true}]}
 {"id":"keymap-bindings:6","value":[{"actions":[],"pending":true}]}
+{"id":"keymap-bindings:7","value":[{"actions":[],"pending":true}]}
+{"id":"keymap-bindings:8","value":[{"actions":["ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:9","value":[{"actions":[],"pending":false}]}
+{"id":"keymap-bindings:10","value":[{"actions":["ActionAlpha"],"pending":false}]}
+{"id":"keymap-bindings:11","value":[{"actions":[],"pending":false}]}

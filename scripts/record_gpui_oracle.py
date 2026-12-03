@@ -50,7 +50,11 @@ UPSTREAM = {
         'keymap::tests::test_depth_precedence',
         'keymap::tests::test_keymap_disabled',
         'keymap::tests::test_multiple_keystroke_binding_disabled',
-    ], 4),
+        'keymap::tests::test_override_multikey',
+        'keymap::tests::test_simple_disable',
+        'keymap::tests::test_fail_to_disable',
+        'keymap::tests::test_disable_deeper',
+    ], 8),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 

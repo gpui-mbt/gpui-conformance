@@ -378,5 +378,151 @@
         }
       }
     ]
+  },
+  {
+    "id": "keymap-bindings:7",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_override_multikey",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-w left",
+        "action": "ActionAlpha",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "ctrl-w",
+        "action": "NoAction",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-w",
+        "contexts": [
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:8",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_override_multikey",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-w left",
+        "action": "ActionAlpha",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "ctrl-w",
+        "action": "ActionBeta",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-w",
+        "contexts": [
+          "editor"
+        ],
+        "expected": {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:9",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_simple_disable",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-x",
+        "action": "ActionAlpha",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "ctrl-x",
+        "action": "NoAction",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-x",
+        "contexts": [
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:10",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_fail_to_disable",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-x",
+        "action": "ActionAlpha",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "ctrl-x",
+        "action": "NoAction",
+        "context": "workspace"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-x",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:11",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_disable_deeper",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-x",
+        "action": "ActionAlpha",
+        "context": "workspace"
+      },
+      {
+        "keystrokes": "ctrl-x",
+        "action": "NoAction",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-x",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      }
+    ]
   }
 ]
