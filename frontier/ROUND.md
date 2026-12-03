@@ -42,16 +42,26 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `8e90666`
+## Measured result at `a4afeb2`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 33 | 0 | 604 | 143 |
-| js | 33 | 0 | 604 | 143 |
-| wasm | 33 | 0 | 604 | 143 |
-| wasm-gc | 33 | 0 | 604 | 143 |
+| native | 37 | 0 | 600 | 61 |
+| js | 37 | 0 | 600 | 61 |
+| wasm | 37 | 0 | 600 | 61 |
+| wasm-gc | 37 | 0 | 600 | 61 |
 
-Compatibility is 33/637 by the published denominator: twenty raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 37/637 by the published denominator: twenty-four raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+
+## Keymap bindings
+
+The tenth family covers four `keymap.rs` declarations. The candidate now has
+`Keystroke`, `KeyBinding`, and `Keymap` with context-depth precedence,
+insertion-order tie-breaking, `NoAction` suppression, and pending multi-keystroke
+input. Twenty public-resolution cases agree on all targets. The `binding_enabled`
+depth checks from `test_keymap` are observed through the public resolution results
+(which action appears), so this family records behavior rather than the private
+method's numeric depth.
 
 ## Keymap context predicates
 

@@ -1,0 +1,7 @@
+{"id":"keymap-bindings:0","value":[{"actions":["ActionAlpha"],"pending":false},{"actions":["ActionAlpha"],"pending":false},{"actions":["ActionAlpha"],"pending":false},{"actions":["ActionBeta","ActionAlpha"],"pending":false},{"actions":["ActionAlpha"],"pending":false},{"actions":["ActionGamma","ActionAlpha"],"pending":false}]}
+{"id":"keymap-bindings:1","value":[{"actions":["ActionGamma","ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:2","value":[{"actions":[],"pending":false},{"actions":["ActionAlpha"],"pending":false},{"actions":[],"pending":false},{"actions":[],"pending":false}]}
+{"id":"keymap-bindings:3","value":[{"actions":[],"pending":true},{"actions":[],"pending":false},{"actions":[],"pending":true},{"actions":[],"pending":false},{"actions":["ActionAlpha"],"pending":false},{"actions":[],"pending":false}]}
+{"id":"keymap-bindings:4","value":[{"actions":[],"pending":true}]}
+{"id":"keymap-bindings:5","value":[{"actions":[],"pending":true}]}
+{"id":"keymap-bindings:6","value":[{"actions":[],"pending":true}]}

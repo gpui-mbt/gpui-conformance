@@ -27,6 +27,7 @@ FAMILIES = {
     'app-entity': ('app_entity_cases.json', 'app-entity'),
     'color-hex': ('color_hex_cases.json', 'color-hex'),
     'keymap-context': ('keymap_context_cases.json', 'keymap-context'),
+    'keymap-bindings': ('keymap_bindings_cases.json', 'keymap-bindings'),
 }
 # Family -> (test filters, expected upstream test prefix/count)
 UPSTREAM = {
@@ -44,6 +45,12 @@ UPSTREAM = {
         'keymap::context::tests::test_not_operator',
         'keymap::context::tests::test_context_display',
     ], 10),
+    'keymap-bindings': ([
+        'keymap::tests::test_keymap',
+        'keymap::tests::test_depth_precedence',
+        'keymap::tests::test_keymap_disabled',
+        'keymap::tests::test_multiple_keystroke_binding_disabled',
+    ], 4),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
@@ -96,6 +103,11 @@ def tsv(family, cases_path):
                 raise ValueError(f'invalid keymap case {key!r}')
             rows.append(json.dumps(case, separators=(',', ':')) + '\n')
             continue
+        if family == 'keymap-bindings':
+            if 'bindings' not in case or 'queries' not in case:
+                raise ValueError(f'invalid keymap bindings case {key!r}')
+            rows.append(json.dumps(case, separators=(',', ':')) + '\n')
+            continue
         other, count = ('point', 2) if family == 'bounds-contains' else ('b', 4)
         if case.keys() != {'id', 'a', other}:
             raise ValueError(f'invalid case {key!r}')
@@ -125,6 +137,7 @@ def materialize(work, zed):
     shutil.copy(CRATE / 'app_entity.rs', bin_dir / 'app_entity.rs')
     shutil.copy(CRATE / 'color_hex.rs', bin_dir / 'color_hex.rs')
     shutil.copy(CRATE / 'keymap_context.rs', bin_dir / 'keymap_context.rs')
+    shutil.copy(CRATE / 'keymap_bindings.rs', bin_dir / 'keymap_bindings.rs')
     lock = CRATE / 'Cargo.lock'
     if lock.is_file():
         shutil.copy(lock, work / 'Cargo.lock')
@@ -154,7 +167,8 @@ def build(work):
 def run_oracle(work, family, data):
     binary = Path(cargo_env()['CARGO_TARGET_DIR']) / 'debug/gpui-conformance-oracle'
     name = {'app-entity': 'app_entity', 'color-hex': 'color_hex',
-            'keymap-context': 'keymap_context'}.get(family, 'gpui-conformance-oracle')
+            'keymap-context': 'keymap_context',
+            'keymap-bindings': 'keymap_bindings'}.get(family, 'gpui-conformance-oracle')
     binary = binary.with_name(name)
     result = subprocess.run([str(binary), family], input=data, text=True,
                             check=True, capture_output=True, env=cargo_env())
@@ -197,6 +211,16 @@ def main():
     build_log = build(args.work)
     (args.work / 'build.log').write_text(build_log)
     observations = run_oracle(args.work, args.family, data)
+    if args.family == 'keymap-bindings':
+        cases = json.loads(args.cases.read_text())
+        actual = {}
+        for line in observations.splitlines():
+            row = json.loads(line)
+            actual[row['id']] = row['value']
+        for case in cases:
+            if actual.get(case['id']) != [query['expected'] for query in case['queries']]:
+                raise ValueError(f"case {case['id']} disagrees with the pinned observation: "
+                                 f"{actual.get(case['id'])!r}")
     if args.family == 'keymap-context':
         cases = json.loads(args.cases.read_text())
         actual = {}
@@ -214,8 +238,8 @@ def main():
         args.tests_log.parent.mkdir(parents=True, exist_ok=True)
         args.tests_log.write_text(tests)
     _, expected = UPSTREAM.get(args.family, DEFAULT_UPSTREAM)
-    names = sorted(line.split()[1] for line in tests.splitlines()
-                   if line.startswith('test ') and line.endswith('... ok'))
+    names = sorted({line.split()[1] for line in tests.splitlines()
+                    if line.startswith('test ') and line.endswith('... ok')})
     summary = next((line for line in tests.splitlines() if line.startswith('test result: ')), '')
     if (not names or len(names) != expected or '0 failed' not in summary
             or (len(UPSTREAM.get(args.family, DEFAULT_UPSTREAM)[0]) == 1
@@ -234,7 +258,8 @@ def main():
         'toolchain': toolchain(),
         'command': ('cargo build --manifest-path <work>/Cargo.toml && <work>/'
                     + {'app-entity': 'app_entity', 'color-hex': 'color_hex',
-                       'keymap-context': 'keymap_context'}.get(
+                       'keymap-context': 'keymap_context',
+                       'keymap-bindings': 'keymap_bindings'}.get(
                         args.family, 'gpui-conformance-oracle')
                     + f' {args.family}'),
         'upstream_tests': '; '.join(

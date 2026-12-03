@@ -1,0 +1,382 @@
+[
+  {
+    "id": "keymap-bindings:0",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_keymap",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-a",
+        "action": "ActionAlpha"
+      },
+      {
+        "keystrokes": "ctrl-a",
+        "action": "ActionBeta",
+        "context": "pane"
+      },
+      {
+        "keystrokes": "ctrl-a",
+        "action": "ActionGamma",
+        "context": "editor && mode==full"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-a",
+        "contexts": [],
+        "expected": {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "terminal"
+        ],
+        "expected": {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "barf x=y"
+        ],
+        "expected": {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "pane x=y"
+        ],
+        "expected": {
+          "actions": [
+            "ActionBeta",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "editor"
+        ],
+        "expected": {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "editor mode=full"
+        ],
+        "expected": {
+          "actions": [
+            "ActionGamma",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:1",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_depth_precedence",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-a",
+        "action": "ActionBeta",
+        "context": "pane"
+      },
+      {
+        "keystrokes": "ctrl-a",
+        "action": "ActionGamma",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "pane",
+          "editor"
+        ],
+        "expected": {
+          "actions": [
+            "ActionGamma",
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:2",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_keymap_disabled",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-a",
+        "action": "ActionAlpha",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "ctrl-b",
+        "action": "ActionAlpha",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "ctrl-a",
+        "action": "NoAction",
+        "context": "editor && mode==full"
+      },
+      {
+        "keystrokes": "ctrl-b",
+        "action": "NoAction"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "barf"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "editor"
+        ],
+        "expected": {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-a",
+        "contexts": [
+          "editor mode=full"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      },
+      {
+        "input": "ctrl-b",
+        "contexts": [
+          "barf"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:3",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_multiple_keystroke_binding_disabled",
+    "bindings": [
+      {
+        "keystrokes": "space w w",
+        "action": "ActionAlpha",
+        "context": "workspace"
+      },
+      {
+        "keystrokes": "space w w",
+        "action": "NoAction",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "space",
+        "contexts": [
+          "workspace"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": true
+        }
+      },
+      {
+        "input": "space",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      },
+      {
+        "input": "space w",
+        "contexts": [
+          "workspace"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": true
+        }
+      },
+      {
+        "input": "space w",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      },
+      {
+        "input": "space w w",
+        "contexts": [
+          "workspace"
+        ],
+        "expected": {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      },
+      {
+        "input": "space w w",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:4",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_multiple_keystroke_binding_disabled",
+    "bindings": [
+      {
+        "keystrokes": "space w w",
+        "action": "ActionAlpha",
+        "context": "workspace"
+      },
+      {
+        "keystrokes": "space w w",
+        "action": "NoAction",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "space w x",
+        "action": "ActionAlpha",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "space",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:5",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_multiple_keystroke_binding_disabled",
+    "bindings": [
+      {
+        "keystrokes": "space w w",
+        "action": "ActionAlpha",
+        "context": "workspace"
+      },
+      {
+        "keystrokes": "space w x",
+        "action": "ActionAlpha",
+        "context": "editor"
+      },
+      {
+        "keystrokes": "space w w",
+        "action": "NoAction",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "space",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:6",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_multiple_keystroke_binding_disabled",
+    "bindings": [
+      {
+        "keystrokes": "space w w",
+        "action": "ActionAlpha",
+        "context": "workspace"
+      },
+      {
+        "keystrokes": "space w x",
+        "action": "ActionAlpha",
+        "context": "workspace"
+      },
+      {
+        "keystrokes": "space w w",
+        "action": "NoAction",
+        "context": "editor"
+      }
+    ],
+    "queries": [
+      {
+        "input": "space",
+        "contexts": [
+          "workspace",
+          "editor"
+        ],
+        "expected": {
+          "actions": [],
+          "pending": true
+        }
+      }
+    ]
+  }
+]
