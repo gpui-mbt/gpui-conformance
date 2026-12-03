@@ -1,0 +1,32 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/tab_stop.rs",
+  "source_sha256": "8a26942711efbd3fe20de6a5d80416b4b1b1bbb1eadff39e6e74be897bc86b5b",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- tab_stop::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "tab_stop::tests::test_insert_after_sorting",
+    "tab_stop::tests::test_nested_group",
+    "tab_stop::tests::test_sibling_groups",
+    "tab_stop::tests::test_sibling_nested_groups",
+    "tab_stop::tests::test_sibling_nested_groups_out_of_order",
+    "tab_stop::tests::test_tab_group_functionality",
+    "tab_stop::tests::test_tab_handles",
+    "tab_stop::tests::test_tab_non_stop_filtering",
+    "tab_stop::tests::test_with_disabled_tab_stop",
+    "tab_stop::tests::test_with_multiple_disabled_tab_stops"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "a3d900acf5ca2b642cb0e0cb4c64038380c871b1acd709aed004478e7fac05d1",
+  "cases_sha256": "ad62f0bc91313214af7204c593d9c85d44ca19eb777e98c5c0308c0743d283e6",
+  "reference_sha256": "465b39ad1222b162dfb05bc739f06ba1084c79704307a0119dcc0b8be671100e",
+  "limitation": "Expected orders are translated from the pinned test bodies; the pinned tests are executed, not reimplemented."
+}

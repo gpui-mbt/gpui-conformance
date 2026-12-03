@@ -62,6 +62,23 @@ GPUI's app runtime, not only geometry.
 `test_entity_creation` sequence: create an entity with count 42, read it, update
 it by one, and read 43. That family is counted in compatibility.
 
+## Test-assertion recordings
+
+A few upstream behaviors are only reachable inside the crate. `tab_stop.rs` keeps
+`TabStopMap` private, so an external probe cannot call it. For those declarations
+the lane translates the test's operations and expected orders into
+`tab_stop_cases.json`, runs the pinned tests with
+
+```sh
+cargo test -p gpui --lib --locked -- tab_stop::tests::
+```
+
+and accepts the recording only when the executed test set matches the case set.
+The provenance kind is `gpui-test-assertions`; it records the source path, source
+digest, test names, toolchain, and the limitation that the orders are translated
+assertions rather than raw method output. The report counts these separately from
+`gpui-crate` probe declarations.
+
 ## Evidence binding
 
 Each `results/provenance/<family>.json` contains:
