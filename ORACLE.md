@@ -28,7 +28,7 @@ export CARGO_TARGET_DIR=$PWD/.oracle-target
 
 for family in bounds-intersects bounds-join bounds-contains pixels-to-i32; do
   python3 scripts/record_gpui_oracle.py --zed ../zed --family "$family" \
-    --cases "${family/-/_}_cases.json" \
+    --cases "${family//-/_}_cases.json" \
     --output "results/$family-reference.ndjson" \
     --provenance "results/provenance/$family.json" \
     --tests-log "_build/oracle-tests-$family.log"
