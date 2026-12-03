@@ -153,8 +153,6 @@ def main():
     observations = run_oracle(args.work, args.family, data)
     if len(observations.splitlines()) != len(data.splitlines()):
         raise ValueError('oracle row count does not match the case list')
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(observations)
     tests = run_upstream_tests(zed)
     if args.tests_log:
         args.tests_log.parent.mkdir(parents=True, exist_ok=True)
@@ -164,6 +162,10 @@ def main():
     summary = next((line for line in tests.splitlines() if line.startswith('test result: ')), '')
     if not names or '3 passed' not in summary or '0 failed' not in summary:
         raise ValueError('upstream GPUI tests did not pass')
+    digest = hashlib.sha256(
+        ('\n'.join(names) + '\n' + '3 passed; 0 failed').encode()).hexdigest()
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(observations)
     provenance = {
         'kind': 'gpui-crate',
         'zed_revision': git(zed, 'rev-parse', 'HEAD'),
@@ -176,6 +178,7 @@ def main():
         'upstream_tests_passed': True,
         'upstream_tests_ran': names,
         'upstream_tests_failed': 0,
+        'upstream_tests_sha256': digest,
         'oracle_lock_sha256': sha(args.work / 'Cargo.lock'),
         'zed_lock_sha256': sha(zed / 'Cargo.lock'),
         'cases_sha256': sha(args.cases),

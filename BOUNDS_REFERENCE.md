@@ -17,8 +17,8 @@ cargo test -p gpui --lib --locked -- geometry::tests::
 
 `test_bounds_intersects`, `test_bounds_join`, and `test_pixels_to_i32` pass;
 513 tests are filtered out. Raw observations are
-`results/bounds-*-reference.ndjson`, and the toolchain, revision, lock, and test
-log digests are in `results/provenance/bounds-*.json`.
+`results/bounds-*-reference.ndjson`, and the toolchain, revision, lock, and
+canonical test-outcome digests are in `results/provenance/bounds-*.json`.
 
 The first three intersects cases correspond to upstream's overlap, disjoint,
 and self assertions. The first four join cases cover the operands of all five

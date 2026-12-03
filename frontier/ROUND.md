@@ -31,16 +31,16 @@ See [reference procedure](../BOUNDS_REFERENCE.md) and [discovery scope](INVENTOR
 set -eu
 rev=$(git -C ../gpui.mbt rev-parse HEAD)
 out=_build/frontier/$rev
-for family in intersects join contains; do
+for family in bounds-intersects bounds-join bounds-contains pixels-to-i32; do
   for target in native js wasm wasm-gc; do
     python3 ../gpui.mbt/scripts/replay_bounds_intersects.py --target "$target" \
-      --family "bounds-$family" --report "$out/$target-$family.json"
+      --family "$family" --report "$out/$target-${family#bounds-}.json"
   done
 done
 python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" --output "$out"
 ```
 
-Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator.
+Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
 ## Measured result at `197c423`
 

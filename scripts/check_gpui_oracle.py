@@ -8,7 +8,8 @@ PIN = '990565e563c9973425dac6dd72606b0d2dd9e21f'
 FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32')
 REQUIRED = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_features', 'toolchain',
             'command', 'upstream_tests', 'upstream_tests_passed', 'upstream_tests_ran',
-            'upstream_tests_failed', 'oracle_lock_sha256', 'zed_lock_sha256',
+            'upstream_tests_failed', 'upstream_tests_sha256',
+            'oracle_lock_sha256', 'zed_lock_sha256',
             'cases_sha256', 'reference_sha256'}
 
 
@@ -31,6 +32,9 @@ def main():
             raise ValueError(f'{family}: wrong crate or features')
         if provenance['upstream_tests_failed'] != 0 or len(provenance['upstream_tests_ran']) != 3:
             raise ValueError(f'{family}: upstream tests were not the expected three')
+        canonical = '\n'.join(sorted(provenance['upstream_tests_ran'])) + '\n3 passed; 0 failed'
+        if provenance['upstream_tests_sha256'] != hashlib.sha256(canonical.encode()).hexdigest():
+            raise ValueError(f'{family}: upstream test-outcome digest is inconsistent')
         if not provenance['toolchain']['rustc'].startswith('rustc '):
             raise ValueError(f'{family}: toolchain is not recorded')
         if provenance['oracle_lock_sha256'] != lock:

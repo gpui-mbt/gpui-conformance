@@ -38,15 +38,17 @@ done
 The recorder refuses a dirty checkout and a revision other than the pin. It
 materializes the probe crate in `_build/gpui-oracle` from
 `adapters/gpui_oracle/`, uses the committed `Cargo.lock`, builds
-`--locked`, and runs the probe binary. Before any probe output is accepted it
-runs the original upstream tests:
+`--locked`, runs the probe binary, and only then runs and validates the
+original upstream tests before writing the reference file:
 
 ```sh
 cargo test -p gpui --lib --locked -- geometry::tests::
 ```
 
-Three tests pass and 513 are filtered out. The test log digest and the
-`cargo`/`rustc`/host versions are written into each provenance record.
+Three tests pass and 513 are filtered out. The canonical test-outcome digest,
+the exact test names, and the `cargo`/`rustc`/host versions are written into
+each provenance record. The raw log may be kept as a CI artifact; it is not
+hashed because timings and build lines are not reproducible.
 
 ## App runtime smoke
 
@@ -71,7 +73,8 @@ Each `results/provenance/<family>.json` contains:
 | `toolchain.cargo` | `cargo -V` line |
 | `toolchain.host` | host triple |
 | `upstream_tests_passed` | the original test binary ran and passed |
-| `upstream_test_log_sha256` | digest of that run's output |
+| `upstream_tests_sha256` | digest of the sorted passing test names and counts |
+| `upstream_tests_ran` | the three upstream test names |
 | `oracle_lock_sha256`, `zed_lock_sha256` | dependency lock digests |
 | `cases_sha256`, `reference_sha256` | corpus and observation digests |
 

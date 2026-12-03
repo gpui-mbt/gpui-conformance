@@ -1,0 +1,10 @@
+# Progression
+
+Generated from `frontier/history/progression.jsonl`. A row may not be rewritten. Legacy rows predate the full-build oracle.
+
+| Candidate | Upstream | Rust | native | js | wasm | wasm-gc |
+|---|---|---|---:|---:|---:|---:|
+| `7fa16effbc43` | `990565e563c9` | unrecorded | 2/637 | 2/637 | 2/637 | 2/637 |
+| `6ea456be686b` | `990565e563c9` | unrecorded | 3/637 | 3/637 | 3/637 | 3/637 |
+| `f066aa8c05e4` | `990565e563c9` | unrecorded | 3/637 | 3/637 | 3/637 | 3/637 |
+| `197c423eda65` | `990565e563c9` | unrecorded | 3/637 | 3/637 | 3/637 | 3/637 |

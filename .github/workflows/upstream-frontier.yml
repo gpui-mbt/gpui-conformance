@@ -34,12 +34,14 @@ jobs:
           rustc -V
           cargo -V
       - name: Cache the pinned dependency graph
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: |
             _build/cargo/registry
             _build/target
           key: gpui-oracle-${{ runner.os }}-${{ hashFiles('_build/zed/Cargo.lock', 'adapters/gpui_oracle/Cargo.lock') }}
+      - name: Test the inventory generator
+        run: python3 -m unittest tests.test_upstream_frontier -v
       - name: Verify upstream inventory against Git objects
         run: python3 scripts/build_upstream_frontier.py --zed _build/zed --check
       - name: Build the pinned crate, run upstream tests, and replay probes
@@ -72,3 +74,5 @@ jobs:
             diff -u "$snapshot/report.json" "$output/report.json"
             diff -u "$snapshot/report.md" "$output/report.md"
           done
+          python3 scripts/render_progression.py --output "$RUNNER_TEMP/PROGRESSION.md"
+          diff -u frontier/PROGRESSION.md "$RUNNER_TEMP/PROGRESSION.md"

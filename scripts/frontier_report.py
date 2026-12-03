@@ -80,13 +80,51 @@ def load_replay(path, target, family, revision, upstream_revision, cases, ref, r
     if oracle is None and require_oracle:
         raise ValueError(f'{path}: replay lacks full-build oracle provenance')
     if oracle is not None:
-        if (not isinstance(oracle, dict) or oracle.get('kind') != 'gpui-crate'
-                or oracle.get('zed_revision') != upstream_revision
-                or oracle.get('upstream_tests_passed') is not True
-                or not isinstance(oracle.get('toolchain'), dict)
-                or not isinstance(oracle['toolchain'].get('rustc'), str)):
-            raise ValueError(f'{path}: invalid full-build oracle provenance')
+        verify_oracle(path, family, oracle, upstream_revision, cases, ref)
     return r
+
+
+ORACLE_FIELDS = {'kind', 'zed_revision', 'gpui_features', 'toolchain', 'upstream_tests',
+                 'upstream_tests_passed', 'upstream_tests_ran', 'upstream_tests_sha256',
+                 'provenance_sha256', 'oracle_lock_sha256', 'zed_lock_sha256'}
+PROVENANCE_FIELDS = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_features',
+                     'toolchain', 'command', 'upstream_tests', 'upstream_tests_passed',
+                     'upstream_tests_ran', 'upstream_tests_failed', 'upstream_tests_sha256',
+                     'oracle_lock_sha256', 'zed_lock_sha256', 'cases_sha256', 'reference_sha256'}
+
+
+def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
+    if not isinstance(oracle, dict) or oracle.keys() != ORACLE_FIELDS:
+        raise ValueError(f'{path}: invalid full-build oracle record')
+    provenance_path = ROOT / 'results/provenance' / f'{family}.json'
+    provenance = json.loads(provenance_path.read_text())
+    if provenance.keys() != PROVENANCE_FIELDS:
+        raise ValueError(f'{provenance_path}: unexpected provenance schema')
+    if sha(provenance_path) != oracle['provenance_sha256']:
+        raise ValueError(f'{path}: oracle provenance digest is stale')
+    if (provenance['cases_sha256'] != sha(cases)
+            or provenance['reference_sha256'] != sha(ref)):
+        raise ValueError(f'{path}: oracle provenance does not bind this corpus')
+    if provenance['oracle_lock_sha256'] != sha(ROOT / 'adapters/gpui_oracle/Cargo.lock'):
+        raise ValueError(f'{path}: oracle lock differs from the committed lock')
+    if (provenance['kind'] != 'gpui-crate' or provenance['zed_revision'] != upstream_revision
+            or provenance['zed_clean'] is not True or provenance['gpui_crate'] != 'crates/gpui'
+            or provenance['gpui_features'] != ['test-support']
+            or provenance['upstream_tests_passed'] is not True
+            or provenance['upstream_tests_failed'] != 0):
+        raise ValueError(f'{path}: invalid full-build oracle provenance')
+    for key in ORACLE_FIELDS - {'toolchain'}:
+        if oracle[key] != provenance[key]:
+            raise ValueError(f'{path}: oracle {key} disagrees with the committed provenance')
+    if oracle['toolchain'] != {k: provenance['toolchain'][k] for k in ('rustc', 'cargo', 'host')}:
+        raise ValueError(f'{path}: oracle toolchain disagrees with the committed provenance')
+    names = oracle['upstream_tests_ran']
+    if (not isinstance(names, list) or len(names) != 3
+            or not all(isinstance(n, str) and n.startswith('geometry::tests::') for n in names)):
+        raise ValueError(f'{path}: oracle upstream test list is incomplete')
+    canonical = '\n'.join(sorted(names)) + '\n3 passed; 0 failed'
+    if oracle['upstream_tests_sha256'] != hashlib.sha256(canonical.encode()).hexdigest():
+        raise ValueError(f'{path}: oracle test-outcome digest is inconsistent')
 
 
 def verify_rows(family, cases, ref, rows):
@@ -227,15 +265,11 @@ def render(output, report):
               '| Upstream declaration | Probes | Inputs | Reference |', '|---|---:|---|---|']
     for declaration, row in report['corpus'].items():
         lines.append(f"| `{declaration}` | {row['probes']} | `{row['inputs'][:12]}` | `{row['reference'][:12]}` |")
-    lines += ['', f"Total differential probes per target: {sum(r['probes'] for r in report['corpus'].values())}.",
+    compatibility_probes = sum(r['probes'] for r in report['corpus'].values())
+    supplemental_probes = sum(r['probes'] for r in report['supplemental'].values())
+    lines += ['', f"Compatibility-family probes per target: {compatibility_probes}. "
+              f"Supplemental symbol probes: {supplemental_probes} (excluded from compatibility).",
               'The full inventory has 637 test declarations and 47 examples; this table is the executed subset.', '']
-    lines += ['', '## Historical progression', '',
-              '| Candidate | Target | Compatibility | NOT_RUN |', '|---|---|---:|---:|']
-    ledger = ROOT / 'frontier/history/progression.jsonl'
-    if ledger.is_file():
-        for row in map(json.loads, ledger.read_text().splitlines()):
-            c = row['targets']['js']
-            lines.append(f"| `{row['candidate_revision'][:12]}` | js | {c['compatibility'][0]}/{c['compatibility'][1]} | {c['NOT_RUN']} |")
     lines += ['', '## Supplemental symbol probes (excluded from compatibility)', '',
               '| Probe | Status | Probes per target |', '|---|---|---:|']
     for probe, row in report['supplemental'].items():
@@ -248,6 +282,7 @@ def render(output, report):
 def ledger_entry(report):
     return {'candidate_revision': report['candidate_revision'],
             'upstream': report['upstream'], 'toolchain': report['toolchain'],
+            'reference': report.get('reference', {}),
             'targets': {t: report['targets'][t]['counts'] for t in TARGETS}}
 
 
