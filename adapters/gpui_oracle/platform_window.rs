@@ -37,6 +37,19 @@ mod platform {
                         None => Value::Null,
                     }
                 }
+                "refresh_invalid" => {
+                    let hertz = match case["token"].as_str().expect("token") {
+                        "zero" => 0.0,
+                        "negative" => -60.0,
+                        "nan" => f64::NAN,
+                        "infinity" => f64::INFINITY,
+                        other => panic!("unknown refresh token {other}"),
+                    };
+                    match refresh_interval_from_hz(hertz) {
+                        Some(duration) => json!(duration.as_nanos() as u64),
+                        None => Value::Null,
+                    }
+                }
                 other => panic!("unknown operation {other}"),
             };
             println!(
