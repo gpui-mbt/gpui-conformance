@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `a4afeb2`
+## Measured result at `e287150`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 37 | 0 | 600 | 61 |
-| js | 37 | 0 | 600 | 61 |
-| wasm | 37 | 0 | 600 | 61 |
-| wasm-gc | 37 | 0 | 600 | 61 |
+| native | 41 | 0 | 596 | 65 |
+| js | 41 | 0 | 596 | 65 |
+| wasm | 41 | 0 | 596 | 65 |
+| wasm-gc | 41 | 0 | 596 | 65 |
 
-Compatibility is 37/637 by the published denominator: twenty-four raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 41/637 by the published denominator: twenty-eight raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,10 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Keymap bindings extended
+
+Four more binding declarations now pass without new product code: `test_override_multikey`, `test_simple_disable`, `test_fail_to_disable`, and `test_disable_deeper`. They exercise exact-vs-prefix resolution, equal-context disabling, and the rule that disabling only works at the same or deeper context. Twelve configurations agree on all targets.
 
 ## Keymap context predicates
 
