@@ -24,7 +24,13 @@ FAMILIES = {
     'bounds-join': ('bounds_join_cases.json', 'join'),
     'bounds-contains': ('bounds_contains_cases.json', 'contains'),
     'pixels-to-i32': ('pixels_to_i32_cases.json', 'pixels'),
+    'app-entity': ('app_entity_cases.json', 'app-entity'),
 }
+# Family -> (test filters, expected upstream test prefix/count)
+UPSTREAM = {
+    'app-entity': (['app::test_app::tests::test_entity_creation'], 1),
+}
+DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
 
 def sha(path):
@@ -60,6 +66,11 @@ def tsv(family, cases_path):
                 raise ValueError(f'invalid pixel case {key!r}')
             rows.append(f'{key}\t{key}\n')
             continue
+        if family == 'app-entity':
+            if case.keys() != {'id', 'op'} or case['op'] not in ('create', 'read', 'update'):
+                raise ValueError(f'invalid entity case {key!r}')
+            rows.append(f'{key}\t{case["op"]}\n')
+            continue
         other, count = ('point', 2) if family == 'bounds-contains' else ('b', 4)
         if case.keys() != {'id', 'a', other}:
             raise ValueError(f'invalid case {key!r}')
@@ -86,6 +97,7 @@ def materialize(work, zed):
     bin_dir = src / 'bin'
     bin_dir.mkdir(exist_ok=True)
     shutil.copy(CRATE / 'app_smoke.rs', bin_dir / 'app_smoke.rs')
+    shutil.copy(CRATE / 'app_entity.rs', bin_dir / 'app_entity.rs')
     lock = CRATE / 'Cargo.lock'
     if lock.is_file():
         shutil.copy(lock, work / 'Cargo.lock')
@@ -114,15 +126,21 @@ def build(work):
 
 def run_oracle(work, family, data):
     binary = Path(cargo_env()['CARGO_TARGET_DIR']) / 'debug/gpui-conformance-oracle'
+    name = 'app_entity' if family == 'app-entity' else 'gpui-conformance-oracle'
+    binary = binary.with_name(name)
     result = subprocess.run([str(binary), family], input=data, text=True,
                             check=True, capture_output=True, env=cargo_env())
     return result.stdout
 
 
-def run_upstream_tests(zed):
-    result = command('cargo', 'test', '-p', 'gpui', '--lib', '--locked', '--',
-                     'geometry::tests::', cwd=zed, env=cargo_env())
-    return result.stdout + result.stderr
+def run_upstream_tests(zed, family):
+    filters, _ = UPSTREAM.get(family, DEFAULT_UPSTREAM)
+    output = ''
+    for filter_text in filters:
+        result = command('cargo', 'test', '-p', 'gpui', '--lib', '--locked', '--',
+                         filter_text, cwd=zed, env=cargo_env())
+        output += result.stdout + result.stderr
+    return output
 
 
 def toolchain():
@@ -153,17 +171,19 @@ def main():
     observations = run_oracle(args.work, args.family, data)
     if len(observations.splitlines()) != len(data.splitlines()):
         raise ValueError('oracle row count does not match the case list')
-    tests = run_upstream_tests(zed)
+    tests = run_upstream_tests(zed, args.family)
     if args.tests_log:
         args.tests_log.parent.mkdir(parents=True, exist_ok=True)
         args.tests_log.write_text(tests)
+    _, expected = UPSTREAM.get(args.family, DEFAULT_UPSTREAM)
     names = sorted(line.split()[1] for line in tests.splitlines()
-                   if line.startswith('test geometry::tests::') and line.endswith('... ok'))
+                   if line.startswith('test ') and line.endswith('... ok'))
     summary = next((line for line in tests.splitlines() if line.startswith('test result: ')), '')
-    if not names or '3 passed' not in summary or '0 failed' not in summary:
+    if (not names or len(names) != expected or f'{expected} passed' not in summary
+            or '0 failed' not in summary):
         raise ValueError('upstream GPUI tests did not pass')
     digest = hashlib.sha256(
-        ('\n'.join(names) + '\n' + '3 passed; 0 failed').encode()).hexdigest()
+        ('\n'.join(names) + f'\n{len(names)} passed; 0 failed').encode()).hexdigest()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(observations)
     provenance = {
@@ -173,8 +193,12 @@ def main():
         'gpui_crate': 'crates/gpui',
         'gpui_features': ['test-support'],
         'toolchain': toolchain(),
-        'command': f'cargo build --manifest-path <work>/Cargo.toml && <work>/gpui-conformance-oracle {args.family}',
-        'upstream_tests': 'cargo test -p gpui --lib --locked -- geometry::tests::',
+        'command': ('cargo build --manifest-path <work>/Cargo.toml && <work>/'
+                    + ('app_entity' if args.family == 'app-entity' else 'gpui-conformance-oracle')
+                    + f' {args.family}'),
+        'upstream_tests': '; '.join(
+            f'cargo test -p gpui --lib --locked -- {f}'
+            for f in UPSTREAM.get(args.family, DEFAULT_UPSTREAM)[0]),
         'upstream_tests_passed': True,
         'upstream_tests_ran': names,
         'upstream_tests_failed': 0,

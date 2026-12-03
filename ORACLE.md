@@ -26,7 +26,7 @@ export RUSTUP_TOOLCHAIN=1.100.1
 export CARGO_HOME=$PWD/.cargo
 export CARGO_TARGET_DIR=$PWD/.oracle-target
 
-for family in bounds-intersects bounds-join bounds-contains pixels-to-i32; do
+for family in bounds-intersects bounds-join bounds-contains pixels-to-i32 app-entity; do
   python3 scripts/record_gpui_oracle.py --zed ../zed --family "$family" \
     --cases "${family//-/_}_cases.json" \
     --output "results/$family-reference.ndjson" \
@@ -56,8 +56,11 @@ hashed because timings and build lines are not reproducible.
 emits it, and reads the notification count through `TestAppContext`. The
 committed record is `results/provenance/app-smoke.json`; it asserts
 `entities=1 notifications=1 observed=1`. This proves the oracle can execute
-GPUI's app runtime, not only geometry. It is not yet a conformance family and
-adds nothing to the compatibility count.
+GPUI's app runtime, not only geometry.
+
+`adapters/gpui_oracle/app_entity.rs` uses `TestApp` to execute the
+`test_entity_creation` sequence: create an entity with count 42, read it, update
+it by one, and read 43. That family is counted in compatibility.
 
 ## Evidence binding
 

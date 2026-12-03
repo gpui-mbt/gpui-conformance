@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `328a3cb`
+## Measured result at `8ec7be5`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 3 | 0 | 634 | 31 |
-| js | 3 | 0 | 634 | 31 |
-| wasm | 3 | 0 | 634 | 31 |
-| wasm-gc | 3 | 0 | 634 | 31 |
+| native | 4 | 0 | 633 | 28 |
+| js | 4 | 0 | 633 | 28 |
+| wasm | 4 | 0 | 633 | 28 |
+| wasm-gc | 4 | 0 | 633 | 28 |
 
-Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them.
+Compatibility is 4/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Oracle migration
 
@@ -63,6 +63,10 @@ After the bounds fix landed and was replayed, `test_pixels_to_i32` was added as 
 
 The candidate still needs an explicit pixel type; this result covers the conversion contract, not a `Pixels` wrapper. The remaining 634 declarations, including the missing wrapper, stay NOT_RUN.
 
+## Entity lifecycle
+
+The fifth family executes `test_entity_creation` through `TestApp` in the real crate and through `App`/`Entity` in MoonBit. It observes live state, the initial count, the update, and the post-update count. All four probes agree on all targets.
+
 ## Next frontier
 
-The oracle can now run `TestAppContext`, so app, entity, and scheduler declarations are reachable. `crates/gpui/src/util.rs` declares three rounding and device-pixel tests that the candidate's private layout helper partially implements. `crates/gpui/src/tab_stop.rs` declares nine ordering tests whose candidate analogue is focus traversal. Those are the next reachable families; none of them changes the count above until a live reference observation exists.
+`TestApp` and `TestAppContext` now work in the oracle, so app and scheduler declarations are reachable. `crates/gpui/src/tab_stop.rs` declares nine ordering tests whose candidate analogue is focus traversal. `crates/gpui/src/util.rs` declares three rounding and device-pixel tests that the candidate's private layout helper partially implements. Those are the next reachable families; none of them changes the count above until a live reference observation exists.

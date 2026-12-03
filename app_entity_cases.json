@@ -1,0 +1,6 @@
+[
+  {"id":"create","op":"create"},
+  {"id":"read-initial","op":"read"},
+  {"id":"update","op":"update"},
+  {"id":"read-updated","op":"read"}
+]

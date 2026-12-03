@@ -25,6 +25,8 @@ REFERENCES = {
              'bounds_join_cases.json', 'results/bounds-join-reference.ndjson'),
     'pixels-to-i32': ('test:crates/gpui/src/geometry.rs::test_pixels_to_i32',
                       'pixels_to_i32_cases.json', 'results/pixels-to-i32-reference.ndjson'),
+    'app-entity': ('test:crates/gpui/src/app/test_app.rs::test_entity_creation',
+                   'app_entity_cases.json', 'results/app-entity-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -96,7 +98,7 @@ PROVENANCE_FIELDS = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_fe
 def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
     if not isinstance(oracle, dict) or oracle.keys() != ORACLE_FIELDS:
         raise ValueError(f'{path}: invalid full-build oracle record')
-    provenance_name = family if family == 'pixels-to-i32' else f'bounds-{family}'
+    provenance_name = family if family in ('pixels-to-i32', 'app-entity') else f'bounds-{family}'
     provenance_path = ROOT / 'results/provenance' / f'{provenance_name}.json'
     provenance = json.loads(provenance_path.read_text())
     if provenance.keys() != PROVENANCE_FIELDS:
@@ -120,10 +122,10 @@ def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
     if oracle['toolchain'] != {k: provenance['toolchain'][k] for k in ('rustc', 'cargo', 'host')}:
         raise ValueError(f'{path}: oracle toolchain disagrees with the committed provenance')
     names = oracle['upstream_tests_ran']
-    if (not isinstance(names, list) or len(names) != 3
-            or not all(isinstance(n, str) and n.startswith('geometry::tests::') for n in names)):
+    if (not isinstance(names, list) or not names
+            or not all(isinstance(n, str) and n for n in names)):
         raise ValueError(f'{path}: oracle upstream test list is incomplete')
-    canonical = '\n'.join(sorted(names)) + '\n3 passed; 0 failed'
+    canonical = '\n'.join(sorted(names)) + f'\n{len(names)} passed; 0 failed'
     if oracle['upstream_tests_sha256'] != hashlib.sha256(canonical.encode()).hexdigest():
         raise ValueError(f'{path}: oracle test-outcome digest is inconsistent')
 
@@ -137,7 +139,9 @@ def verify_rows(family, cases, ref, rows):
     if any([x['id'] for x in seq] != ids for seq in (oracle, rows)):
         raise ValueError(f'{cases}: incomplete, reordered or extended trace')
     for x, o in zip(rows, oracle):
-        if family == 'intersects':
+        if family == 'app-entity':
+            expected = {k: v for k, v in o.items() if k != 'id'}
+        elif family == 'intersects':
             expected = o['intersects']
         elif family == 'contains':
             expected = o['contains']

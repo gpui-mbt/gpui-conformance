@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = '990565e563c9973425dac6dd72606b0d2dd9e21f'
-FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32')
+FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32', 'app-entity')
 REQUIRED = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_features', 'toolchain',
             'command', 'upstream_tests', 'upstream_tests_passed', 'upstream_tests_ran',
             'upstream_tests_failed', 'upstream_tests_sha256',
@@ -30,9 +30,10 @@ def main():
             raise ValueError(f'{family}: evidence did not come from a clean passing run')
         if provenance['gpui_features'] != ['test-support'] or provenance['gpui_crate'] != 'crates/gpui':
             raise ValueError(f'{family}: wrong crate or features')
-        if provenance['upstream_tests_failed'] != 0 or len(provenance['upstream_tests_ran']) != 3:
-            raise ValueError(f'{family}: upstream tests were not the expected three')
-        canonical = '\n'.join(sorted(provenance['upstream_tests_ran'])) + '\n3 passed; 0 failed'
+        if provenance['upstream_tests_failed'] != 0 or not provenance['upstream_tests_ran']:
+            raise ValueError(f'{family}: upstream tests did not run successfully')
+        canonical = ('\n'.join(sorted(provenance['upstream_tests_ran']))
+                     + f"\n{len(provenance['upstream_tests_ran'])} passed; 0 failed")
         if provenance['upstream_tests_sha256'] != hashlib.sha256(canonical.encode()).hexdigest():
             raise ValueError(f'{family}: upstream test-outcome digest is inconsistent')
         if not provenance['toolchain']['rustc'].startswith('rustc '):
