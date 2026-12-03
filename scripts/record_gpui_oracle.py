@@ -28,6 +28,7 @@ FAMILIES = {
     'color-hex': ('color_hex_cases.json', 'color-hex'),
     'keymap-context': ('keymap_context_cases.json', 'keymap-context'),
     'keymap-bindings': ('keymap_bindings_cases.json', 'keymap-bindings'),
+    'platform-window': ('platform_window_cases.json', 'platform-window'),
 }
 # Family -> (test filters, expected upstream test prefix/count)
 UPSTREAM = {
@@ -71,6 +72,7 @@ UPSTREAM = {
         'keymap::tests::test_possible_next_bindings_exclude_longer_chord_disabled_in_deeper_context',
         'keymap::tests::test_possible_next_bindings_exclude_disabled_bindings_with_typed_input',
     ], 24),
+    'platform-window': (['platform::tests::'], 15),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
@@ -128,6 +130,11 @@ def tsv(family, cases_path):
                 raise ValueError(f'invalid keymap bindings case {key!r}')
             rows.append(json.dumps(case, separators=(',', ':')) + '\n')
             continue
+        if family == 'platform-window':
+            if not case.keys() >= {'id', 'upstream_test', 'op', 'expected'}:
+                raise ValueError(f'invalid platform case {key!r}')
+            rows.append(json.dumps(case, separators=(',', ':')) + '\n')
+            continue
         other, count = ('point', 2) if family == 'bounds-contains' else ('b', 4)
         if case.keys() != {'id', 'a', other}:
             raise ValueError(f'invalid case {key!r}')
@@ -158,6 +165,7 @@ def materialize(work, zed):
     shutil.copy(CRATE / 'color_hex.rs', bin_dir / 'color_hex.rs')
     shutil.copy(CRATE / 'keymap_context.rs', bin_dir / 'keymap_context.rs')
     shutil.copy(CRATE / 'keymap_bindings.rs', bin_dir / 'keymap_bindings.rs')
+    shutil.copy(CRATE / 'platform_window.rs', bin_dir / 'platform_window.rs')
     lock = CRATE / 'Cargo.lock'
     if lock.is_file():
         shutil.copy(lock, work / 'Cargo.lock')
@@ -188,7 +196,8 @@ def run_oracle(work, family, data):
     binary = Path(cargo_env()['CARGO_TARGET_DIR']) / 'debug/gpui-conformance-oracle'
     name = {'app-entity': 'app_entity', 'color-hex': 'color_hex',
             'keymap-context': 'keymap_context',
-            'keymap-bindings': 'keymap_bindings'}.get(family, 'gpui-conformance-oracle')
+            'keymap-bindings': 'keymap_bindings',
+            'platform-window': 'platform_window'}.get(family, 'gpui-conformance-oracle')
     binary = binary.with_name(name)
     result = subprocess.run([str(binary), family], input=data, text=True,
                             check=True, capture_output=True, env=cargo_env())
@@ -231,6 +240,16 @@ def main():
     build_log = build(args.work)
     (args.work / 'build.log').write_text(build_log)
     observations = run_oracle(args.work, args.family, data)
+    if args.family == 'platform-window':
+        cases = json.loads(args.cases.read_text())
+        actual = {}
+        for line in observations.splitlines():
+            row = json.loads(line)
+            actual[row['id']] = row['value']
+        for case in cases:
+            if actual.get(case['id']) != case['expected']:
+                raise ValueError(f"case {case['id']} disagrees with the pinned observation: "
+                                 f"{actual.get(case['id'])!r} != {case['expected']!r}")
     if args.family == 'keymap-bindings':
         cases = json.loads(args.cases.read_text())
         actual = {}
@@ -279,7 +298,8 @@ def main():
         'command': ('cargo build --manifest-path <work>/Cargo.toml && <work>/'
                     + {'app-entity': 'app_entity', 'color-hex': 'color_hex',
                        'keymap-context': 'keymap_context',
-                       'keymap-bindings': 'keymap_bindings'}.get(
+                       'keymap-bindings': 'keymap_bindings',
+                       'platform-window': 'platform_window'}.get(
                         args.family, 'gpui-conformance-oracle')
                     + f' {args.family}'),
         'upstream_tests': '; '.join(
