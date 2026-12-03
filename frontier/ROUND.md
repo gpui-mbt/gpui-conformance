@@ -42,16 +42,22 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `fe73fed`
+## Measured result at `ba90b32`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 4 | 0 | 633 | 28 |
-| js | 4 | 0 | 633 | 28 |
-| wasm | 4 | 0 | 633 | 28 |
-| wasm-gc | 4 | 0 | 633 | 28 |
+| native | 14 | 0 | 623 | 38 |
+| js | 14 | 0 | 623 | 38 |
+| wasm | 14 | 0 | 623 | 38 |
+| wasm-gc | 14 | 0 | 623 | 38 |
 
-Compatibility is 4/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 14/637 by the published denominator: four raw-probe declarations and ten tab-stop declarations whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+
+## Tab-stop ordering
+
+The sixth family covers the ten `tab_stop.rs` declarations. The shared scenarios encode each test's insert, non-stop, begin-group and end-group operations. The candidate builds a live `ElementTree` with focus metadata and moves with `focus_next`/`focus_prev`; the reference orders are translated from the pinned test bodies, and all ten upstream tests are executed before the recording is accepted. All ten orders, reverse orders, wraps and two non-stop anchors agree on all four targets.
+
+Expected orders are not raw observations from a `TabStopMap` probe because that type is `pub(crate)`. This is labelled `gpui-test-assertions` in the report, counted separately from the four `gpui-crate` probe declarations. The limitation is recorded in `results/provenance/tab-stop.json`.
 
 ## Oracle migration
 

@@ -57,6 +57,12 @@ jobs:
             diff -u "results/$family-reference.ndjson" "$RUNNER_TEMP/$family.ndjson"
             diff -u "results/provenance/$family.json" "$RUNNER_TEMP/$family.provenance.json"
           done
+          python3 scripts/record_tab_stop_assertions.py --zed _build/zed \
+            --output "$RUNNER_TEMP/tab-stop-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/tab-stop.json" \
+            --tests-log "$RUNNER_TEMP/tab-stop.tests.log"
+          diff -u results/tab-stop-reference.ndjson "$RUNNER_TEMP/tab-stop-reference.ndjson"
+          diff -u results/provenance/tab-stop.json "$RUNNER_TEMP/tab-stop.json"
           python3 scripts/record_app_smoke.py --zed _build/zed \
             --output "$RUNNER_TEMP/app-smoke.json"
           diff -u results/provenance/app-smoke.json "$RUNNER_TEMP/app-smoke.json"

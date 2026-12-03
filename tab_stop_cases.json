@@ -1,0 +1,375 @@
+[
+  {
+    "id": "test_tab_handles",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_tab_handles",
+    "ops": [
+      "s0",
+      "s1",
+      "s1",
+      "n0",
+      "n2",
+      "s0",
+      "s2"
+    ],
+    "expected": {
+      "next": [
+        "n0",
+        "n5",
+        "n1",
+        "n2",
+        "n6"
+      ],
+      "prev": [
+        "n6",
+        "n2",
+        "n1",
+        "n5",
+        "n0"
+      ],
+      "overflow_next": "n0",
+      "overflow_prev": "n6",
+      "anchors": {}
+    },
+    "anchors": []
+  },
+  {
+    "id": "test_tab_non_stop_filtering",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_tab_non_stop_filtering",
+    "ops": [
+      "n1",
+      "s2",
+      "s0",
+      "n0"
+    ],
+    "expected": {
+      "next": [
+        "n2",
+        "n1"
+      ],
+      "prev": [
+        "n1",
+        "n2"
+      ],
+      "overflow_next": "n2",
+      "overflow_prev": "n1",
+      "anchors": {
+        "n0:next": "n1",
+        "n2:next": "n1"
+      }
+    },
+    "anchors": [
+      "n0:next",
+      "n2:next"
+    ]
+  },
+  {
+    "id": "test_insert_after_sorting",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_insert_after_sorting",
+    "ops": [
+      "s1",
+      "s0"
+    ],
+    "expected": {
+      "next": [
+        "n1",
+        "n0"
+      ],
+      "prev": [
+        "n0",
+        "n1"
+      ],
+      "overflow_next": "n1",
+      "overflow_prev": "n0",
+      "anchors": {
+        "n0:next": "n1",
+        "n0:prev": "n1"
+      }
+    },
+    "anchors": [
+      "n0:next",
+      "n0:prev"
+    ]
+  },
+  {
+    "id": "test_with_disabled_tab_stop",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_with_disabled_tab_stop",
+    "ops": [
+      "s0",
+      "n1",
+      "s2",
+      "s3"
+    ],
+    "expected": {
+      "next": [
+        "n0",
+        "n2",
+        "n3"
+      ],
+      "prev": [
+        "n3",
+        "n2",
+        "n0"
+      ],
+      "overflow_next": "n0",
+      "overflow_prev": "n3",
+      "anchors": {}
+    },
+    "anchors": []
+  },
+  {
+    "id": "test_with_multiple_disabled_tab_stops",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_with_multiple_disabled_tab_stops",
+    "ops": [
+      "n0",
+      "s1",
+      "n3",
+      "s3",
+      "n4"
+    ],
+    "expected": {
+      "next": [
+        "n1",
+        "n3"
+      ],
+      "prev": [
+        "n3",
+        "n1"
+      ],
+      "overflow_next": "n1",
+      "overflow_prev": "n3",
+      "anchors": {}
+    },
+    "anchors": []
+  },
+  {
+    "id": "test_tab_group_functionality",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_tab_group_functionality",
+    "ops": [
+      "s0",
+      "s0",
+      "b2",
+      "s0",
+      "s1",
+      "e",
+      "s3",
+      "s4"
+    ],
+    "expected": {
+      "next": [
+        "n0",
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5"
+      ],
+      "prev": [
+        "n5",
+        "n4",
+        "n3",
+        "n2",
+        "n1",
+        "n0"
+      ],
+      "overflow_next": "n0",
+      "overflow_prev": "n5",
+      "anchors": {}
+    },
+    "anchors": []
+  },
+  {
+    "id": "test_sibling_groups",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_sibling_groups",
+    "ops": [
+      "s0",
+      "s1",
+      "b2",
+      "s0",
+      "s1",
+      "e",
+      "s3",
+      "s4",
+      "b6",
+      "s0",
+      "s1",
+      "e",
+      "s7",
+      "s8"
+    ],
+    "expected": {
+      "next": [
+        "n0",
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6",
+        "n7",
+        "n8",
+        "n9"
+      ],
+      "prev": [
+        "n9",
+        "n8",
+        "n7",
+        "n6",
+        "n5",
+        "n4",
+        "n3",
+        "n2",
+        "n1",
+        "n0"
+      ],
+      "overflow_next": "n0",
+      "overflow_prev": "n9",
+      "anchors": {}
+    },
+    "anchors": []
+  },
+  {
+    "id": "test_nested_group",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_nested_group",
+    "ops": [
+      "s0",
+      "s1",
+      "b2",
+      "b0",
+      "s0",
+      "s1",
+      "e",
+      "s1",
+      "e",
+      "s3",
+      "s4"
+    ],
+    "expected": {
+      "next": [
+        "n0",
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5",
+        "n6"
+      ],
+      "prev": [
+        "n6",
+        "n5",
+        "n4",
+        "n3",
+        "n2",
+        "n1",
+        "n0"
+      ],
+      "overflow_next": "n0",
+      "overflow_prev": "n6",
+      "anchors": {}
+    },
+    "anchors": []
+  },
+  {
+    "id": "test_sibling_nested_groups",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_sibling_nested_groups",
+    "ops": [
+      "s0",
+      "s1",
+      "b2",
+      "s0",
+      "s2",
+      "b1",
+      "s0",
+      "s1",
+      "e",
+      "b3",
+      "s0",
+      "s1",
+      "e",
+      "e",
+      "s3",
+      "s4"
+    ],
+    "expected": {
+      "next": [
+        "n0",
+        "n1",
+        "n2",
+        "n4",
+        "n5",
+        "n3",
+        "n6",
+        "n7",
+        "n8",
+        "n9"
+      ],
+      "prev": [
+        "n9",
+        "n8",
+        "n7",
+        "n6",
+        "n3",
+        "n5",
+        "n4",
+        "n2",
+        "n1",
+        "n0"
+      ],
+      "overflow_next": "n0",
+      "overflow_prev": "n9",
+      "anchors": {}
+    },
+    "anchors": []
+  },
+  {
+    "id": "test_sibling_nested_groups_out_of_order",
+    "upstream_test": "test:crates/gpui/src/tab_stop.rs::test_sibling_nested_groups_out_of_order",
+    "ops": [
+      "s9",
+      "s8",
+      "b7",
+      "s0",
+      "s2",
+      "b3",
+      "s1",
+      "s0",
+      "e",
+      "b1",
+      "s0",
+      "s1",
+      "e",
+      "e",
+      "s3",
+      "s4"
+    ],
+    "expected": {
+      "next": [
+        "n8",
+        "n9",
+        "n2",
+        "n6",
+        "n7",
+        "n3",
+        "n5",
+        "n4",
+        "n1",
+        "n0"
+      ],
+      "prev": [
+        "n0",
+        "n1",
+        "n4",
+        "n5",
+        "n3",
+        "n7",
+        "n6",
+        "n2",
+        "n9",
+        "n8"
+      ],
+      "overflow_next": "n8",
+      "overflow_prev": "n0",
+      "anchors": {}
+    },
+    "anchors": []
+  }
+]

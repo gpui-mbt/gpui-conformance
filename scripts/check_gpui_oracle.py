@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    assertion = json.loads((ROOT / 'results/provenance/tab-stop.json').read_text())
+    if (assertion.get('kind') != 'gpui-test-assertions'
+            or assertion.get('zed_revision') != PIN
+            or assertion.get('zed_clean') is not True
+            or assertion.get('source_path') != 'crates/gpui/src/tab_stop.rs'
+            or assertion.get('upstream_tests_passed') is not True
+            or assertion.get('upstream_tests_failed') != 0
+            or len(assertion.get('upstream_tests_ran', [])) != 10
+            or assertion.get('cases_sha256') != sha(ROOT / 'tab_stop_cases.json')
+            or assertion.get('reference_sha256') != sha(ROOT / 'results/tab-stop-reference.ndjson')):
+        raise ValueError('tab-stop assertion evidence is invalid')
     smoke = json.loads((ROOT / 'results/provenance/app-smoke.json').read_text())
     if (smoke.get('kind') != 'gpui-crate-app-smoke' or smoke.get('zed_revision') != PIN
             or smoke.get('zed_clean') is not True

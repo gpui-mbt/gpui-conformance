@@ -27,6 +27,7 @@ REFERENCES = {
                       'pixels_to_i32_cases.json', 'results/pixels-to-i32-reference.ndjson'),
     'app-entity': ('test:crates/gpui/src/app/test_app.rs::test_entity_creation',
                    'app_entity_cases.json', 'results/app-entity-reference.ndjson'),
+    'tab-stop': (None, 'tab_stop_cases.json', 'results/tab-stop-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -70,7 +71,7 @@ def load_replay(path, target, family, revision, upstream_revision, cases, ref, r
     required = dict(target=target, source_revision=upstream_revision,
                     candidate_revision=revision, cases_sha256=sha(cases),
                     reference_sha256=sha(ref))
-    if family in REFERENCES:
+    if family in REFERENCES and REFERENCES[family][0]:
         required['upstream_test'] = REFERENCES[family][0]
     if any(r.get(k) != v for k, v in required.items()):
         raise ValueError(f'{path}: evidence does not bind to the released corpus')
@@ -95,8 +96,23 @@ PROVENANCE_FIELDS = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_fe
                      'oracle_lock_sha256', 'zed_lock_sha256', 'cases_sha256', 'reference_sha256'}
 
 
+ASSERTION_FIELDS = {'kind', 'zed_revision', 'source_path', 'source_sha256', 'toolchain',
+                    'upstream_tests', 'upstream_tests_passed', 'upstream_tests_ran',
+                    'upstream_tests_sha256', 'provenance_sha256'}
+ASSERTION_PROVENANCE_FIELDS = {'kind', 'zed_revision', 'zed_clean', 'source_path',
+                               'source_sha256', 'toolchain', 'upstream_tests',
+                               'upstream_tests_passed', 'upstream_tests_ran',
+                               'upstream_tests_failed', 'upstream_tests_sha256',
+                               'cases_sha256', 'reference_sha256', 'limitation'}
+
+
 def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
-    if not isinstance(oracle, dict) or oracle.keys() != ORACLE_FIELDS:
+    if not isinstance(oracle, dict):
+        raise ValueError(f'{path}: invalid oracle record')
+    if oracle.get('kind') == 'gpui-test-assertions':
+        verify_assertion_oracle(path, family, oracle, upstream_revision, cases, ref)
+        return
+    if oracle.keys() != ORACLE_FIELDS:
         raise ValueError(f'{path}: invalid full-build oracle record')
     provenance_name = family if family in ('pixels-to-i32', 'app-entity') else f'bounds-{family}'
     provenance_path = ROOT / 'results/provenance' / f'{provenance_name}.json'
@@ -139,7 +155,7 @@ def verify_rows(family, cases, ref, rows):
     if any([x['id'] for x in seq] != ids for seq in (oracle, rows)):
         raise ValueError(f'{cases}: incomplete, reordered or extended trace')
     for x, o in zip(rows, oracle):
-        if family == 'app-entity':
+        if family in ('app-entity', 'tab-stop'):
             expected = {k: v for k, v in o.items() if k != 'id'}
         elif family == 'intersects':
             expected = o['intersects']
@@ -156,6 +172,36 @@ def verify_rows(family, cases, ref, rows):
     return ids
 
 
+def verify_assertion_oracle(path, family, oracle, upstream_revision, cases, ref):
+    if oracle.keys() != ASSERTION_FIELDS:
+        raise ValueError(f'{path}: invalid assertion oracle record')
+    provenance_path = ROOT / 'results/provenance' / f'{family}.json'
+    provenance = json.loads(provenance_path.read_text())
+    if provenance.keys() != ASSERTION_PROVENANCE_FIELDS:
+        raise ValueError(f'{provenance_path}: unexpected assertion provenance schema')
+    if sha(provenance_path) != oracle['provenance_sha256']:
+        raise ValueError(f'{path}: assertion provenance digest is stale')
+    if (provenance['cases_sha256'] != sha(cases)
+            or provenance['reference_sha256'] != sha(ref)):
+        raise ValueError(f'{path}: assertion provenance does not bind this corpus')
+    if (provenance['kind'] != 'gpui-test-assertions'
+            or provenance['zed_revision'] != upstream_revision
+            or provenance['zed_clean'] is not True
+            or provenance['upstream_tests_passed'] is not True
+            or provenance['upstream_tests_failed'] != 0):
+        raise ValueError(f'{path}: invalid assertion provenance')
+    for key in ASSERTION_FIELDS - {'provenance_sha256', 'toolchain'}:
+        if oracle[key] != provenance[key]:
+            raise ValueError(f'{path}: assertion oracle {key} disagrees with provenance')
+    if oracle['toolchain'] != {k: provenance['toolchain'][k]
+                               for k in ('rustc', 'cargo', 'host')}:
+        raise ValueError(f'{path}: assertion toolchain disagrees with provenance')
+    names = oracle['upstream_tests_ran']
+    canonical = '\n'.join(sorted(names)) + f'\n{len(names)} passed; 0 failed'
+    if oracle['upstream_tests_sha256'] != hashlib.sha256(canonical.encode()).hexdigest():
+        raise ValueError(f'{path}: assertion test-outcome digest is inconsistent')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--reports', required=True, type=Path,
@@ -169,6 +215,7 @@ def main():
               'discovered': inv['counts'], 'targets': {}, 'corpus': {},
               'supplemental': {}}
     toolchains, oracles = set(), {}
+    evidence_kind = {}
     # A snapshot states its own scope by the reports it retains.  A missing
     # family is unexecuted, not silently dropped: it still appears as
     # NOT_RUN in the denominator.
@@ -193,31 +240,55 @@ def main():
                 key = (oracle['kind'], oracle['zed_revision'],
                        oracle['toolchain'].get('rustc'), oracle['toolchain'].get('cargo'),
                        oracle['toolchain'].get('host'))
-                oracles.setdefault(key, set()).add(family)
+                oracles[family] = key
             ids = verify_rows(family, cases, ref, r['results'])
             passed = all(x['match'] is True and x['actual'] == x['expected']
                          for x in r['results'])
             snapshot = dict(probes=len(ids), inputs=sha(cases), reference=sha(ref),
-                            replay=sha(args.reports / f'{target}-{family}.json'))
-            if family in REFERENCES:
+                            replay=sha(args.reports / f'{target}-{family}.json'),
+                            evidence=r.get('oracle', {}).get('kind', 'none'))
+            if family == 'tab-stop':
+                case_rows = json.loads(cases.read_text())
+                by_id = {row['id']: row for row in r['results']}
+                for case in case_rows:
+                    decl = case['upstream_test']
+                    row = by_id[case['id']]
+                    ok = row['match'] is True and row['actual'] == row['expected']
+                    verdicts[decl] = 'PASS' if ok else 'MISMATCH'
+                    evidence_kind[decl] = 'test-assertions'
+                    report['corpus'][decl] = {**snapshot, 'probes': 1}
+            elif family in REFERENCES:
                 verdicts[declaration] = 'PASS' if passed else 'MISMATCH'
+                evidence_kind[declaration] = 'probe'
                 report['corpus'][declaration] = snapshot
             else:
                 report['supplemental'][declaration] = {
                     **snapshot, 'status': 'PASS' if passed else 'MISMATCH'}
             evidence[family] = sha(args.reports / f'{target}-{family}.json')
-        report['targets'][target] = {**summarize(inv, verdicts), 'replay_sha256': evidence}
+        summary = summarize(inv, verdicts)
+        kinds = {}
+        for declaration, status in verdicts.items():
+            if status == 'PASS':
+                kinds[evidence_kind.get(declaration, 'probe')] = (
+                    kinds.get(evidence_kind.get(declaration, 'probe'), 0) + 1)
+        summary['evidence'] = kinds
+        report['targets'][target] = {**summary, 'replay_sha256': evidence}
     if len(toolchains) != 1:
         raise ValueError('replays disagree on the candidate toolchain')
     report['toolchain'] = toolchains.pop()
     if oracles:
-        if len(oracles) != 1 or set().union(*oracles.values()) != set(families):
-            raise ValueError('replays disagree on the reference oracle provenance')
-        (kind, revision, rustc, cargo, host), covered = next(iter(oracles.items()))
-        report['reference'] = {'kind': kind, 'zed_revision': revision, 'rustc': rustc,
-                               'cargo': cargo, 'host': host, 'families': sorted(covered)}
+        if set(oracles) != set(families):
+            raise ValueError('replays do not cover every family with an oracle record')
+        toolchains = {(v[1], v[2], v[3], v[4]) for v in oracles.values()}
+        if len(toolchains) != 1:
+            raise ValueError('replays disagree on the reference toolchain')
+        revision, rustc, cargo, host = next(iter(toolchains))
+        report['reference'] = {'kinds': sorted({v[0] for v in oracles.values()}),
+                               'zed_revision': revision, 'rustc': rustc,
+                               'cargo': cargo, 'host': host,
+                               'families': sorted(oracles)}
     else:
-        report['reference'] = {'kind': 'legacy-source-slice'}
+        report['reference'] = {'kinds': ['legacy-source-slice']}
     report['denominator_policy'] = {
         'applicable': 'discovered Rust test declarations in the pinned crates/gpui tree',
         'executed': list(EXECUTED),
@@ -237,17 +308,18 @@ def render(output, report):
         '# Portable upstream test frontier', '',
         f"Upstream `{report['upstream']['repository']}@{report['upstream']['revision']}`.",
         f"Candidate `{report['candidate_revision']}` with `{report['toolchain']}`.",
-        (f"Reference `{report['reference']['kind']}` at "
+        (f"Reference `{', '.join(report['reference']['kinds'])}` at "
          f"`{report['reference'].get('zed_revision', 'unknown')}` with "
          f"`{report['reference'].get('rustc', 'unrecorded')}`."
-         if report['reference']['kind'] != 'legacy-source-slice'
+         if report['reference']['kinds'] != ['legacy-source-slice']
          else 'Reference: legacy source-slice evidence (predates the full-build oracle).'),
         f"Discovered {report['discovered']['test']} Rust tests and "
         f"{report['discovered']['example']} examples.", '',
-        'A PASS here means every recorded probe of that upstream test declaration '
-        'agreed with the pinned Rust observation. It does not mean the upstream '
-        'test body executed against MoonBit and it is not whole-framework '
-        'compatibility.', '',
+        'A PASS means every recorded observation for that declaration agreed with '
+        'the reference. Evidence is either a raw probe against the pinned crate or '
+        'an order assertion translated from an upstream test that was executed. '
+        'It does not mean the upstream test body ran against MoonBit, and it is '
+        'not whole-framework compatibility.', '',
         'Denominator: discovered Rust test declarations, not replayable probes. '
         'UNSUPPORTED, SKIP and NOT_RUN stay in the denominator and never count '
         'as passes. executed = ' + ', '.join(EXECUTED) + '.', '',
@@ -267,12 +339,17 @@ def render(output, report):
     for category, c in report['targets'][TARGETS[0]]['categories'].items():
         lines.append(f"| {category} | {c['applicable']} | {c['PASS']} |")
     lines += ['', '## Corpus', '',
-              '| Upstream declaration | Probes | Inputs | Reference |', '|---|---:|---|---|']
+              '| Upstream declaration | Evidence | Probes | Inputs | Reference |',
+              '|---|---|---:|---|---|']
     for declaration, row in report['corpus'].items():
-        lines.append(f"| `{declaration}` | {row['probes']} | `{row['inputs'][:12]}` | `{row['reference'][:12]}` |")
+        lines.append(f"| `{declaration}` | {row.get('evidence', 'probe')} | {row['probes']} | "
+                     f"`{row['inputs'][:12]}` | `{row['reference'][:12]}` |")
     compatibility_probes = sum(r['probes'] for r in report['corpus'].values())
     supplemental_probes = sum(r['probes'] for r in report['supplemental'].values())
-    lines += ['', f"Compatibility-family probes per target: {compatibility_probes}. "
+    lines += ['', 'Evidence: ' + ', '.join(
+        f"{kind} {count}" for kind, count in sorted(
+            report['targets'][TARGETS[0]]['evidence'].items())),
+              f"Compatibility-family probes per target: {compatibility_probes}. "
               f"Supplemental symbol probes: {supplemental_probes} (excluded from compatibility).",
               'The full inventory has 637 test declarations and 47 examples; this table is the executed subset.', '']
     lines += ['', '## Supplemental symbol probes (excluded from compatibility)', '',
