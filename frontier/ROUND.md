@@ -46,10 +46,10 @@ Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target 
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 48 | 0 | 589 | 79 |
-| js | 48 | 0 | 589 | 79 |
-| wasm | 48 | 0 | 589 | 79 |
-| wasm-gc | 48 | 0 | 589 | 79 |
+| native | 48 | 0 | 589 | 72 |
+| js | 48 | 0 | 589 | 72 |
+| wasm | 48 | 0 | 589 | 72 |
+| wasm-gc | 48 | 0 | 589 | 72 |
 
 Compatibility is 48/637 by the published denominator: thirty-five raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
