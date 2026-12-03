@@ -10,3 +10,14 @@
 {"id":"keymap-bindings:9","value":[{"actions":[],"pending":false}]}
 {"id":"keymap-bindings:10","value":[{"actions":["ActionAlpha"],"pending":false}]}
 {"id":"keymap-bindings:11","value":[{"actions":[],"pending":false}]}
+{"id":"keymap-bindings:12","value":[{"actions":["ActionBeta","ActionAlpha"],"pending":false}]}
+{"id":"keymap-bindings:13","value":[{"actions":["ActionBeta","ActionAlpha"],"pending":false}]}
+{"id":"keymap-bindings:14","value":[{"actions":[],"pending":false}]}
+{"id":"keymap-bindings:15","value":[{"actions":["ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:16","value":[{"actions":["ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:17","value":[{"actions":["ActionGamma"],"pending":false}]}
+{"id":"keymap-bindings:18","value":[{"actions":[],"pending":false}]}
+{"id":"keymap-bindings:19","value":[{"keystrokes":["ctrl-a"]},{"keystrokes":[]},{"keystrokes":["ctrl-c"]}]}
+{"id":"keymap-bindings:20","value":[{"actions":["ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:21","value":[{"keystrokes":["tab"]},{"keystrokes":["tab"]}]}
+{"id":"keymap-bindings:22","value":[{"keystrokes":[]}]}

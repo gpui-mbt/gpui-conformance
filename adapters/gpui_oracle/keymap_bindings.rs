@@ -1,6 +1,9 @@
 //! Keymap resolution probes against the real GPUI keymap.
 
-use gpui::{actions, KeyBinding, KeyContext, Keystroke, Keymap, NoAction, OperatingSystem};
+use gpui::{
+    actions, Action, KeyBinding, KeyBindingMetaIndex, KeyContext, Keystroke, Keymap, NoAction,
+    OperatingSystem, Unbind,
+};
 use serde_json::Value;
 use std::io::{self, BufRead};
 
@@ -24,9 +27,30 @@ fn binding(value: &Value) -> KeyBinding {
         "ActionGamma" => KeyBinding::new(keystrokes, ActionGamma {}, context),
         "ActionDelta" => KeyBinding::new(keystrokes, ActionDelta {}, context),
         "NoAction" => KeyBinding::new(keystrokes, NoAction {}, context),
+        other if other.starts_with("Unbind(") => {
+            let target = other
+                .strip_prefix("Unbind(")
+                .and_then(|rest| rest.strip_suffix(')'))
+                .expect("unbind target");
+            KeyBinding::new(keystrokes, Unbind(format!("test_only::{target}").into()), context)
+        }
         other => panic!("unknown action {other}"),
     };
-    definition
+    match value["meta"].as_u64() {
+        Some(meta) => definition.with_meta(KeyBindingMetaIndex(meta as u32)),
+        None => definition,
+    }
+}
+
+fn action_object(label: &str) -> Box<dyn Action> {
+    match label {
+        "ActionAlpha" => Box::new(ActionAlpha {}),
+        "ActionBeta" => Box::new(ActionBeta {}),
+        "ActionGamma" => Box::new(ActionGamma {}),
+        "ActionDelta" => Box::new(ActionDelta {}),
+        "NoAction" => Box::new(NoAction {}),
+        other => panic!("unknown action {other}"),
+    }
 }
 
 fn short_name(name: &str) -> String {
@@ -44,6 +68,22 @@ fn main() {
         keymap.add_bindings(parsed);
         let mut values = Vec::new();
         for query in case["queries"].as_array().expect("queries") {
+            if query["op"].as_str() == Some("action") {
+                let action = action_object(query["action"].as_str().expect("action"));
+                let keystrokes: Vec<String> = keymap
+                    .bindings_for_action(&*action)
+                    .map(|binding| {
+                        binding
+                            .keystrokes()
+                            .iter()
+                            .map(|keystroke| keystroke.inner().unparse(OperatingSystem::Mac))
+                            .collect::<Vec<_>>()
+                            .join(" ")
+                    })
+                    .collect();
+                values.push(serde_json::json!({"keystrokes": keystrokes}));
+                continue;
+            }
             let input: Vec<Keystroke> = query["input"]
                 .as_str()
                 .expect("input")

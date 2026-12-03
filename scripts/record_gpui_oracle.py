@@ -54,7 +54,14 @@ UPSTREAM = {
         'keymap::tests::test_simple_disable',
         'keymap::tests::test_fail_to_disable',
         'keymap::tests::test_disable_deeper',
-    ], 8),
+        'keymap::tests::test_context_precedence_with_same_source',
+        'keymap::tests::test_source_precedence_sorting',
+        'keymap::tests::test_disable_weaker_sources_only',
+        'keymap::tests::test_bindings_for_action',
+        'keymap::tests::test_targeted_unbind_ignores_target_context',
+        'keymap::tests::test_bindings_for_action_keeps_binding_for_narrower_targeted_unbind',
+        'keymap::tests::test_bindings_for_action_removes_binding_for_broader_targeted_unbind',
+    ], 15),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 

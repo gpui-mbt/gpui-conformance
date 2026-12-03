@@ -1,0 +1,644 @@
+{
+  "family": "keymap-bindings",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "keymap-bindings:0",
+      "expected": [
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionBeta",
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionGamma",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionBeta",
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionGamma",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:1",
+      "expected": [
+        {
+          "actions": [
+            "ActionGamma",
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionGamma",
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:2",
+      "expected": [
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:3",
+      "expected": [
+        {
+          "actions": [],
+          "pending": true
+        },
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": true
+        },
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": true
+        },
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": true
+        },
+        {
+          "actions": [],
+          "pending": false
+        },
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        },
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:4",
+      "expected": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:5",
+      "expected": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:6",
+      "expected": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:7",
+      "expected": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": true
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:8",
+      "expected": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:9",
+      "expected": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:10",
+      "expected": [
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:11",
+      "expected": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:12",
+      "expected": [
+        {
+          "actions": [
+            "ActionBeta",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionBeta",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:13",
+      "expected": [
+        {
+          "actions": [
+            "ActionBeta",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionBeta",
+            "ActionAlpha"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:14",
+      "expected": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:15",
+      "expected": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:16",
+      "expected": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:17",
+      "expected": [
+        {
+          "actions": [
+            "ActionGamma"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionGamma"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:18",
+      "expected": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:19",
+      "expected": [
+        {
+          "keystrokes": [
+            "ctrl-a"
+          ]
+        },
+        {
+          "keystrokes": []
+        },
+        {
+          "keystrokes": [
+            "ctrl-c"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "keystrokes": [
+            "ctrl-a"
+          ]
+        },
+        {
+          "keystrokes": []
+        },
+        {
+          "keystrokes": [
+            "ctrl-c"
+          ]
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:20",
+      "expected": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "actual": [
+        {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:21",
+      "expected": [
+        {
+          "keystrokes": [
+            "tab"
+          ]
+        },
+        {
+          "keystrokes": [
+            "tab"
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "keystrokes": [
+            "tab"
+          ]
+        },
+        {
+          "keystrokes": [
+            "tab"
+          ]
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "keymap-bindings:22",
+      "expected": [
+        {
+          "keystrokes": []
+        }
+      ],
+      "actual": [
+        {
+          "keystrokes": []
+        }
+      ],
+      "match": true
+    }
+  ],
+  "candidate_revision": "c5ba103e3b007c65b1f091038b46ecaf3079b91e",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/keymap.rs::test_keymap",
+    "test:crates/gpui/src/keymap.rs::test_depth_precedence",
+    "test:crates/gpui/src/keymap.rs::test_keymap_disabled",
+    "test:crates/gpui/src/keymap.rs::test_multiple_keystroke_binding_disabled",
+    "test:crates/gpui/src/keymap.rs::test_override_multikey",
+    "test:crates/gpui/src/keymap.rs::test_simple_disable",
+    "test:crates/gpui/src/keymap.rs::test_fail_to_disable",
+    "test:crates/gpui/src/keymap.rs::test_disable_deeper",
+    "test:crates/gpui/src/keymap.rs::test_context_precedence_with_same_source",
+    "test:crates/gpui/src/keymap.rs::test_source_precedence_sorting",
+    "test:crates/gpui/src/keymap.rs::test_disable_weaker_sources_only",
+    "test:crates/gpui/src/keymap.rs::test_bindings_for_action",
+    "test:crates/gpui/src/keymap.rs::test_targeted_unbind_ignores_target_context",
+    "test:crates/gpui/src/keymap.rs::test_bindings_for_action_keeps_binding_for_narrower_targeted_unbind",
+    "test:crates/gpui/src/keymap.rs::test_bindings_for_action_removes_binding_for_broader_targeted_unbind"
+  ],
+  "cases_sha256": "2cccad7d2fd29d9b77ceb9e41ec84eb01377e40ac93c56fbb3c79ab702c00de7",
+  "reference_sha256": "b7f66801579889e751c89f0415a9773b15e70635f87f6249183b75b2801293c0",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- keymap::tests::test_keymap; cargo test -p gpui --lib --locked -- keymap::tests::test_depth_precedence; cargo test -p gpui --lib --locked -- keymap::tests::test_keymap_disabled; cargo test -p gpui --lib --locked -- keymap::tests::test_multiple_keystroke_binding_disabled; cargo test -p gpui --lib --locked -- keymap::tests::test_override_multikey; cargo test -p gpui --lib --locked -- keymap::tests::test_simple_disable; cargo test -p gpui --lib --locked -- keymap::tests::test_fail_to_disable; cargo test -p gpui --lib --locked -- keymap::tests::test_disable_deeper; cargo test -p gpui --lib --locked -- keymap::tests::test_context_precedence_with_same_source; cargo test -p gpui --lib --locked -- keymap::tests::test_source_precedence_sorting; cargo test -p gpui --lib --locked -- keymap::tests::test_disable_weaker_sources_only; cargo test -p gpui --lib --locked -- keymap::tests::test_bindings_for_action; cargo test -p gpui --lib --locked -- keymap::tests::test_targeted_unbind_ignores_target_context; cargo test -p gpui --lib --locked -- keymap::tests::test_bindings_for_action_keeps_binding_for_narrower_targeted_unbind; cargo test -p gpui --lib --locked -- keymap::tests::test_bindings_for_action_removes_binding_for_broader_targeted_unbind",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "keymap::tests::test_bindings_for_action",
+      "keymap::tests::test_bindings_for_action_keeps_binding_for_narrower_targeted_unbind",
+      "keymap::tests::test_bindings_for_action_removes_binding_for_broader_targeted_unbind",
+      "keymap::tests::test_context_precedence_with_same_source",
+      "keymap::tests::test_depth_precedence",
+      "keymap::tests::test_disable_deeper",
+      "keymap::tests::test_disable_weaker_sources_only",
+      "keymap::tests::test_fail_to_disable",
+      "keymap::tests::test_keymap",
+      "keymap::tests::test_keymap_disabled",
+      "keymap::tests::test_multiple_keystroke_binding_disabled",
+      "keymap::tests::test_override_multikey",
+      "keymap::tests::test_simple_disable",
+      "keymap::tests::test_source_precedence_sorting",
+      "keymap::tests::test_targeted_unbind_ignores_target_context"
+    ],
+    "upstream_tests_sha256": "40bf7b540f72f79f3f807e7d53214f15ce75609f8361de6a3ca42345756e1145",
+    "provenance_sha256": "f41ede2758b37cac4cf2414c962da34a994f76e137d0cded5a40b0708efed93d",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "f2d031d1f34109403bfff28eb1a5a4438b32003d"
+}
