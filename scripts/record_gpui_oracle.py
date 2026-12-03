@@ -83,6 +83,9 @@ def materialize(work, zed):
     src = work / 'src'
     src.mkdir(exist_ok=True)
     shutil.copy(CRATE / 'main.rs', src / 'main.rs')
+    bin_dir = src / 'bin'
+    bin_dir.mkdir(exist_ok=True)
+    shutil.copy(CRATE / 'app_smoke.rs', bin_dir / 'app_smoke.rs')
     lock = CRATE / 'Cargo.lock'
     if lock.is_file():
         shutil.copy(lock, work / 'Cargo.lock')

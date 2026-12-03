@@ -48,6 +48,15 @@ cargo test -p gpui --lib --locked -- geometry::tests::
 Three tests pass and 513 are filtered out. The test log digest and the
 `cargo`/`rustc`/host versions are written into each provenance record.
 
+## App runtime smoke
+
+`adapters/gpui_oracle/app_smoke.rs` creates an entity, subscribes to its event,
+emits it, and reads the notification count through `TestAppContext`. The
+committed record is `results/provenance/app-smoke.json`; it asserts
+`entities=1 notifications=1 observed=1`. This proves the oracle can execute
+GPUI's app runtime, not only geometry. It is not yet a conformance family and
+adds nothing to the compatibility count.
+
 ## Evidence binding
 
 Each `results/provenance/<family>.json` contains:

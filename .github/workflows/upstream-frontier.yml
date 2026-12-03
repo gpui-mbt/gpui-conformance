@@ -55,6 +55,9 @@ jobs:
             diff -u "results/$family-reference.ndjson" "$RUNNER_TEMP/$family.ndjson"
             diff -u "results/provenance/$family.json" "$RUNNER_TEMP/$family.provenance.json"
           done
+          python3 scripts/record_app_smoke.py --zed _build/zed \
+            --output "$RUNNER_TEMP/app-smoke.json"
+          diff -u results/provenance/app-smoke.json "$RUNNER_TEMP/app-smoke.json"
       - name: Rebuild the retained reports from recorded candidate observations
         shell: bash
         run: |

@@ -47,7 +47,14 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
-    print(f'validated {len(FAMILIES)} full-build families with {lock[:12]}')
+    smoke = json.loads((ROOT / 'results/provenance/app-smoke.json').read_text())
+    if (smoke.get('kind') != 'gpui-crate-app-smoke' or smoke.get('zed_revision') != PIN
+            or smoke.get('zed_clean') is not True
+            or smoke.get('output') != 'entities=1 notifications=1 observed=1'
+            or smoke.get('oracle_lock_sha256') != lock
+            or not smoke.get('toolchain', {}).get('rustc', '').startswith('rustc ')):
+        raise ValueError('app-runtime smoke evidence is invalid')
+    print(f'validated {len(FAMILIES)} full-build families and the app smoke with {lock[:12]}')
 
 
 if __name__ == '__main__':
