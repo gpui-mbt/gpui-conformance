@@ -223,6 +223,19 @@ def render(output, report):
     lines += ['', '## By requested category', '', '| Category | Applicable | PASS |', '|---|---:|---:|']
     for category, c in report['targets'][TARGETS[0]]['categories'].items():
         lines.append(f"| {category} | {c['applicable']} | {c['PASS']} |")
+    lines += ['', '## Corpus', '',
+              '| Upstream declaration | Probes | Inputs | Reference |', '|---|---:|---|---|']
+    for declaration, row in report['corpus'].items():
+        lines.append(f"| `{declaration}` | {row['probes']} | `{row['inputs'][:12]}` | `{row['reference'][:12]}` |")
+    lines += ['', f"Total differential probes per target: {sum(r['probes'] for r in report['corpus'].values())}.",
+              'The full inventory has 637 test declarations and 47 examples; this table is the executed subset.', '']
+    lines += ['', '## Historical progression', '',
+              '| Candidate | Target | Compatibility | NOT_RUN |', '|---|---|---:|---:|']
+    ledger = ROOT / 'frontier/history/progression.jsonl'
+    if ledger.is_file():
+        for row in map(json.loads, ledger.read_text().splitlines()):
+            c = row['targets']['js']
+            lines.append(f"| `{row['candidate_revision'][:12]}` | js | {c['compatibility'][0]}/{c['compatibility'][1]} | {c['NOT_RUN']} |")
     lines += ['', '## Supplemental symbol probes (excluded from compatibility)', '',
               '| Probe | Status | Probes per target |', '|---|---|---:|']
     for probe, row in report['supplemental'].items():

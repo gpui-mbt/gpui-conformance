@@ -128,6 +128,27 @@ Denominator: discovered Rust test declarations, not replayable probes. UNSUPPORT
 | Window lifecycle | 112 | 0 |
 | unclassified | 118 | 0 |
 
+## Corpus
+
+| Upstream declaration | Probes | Inputs | Reference |
+|---|---:|---|---|
+| `test:crates/gpui/src/geometry.rs::test_bounds_intersects` | 9 | `9defa96202dd` | `477b6b4cc860` |
+| `test:crates/gpui/src/geometry.rs::test_bounds_join` | 8 | `ab32f6f223dd` | `53e666153569` |
+| `test:crates/gpui/src/geometry.rs::test_pixels_to_i32` | 7 | `38c57c7a68a5` | `225bb0b5b89e` |
+
+Total differential probes per target: 24.
+The full inventory has 637 test declarations and 47 examples; this table is the executed subset.
+
+
+## Historical progression
+
+| Candidate | Target | Compatibility | NOT_RUN |
+|---|---|---:|---:|
+| `7fa16effbc43` | js | 2/637 | 635 |
+| `6ea456be686b` | js | 3/637 | 634 |
+| `f066aa8c05e4` | js | 3/637 | 634 |
+| `197c423eda65` | js | 3/637 | 634 |
+
 ## Supplemental symbol probes (excluded from compatibility)
 
 | Probe | Status | Probes per target |
