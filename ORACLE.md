@@ -74,6 +74,8 @@ cargo test -p gpui --lib --locked -- tab_stop::tests::
 ```
 
 and accepts the recording only when the executed test set matches the case set.
+`record_util_assertions.py` uses the same lane for the private rounding helpers
+that the public `device_pixel` policy now exposes.
 The provenance kind is `gpui-test-assertions`; it records the source path, source
 digest, test names, toolchain, and the limitation that the orders are translated
 assertions rather than raw method output. The report counts these separately from

@@ -63,6 +63,17 @@ def main():
             or assertion.get('cases_sha256') != sha(ROOT / 'tab_stop_cases.json')
             or assertion.get('reference_sha256') != sha(ROOT / 'results/tab-stop-reference.ndjson')):
         raise ValueError('tab-stop assertion evidence is invalid')
+    util = json.loads((ROOT / 'results/provenance/util-rounding.json').read_text())
+    if (util.get('kind') != 'gpui-test-assertions'
+            or util.get('zed_revision') != PIN
+            or util.get('zed_clean') is not True
+            or util.get('source_path') != 'crates/gpui/src/util.rs'
+            or util.get('upstream_tests_passed') is not True
+            or util.get('upstream_tests_failed') != 0
+            or len(util.get('upstream_tests_ran', [])) != 3
+            or util.get('cases_sha256') != sha(ROOT / 'util_rounding_cases.json')
+            or util.get('reference_sha256') != sha(ROOT / 'results/util-rounding-reference.ndjson')):
+        raise ValueError('util-rounding assertion evidence is invalid')
     smoke = json.loads((ROOT / 'results/provenance/app-smoke.json').read_text())
     if (smoke.get('kind') != 'gpui-crate-app-smoke' or smoke.get('zed_revision') != PIN
             or smoke.get('zed_clean') is not True

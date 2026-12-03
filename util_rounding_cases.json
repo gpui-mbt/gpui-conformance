@@ -1,0 +1,274 @@
+[
+  {
+    "id": "f32-0.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": 0.5,
+    "scale": 1.0,
+    "expected": 0.0,
+    "op": "half"
+  },
+  {
+    "id": "f32-1.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": 1.5,
+    "scale": 1.0,
+    "expected": 1.0,
+    "op": "half"
+  },
+  {
+    "id": "f32-2.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": 2.5,
+    "scale": 1.0,
+    "expected": 2.0,
+    "op": "half"
+  },
+  {
+    "id": "f32--0.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": -0.5,
+    "scale": 1.0,
+    "expected": 0.0,
+    "op": "half"
+  },
+  {
+    "id": "f32--1.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": -1.5,
+    "scale": 1.0,
+    "expected": -1.0,
+    "op": "half"
+  },
+  {
+    "id": "f32--2.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": -2.5,
+    "scale": 1.0,
+    "expected": -2.0,
+    "op": "half"
+  },
+  {
+    "id": "f32-1.5001",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": 1.5001,
+    "scale": 1.0,
+    "expected": 2.0,
+    "op": "half"
+  },
+  {
+    "id": "f32-1.4999",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": 1.4999,
+    "scale": 1.0,
+    "expected": 1.0,
+    "op": "half"
+  },
+  {
+    "id": "f32--1.5001",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": -1.5001,
+    "scale": 1.0,
+    "expected": -2.0,
+    "op": "half"
+  },
+  {
+    "id": "f32--1.4999",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": -1.4999,
+    "scale": 1.0,
+    "expected": -1.0,
+    "op": "half"
+  },
+  {
+    "id": "f32-0.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": 0.0,
+    "scale": 1.0,
+    "expected": 0.0,
+    "op": "half"
+  },
+  {
+    "id": "f32-3.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": 3.0,
+    "scale": 1.0,
+    "expected": 3.0,
+    "op": "half"
+  },
+  {
+    "id": "f32--3.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "value": -3.0,
+    "scale": 1.0,
+    "expected": -3.0,
+    "op": "half"
+  },
+  {
+    "id": "f64-0.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero_f64",
+    "value": 0.5,
+    "scale": 1.0,
+    "expected": 0.0,
+    "op": "half"
+  },
+  {
+    "id": "f64--0.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero_f64",
+    "value": -0.5,
+    "scale": 1.0,
+    "expected": 0.0,
+    "op": "half"
+  },
+  {
+    "id": "f64-1.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero_f64",
+    "value": 1.5,
+    "scale": 1.0,
+    "expected": 1.0,
+    "op": "half"
+  },
+  {
+    "id": "f64--1.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero_f64",
+    "value": -1.5,
+    "scale": 1.0,
+    "expected": -1.0,
+    "op": "half"
+  },
+  {
+    "id": "f64-2.5001",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_round_half_toward_zero_f64",
+    "value": 2.5001,
+    "scale": 1.0,
+    "expected": 3.0,
+    "op": "half"
+  },
+  {
+    "id": "round-1.0-1.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 1.0,
+    "scale": 1.5,
+    "expected": 1.0,
+    "op": "round"
+  },
+  {
+    "id": "round-0.3-2.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 0.3,
+    "scale": 2.0,
+    "expected": 1.0,
+    "op": "round"
+  },
+  {
+    "id": "round-1.4-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 1.4,
+    "scale": 1.0,
+    "expected": 1.0,
+    "op": "round"
+  },
+  {
+    "id": "round-1.6-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 1.6,
+    "scale": 1.0,
+    "expected": 2.0,
+    "op": "round"
+  },
+  {
+    "id": "stroke-0.0-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 0.0,
+    "scale": 1.0,
+    "expected": 0.0,
+    "op": "stroke"
+  },
+  {
+    "id": "stroke-0.4-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 0.4,
+    "scale": 1.0,
+    "expected": 1.0,
+    "op": "stroke"
+  },
+  {
+    "id": "stroke-0.5-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 0.5,
+    "scale": 1.0,
+    "expected": 1.0,
+    "op": "stroke"
+  },
+  {
+    "id": "stroke-1.0-1.5",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 1.0,
+    "scale": 1.5,
+    "expected": 1.0,
+    "op": "stroke"
+  },
+  {
+    "id": "stroke-1.6-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 1.6,
+    "scale": 1.0,
+    "expected": 2.0,
+    "op": "stroke"
+  },
+  {
+    "id": "floor-0.3-2.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 0.3,
+    "scale": 2.0,
+    "expected": 0.0,
+    "op": "floor"
+  },
+  {
+    "id": "ceil-0.3-2.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 0.3,
+    "scale": 2.0,
+    "expected": 1.0,
+    "op": "ceil"
+  },
+  {
+    "id": "floor-2.1-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 2.1,
+    "scale": 1.0,
+    "expected": 2.0,
+    "op": "floor"
+  },
+  {
+    "id": "ceil-2.1-1.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 2.1,
+    "scale": 1.0,
+    "expected": 3.0,
+    "op": "ceil"
+  },
+  {
+    "id": "round-2.0-2.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 2.0,
+    "scale": 2.0,
+    "expected": 4.0,
+    "op": "round"
+  },
+  {
+    "id": "floor-2.0-2.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 2.0,
+    "scale": 2.0,
+    "expected": 4.0,
+    "op": "floor"
+  },
+  {
+    "id": "ceil-2.0-2.0",
+    "upstream_test": "test:crates/gpui/src/util.rs::test_device_pixel_helpers",
+    "value": 2.0,
+    "scale": 2.0,
+    "expected": 4.0,
+    "op": "ceil"
+  }
+]
