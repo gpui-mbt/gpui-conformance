@@ -1,0 +1,32 @@
+[
+  {
+    "id": "three-value",
+    "hex": "#f09",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_deserialize_three_value_hex_to_rgba"
+  },
+  {
+    "id": "four-value",
+    "hex": "#f09f",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_deserialize_four_value_hex_to_rgba"
+  },
+  {
+    "id": "six-value",
+    "hex": "#ff0099",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_deserialize_six_value_hex_to_rgba"
+  },
+  {
+    "id": "eight-value",
+    "hex": "#ff0099ff",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_to_rgba"
+  },
+  {
+    "id": "padded",
+    "hex": " #f5f5f5ff   ",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_with_padding_to_rgba"
+  },
+  {
+    "id": "mixed-case",
+    "hex": "#DeAdbEeF",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_with_mixed_case_to_rgba"
+  }
+]

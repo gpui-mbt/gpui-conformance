@@ -25,10 +25,12 @@ FAMILIES = {
     'bounds-contains': ('bounds_contains_cases.json', 'contains'),
     'pixels-to-i32': ('pixels_to_i32_cases.json', 'pixels'),
     'app-entity': ('app_entity_cases.json', 'app-entity'),
+    'color-hex': ('color_hex_cases.json', 'color-hex'),
 }
 # Family -> (test filters, expected upstream test prefix/count)
 UPSTREAM = {
     'app-entity': (['app::test_app::tests::test_entity_creation'], 1),
+    'color-hex': (['color::tests::test_deserialize_'], 6),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
@@ -71,6 +73,11 @@ def tsv(family, cases_path):
                 raise ValueError(f'invalid entity case {key!r}')
             rows.append(f'{key}\t{case["op"]}\n')
             continue
+        if family == 'color-hex':
+            if not case.keys() >= {'id', 'hex'} or not isinstance(case['hex'], str):
+                raise ValueError(f'invalid color case {key!r}')
+            rows.append(f'{key}\t{case["hex"]}\n')
+            continue
         other, count = ('point', 2) if family == 'bounds-contains' else ('b', 4)
         if case.keys() != {'id', 'a', other}:
             raise ValueError(f'invalid case {key!r}')
@@ -98,6 +105,7 @@ def materialize(work, zed):
     bin_dir.mkdir(exist_ok=True)
     shutil.copy(CRATE / 'app_smoke.rs', bin_dir / 'app_smoke.rs')
     shutil.copy(CRATE / 'app_entity.rs', bin_dir / 'app_entity.rs')
+    shutil.copy(CRATE / 'color_hex.rs', bin_dir / 'color_hex.rs')
     lock = CRATE / 'Cargo.lock'
     if lock.is_file():
         shutil.copy(lock, work / 'Cargo.lock')
@@ -126,7 +134,8 @@ def build(work):
 
 def run_oracle(work, family, data):
     binary = Path(cargo_env()['CARGO_TARGET_DIR']) / 'debug/gpui-conformance-oracle'
-    name = 'app_entity' if family == 'app-entity' else 'gpui-conformance-oracle'
+    name = {'app-entity': 'app_entity', 'color-hex': 'color_hex'}.get(
+        family, 'gpui-conformance-oracle')
     binary = binary.with_name(name)
     result = subprocess.run([str(binary), family], input=data, text=True,
                             check=True, capture_output=True, env=cargo_env())
@@ -194,7 +203,8 @@ def main():
         'gpui_features': ['test-support'],
         'toolchain': toolchain(),
         'command': ('cargo build --manifest-path <work>/Cargo.toml && <work>/'
-                    + ('app_entity' if args.family == 'app-entity' else 'gpui-conformance-oracle')
+                    + {'app-entity': 'app_entity', 'color-hex': 'color_hex'}.get(
+                        args.family, 'gpui-conformance-oracle')
                     + f' {args.family}'),
         'upstream_tests': '; '.join(
             f'cargo test -p gpui --lib --locked -- {f}'

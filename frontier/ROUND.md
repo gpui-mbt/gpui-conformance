@@ -42,16 +42,24 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `ba90b32`
+## Measured result at `1231b0d`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 14 | 0 | 623 | 38 |
-| js | 14 | 0 | 623 | 38 |
-| wasm | 14 | 0 | 623 | 38 |
-| wasm-gc | 14 | 0 | 623 | 38 |
+| native | 20 | 0 | 617 | 44 |
+| js | 20 | 0 | 617 | 44 |
+| wasm | 20 | 0 | 617 | 44 |
+| wasm-gc | 20 | 0 | 617 | 44 |
 
-Compatibility is 14/637 by the published denominator: four raw-probe declarations and ten tab-stop declarations whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 20/637 by the published denominator: ten raw-probe declarations and ten tab-stop declarations whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+
+## Hex colors
+
+The seventh family executes the six `Rgba` deserialization tests from `color.rs`
+through `serde_json` in the real crate. The candidate parses the same strings
+with the new `Color::from_hex` API: `#rgb`, `#rgba`, `#rrggbb`, and `#rrggbbaa`,
+including surrounding whitespace and mixed case. Six probes agree on all
+targets. This is a raw probe built on the public deserializer.
 
 ## Tab-stop ordering
 

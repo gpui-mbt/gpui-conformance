@@ -26,7 +26,7 @@ export RUSTUP_TOOLCHAIN=1.100.1
 export CARGO_HOME=$PWD/.cargo
 export CARGO_TARGET_DIR=$PWD/.oracle-target
 
-for family in bounds-intersects bounds-join bounds-contains pixels-to-i32 app-entity; do
+for family in bounds-intersects bounds-join bounds-contains pixels-to-i32 app-entity color-hex; do
   python3 scripts/record_gpui_oracle.py --zed ../zed --family "$family" \
     --cases "${family//-/_}_cases.json" \
     --output "results/$family-reference.ndjson" \
