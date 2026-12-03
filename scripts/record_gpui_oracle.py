@@ -61,7 +61,16 @@ UPSTREAM = {
         'keymap::tests::test_targeted_unbind_ignores_target_context',
         'keymap::tests::test_bindings_for_action_keeps_binding_for_narrower_targeted_unbind',
         'keymap::tests::test_bindings_for_action_removes_binding_for_broader_targeted_unbind',
-    ], 15),
+        'keymap::tests::test_pending_match_enabled',
+        'keymap::tests::test_pending_match_enabled_extended',
+        'keymap::tests::test_overriding_prefix',
+        'keymap::tests::test_possible_next_bindings_exclude_null_bindings',
+        'keymap::tests::test_possible_next_bindings_exclude_unbound_bindings',
+        'keymap::tests::test_possible_next_bindings_keep_user_binding_over_base_keymap_null',
+        'keymap::tests::test_possible_next_bindings_apply_disabling_by_context',
+        'keymap::tests::test_possible_next_bindings_exclude_longer_chord_disabled_in_deeper_context',
+        'keymap::tests::test_possible_next_bindings_exclude_disabled_bindings_with_typed_input',
+    ], 24),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 

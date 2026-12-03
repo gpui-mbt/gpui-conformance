@@ -21,3 +21,13 @@
 {"id":"keymap-bindings:20","value":[{"actions":["ActionBeta"],"pending":false}]}
 {"id":"keymap-bindings:21","value":[{"keystrokes":["tab"]},{"keystrokes":["tab"]}]}
 {"id":"keymap-bindings:22","value":[{"keystrokes":[]}]}
+{"id":"keymap-bindings:23","value":[{"actions":["ActionBeta"],"pending":true}]}
+{"id":"keymap-bindings:24","value":[{"actions":["ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:25","value":[{"actions":["ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:26","value":[{"actions":["ActionBeta"],"pending":false}]}
+{"id":"keymap-bindings:27","value":[{"bindings":[["ctrl-k b","ActionBeta"]]}]}
+{"id":"keymap-bindings:28","value":[{"bindings":[["ctrl-k b","ActionBeta"]]}]}
+{"id":"keymap-bindings:29","value":[{"bindings":[["ctrl-k a","ActionBeta"]]}]}
+{"id":"keymap-bindings:30","value":[{"bindings":[["ctrl-k b","ActionGamma"],["ctrl-k a","ActionAlpha"]]}]}
+{"id":"keymap-bindings:31","value":[{"bindings":[["space w x","ActionBeta"]]},{"bindings":[["space w x","ActionBeta"]]}]}
+{"id":"keymap-bindings:32","value":[{"bindings":[]}]}

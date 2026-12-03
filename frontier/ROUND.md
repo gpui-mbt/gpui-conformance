@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `c5ba103`
+## Measured result at `36e5f1d`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 48 | 0 | 589 | 72 |
-| js | 48 | 0 | 589 | 72 |
-| wasm | 48 | 0 | 589 | 72 |
-| wasm-gc | 48 | 0 | 589 | 72 |
+| native | 57 | 0 | 580 | 81 |
+| js | 57 | 0 | 580 | 81 |
+| wasm | 57 | 0 | 580 | 81 |
+| wasm-gc | 57 | 0 | 580 | 81 |
 
-Compatibility is 48/637 by the published denominator: thirty-five raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 57/637 by the published denominator: forty-four raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,14 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Keymap complete
+
+The final nine `keymap.rs` declarations now pass: pending matches, overriding
+prefixes, and all six `possible_next_bindings_for_input` cases. The candidate
+gained typed keystrokes (`alt-s->ß`), `possible_next_bindings_for_input`, and
+binding indexes in resolution matches. All 24 `keymap.rs` declarations are now
+covered.
 
 ## Keymap source precedence and unbind
 
