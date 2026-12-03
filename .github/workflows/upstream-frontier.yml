@@ -48,7 +48,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for family in bounds-intersects bounds-join bounds-contains pixels-to-i32 app-entity color-hex; do
+          for family in bounds-intersects bounds-join bounds-contains pixels-to-i32 app-entity color-hex keymap-context; do
             python3 scripts/record_gpui_oracle.py --zed _build/zed --family "$family" \
               --cases "${family//-/_}_cases.json" \
               --output "$RUNNER_TEMP/$family.ndjson" \

@@ -42,16 +42,26 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `6d2cefb`
+## Measured result at `8e90666`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 23 | 0 | 614 | 78 |
-| js | 23 | 0 | 614 | 78 |
-| wasm | 23 | 0 | 614 | 78 |
-| wasm-gc | 23 | 0 | 614 | 78 |
+| native | 33 | 0 | 604 | 143 |
+| js | 33 | 0 | 604 | 143 |
+| wasm | 33 | 0 | 604 | 143 |
+| wasm-gc | 33 | 0 | 604 | 143 |
 
-Compatibility is 23/637 by the published denominator: ten raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 33/637 by the published denominator: twenty raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+
+## Keymap context predicates
+
+The ninth family covers the ten `keymap/context.rs` declarations. The candidate
+now has a `keymap` package with `KeyContext` and
+`KeyBindingContextPredicate`: the GNOME-style context parser, the predicate
+grammar with `!`, `>`, `&&`, `||`, `==`, `!=`, parenthesized expressions, the
+documented precedence table, context-stack evaluation, superset comparison, and
+canonical display. 65 raw probes agree on all targets. These predicates are the
+foundation for the still-missing keymap and key dispatch.
 
 ## Device-pixel rounding
 

@@ -30,6 +30,7 @@ REFERENCES = {
     'tab-stop': (None, 'tab_stop_cases.json', 'results/tab-stop-reference.ndjson'),
     'color-hex': (None, 'color_hex_cases.json', 'results/color-hex-reference.ndjson'),
     'util-rounding': (None, 'util_rounding_cases.json', 'results/util-rounding-reference.ndjson'),
+    'keymap-context': (None, 'keymap_context_cases.json', 'results/keymap-context-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -157,7 +158,7 @@ def verify_rows(family, cases, ref, rows):
     if any([x['id'] for x in seq] != ids for seq in (oracle, rows)):
         raise ValueError(f'{cases}: incomplete, reordered or extended trace')
     for x, o in zip(rows, oracle):
-        if family == 'util-rounding':
+        if family == 'util-rounding' or family == 'keymap-context':
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}

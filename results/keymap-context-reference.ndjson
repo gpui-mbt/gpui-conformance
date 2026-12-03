@@ -1,0 +1,65 @@
+{"id":"parse_context:0","value":"baz foo=bar"}
+{"id":"parse_context:1","value":"baz foo=bar"}
+{"id":"parse_context:2","value":"baz foo=bar"}
+{"id":"parse_context:3","value":"baz foo=bar"}
+{"id":"parse_predicate:4","value":"abc12"}
+{"id":"parse_predicate:5","value":"_1a"}
+{"id":"parse_predicate:6","value":"!abc"}
+{"id":"parse_predicate:7","value":"!(!abc)"}
+{"id":"parse_predicate:8","value":"a == b"}
+{"id":"parse_predicate:9","value":"c != d"}
+{"id":"parse_predicate:10","value":"a || b"}
+{"id":"parse_predicate:11","value":"a || (!b && c)"}
+{"id":"parse_predicate:12","value":"(a && b) || (c && d)"}
+{"id":"parse_predicate:13","value":"(a == b && c) || (d == e && f)"}
+{"id":"parse_predicate:14","value":"a && b && c && d"}
+{"id":"parse_predicate:15","value":"a && (b == c || d != e)"}
+{"id":"parse_predicate:16","value":"a || b"}
+{"id":"parse_predicate:17","value":"!(a && b)"}
+{"id":"parse_predicate:18","value":"!(a || b)"}
+{"id":"parse_predicate:19","value":"a && b && c"}
+{"id":"parse_predicate:20","value":"a || (b && c)"}
+{"id":"parse_predicate:21","value":"a && b == c && !(d > e) && f == g"}
+{"id":"parse_predicate:22","value":"error:operands of == must be identifiers"}
+{"id":"superset:23","value":true}
+{"id":"superset:24","value":false}
+{"id":"superset:25","value":true}
+{"id":"superset:26","value":true}
+{"id":"superset:27","value":false}
+{"id":"superset:28","value":true}
+{"id":"superset:29","value":false}
+{"id":"superset:30","value":true}
+{"id":"superset:31","value":false}
+{"id":"eval:32","value":true}
+{"id":"eval:33","value":true}
+{"id":"eval:34","value":false}
+{"id":"eval:35","value":true}
+{"id":"eval:36","value":false}
+{"id":"eval:37","value":false}
+{"id":"eval:38","value":false}
+{"id":"eval:39","value":false}
+{"id":"eval:40","value":true}
+{"id":"eval:41","value":false}
+{"id":"eval:42","value":true}
+{"id":"eval:43","value":false}
+{"id":"eval:44","value":true}
+{"id":"eval:45","value":false}
+{"id":"eval:46","value":true}
+{"id":"eval:47","value":false}
+{"id":"eval:48","value":false}
+{"id":"eval:49","value":false}
+{"id":"eval:50","value":true}
+{"id":"eval:51","value":false}
+{"id":"eval:52","value":false}
+{"id":"eval:53","value":true}
+{"id":"eval:54","value":true}
+{"id":"eval:55","value":true}
+{"id":"eval:56","value":false}
+{"id":"eval:57","value":false}
+{"id":"eval:58","value":false}
+{"id":"eval:59","value":false}
+{"id":"eval:60","value":true}
+{"id":"eval:61","value":false}
+{"id":"eval:62","value":false}
+{"id":"eval:63","value":true}
+{"id":"eval:64","value":false}

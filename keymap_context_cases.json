@@ -1,0 +1,585 @@
+[
+  {
+    "id": "parse_context:0",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_context",
+    "op": "parse_context",
+    "expected": "baz foo=bar",
+    "text": "baz foo=bar"
+  },
+  {
+    "id": "parse_context:1",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_context",
+    "op": "parse_context",
+    "expected": "baz foo=bar",
+    "text": "baz foo = bar"
+  },
+  {
+    "id": "parse_context:2",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_context",
+    "op": "parse_context",
+    "expected": "baz foo=bar",
+    "text": "  baz foo   =   bar baz"
+  },
+  {
+    "id": "parse_context:3",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_context",
+    "op": "parse_context",
+    "expected": "baz foo=bar",
+    "text": " baz foo = bar"
+  },
+  {
+    "id": "parse_predicate:4",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_identifiers",
+    "op": "parse_predicate",
+    "expected": "abc12",
+    "expr": "abc12"
+  },
+  {
+    "id": "parse_predicate:5",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_identifiers",
+    "op": "parse_predicate",
+    "expected": "_1a",
+    "expr": "_1a"
+  },
+  {
+    "id": "parse_predicate:6",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_negations",
+    "op": "parse_predicate",
+    "expected": "!abc",
+    "expr": "!abc"
+  },
+  {
+    "id": "parse_predicate:7",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_negations",
+    "op": "parse_predicate",
+    "expected": "!(!abc)",
+    "expr": " ! ! abc"
+  },
+  {
+    "id": "parse_predicate:8",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_equality_operators",
+    "op": "parse_predicate",
+    "expected": "a == b",
+    "expr": "a == b"
+  },
+  {
+    "id": "parse_predicate:9",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_equality_operators",
+    "op": "parse_predicate",
+    "expected": "c != d",
+    "expr": "c!=d"
+  },
+  {
+    "id": "parse_predicate:10",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_boolean_operators",
+    "op": "parse_predicate",
+    "expected": "a || b",
+    "expr": "a || b"
+  },
+  {
+    "id": "parse_predicate:11",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_boolean_operators",
+    "op": "parse_predicate",
+    "expected": "a || (!b && c)",
+    "expr": "a || !b && c"
+  },
+  {
+    "id": "parse_predicate:12",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_boolean_operators",
+    "op": "parse_predicate",
+    "expected": "(a && b) || (c && d)",
+    "expr": "a && b || c&&d"
+  },
+  {
+    "id": "parse_predicate:13",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_boolean_operators",
+    "op": "parse_predicate",
+    "expected": "(a == b && c) || (d == e && f)",
+    "expr": "a == b && c || d == e && f"
+  },
+  {
+    "id": "parse_predicate:14",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_boolean_operators",
+    "op": "parse_predicate",
+    "expected": "a && b && c && d",
+    "expr": "a && b && c && d"
+  },
+  {
+    "id": "parse_predicate:15",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_parenthesized_expressions",
+    "op": "parse_predicate",
+    "expected": "a && (b == c || d != e)",
+    "expr": "a && (b == c || d != e)"
+  },
+  {
+    "id": "parse_predicate:16",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_parenthesized_expressions",
+    "op": "parse_predicate",
+    "expected": "a || b",
+    "expr": " ( a || b ) "
+  },
+  {
+    "id": "parse_predicate:17",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_context_display",
+    "op": "parse_predicate",
+    "expected": "!(a && b)",
+    "expr": "!(a && b)"
+  },
+  {
+    "id": "parse_predicate:18",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_context_display",
+    "op": "parse_predicate",
+    "expected": "!(a || b)",
+    "expr": "!(a || b)"
+  },
+  {
+    "id": "parse_predicate:19",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_context_display",
+    "op": "parse_predicate",
+    "expected": "a && b && c",
+    "expr": "a && b && c"
+  },
+  {
+    "id": "parse_predicate:20",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_context_display",
+    "op": "parse_predicate",
+    "expected": "a || (b && c)",
+    "expr": "a || (b && c)"
+  },
+  {
+    "id": "parse_predicate:21",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_context_display",
+    "op": "parse_predicate",
+    "expected": "a && b == c && !(d > e) && f == g",
+    "expr": "a && b == c && !(d > e) && f == g"
+  },
+  {
+    "id": "parse_predicate:22",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_parse_equality_operators",
+    "op": "parse_predicate",
+    "expected": "error:operands of == must be identifiers",
+    "expr": "c == !d"
+  },
+  {
+    "id": "superset:23",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": true,
+    "a": "editor",
+    "b": "editor"
+  },
+  {
+    "id": "superset:24",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": false,
+    "a": "editor",
+    "b": "workspace"
+  },
+  {
+    "id": "superset:25",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": true,
+    "a": "editor",
+    "b": "editor && vim_mode"
+  },
+  {
+    "id": "superset:26",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": true,
+    "a": "editor",
+    "b": "mode == full && editor"
+  },
+  {
+    "id": "superset:27",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": false,
+    "a": "editor && mode == full",
+    "b": "editor"
+  },
+  {
+    "id": "superset:28",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": true,
+    "a": "editor",
+    "b": "something > editor"
+  },
+  {
+    "id": "superset:29",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": false,
+    "a": "editor",
+    "b": "editor > menu"
+  },
+  {
+    "id": "superset:30",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": true,
+    "a": "foo || bar || baz",
+    "b": "bar"
+  },
+  {
+    "id": "superset:31",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "op": "superset",
+    "expected": false,
+    "a": "foo || bar || baz",
+    "b": "quux"
+  },
+  {
+    "id": "eval:32",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "parent > child",
+    "contexts": [
+      "parent",
+      "child"
+    ]
+  },
+  {
+    "id": "eval:33",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "parent > child",
+    "contexts": [
+      "grandparent",
+      "parent",
+      "child"
+    ]
+  },
+  {
+    "id": "eval:34",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "parent > child",
+    "contexts": [
+      "other",
+      "child"
+    ]
+  },
+  {
+    "id": "eval:35",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "parent > child",
+    "contexts": [
+      "parent",
+      "other",
+      "child"
+    ]
+  },
+  {
+    "id": "eval:36",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "parent > child",
+    "contexts": []
+  },
+  {
+    "id": "eval:37",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "parent > child",
+    "contexts": [
+      "child"
+    ]
+  },
+  {
+    "id": "eval:38",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "parent > child",
+    "contexts": [
+      "parent"
+    ]
+  },
+  {
+    "id": "eval:39",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "child > child",
+    "contexts": [
+      "child"
+    ]
+  },
+  {
+    "id": "eval:40",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "child > child",
+    "contexts": [
+      "child",
+      "child"
+    ]
+  },
+  {
+    "id": "eval:41",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "Pane > (Pane > Editor)",
+    "contexts": [
+      "Workspace",
+      "Pane",
+      "Editor"
+    ]
+  },
+  {
+    "id": "eval:42",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "Workspace > Pane > Editor",
+    "contexts": [
+      "Workspace",
+      "Pane",
+      "Editor"
+    ]
+  },
+  {
+    "id": "eval:43",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "(Pane > Pane) > Editor",
+    "contexts": [
+      "Workspace",
+      "Pane",
+      "Editor"
+    ]
+  },
+  {
+    "id": "eval:44",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "Pane > !Workspace",
+    "contexts": [
+      "Pane",
+      "Editor"
+    ]
+  },
+  {
+    "id": "eval:45",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "Pane > !Workspace",
+    "contexts": [
+      "Pane",
+      "Workspace"
+    ]
+  },
+  {
+    "id": "eval:46",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "!editor",
+    "contexts": [
+      "workspace"
+    ]
+  },
+  {
+    "id": "eval:47",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!editor",
+    "contexts": [
+      "editor"
+    ]
+  },
+  {
+    "id": "eval:48",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!editor",
+    "contexts": [
+      "editor",
+      "workspace"
+    ]
+  },
+  {
+    "id": "eval:49",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!editor",
+    "contexts": [
+      "workspace",
+      "editor"
+    ]
+  },
+  {
+    "id": "eval:50",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "!editor && workspace",
+    "contexts": [
+      "workspace"
+    ]
+  },
+  {
+    "id": "eval:51",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!editor && workspace",
+    "contexts": [
+      "editor",
+      "workspace"
+    ]
+  },
+  {
+    "id": "eval:52",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!(mode == full)",
+    "contexts": [
+      "mode = full"
+    ]
+  },
+  {
+    "id": "eval:53",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "!(mode == full)",
+    "contexts": [
+      "mode = partial"
+    ]
+  },
+  {
+    "id": "eval:54",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "!(parent > child)",
+    "contexts": [
+      "parent"
+    ]
+  },
+  {
+    "id": "eval:55",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "!(parent > child)",
+    "contexts": [
+      "child"
+    ]
+  },
+  {
+    "id": "eval:56",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!(parent > child)",
+    "contexts": [
+      "parent",
+      "child"
+    ]
+  },
+  {
+    "id": "eval:57",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "parent > !child",
+    "contexts": [
+      "parent"
+    ]
+  },
+  {
+    "id": "eval:58",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "parent > !child",
+    "contexts": [
+      "child"
+    ]
+  },
+  {
+    "id": "eval:59",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "parent > !child",
+    "contexts": [
+      "parent",
+      "child"
+    ]
+  },
+  {
+    "id": "eval:60",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "!!editor",
+    "contexts": [
+      "editor"
+    ]
+  },
+  {
+    "id": "eval:61",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!!editor",
+    "contexts": [
+      "workspace"
+    ]
+  },
+  {
+    "id": "eval:62",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!Workspace",
+    "contexts": [
+      "Workspace"
+    ]
+  },
+  {
+    "id": "eval:63",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": true,
+    "expr": "!Workspace",
+    "contexts": [
+      "Pane"
+    ]
+  },
+  {
+    "id": "eval:64",
+    "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_not_operator",
+    "op": "eval",
+    "expected": false,
+    "expr": "!Workspace",
+    "contexts": [
+      "Workspace",
+      "Pane",
+      "Editor"
+    ]
+  }
+]

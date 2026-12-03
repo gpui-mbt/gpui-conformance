@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = '990565e563c9973425dac6dd72606b0d2dd9e21f'
-FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32', 'app-entity', 'color-hex')
+FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32', 'app-entity', 'color-hex', 'keymap-context')
 REQUIRED = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_features', 'toolchain',
             'command', 'upstream_tests', 'upstream_tests_passed', 'upstream_tests_ran',
             'upstream_tests_failed', 'upstream_tests_sha256',
