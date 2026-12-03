@@ -68,6 +68,43 @@ fn main() {
         keymap.add_bindings(parsed);
         let mut values = Vec::new();
         for query in case["queries"].as_array().expect("queries") {
+            if query["op"].as_str() == Some("possible_next") {
+                let typed: Vec<Keystroke> = query["input"]
+                    .as_str()
+                    .expect("input")
+                    .split_whitespace()
+                    .map(|source| {
+                        Keystroke::parse_with_os(source, OperatingSystem::Mac)
+                            .expect("valid keystroke")
+                    })
+                    .collect();
+                let contexts: Vec<KeyContext> = query["contexts"]
+                    .as_array()
+                    .expect("contexts")
+                    .iter()
+                    .map(|text| {
+                        KeyContext::parse(text.as_str().expect("context"))
+                            .expect("valid context")
+                    })
+                    .collect();
+                let bindings: Vec<(String, String)> = keymap
+                    .possible_next_bindings_for_input(&typed, &contexts)
+                    .iter()
+                    .map(|binding| {
+                        let text = binding
+                            .keystrokes()
+                            .iter()
+                            .map(|keystroke| {
+                                keystroke.inner().unparse(OperatingSystem::Mac)
+                            })
+                            .collect::<Vec<_>>()
+                            .join(" ");
+                        (text, short_name(binding.action().name()))
+                    })
+                    .collect();
+                values.push(serde_json::json!({"bindings": bindings}));
+                continue;
+            }
             if query["op"].as_str() == Some("action") {
                 let action = action_object(query["action"].as_str().expect("action"));
                 let keystrokes: Vec<String> = keymap

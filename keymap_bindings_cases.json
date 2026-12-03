@@ -922,5 +922,382 @@
         }
       }
     ]
+  },
+  {
+    "id": "keymap-bindings:23",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_pending_match_enabled",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-x",
+        "action": "ActionBeta",
+        "context": "vim_mode == normal"
+      },
+      {
+        "keystrokes": "ctrl-x 0",
+        "action": "ActionAlpha",
+        "context": "Workspace"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-x",
+        "contexts": [
+          "Workspace",
+          "Pane",
+          "Editor vim_mode=normal"
+        ],
+        "expected": {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": true
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:24",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_pending_match_enabled_extended",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-x",
+        "action": "ActionBeta",
+        "context": "vim_mode == normal"
+      },
+      {
+        "keystrokes": "ctrl-x 0",
+        "action": "NoAction",
+        "context": "Workspace"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-x",
+        "contexts": [
+          "Workspace",
+          "Pane",
+          "Editor vim_mode=normal"
+        ],
+        "expected": {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:25",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_pending_match_enabled_extended",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-x",
+        "action": "ActionBeta",
+        "context": "Workspace"
+      },
+      {
+        "keystrokes": "ctrl-x 0",
+        "action": "NoAction",
+        "context": "vim_mode == normal"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-x",
+        "contexts": [
+          "Workspace",
+          "Pane",
+          "Editor vim_mode=normal"
+        ],
+        "expected": {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:26",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_overriding_prefix",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-x 0",
+        "action": "ActionAlpha",
+        "context": "Workspace"
+      },
+      {
+        "keystrokes": "ctrl-x",
+        "action": "ActionBeta",
+        "context": "vim_mode == normal"
+      }
+    ],
+    "queries": [
+      {
+        "input": "ctrl-x",
+        "contexts": [
+          "Workspace",
+          "Pane",
+          "Editor vim_mode=normal"
+        ],
+        "expected": {
+          "actions": [
+            "ActionBeta"
+          ],
+          "pending": false
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:27",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_null_bindings",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "ActionAlpha",
+        "context": "Editor"
+      },
+      {
+        "keystrokes": "ctrl-k b",
+        "action": "ActionBeta",
+        "context": "Editor"
+      },
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "NoAction",
+        "context": "Editor"
+      }
+    ],
+    "queries": [
+      {
+        "op": "possible_next",
+        "input": "ctrl-k",
+        "contexts": [
+          "Editor"
+        ],
+        "expected": {
+          "bindings": [
+            [
+              "ctrl-k b",
+              "ActionBeta"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:28",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_unbound_bindings",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "ActionAlpha",
+        "context": "Editor"
+      },
+      {
+        "keystrokes": "ctrl-k b",
+        "action": "ActionBeta",
+        "context": "Editor"
+      },
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "Unbind(ActionAlpha)",
+        "context": "Editor"
+      }
+    ],
+    "queries": [
+      {
+        "op": "possible_next",
+        "input": "ctrl-k",
+        "contexts": [
+          "Editor"
+        ],
+        "expected": {
+          "bindings": [
+            [
+              "ctrl-k b",
+              "ActionBeta"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:29",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_possible_next_bindings_keep_user_binding_over_base_keymap_null",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "ActionAlpha",
+        "context": "Editor",
+        "meta": 3
+      },
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "NoAction",
+        "context": "Editor",
+        "meta": 2
+      },
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "ActionBeta",
+        "context": "Editor",
+        "meta": 0
+      }
+    ],
+    "queries": [
+      {
+        "op": "possible_next",
+        "input": "ctrl-k",
+        "contexts": [
+          "Editor"
+        ],
+        "expected": {
+          "bindings": [
+            [
+              "ctrl-k a",
+              "ActionBeta"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:30",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_possible_next_bindings_apply_disabling_by_context",
+    "bindings": [
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "ActionAlpha",
+        "context": "Workspace"
+      },
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "ActionBeta",
+        "context": "Editor"
+      },
+      {
+        "keystrokes": "ctrl-k b",
+        "action": "ActionGamma",
+        "context": "Editor"
+      },
+      {
+        "keystrokes": "ctrl-k a",
+        "action": "Unbind(ActionBeta)",
+        "context": "Editor"
+      },
+      {
+        "keystrokes": "ctrl-k b",
+        "action": "NoAction",
+        "context": "Terminal"
+      }
+    ],
+    "queries": [
+      {
+        "op": "possible_next",
+        "input": "ctrl-k",
+        "contexts": [
+          "Workspace",
+          "Editor"
+        ],
+        "expected": {
+          "bindings": [
+            [
+              "ctrl-k b",
+              "ActionGamma"
+            ],
+            [
+              "ctrl-k a",
+              "ActionAlpha"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:31",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_longer_chord_disabled_in_deeper_context",
+    "bindings": [
+      {
+        "keystrokes": "space w w",
+        "action": "ActionAlpha",
+        "context": "Workspace"
+      },
+      {
+        "keystrokes": "space w x",
+        "action": "ActionBeta",
+        "context": "Workspace"
+      },
+      {
+        "keystrokes": "space w w",
+        "action": "NoAction",
+        "context": "AgentPanel"
+      }
+    ],
+    "queries": [
+      {
+        "op": "possible_next",
+        "input": "space",
+        "contexts": [
+          "Workspace",
+          "AgentPanel"
+        ],
+        "expected": {
+          "bindings": [
+            [
+              "space w x",
+              "ActionBeta"
+            ]
+          ]
+        }
+      },
+      {
+        "op": "possible_next",
+        "input": "space w",
+        "contexts": [
+          "Workspace",
+          "AgentPanel"
+        ],
+        "expected": {
+          "bindings": [
+            [
+              "space w x",
+              "ActionBeta"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "keymap-bindings:32",
+    "upstream_test": "test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_disabled_bindings_with_typed_input",
+    "bindings": [
+      {
+        "keystrokes": "\u00df a",
+        "action": "ActionAlpha"
+      },
+      {
+        "keystrokes": "alt-s a",
+        "action": "NoAction"
+      }
+    ],
+    "queries": [
+      {
+        "op": "possible_next",
+        "input": "alt-s->\u00df",
+        "contexts": [],
+        "expected": {
+          "bindings": []
+        }
+      }
+    ]
   }
 ]
