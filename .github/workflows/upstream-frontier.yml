@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           for family in bounds-intersects bounds-join bounds-contains pixels-to-i32; do
             python3 scripts/record_gpui_oracle.py --zed _build/zed --family "$family" \
-              --cases "${family/-/_}_cases.json" \
+              --cases "${family//-/_}_cases.json" \
               --output "$RUNNER_TEMP/$family.ndjson" \
               --provenance "$RUNNER_TEMP/$family.provenance.json" \
               --tests-log "$RUNNER_TEMP/$family.tests.log"
