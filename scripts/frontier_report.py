@@ -28,6 +28,7 @@ REFERENCES = {
     'app-entity': ('test:crates/gpui/src/app/test_app.rs::test_entity_creation',
                    'app_entity_cases.json', 'results/app-entity-reference.ndjson'),
     'tab-stop': (None, 'tab_stop_cases.json', 'results/tab-stop-reference.ndjson'),
+    'color-hex': (None, 'color_hex_cases.json', 'results/color-hex-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -114,7 +115,7 @@ def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
         return
     if oracle.keys() != ORACLE_FIELDS:
         raise ValueError(f'{path}: invalid full-build oracle record')
-    provenance_name = family if family in ('pixels-to-i32', 'app-entity') else f'bounds-{family}'
+    provenance_name = family if family not in ('intersects', 'join', 'contains') else f'bounds-{family}'
     provenance_path = ROOT / 'results/provenance' / f'{provenance_name}.json'
     provenance = json.loads(provenance_path.read_text())
     if provenance.keys() != PROVENANCE_FIELDS:
@@ -155,7 +156,7 @@ def verify_rows(family, cases, ref, rows):
     if any([x['id'] for x in seq] != ids for seq in (oracle, rows)):
         raise ValueError(f'{cases}: incomplete, reordered or extended trace')
     for x, o in zip(rows, oracle):
-        if family in ('app-entity', 'tab-stop'):
+        if family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}
         elif family == 'intersects':
             expected = o['intersects']
@@ -247,15 +248,17 @@ def main():
             snapshot = dict(probes=len(ids), inputs=sha(cases), reference=sha(ref),
                             replay=sha(args.reports / f'{target}-{family}.json'),
                             evidence=r.get('oracle', {}).get('kind', 'none'))
-            if family == 'tab-stop':
+            if family in REFERENCES and REFERENCES[family][0] is None:
                 case_rows = json.loads(cases.read_text())
                 by_id = {row['id']: row for row in r['results']}
+                kind = ('probe' if snapshot['evidence'] == 'gpui-crate'
+                        else 'test-assertions')
                 for case in case_rows:
                     decl = case['upstream_test']
                     row = by_id[case['id']]
                     ok = row['match'] is True and row['actual'] == row['expected']
                     verdicts[decl] = 'PASS' if ok else 'MISMATCH'
-                    evidence_kind[decl] = 'test-assertions'
+                    evidence_kind[decl] = kind
                     report['corpus'][decl] = {**snapshot, 'probes': 1}
             elif family in REFERENCES:
                 verdicts[declaration] = 'PASS' if passed else 'MISMATCH'
