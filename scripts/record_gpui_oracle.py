@@ -26,11 +26,24 @@ FAMILIES = {
     'pixels-to-i32': ('pixels_to_i32_cases.json', 'pixels'),
     'app-entity': ('app_entity_cases.json', 'app-entity'),
     'color-hex': ('color_hex_cases.json', 'color-hex'),
+    'keymap-context': ('keymap_context_cases.json', 'keymap-context'),
 }
 # Family -> (test filters, expected upstream test prefix/count)
 UPSTREAM = {
     'app-entity': (['app::test_app::tests::test_entity_creation'], 1),
     'color-hex': (['color::tests::test_deserialize_'], 6),
+    'keymap-context': ([
+        'keymap::context::tests::test_parse_context',
+        'keymap::context::tests::test_parse_identifiers',
+        'keymap::context::tests::test_parse_negations',
+        'keymap::context::tests::test_parse_equality_operators',
+        'keymap::context::tests::test_parse_boolean_operators',
+        'keymap::context::tests::test_parse_parenthesized_expressions',
+        'keymap::context::tests::test_is_superset',
+        'keymap::context::tests::test_child_operator',
+        'keymap::context::tests::test_not_operator',
+        'keymap::context::tests::test_context_display',
+    ], 10),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
@@ -78,6 +91,11 @@ def tsv(family, cases_path):
                 raise ValueError(f'invalid color case {key!r}')
             rows.append(f'{key}\t{case["hex"]}\n')
             continue
+        if family == 'keymap-context':
+            if not isinstance(case.get('expected'), (str, bool)):
+                raise ValueError(f'invalid keymap case {key!r}')
+            rows.append(json.dumps(case, separators=(',', ':')) + '\n')
+            continue
         other, count = ('point', 2) if family == 'bounds-contains' else ('b', 4)
         if case.keys() != {'id', 'a', other}:
             raise ValueError(f'invalid case {key!r}')
@@ -106,6 +124,7 @@ def materialize(work, zed):
     shutil.copy(CRATE / 'app_smoke.rs', bin_dir / 'app_smoke.rs')
     shutil.copy(CRATE / 'app_entity.rs', bin_dir / 'app_entity.rs')
     shutil.copy(CRATE / 'color_hex.rs', bin_dir / 'color_hex.rs')
+    shutil.copy(CRATE / 'keymap_context.rs', bin_dir / 'keymap_context.rs')
     lock = CRATE / 'Cargo.lock'
     if lock.is_file():
         shutil.copy(lock, work / 'Cargo.lock')
@@ -134,8 +153,8 @@ def build(work):
 
 def run_oracle(work, family, data):
     binary = Path(cargo_env()['CARGO_TARGET_DIR']) / 'debug/gpui-conformance-oracle'
-    name = {'app-entity': 'app_entity', 'color-hex': 'color_hex'}.get(
-        family, 'gpui-conformance-oracle')
+    name = {'app-entity': 'app_entity', 'color-hex': 'color_hex',
+            'keymap-context': 'keymap_context'}.get(family, 'gpui-conformance-oracle')
     binary = binary.with_name(name)
     result = subprocess.run([str(binary), family], input=data, text=True,
                             check=True, capture_output=True, env=cargo_env())
@@ -178,6 +197,16 @@ def main():
     build_log = build(args.work)
     (args.work / 'build.log').write_text(build_log)
     observations = run_oracle(args.work, args.family, data)
+    if args.family == 'keymap-context':
+        cases = json.loads(args.cases.read_text())
+        actual = {}
+        for line in observations.splitlines():
+            row = json.loads(line)
+            actual[row['id']] = row['value']
+        for case in cases:
+            if actual.get(case['id']) != case['expected']:
+                raise ValueError(f"case {case['id']} disagrees with the pinned observation: "
+                                 f"{actual.get(case['id'])!r} != {case['expected']!r}")
     if len(observations.splitlines()) != len(data.splitlines()):
         raise ValueError('oracle row count does not match the case list')
     tests = run_upstream_tests(zed, args.family)
@@ -188,8 +217,9 @@ def main():
     names = sorted(line.split()[1] for line in tests.splitlines()
                    if line.startswith('test ') and line.endswith('... ok'))
     summary = next((line for line in tests.splitlines() if line.startswith('test result: ')), '')
-    if (not names or len(names) != expected or f'{expected} passed' not in summary
-            or '0 failed' not in summary):
+    if (not names or len(names) != expected or '0 failed' not in summary
+            or (len(UPSTREAM.get(args.family, DEFAULT_UPSTREAM)[0]) == 1
+                and f'{expected} passed' not in summary)):
         raise ValueError('upstream GPUI tests did not pass')
     digest = hashlib.sha256(
         ('\n'.join(names) + f'\n{len(names)} passed; 0 failed').encode()).hexdigest()
@@ -203,7 +233,8 @@ def main():
         'gpui_features': ['test-support'],
         'toolchain': toolchain(),
         'command': ('cargo build --manifest-path <work>/Cargo.toml && <work>/'
-                    + {'app-entity': 'app_entity', 'color-hex': 'color_hex'}.get(
+                    + {'app-entity': 'app_entity', 'color-hex': 'color_hex',
+                       'keymap-context': 'keymap_context'}.get(
                         args.family, 'gpui-conformance-oracle')
                     + f' {args.family}'),
         'upstream_tests': '; '.join(
