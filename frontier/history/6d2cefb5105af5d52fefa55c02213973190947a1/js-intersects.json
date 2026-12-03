@@ -1,0 +1,92 @@
+{
+  "family": "bounds-intersects",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "overlap",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "disjoint",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "self",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "touch-right",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "touch-bottom",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "touch-corner",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "interior-zero-width",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "zero-width-on-edge",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "negative-origin-fractional-overlap",
+      "expected": true,
+      "actual": true,
+      "match": true
+    }
+  ],
+  "candidate_revision": "6d2cefb5105af5d52fefa55c02213973190947a1",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_test": "test:crates/gpui/src/geometry.rs::test_bounds_intersects",
+  "cases_sha256": "9defa96202ddd6563e1609890d4574ca1908364020a7d83f1f9185f38a835017",
+  "reference_sha256": "477b6b4cc860689d73429c19b5cd5e83b2f2770578712930cbe7004b713a3392",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- geometry::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "geometry::tests::test_bounds_intersects",
+      "geometry::tests::test_bounds_join",
+      "geometry::tests::test_pixels_to_i32"
+    ],
+    "upstream_tests_sha256": "040bfa3836428945a4e424b1698ba57cd35e0f81124d19d284ad89dffe5c9243",
+    "provenance_sha256": "769e374f61fa1f7871c7b5d8da2eac414a8004531d9893e40251170b0f9d1f90",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "b2bfd404e3f71ae29c289c885ec57a8a0d747219"
+}

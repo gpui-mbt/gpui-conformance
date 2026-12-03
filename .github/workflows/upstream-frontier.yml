@@ -63,6 +63,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/tab-stop.tests.log"
           diff -u results/tab-stop-reference.ndjson "$RUNNER_TEMP/tab-stop-reference.ndjson"
           diff -u results/provenance/tab-stop.json "$RUNNER_TEMP/tab-stop.json"
+          python3 scripts/record_util_assertions.py --zed _build/zed \
+            --output "$RUNNER_TEMP/util-rounding-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/util-rounding.json" \
+            --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
+          diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
+          diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
           python3 scripts/record_app_smoke.py --zed _build/zed \
             --output "$RUNNER_TEMP/app-smoke.json"
           diff -u results/provenance/app-smoke.json "$RUNNER_TEMP/app-smoke.json"

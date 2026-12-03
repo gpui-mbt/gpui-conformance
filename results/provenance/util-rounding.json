@@ -1,0 +1,25 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/util.rs",
+  "source_sha256": "04397f667bf5d890cce690b96441cd5b8f5eb0a5dd2942ce27b0314be38fa636",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- util::tests::test_round_half_toward_zero && cargo test -p gpui --lib --locked -- util::tests::test_device_pixel_helpers",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "util::tests::test_device_pixel_helpers",
+    "util::tests::test_round_half_toward_zero",
+    "util::tests::test_round_half_toward_zero_f64"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "0391da21dfdcbe1444d498faedf4f7704af4ad81ce83b3431c5d1d0fe98d0827",
+  "cases_sha256": "4d6de15a67dc46f18c6c9b6fe3a8b3ea36d8607984754c4ee95496b495f733a8",
+  "reference_sha256": "8f963ac4272d29285103aaa5cb60fde2fba8b65ba3e931f355066375834ea805",
+  "limitation": "Assertions are translated from the pinned tests; the f32 case is approximated by the f64 helper."
+}
