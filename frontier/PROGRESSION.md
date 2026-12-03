@@ -8,3 +8,4 @@ Generated from `frontier/history/progression.jsonl`. A row may not be rewritten.
 | `6ea456be686b` | `990565e563c9` | unrecorded | 3/637 | 3/637 | 3/637 | 3/637 |
 | `f066aa8c05e4` | `990565e563c9` | unrecorded | 3/637 | 3/637 | 3/637 | 3/637 |
 | `197c423eda65` | `990565e563c9` | unrecorded | 3/637 | 3/637 | 3/637 | 3/637 |
+| `328a3cbfd101` | `990565e563c9` | rustc 1.100.1 (20ddd0171 2026-11-25) | 3/637 | 3/637 | 3/637 | 3/637 |

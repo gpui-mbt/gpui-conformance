@@ -42,7 +42,7 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `197c423`
+## Measured result at `328a3cb`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
@@ -55,7 +55,7 @@ Compatibility is 3/637 by the published denominator. That number is low on purpo
 
 ## Oracle migration
 
-The reference is now the real `gpui` crate built from the full Zed checkout at the pin, with `test-support`, using Rust 1.100.1. The recorder runs the original upstream geometry tests before emitting probes and records the toolchain, revision, upstream test run, and dependency locks in each provenance file. Reference observations are value-identical to the retired source slice; only the join NDJSON formatting changed, and the candidate corpus did not move. The pre-oracle snapshots are retained under `frontier/history/legacy-source-slice/` with their counts (3/637 at `6ea456b`, 2/637 at `7fa16ef`).
+The reference is now the real `gpui` crate built from the full Zed checkout at the pin, with `test-support`, using Rust 1.100.1. The recorder runs the original upstream geometry tests before emitting probes and records the toolchain, revision, upstream test run, and dependency locks in each provenance file. Reference observations are value-identical to the retired source slice; only the join NDJSON formatting changed, and the candidate corpus did not move. The pre-provenance snapshots are retained under `frontier/history/legacy-source-slice/` with their counts (3/637 at `6ea456b`, 2/637 at `7fa16ef`).
 
 ## Second ingestion
 

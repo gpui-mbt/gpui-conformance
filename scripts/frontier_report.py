@@ -96,7 +96,8 @@ PROVENANCE_FIELDS = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_fe
 def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
     if not isinstance(oracle, dict) or oracle.keys() != ORACLE_FIELDS:
         raise ValueError(f'{path}: invalid full-build oracle record')
-    provenance_path = ROOT / 'results/provenance' / f'{family}.json'
+    provenance_name = family if family == 'pixels-to-i32' else f'bounds-{family}'
+    provenance_path = ROOT / 'results/provenance' / f'{provenance_name}.json'
     provenance = json.loads(provenance_path.read_text())
     if provenance.keys() != PROVENANCE_FIELDS:
         raise ValueError(f'{provenance_path}: unexpected provenance schema')
@@ -113,7 +114,7 @@ def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
             or provenance['upstream_tests_passed'] is not True
             or provenance['upstream_tests_failed'] != 0):
         raise ValueError(f'{path}: invalid full-build oracle provenance')
-    for key in ORACLE_FIELDS - {'toolchain'}:
+    for key in ORACLE_FIELDS - {'toolchain', 'provenance_sha256'}:
         if oracle[key] != provenance[key]:
             raise ValueError(f'{path}: oracle {key} disagrees with the committed provenance')
     if oracle['toolchain'] != {k: provenance['toolchain'][k] for k in ('rustc', 'cargo', 'host')}:
