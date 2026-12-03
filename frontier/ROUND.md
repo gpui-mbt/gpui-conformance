@@ -42,7 +42,7 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `d2ba123`
+## Measured result at `ba90b32`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
