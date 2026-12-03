@@ -42,7 +42,7 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator.
 
-## Measured result at `f066aa8`
+## Measured result at `197c423`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
@@ -51,7 +51,11 @@ Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target 
 | wasm | 3 | 0 | 634 | 31 |
 | wasm-gc | 3 | 0 | 634 | 31 |
 
-Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The join tests added at `f066aa8` do not change the count: the snapshot records the same 3/637, which is the intended flat result for a test-only commit. The prior snapshots at `6ea456b` (3/637) and `7fa16ef` (2/637) remain in `frontier/history/`.
+Compatibility is 3/637 by the published denominator. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them.
+
+## Oracle migration
+
+The reference is now the real `gpui` crate built from the full Zed checkout at the pin, with `test-support`, using Rust 1.100.1. The recorder runs the original upstream geometry tests before emitting probes and records the toolchain, revision, upstream test run, and dependency locks in each provenance file. Reference observations are value-identical to the retired source slice; only the join NDJSON formatting changed, and the candidate corpus did not move. The pre-oracle snapshots are retained under `frontier/history/legacy-source-slice/` with their counts (3/637 at `6ea456b`, 2/637 at `7fa16ef`).
 
 ## Second ingestion
 
@@ -61,4 +65,4 @@ The candidate still needs an explicit pixel type; this result covers the convers
 
 ## Next frontier
 
-`crates/gpui/src/util.rs` declares three rounding and device-pixel tests that the candidate's private layout helper partially implements. `crates/gpui/src/tab_stop.rs` declares nine ordering tests whose candidate analogue is focus traversal. Those are the next reachable families; none of them changes the count above until a live reference observation exists.
+The oracle can now run `TestAppContext`, so app, entity, and scheduler declarations are reachable. `crates/gpui/src/util.rs` declares three rounding and device-pixel tests that the candidate's private layout helper partially implements. `crates/gpui/src/tab_stop.rs` declares nine ordering tests whose candidate analogue is focus traversal. Those are the next reachable families; none of them changes the count above until a live reference observation exists.

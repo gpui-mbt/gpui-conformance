@@ -59,7 +59,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def load_replay(path, target, family, revision, upstream_revision, cases, ref):
+def load_replay(path, target, family, revision, upstream_revision, cases, ref, require_oracle=True):
     if not path.is_file():
         raise ValueError(f'{path}: replay report missing')
     r = json.loads(path.read_text())
@@ -76,6 +76,16 @@ def load_replay(path, target, family, revision, upstream_revision, cases, ref):
         raise ValueError(f'{path}: candidate checkout was dirty when replayed')
     if not isinstance(r.get('toolchain'), str) or not r['toolchain']:
         raise ValueError(f'{path}: replay did not record its toolchain')
+    oracle = r.get('oracle')
+    if oracle is None and require_oracle:
+        raise ValueError(f'{path}: replay lacks full-build oracle provenance')
+    if oracle is not None:
+        if (not isinstance(oracle, dict) or oracle.get('kind') != 'gpui-crate'
+                or oracle.get('zed_revision') != upstream_revision
+                or oracle.get('upstream_tests_passed') is not True
+                or not isinstance(oracle.get('toolchain'), dict)
+                or not isinstance(oracle['toolchain'].get('rustc'), str)):
+            raise ValueError(f'{path}: invalid full-build oracle provenance')
     return r
 
 
@@ -115,10 +125,11 @@ def main():
               'inventory_sha256': sha(ROOT / 'frontier/upstream.json'),
               'discovered': inv['counts'], 'targets': {}, 'corpus': {},
               'supplemental': {}}
-    toolchains = set()
+    toolchains, oracles = set(), {}
     # A snapshot states its own scope by the reports it retains.  A missing
     # family is unexecuted, not silently dropped: it still appears as
     # NOT_RUN in the denominator.
+    legacy = 'legacy-source-slice' in args.reports.parts
     families = [f for f in (*REFERENCES, *SYMBOL_PROBES)
                 if any((args.reports / f'{t}-{f}.json').is_file() for t in TARGETS)]
     if not families:
@@ -131,8 +142,15 @@ def main():
             cases = ROOT / cases_name
             ref = ROOT / reference_name
             r = load_replay(args.reports / f'{target}-{family}.json', target, family,
-                            args.candidate_revision, inv['upstream']['revision'], cases, ref)
+                            args.candidate_revision, inv['upstream']['revision'], cases, ref,
+                            require_oracle=not legacy)
             toolchains.add(r['toolchain'])
+            oracle = r.get('oracle')
+            if oracle is not None:
+                key = (oracle['kind'], oracle['zed_revision'],
+                       oracle['toolchain'].get('rustc'), oracle['toolchain'].get('cargo'),
+                       oracle['toolchain'].get('host'))
+                oracles.setdefault(key, set()).add(family)
             ids = verify_rows(family, cases, ref, r['results'])
             passed = all(x['match'] is True and x['actual'] == x['expected']
                          for x in r['results'])
@@ -149,6 +167,14 @@ def main():
     if len(toolchains) != 1:
         raise ValueError('replays disagree on the candidate toolchain')
     report['toolchain'] = toolchains.pop()
+    if oracles:
+        if len(oracles) != 1 or set().union(*oracles.values()) != set(families):
+            raise ValueError('replays disagree on the reference oracle provenance')
+        (kind, revision, rustc, cargo, host), covered = next(iter(oracles.items()))
+        report['reference'] = {'kind': kind, 'zed_revision': revision, 'rustc': rustc,
+                               'cargo': cargo, 'host': host, 'families': sorted(covered)}
+    else:
+        report['reference'] = {'kind': 'legacy-source-slice'}
     report['denominator_policy'] = {
         'applicable': 'discovered Rust test declarations in the pinned crates/gpui tree',
         'executed': list(EXECUTED),
@@ -168,6 +194,11 @@ def render(output, report):
         '# Portable upstream test frontier', '',
         f"Upstream `{report['upstream']['repository']}@{report['upstream']['revision']}`.",
         f"Candidate `{report['candidate_revision']}` with `{report['toolchain']}`.",
+        (f"Reference `{report['reference']['kind']}` at "
+         f"`{report['reference'].get('zed_revision', 'unknown')}` with "
+         f"`{report['reference'].get('rustc', 'unrecorded')}`."
+         if report['reference']['kind'] != 'legacy-source-slice'
+         else 'Reference: legacy source-slice evidence (predates the full-build oracle).'),
         f"Discovered {report['discovered']['test']} Rust tests and "
         f"{report['discovered']['example']} examples.", '',
         'A PASS here means every recorded probe of that upstream test declaration '

@@ -11,10 +11,12 @@ permissions:
 
 jobs:
   regenerate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: macos-15
+    timeout-minutes: 45
     env:
-      RUSTUP_TOOLCHAIN: 1.99.1
+      RUSTUP_TOOLCHAIN: 1.100.1
+      CARGO_HOME: ${{ github.workspace }}/_build/cargo
+      CARGO_TARGET_DIR: ${{ github.workspace }}/_build/target
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -25,28 +27,39 @@ jobs:
           repository: zed-industries/zed
           ref: 990565e563c9973425dac6dd72606b0d2dd9e21f
           path: _build/zed
-          sparse-checkout: crates/gpui
           persist-credentials: false
-      - name: Install the recorded source-slice compiler
-        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+      - name: Install the recorded Rust toolchain
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustc -V
+          cargo -V
+      - name: Cache the pinned dependency graph
+        uses: actions/cache@v4
+        with:
+          path: |
+            _build/cargo/registry
+            _build/target
+          key: gpui-oracle-${{ runner.os }}-${{ hashFiles('_build/zed/Cargo.lock', 'adapters/gpui_oracle/Cargo.lock') }}
       - name: Verify upstream inventory against Git objects
         run: python3 scripts/build_upstream_frontier.py --zed _build/zed --check
-      - name: Execute original Rust assertions and compare live reference observations
+      - name: Build the pinned crate, run upstream tests, and replay probes
         shell: bash
         run: |
           set -euo pipefail
-          for family in intersects join contains; do
-            python3 adapters/bounds_intersects_rust.py --upstream-source _build/zed \
-              --family "$family" --cases "bounds_${family}_cases.json" > "$RUNNER_TEMP/$family.ndjson"
-            diff -u "results/bounds-$family-reference.ndjson" "$RUNNER_TEMP/$family.ndjson"
+          for family in bounds-intersects bounds-join bounds-contains pixels-to-i32; do
+            python3 scripts/record_gpui_oracle.py --zed _build/zed --family "$family" \
+              --cases "${family/-/_}_cases.json" \
+              --output "$RUNNER_TEMP/$family.ndjson" \
+              --provenance "$RUNNER_TEMP/$family.provenance.json" \
+              --tests-log "$RUNNER_TEMP/$family.tests.log"
+            diff -u "results/$family-reference.ndjson" "$RUNNER_TEMP/$family.ndjson"
+            diff -u "results/provenance/$family.json" "$RUNNER_TEMP/$family.provenance.json"
           done
-          python3 adapters/pixels_to_i32_rust.py --upstream-source _build/zed \
-            --cases pixels_to_i32_cases.json > "$RUNNER_TEMP/pixels.ndjson"
-          diff -u results/pixels-to-i32-reference.ndjson "$RUNNER_TEMP/pixels.ndjson"
       - name: Rebuild the retained reports from recorded candidate observations
         shell: bash
         run: |
           set -euo pipefail
+          python3 scripts/check_gpui_oracle.py
           for snapshot in frontier/history/*; do
             revision=${snapshot##*/}
             if [[ ! -d "$snapshot" || ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then continue; fi
