@@ -32,6 +32,7 @@ REFERENCES = {
     'util-rounding': (None, 'util_rounding_cases.json', 'results/util-rounding-reference.ndjson'),
     'keymap-context': (None, 'keymap_context_cases.json', 'results/keymap-context-reference.ndjson'),
     'keymap-bindings': (None, 'keymap_bindings_cases.json', 'results/keymap-bindings-reference.ndjson'),
+    'platform-window': (None, 'platform_window_cases.json', 'results/platform-window-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -159,7 +160,7 @@ def verify_rows(family, cases, ref, rows):
     if any([x['id'] for x in seq] != ids for seq in (oracle, rows)):
         raise ValueError(f'{cases}: incomplete, reordered or extended trace')
     for x, o in zip(rows, oracle):
-        if family in ('util-rounding', 'keymap-context', 'keymap-bindings'):
+        if family in ('util-rounding', 'keymap-context', 'keymap-bindings', 'platform-window'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}
@@ -287,14 +288,18 @@ def main():
     if oracles:
         if set(oracles) != set(families):
             raise ValueError('replays do not cover every family with an oracle record')
-        toolchains = {(v[1], v[2], v[3], v[4]) for v in oracles.values()}
-        if len(toolchains) != 1:
-            raise ValueError('replays disagree on the reference toolchain')
-        revision, rustc, cargo, host = next(iter(toolchains))
-        report['reference'] = {'kinds': sorted({v[0] for v in oracles.values()}),
-                               'zed_revision': revision, 'rustc': rustc,
-                               'cargo': cargo, 'host': host,
-                               'families': sorted(oracles)}
+        revisions = {v[1] for v in oracles.values()}
+        if len(revisions) != 1:
+            raise ValueError('replays disagree on the reference revision')
+        toolchains = sorted({(v[2], v[3], v[4]) for v in oracles.values()})
+        report['reference'] = {
+            'kinds': sorted({v[0] for v in oracles.values()}),
+            'zed_revision': next(iter(revisions)),
+            'hosts': sorted({host for (_, _, host) in toolchains}),
+            'toolchains': [{'rustc': rustc, 'cargo': cargo, 'host': host}
+                           for (rustc, cargo, host) in toolchains],
+            'families': sorted(oracles),
+        }
     else:
         report['reference'] = {'kinds': ['legacy-source-slice']}
     report['denominator_policy'] = {
@@ -317,8 +322,9 @@ def render(output, report):
         f"Upstream `{report['upstream']['repository']}@{report['upstream']['revision']}`.",
         f"Candidate `{report['candidate_revision']}` with `{report['toolchain']}`.",
         (f"Reference `{', '.join(report['reference']['kinds'])}` at "
-         f"`{report['reference'].get('zed_revision', 'unknown')}` with "
-         f"`{report['reference'].get('rustc', 'unrecorded')}`."
+         f"`{report['reference'].get('zed_revision', 'unknown')}` on "
+         f"`{', '.join(report['reference'].get('hosts', []))}` with "
+         f"`{', '.join(sorted({toolchain['rustc'] for toolchain in report['reference'].get('toolchains', [])}))}`."
          if report['reference']['kinds'] != ['legacy-source-slice']
          else 'Reference: legacy source-slice evidence (predates the full-build oracle).'),
         f"Discovered {report['discovered']['test']} Rust tests and "

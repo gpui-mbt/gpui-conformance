@@ -1,0 +1,290 @@
+[
+  {
+    "id": "test_window_button_layout_parse_standard:0",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_standard",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close",
+        "minimize"
+      ],
+      "right": [
+        "maximize"
+      ]
+    },
+    "text": "close,minimize:maximize"
+  },
+  {
+    "id": "test_window_button_layout_parse_right_only:1",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_right_only",
+    "op": "parse",
+    "expected": {
+      "left": [],
+      "right": [
+        "minimize",
+        "maximize",
+        "close"
+      ]
+    },
+    "text": "minimize,maximize,close"
+  },
+  {
+    "id": "test_window_button_layout_parse_left_only:2",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_left_only",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close",
+        "minimize",
+        "maximize"
+      ],
+      "right": []
+    },
+    "text": "close,minimize,maximize:"
+  },
+  {
+    "id": "test_window_button_layout_parse_with_whitespace:3",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_with_whitespace",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close",
+        "minimize"
+      ],
+      "right": [
+        "maximize"
+      ]
+    },
+    "text": " close , minimize : maximize "
+  },
+  {
+    "id": "test_window_button_layout_parse_empty:4",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_empty",
+    "op": "parse",
+    "expected": {
+      "left": [],
+      "right": []
+    },
+    "text": ""
+  },
+  {
+    "id": "test_window_button_layout_parse_intentionally_empty:5",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_intentionally_empty",
+    "op": "parse",
+    "expected": {
+      "left": [],
+      "right": []
+    },
+    "text": ":"
+  },
+  {
+    "id": "test_window_button_layout_parse_invalid_buttons:6",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_invalid_buttons",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close",
+        "minimize"
+      ],
+      "right": [
+        "maximize"
+      ]
+    },
+    "text": "close,invalid,minimize:maximize,foo"
+  },
+  {
+    "id": "test_window_button_layout_parse_deduplicates_same_side_buttons:7",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_deduplicates_same_side_buttons",
+    "op": "parse",
+    "expected": {
+      "left": [],
+      "right": [
+        "close",
+        "minimize"
+      ]
+    },
+    "text": "close,close,minimize"
+  },
+  {
+    "id": "test_window_button_layout_parse_deduplicates_buttons_across_sides:8",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_deduplicates_buttons_across_sides",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close"
+      ],
+      "right": [
+        "maximize",
+        "minimize"
+      ]
+    },
+    "text": "close:maximize,close,minimize"
+  },
+  {
+    "id": "test_window_button_layout_parse_gnome_style:9",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_gnome_style",
+    "op": "parse",
+    "expected": {
+      "left": [],
+      "right": [
+        "close"
+      ]
+    },
+    "text": "close"
+  },
+  {
+    "id": "test_window_button_layout_parse_elementary_style:10",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_elementary_style",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close"
+      ],
+      "right": [
+        "maximize"
+      ]
+    },
+    "text": "close:maximize"
+  },
+  {
+    "id": "test_window_button_layout_round_trip:11",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close"
+      ],
+      "right": [
+        "minimize",
+        "maximize"
+      ]
+    },
+    "text": "close:minimize,maximize"
+  },
+  {
+    "id": "test_window_button_layout_round_trip:12",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "minimize",
+        "maximize",
+        "close"
+      ],
+      "right": []
+    },
+    "text": "minimize,maximize,close:"
+  },
+  {
+    "id": "test_window_button_layout_round_trip:13",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip",
+    "op": "parse",
+    "expected": {
+      "left": [],
+      "right": [
+        "close"
+      ]
+    },
+    "text": ":close"
+  },
+  {
+    "id": "test_window_button_layout_round_trip:14",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close"
+      ],
+      "right": []
+    },
+    "text": "close:"
+  },
+  {
+    "id": "test_window_button_layout_round_trip:15",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip",
+    "op": "parse",
+    "expected": {
+      "left": [
+        "close"
+      ],
+      "right": [
+        "maximize"
+      ]
+    },
+    "text": "close:maximize"
+  },
+  {
+    "id": "test_window_button_layout_round_trip:16",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip",
+    "op": "parse",
+    "expected": {
+      "left": [],
+      "right": []
+    },
+    "text": ":"
+  },
+  {
+    "id": "test_window_button_layout_linux_default:17",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_linux_default",
+    "op": "linux_default",
+    "expected": {
+      "left": [],
+      "right": [
+        "minimize",
+        "maximize",
+        "close"
+      ]
+    }
+  },
+  {
+    "id": "test_window_button_layout_parse_all_invalid:18",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_all_invalid",
+    "op": "parse",
+    "expected": {
+      "error": "no-valid-buttons"
+    },
+    "text": "asdfghjkl"
+  },
+  {
+    "id": "test_refresh_interval_from_hz:19",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz",
+    "op": "refresh",
+    "expected": 20000000,
+    "hertz": 50.0
+  },
+  {
+    "id": "test_refresh_interval_from_hz:20",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz",
+    "op": "refresh",
+    "expected": 8333333,
+    "hertz": 120.0
+  },
+  {
+    "id": "test_refresh_interval_from_hz:21",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz",
+    "op": "refresh_invalid",
+    "expected": null,
+    "token": "zero"
+  },
+  {
+    "id": "test_refresh_interval_from_hz:22",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz",
+    "op": "refresh_invalid",
+    "expected": null,
+    "token": "negative"
+  },
+  {
+    "id": "test_refresh_interval_from_hz:23",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz",
+    "op": "refresh_invalid",
+    "expected": null,
+    "token": "nan"
+  },
+  {
+    "id": "test_refresh_interval_from_hz:24",
+    "upstream_test": "test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz",
+    "op": "refresh_invalid",
+    "expected": null,
+    "token": "infinity"
+  }
+]

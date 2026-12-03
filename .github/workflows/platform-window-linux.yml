@@ -1,0 +1,70 @@
+name: Platform window Linux oracle
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      RUSTUP_TOOLCHAIN: 1.100.1
+      CARGO_HOME: ${{ github.workspace }}/_build/cargo
+      CARGO_TARGET_DIR: ${{ github.workspace }}/_build/target
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: zed-industries/zed
+          ref: 990565e563c9973425dac6dd72606b0d2dd9e21f
+          path: _build/zed
+          persist-credentials: false
+      - name: Install the recorded Rust toolchain
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustc -V
+          cargo -V
+      - name: Cache the pinned dependency graph
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            _build/cargo/registry
+            _build/target
+          key: gpui-oracle-linux-${{ hashFiles('_build/zed/Cargo.lock', 'adapters/gpui_oracle/Cargo.lock') }}
+      - name: Install Linux build dependencies
+        run: bash _build/zed/script/linux
+      - name: Record the Linux-only platform window observations
+        run: |
+          python3 scripts/record_gpui_oracle.py --zed _build/zed --family platform-window \
+            --cases platform_window_cases.json \
+            --output "$RUNNER_TEMP/platform-window.ndjson" \
+            --provenance "$RUNNER_TEMP/platform-window.provenance.json" \
+            --tests-log "$RUNNER_TEMP/platform-window.tests.log"
+      - name: Upload the recorded observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: platform-window-linux-evidence
+          path: |
+            ${{ runner.temp }}/platform-window.ndjson
+            ${{ runner.temp }}/platform-window.provenance.json
+            ${{ runner.temp }}/platform-window.tests.log
+            _build/gpui-oracle/build.log
+          if-no-files-found: warn
+      - name: Verify the committed evidence when present
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f results/provenance/platform-window.json ]; then
+            diff -u results/platform-window-reference.ndjson "$RUNNER_TEMP/platform-window.ndjson"
+            diff -u results/provenance/platform-window.json "$RUNNER_TEMP/platform-window.provenance.json"
+          fi
