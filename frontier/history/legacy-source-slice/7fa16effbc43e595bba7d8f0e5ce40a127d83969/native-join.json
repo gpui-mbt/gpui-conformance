@@ -1,0 +1,271 @@
+{
+  "family": "bounds-join",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "disjoint-nonempty",
+      "expected": {
+        "join": [
+          5.0,
+          0.0,
+          20.0,
+          10.0
+        ],
+        "union": [
+          5.0,
+          0.0,
+          20.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          0,
+          20,
+          10
+        ],
+        "union": [
+          5,
+          0,
+          20,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "empty-right",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          0,
+          0,
+          10,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "empty-left",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          0,
+          0,
+          10,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "default-left",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          0,
+          0,
+          10,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "zero-height-right",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          2.0,
+          0.0,
+          8.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          2,
+          0,
+          8,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "both-empty",
+      "expected": {
+        "join": [
+          2.0,
+          0.0,
+          7.0,
+          0.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          9.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          2,
+          0,
+          7,
+          0
+        ],
+        "union": [
+          0,
+          0,
+          9,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "both-empty-swapped",
+      "expected": {
+        "join": [
+          0.0,
+          0.0,
+          0.0,
+          10.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          9.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "union": [
+          0,
+          0,
+          9,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "fractional-overlap",
+      "expected": {
+        "join": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ],
+        "union": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ]
+      },
+      "actual": {
+        "join": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ],
+        "union": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "7fa16effbc43e595bba7d8f0e5ce40a127d83969",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_test": "test:crates/gpui/src/geometry.rs::test_bounds_join",
+  "cases_sha256": "ab32f6f223ddfc7f1230ac395c245ec12a09217795d35d76b3b28426f53e7b08",
+  "reference_sha256": "94d48184039d963b92a57b126c593e6646e9a2183595a547bf558963c57b791f",
+  "baseline_revision": "4d542f6595043788d267680b457fea1158c1e4f7"
+}

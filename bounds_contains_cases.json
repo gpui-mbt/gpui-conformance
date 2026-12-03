@@ -1,0 +1,9 @@
+[
+  {"id":"top-left","a":[2,3,5,4],"point":[2,3]},
+  {"id":"inside","a":[2,3,5,4],"point":[6.75,6.5]},
+  {"id":"right-edge","a":[2,3,5,4],"point":[7,5]},
+  {"id":"bottom-edge","a":[2,3,5,4],"point":[4,7]},
+  {"id":"bottom-right","a":[2,3,5,4],"point":[7,7]},
+  {"id":"outside-left","a":[2,3,5,4],"point":[1.75,5]},
+  {"id":"zero-width","a":[2,3,0,4],"point":[2,5]}
+]

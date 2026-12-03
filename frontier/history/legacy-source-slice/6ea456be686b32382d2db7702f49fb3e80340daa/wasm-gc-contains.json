@@ -1,0 +1,57 @@
+{
+  "family": "bounds-contains",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "top-left",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "inside",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "right-edge",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "bottom-edge",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "bottom-right",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "outside-left",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "zero-width",
+      "expected": false,
+      "actual": false,
+      "match": true
+    }
+  ],
+  "candidate_revision": "6ea456be686b32382d2db7702f49fb3e80340daa",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_symbol": "crates/gpui/src/geometry.rs::Bounds::contains",
+  "cases_sha256": "fa9e1c773d72a4cb9f341903221babba4988549d94efed03042bba38be65b407",
+  "reference_sha256": "c7c0ca6e0d0a72be194b17629cb75809d564f0ddf72fd3398699ba9ae3b5cebe",
+  "baseline_revision": "4d542f6595043788d267680b457fea1158c1e4f7"
+}

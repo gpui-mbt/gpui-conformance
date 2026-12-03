@@ -1,0 +1,9 @@
+[
+  {"id":"12.9","token":"12.9"},
+  {"id":"-12.9","token":"-12.9"},
+  {"id":"f32::MAX","token":"f32::MAX"},
+  {"id":"f32::MIN","token":"f32::MIN"},
+  {"id":"INFINITY","token":"INFINITY"},
+  {"id":"NEG_INFINITY","token":"NEG_INFINITY"},
+  {"id":"NAN","token":"NAN"}
+]

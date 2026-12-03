@@ -1,0 +1,77 @@
+{
+  "family": "pixels-to-i32",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "12.9",
+      "expected": 12,
+      "actual": 12,
+      "match": true
+    },
+    {
+      "id": "-12.9",
+      "expected": -12,
+      "actual": -12,
+      "match": true
+    },
+    {
+      "id": "f32::MAX",
+      "expected": 2147483647,
+      "actual": 2147483647,
+      "match": true
+    },
+    {
+      "id": "f32::MIN",
+      "expected": -2147483648,
+      "actual": -2147483648,
+      "match": true
+    },
+    {
+      "id": "INFINITY",
+      "expected": 2147483647,
+      "actual": 2147483647,
+      "match": true
+    },
+    {
+      "id": "NEG_INFINITY",
+      "expected": -2147483648,
+      "actual": -2147483648,
+      "match": true
+    },
+    {
+      "id": "NAN",
+      "expected": 0,
+      "actual": 0,
+      "match": true
+    }
+  ],
+  "candidate_revision": "197c423eda653db8ac6b9932e48657c7a050687a",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_test": "test:crates/gpui/src/geometry.rs::test_pixels_to_i32",
+  "cases_sha256": "38c57c7a68a54e952640ee1ab5e3b2c54992e1a95091f019ceb0aeae32ef5109",
+  "reference_sha256": "225bb0b5b89e156fc2227bd945dbd924d500c7ebd6ac76c7ac6441d7814ebeb0",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- geometry::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "geometry::tests::test_bounds_intersects",
+      "geometry::tests::test_bounds_join",
+      "geometry::tests::test_pixels_to_i32"
+    ],
+    "provenance_sha256": "8998ca24e8c5313bd4eaf5fb580a11ac8aa1c9fad01013b6bf05fa8460928886"
+  },
+  "baseline_revision": "4d542f6595043788d267680b457fea1158c1e4f7"
+}

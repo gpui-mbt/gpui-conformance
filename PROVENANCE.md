@@ -1,5 +1,9 @@
 # Reference provenance
 
+This document covers the original adapter suite. The upstream-frontier lane and
+its full-build `gpui` oracle are described in [ORACLE.md](ORACLE.md); its
+evidence is separate and its compatibility count is not the count below.
+
 The input/focus/layout boundary batch uses independently authored scenarios and
 adapters. Additional inspected public interfaces are capture/bubble key and
 mouse listeners in `crates/gpui/src/elements/div.rs`, focus/blur/readback and

@@ -1,0 +1,316 @@
+"""Join recorded portable replay evidence to the discovered Rust test inventory.
+
+The denominator is the discovered upstream Rust test inventory, not the number
+of probes that happen to replay.  A replay report is admitted only when it
+binds to the released corpus digests, the pinned Rust revision and a clean
+candidate checkout.  Dirty evidence is refused rather than relabelled.
+"""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+
+TARGETS = ('native', 'js', 'wasm', 'wasm-gc')
+STATES = 'PASS MISMATCH UNSUPPORTED INTENTIONAL_DEVIATION SKIP TIMEOUT HARNESS_ERROR NOT_RUN'.split()
+# Cases whose execution was attempted.  UNSUPPORTED and NOT_RUN never count
+# as executed: a refusal is not a pass and a missing run is not a failure.
+EXECUTED = ('PASS', 'MISMATCH', 'TIMEOUT', 'HARNESS_ERROR')
+ROOT = Path(__file__).resolve().parents[1]
+# family -> (upstream declaration id, case file, reference file)
+REFERENCES = {
+    'intersects': ('test:crates/gpui/src/geometry.rs::test_bounds_intersects',
+                   'bounds_intersects_cases.json', 'results/bounds-intersects-reference.ndjson'),
+    'join': ('test:crates/gpui/src/geometry.rs::test_bounds_join',
+             'bounds_join_cases.json', 'results/bounds-join-reference.ndjson'),
+    'pixels-to-i32': ('test:crates/gpui/src/geometry.rs::test_pixels_to_i32',
+                      'pixels_to_i32_cases.json', 'results/pixels-to-i32-reference.ndjson'),
+}
+# Symbol-level probes that do not correspond to a discovered upstream test.
+SYMBOL_PROBES = {
+    'contains': ('symbol:crates/gpui/src/geometry.rs::Bounds::contains',
+                 'bounds_contains_cases.json', 'results/bounds-contains-reference.ndjson'),
+}
+
+
+def counts(rows):
+    statuses = Counter(rows)
+    n = statuses.total()
+    executed = sum(statuses[s] for s in EXECUTED)
+    return {'applicable': n, **{s: statuses[s] for s in STATES},
+            'compatibility': [statuses['PASS'], n], 'execution_coverage': [executed, n],
+            'pass_rate': [statuses['PASS'], executed]}
+
+
+def summarize(inventory, verdicts):
+    tests = {c['id']: c for c in inventory['cases'] if c['kind'] == 'test'}
+    domains = {k: c['domain'] for k, c in tests.items()}
+    if not domains or not set(verdicts) <= set(domains):
+        raise ValueError('empty inventory or evidence outside inventory')
+    rows = {k: verdicts.get(k, 'NOT_RUN') for k in domains}
+    return {'counts': counts(rows.values()), 'domains': {
+        d: counts(rows[k] for k in rows if domains[k] == d) for d in sorted(set(domains.values()))},
+        'categories': {d: counts(rows[k] for k in rows if (tests[k].get('category') or 'unclassified') == d)
+                       for d in sorted({tests[k].get('category') or 'unclassified' for k in rows})},
+        'cases': rows}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_replay(path, target, family, revision, upstream_revision, cases, ref, require_oracle=True):
+    if not path.is_file():
+        raise ValueError(f'{path}: replay report missing')
+    r = json.loads(path.read_text())
+    if r.get('error'):
+        raise ValueError(f'{path}: replay reported {r["error"]}')
+    required = dict(target=target, source_revision=upstream_revision,
+                    candidate_revision=revision, cases_sha256=sha(cases),
+                    reference_sha256=sha(ref))
+    if family in REFERENCES:
+        required['upstream_test'] = REFERENCES[family][0]
+    if any(r.get(k) != v for k, v in required.items()):
+        raise ValueError(f'{path}: evidence does not bind to the released corpus')
+    if r.get('candidate_dirty') is not False:
+        raise ValueError(f'{path}: candidate checkout was dirty when replayed')
+    if not isinstance(r.get('toolchain'), str) or not r['toolchain']:
+        raise ValueError(f'{path}: replay did not record its toolchain')
+    oracle = r.get('oracle')
+    if oracle is None and require_oracle:
+        raise ValueError(f'{path}: replay lacks full-build oracle provenance')
+    if oracle is not None:
+        verify_oracle(path, family, oracle, upstream_revision, cases, ref)
+    return r
+
+
+ORACLE_FIELDS = {'kind', 'zed_revision', 'gpui_features', 'toolchain', 'upstream_tests',
+                 'upstream_tests_passed', 'upstream_tests_ran', 'upstream_tests_sha256',
+                 'provenance_sha256', 'oracle_lock_sha256', 'zed_lock_sha256'}
+PROVENANCE_FIELDS = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_features',
+                     'toolchain', 'command', 'upstream_tests', 'upstream_tests_passed',
+                     'upstream_tests_ran', 'upstream_tests_failed', 'upstream_tests_sha256',
+                     'oracle_lock_sha256', 'zed_lock_sha256', 'cases_sha256', 'reference_sha256'}
+
+
+def verify_oracle(path, family, oracle, upstream_revision, cases, ref):
+    if not isinstance(oracle, dict) or oracle.keys() != ORACLE_FIELDS:
+        raise ValueError(f'{path}: invalid full-build oracle record')
+    provenance_name = family if family == 'pixels-to-i32' else f'bounds-{family}'
+    provenance_path = ROOT / 'results/provenance' / f'{provenance_name}.json'
+    provenance = json.loads(provenance_path.read_text())
+    if provenance.keys() != PROVENANCE_FIELDS:
+        raise ValueError(f'{provenance_path}: unexpected provenance schema')
+    if sha(provenance_path) != oracle['provenance_sha256']:
+        raise ValueError(f'{path}: oracle provenance digest is stale')
+    if (provenance['cases_sha256'] != sha(cases)
+            or provenance['reference_sha256'] != sha(ref)):
+        raise ValueError(f'{path}: oracle provenance does not bind this corpus')
+    if provenance['oracle_lock_sha256'] != sha(ROOT / 'adapters/gpui_oracle/Cargo.lock'):
+        raise ValueError(f'{path}: oracle lock differs from the committed lock')
+    if (provenance['kind'] != 'gpui-crate' or provenance['zed_revision'] != upstream_revision
+            or provenance['zed_clean'] is not True or provenance['gpui_crate'] != 'crates/gpui'
+            or provenance['gpui_features'] != ['test-support']
+            or provenance['upstream_tests_passed'] is not True
+            or provenance['upstream_tests_failed'] != 0):
+        raise ValueError(f'{path}: invalid full-build oracle provenance')
+    for key in ORACLE_FIELDS - {'toolchain', 'provenance_sha256'}:
+        if oracle[key] != provenance[key]:
+            raise ValueError(f'{path}: oracle {key} disagrees with the committed provenance')
+    if oracle['toolchain'] != {k: provenance['toolchain'][k] for k in ('rustc', 'cargo', 'host')}:
+        raise ValueError(f'{path}: oracle toolchain disagrees with the committed provenance')
+    names = oracle['upstream_tests_ran']
+    if (not isinstance(names, list) or len(names) != 3
+            or not all(isinstance(n, str) and n.startswith('geometry::tests::') for n in names)):
+        raise ValueError(f'{path}: oracle upstream test list is incomplete')
+    canonical = '\n'.join(sorted(names)) + '\n3 passed; 0 failed'
+    if oracle['upstream_tests_sha256'] != hashlib.sha256(canonical.encode()).hexdigest():
+        raise ValueError(f'{path}: oracle test-outcome digest is inconsistent')
+
+
+def verify_rows(family, cases, ref, rows):
+    inputs = json.loads(cases.read_text())
+    ids = [row['id'] for row in inputs]
+    oracle = [json.loads(line) for line in ref.read_text().splitlines()]
+    if not ids or len(ids) != len(set(ids)):
+        raise ValueError(f'{cases}: empty or ambiguous corpus')
+    if any([x['id'] for x in seq] != ids for seq in (oracle, rows)):
+        raise ValueError(f'{cases}: incomplete, reordered or extended trace')
+    for x, o in zip(rows, oracle):
+        if family == 'intersects':
+            expected = o['intersects']
+        elif family == 'contains':
+            expected = o['contains']
+        elif family == 'pixels-to-i32':
+            expected = o['i32']
+        else:
+            expected = {k: o[k] for k in ('join', 'union')}
+        if x.get('expected') != expected:
+            raise ValueError(f'{cases}: expected observation drifted from recording')
+        if type(x.get('match')) is not bool:
+            raise ValueError(f'{cases}: comparison result is not a boolean')
+    return ids
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--reports', required=True, type=Path,
+                   help='directory holding TARGET-FAMILY.json replay reports')
+    p.add_argument('--candidate-revision', required=True)
+    p.add_argument('--output', required=True, type=Path)
+    args = p.parse_args()
+    inv = json.loads((ROOT / 'frontier/upstream.json').read_text())
+    report = {'upstream': inv['upstream'], 'candidate_revision': args.candidate_revision,
+              'inventory_sha256': sha(ROOT / 'frontier/upstream.json'),
+              'discovered': inv['counts'], 'targets': {}, 'corpus': {},
+              'supplemental': {}}
+    toolchains, oracles = set(), {}
+    # A snapshot states its own scope by the reports it retains.  A missing
+    # family is unexecuted, not silently dropped: it still appears as
+    # NOT_RUN in the denominator.
+    legacy = 'legacy-source-slice' in args.reports.parts
+    families = [f for f in (*REFERENCES, *SYMBOL_PROBES)
+                if any((args.reports / f'{t}-{f}.json').is_file() for t in TARGETS)]
+    if not families:
+        raise ValueError(f'{args.reports}: no replay reports')
+    for target in TARGETS:
+        verdicts, evidence = {}, {}
+        for family in families:
+            source = REFERENCES.get(family) or SYMBOL_PROBES[family]
+            declaration, cases_name, reference_name = source
+            cases = ROOT / cases_name
+            ref = ROOT / reference_name
+            r = load_replay(args.reports / f'{target}-{family}.json', target, family,
+                            args.candidate_revision, inv['upstream']['revision'], cases, ref,
+                            require_oracle=not legacy)
+            toolchains.add(r['toolchain'])
+            oracle = r.get('oracle')
+            if oracle is not None:
+                key = (oracle['kind'], oracle['zed_revision'],
+                       oracle['toolchain'].get('rustc'), oracle['toolchain'].get('cargo'),
+                       oracle['toolchain'].get('host'))
+                oracles.setdefault(key, set()).add(family)
+            ids = verify_rows(family, cases, ref, r['results'])
+            passed = all(x['match'] is True and x['actual'] == x['expected']
+                         for x in r['results'])
+            snapshot = dict(probes=len(ids), inputs=sha(cases), reference=sha(ref),
+                            replay=sha(args.reports / f'{target}-{family}.json'))
+            if family in REFERENCES:
+                verdicts[declaration] = 'PASS' if passed else 'MISMATCH'
+                report['corpus'][declaration] = snapshot
+            else:
+                report['supplemental'][declaration] = {
+                    **snapshot, 'status': 'PASS' if passed else 'MISMATCH'}
+            evidence[family] = sha(args.reports / f'{target}-{family}.json')
+        report['targets'][target] = {**summarize(inv, verdicts), 'replay_sha256': evidence}
+    if len(toolchains) != 1:
+        raise ValueError('replays disagree on the candidate toolchain')
+    report['toolchain'] = toolchains.pop()
+    if oracles:
+        if len(oracles) != 1 or set().union(*oracles.values()) != set(families):
+            raise ValueError('replays disagree on the reference oracle provenance')
+        (kind, revision, rustc, cargo, host), covered = next(iter(oracles.items()))
+        report['reference'] = {'kind': kind, 'zed_revision': revision, 'rustc': rustc,
+                               'cargo': cargo, 'host': host, 'families': sorted(covered)}
+    else:
+        report['reference'] = {'kind': 'legacy-source-slice'}
+    report['denominator_policy'] = {
+        'applicable': 'discovered Rust test declarations in the pinned crates/gpui tree',
+        'executed': list(EXECUTED),
+        'unexecuted': ['UNSUPPORTED', 'NOT_RUN', 'SKIP'],
+        'notes': 'symbol-level probes are reported separately and excluded from compatibility',
+    }
+    check_progression(report)
+    render(args.output, report)
+    append_progression(report)
+
+
+def render(output, report):
+    output.mkdir(parents=True, exist_ok=True)
+    (output / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
+    counts_ = report['targets'][TARGETS[0]]['counts']
+    lines = [
+        '# Portable upstream test frontier', '',
+        f"Upstream `{report['upstream']['repository']}@{report['upstream']['revision']}`.",
+        f"Candidate `{report['candidate_revision']}` with `{report['toolchain']}`.",
+        (f"Reference `{report['reference']['kind']}` at "
+         f"`{report['reference'].get('zed_revision', 'unknown')}` with "
+         f"`{report['reference'].get('rustc', 'unrecorded')}`."
+         if report['reference']['kind'] != 'legacy-source-slice'
+         else 'Reference: legacy source-slice evidence (predates the full-build oracle).'),
+        f"Discovered {report['discovered']['test']} Rust tests and "
+        f"{report['discovered']['example']} examples.", '',
+        'A PASS here means every recorded probe of that upstream test declaration '
+        'agreed with the pinned Rust observation. It does not mean the upstream '
+        'test body executed against MoonBit and it is not whole-framework '
+        'compatibility.', '',
+        'Denominator: discovered Rust test declarations, not replayable probes. '
+        'UNSUPPORTED, SKIP and NOT_RUN stay in the denominator and never count '
+        'as passes. executed = ' + ', '.join(EXECUTED) + '.', '',
+        '| Target | PASS | MISMATCH | NOT_RUN | Compatibility | Execution coverage |',
+        '|---|---:|---:|---:|---:|---:|',
+    ]
+    for target in TARGETS:
+        c = report['targets'][target]['counts']
+        lines.append(f"| {target} | {c['PASS']} | {c['MISMATCH']} | {c['NOT_RUN']} | "
+                     f"{c['PASS']}/{c['applicable']} | "
+                     f"{c['execution_coverage'][0]}/{c['execution_coverage'][1]} |")
+    lines += ['', '## By domain', '', '| Target | Domain | Applicable | PASS |', '|---|---|---:|---:|']
+    for target in TARGETS:
+        for domain, c in report['targets'][target]['domains'].items():
+            lines.append(f"| {target} | {domain} | {c['applicable']} | {c['PASS']} |")
+    lines += ['', '## By requested category', '', '| Category | Applicable | PASS |', '|---|---:|---:|']
+    for category, c in report['targets'][TARGETS[0]]['categories'].items():
+        lines.append(f"| {category} | {c['applicable']} | {c['PASS']} |")
+    lines += ['', '## Corpus', '',
+              '| Upstream declaration | Probes | Inputs | Reference |', '|---|---:|---|---|']
+    for declaration, row in report['corpus'].items():
+        lines.append(f"| `{declaration}` | {row['probes']} | `{row['inputs'][:12]}` | `{row['reference'][:12]}` |")
+    compatibility_probes = sum(r['probes'] for r in report['corpus'].values())
+    supplemental_probes = sum(r['probes'] for r in report['supplemental'].values())
+    lines += ['', f"Compatibility-family probes per target: {compatibility_probes}. "
+              f"Supplemental symbol probes: {supplemental_probes} (excluded from compatibility).",
+              'The full inventory has 637 test declarations and 47 examples; this table is the executed subset.', '']
+    lines += ['', '## Supplemental symbol probes (excluded from compatibility)', '',
+              '| Probe | Status | Probes per target |', '|---|---|---:|']
+    for probe, row in report['supplemental'].items():
+        lines.append(f"| {probe} | {row['status']} | {row['probes']} |")
+    lines += ['', f"Corpus manifest: `frontier/upstream.json` "
+              f"(`{report['inventory_sha256']}`).", '']
+    (output / 'report.md').write_text('\n'.join(lines))
+
+
+def ledger_entry(report):
+    return {'candidate_revision': report['candidate_revision'],
+            'upstream': report['upstream'], 'toolchain': report['toolchain'],
+            'reference': report.get('reference', {}),
+            'targets': {t: report['targets'][t]['counts'] for t in TARGETS}}
+
+
+def existing_rows():
+    ledger = ROOT / 'frontier/history/progression.jsonl'
+    return [json.loads(line) for line in ledger.read_text().splitlines()] if ledger.is_file() else []
+
+
+def check_progression(report):
+    """A retained revision may never report different results on replay."""
+    entry = ledger_entry(report)
+    for row in existing_rows():
+        if row['candidate_revision'] == entry['candidate_revision'] and row != entry:
+            raise ValueError('candidate revision already has different recorded results')
+
+
+def append_progression(report):
+    """Keep an append-only, revision-keyed history; never rewrite an entry."""
+    ledger = ROOT / 'frontier/history/progression.jsonl'
+    entry = ledger_entry(report)
+    existing = existing_rows()
+    if any(row['candidate_revision'] == entry['candidate_revision'] for row in existing):
+        return
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    with ledger.open('a') as stream:
+        stream.write(json.dumps(entry, sort_keys=True) + '\n')
+
+
+if __name__ == '__main__':
+    main()

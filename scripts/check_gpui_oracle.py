@@ -1,0 +1,65 @@
+"""Validate that committed GPUI observations match their full-build provenance."""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PIN = '990565e563c9973425dac6dd72606b0d2dd9e21f'
+FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32')
+REQUIRED = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_features', 'toolchain',
+            'command', 'upstream_tests', 'upstream_tests_passed', 'upstream_tests_ran',
+            'upstream_tests_failed', 'upstream_tests_sha256',
+            'oracle_lock_sha256', 'zed_lock_sha256',
+            'cases_sha256', 'reference_sha256'}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    lock = sha(ROOT / 'adapters/gpui_oracle/Cargo.lock')
+    seen = set()
+    for family in FAMILIES:
+        provenance = json.loads((ROOT / 'results/provenance' / f'{family}.json').read_text())
+        if provenance.keys() != REQUIRED:
+            raise ValueError(f'{family}: unexpected provenance schema')
+        if provenance['kind'] != 'gpui-crate' or provenance['zed_revision'] != PIN:
+            raise ValueError(f'{family}: not the pinned gpui crate build')
+        if provenance['zed_clean'] is not True or provenance['upstream_tests_passed'] is not True:
+            raise ValueError(f'{family}: evidence did not come from a clean passing run')
+        if provenance['gpui_features'] != ['test-support'] or provenance['gpui_crate'] != 'crates/gpui':
+            raise ValueError(f'{family}: wrong crate or features')
+        if provenance['upstream_tests_failed'] != 0 or len(provenance['upstream_tests_ran']) != 3:
+            raise ValueError(f'{family}: upstream tests were not the expected three')
+        canonical = '\n'.join(sorted(provenance['upstream_tests_ran'])) + '\n3 passed; 0 failed'
+        if provenance['upstream_tests_sha256'] != hashlib.sha256(canonical.encode()).hexdigest():
+            raise ValueError(f'{family}: upstream test-outcome digest is inconsistent')
+        if not provenance['toolchain']['rustc'].startswith('rustc '):
+            raise ValueError(f'{family}: toolchain is not recorded')
+        if provenance['oracle_lock_sha256'] != lock:
+            raise ValueError(f'{family}: oracle lock differs from the committed lock')
+        cases = ROOT / f"{family.replace('-', '_')}_cases.json"
+        ref = ROOT / 'results' / f'{family}-reference.ndjson'
+        if provenance['cases_sha256'] != sha(cases):
+            raise ValueError(f'{family}: case digest drifted')
+        if provenance['reference_sha256'] != sha(ref):
+            raise ValueError(f'{family}: reference digest drifted')
+        rows = [json.loads(line) for line in ref.read_text().splitlines()]
+        if len(rows) != len(json.loads(cases.read_text())):
+            raise ValueError(f'{family}: observation count differs from the case list')
+        seen.add(family)
+    if seen != set(FAMILIES):
+        raise ValueError('missing family evidence')
+    smoke = json.loads((ROOT / 'results/provenance/app-smoke.json').read_text())
+    if (smoke.get('kind') != 'gpui-crate-app-smoke' or smoke.get('zed_revision') != PIN
+            or smoke.get('zed_clean') is not True
+            or smoke.get('output') != 'entities=1 notifications=1 observed=1'
+            or smoke.get('oracle_lock_sha256') != lock
+            or not smoke.get('toolchain', {}).get('rustc', '').startswith('rustc ')):
+        raise ValueError('app-runtime smoke evidence is invalid')
+    print(f'validated {len(FAMILIES)} full-build families and the app smoke with {lock[:12]}')
+
+
+if __name__ == '__main__':
+    main()

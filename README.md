@@ -8,6 +8,12 @@ self-closing hidden AppKit/Metal accessory fixtures on an Apple Silicon Mac.
 Pins: Zed/GPUI `d9afb21688e04f89d9e94d96d33eb530aef90886` (GPUI 0.2.2) and
 gpui.mbt `b16210d9363aaac778d9c9240deadd392347b9d6` (distributed align-content candidate). See [pins.json](pins.json).
 
+The upstream-frontier lane is separate and newer. It pins Zed at
+`990565e563c9973425dac6dd72606b0d2dd9e21f`, builds the real `gpui` crate with
+Rust 1.100.1, and reports its own denominator. Start at
+[frontier/ROUND.md](frontier/ROUND.md) and [ORACLE.md](ORACLE.md); do not read
+this README's first coverage slice as that lane's result.
+
 ## First coverage slice
 
 | Scenarios | Execution and observation |

@@ -1,0 +1,78 @@
+name: Pinned upstream frontier
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regenerate:
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      RUSTUP_TOOLCHAIN: 1.100.1
+      CARGO_HOME: ${{ github.workspace }}/_build/cargo
+      CARGO_TARGET_DIR: ${{ github.workspace }}/_build/target
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: zed-industries/zed
+          ref: 990565e563c9973425dac6dd72606b0d2dd9e21f
+          path: _build/zed
+          persist-credentials: false
+      - name: Install the recorded Rust toolchain
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustc -V
+          cargo -V
+      - name: Cache the pinned dependency graph
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: |
+            _build/cargo/registry
+            _build/target
+          key: gpui-oracle-${{ runner.os }}-${{ hashFiles('_build/zed/Cargo.lock', 'adapters/gpui_oracle/Cargo.lock') }}
+      - name: Test the inventory generator
+        run: python3 -m unittest tests.test_upstream_frontier -v
+      - name: Verify upstream inventory against Git objects
+        run: python3 scripts/build_upstream_frontier.py --zed _build/zed --check
+      - name: Build the pinned crate, run upstream tests, and replay probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for family in bounds-intersects bounds-join bounds-contains pixels-to-i32; do
+            python3 scripts/record_gpui_oracle.py --zed _build/zed --family "$family" \
+              --cases "${family//-/_}_cases.json" \
+              --output "$RUNNER_TEMP/$family.ndjson" \
+              --provenance "$RUNNER_TEMP/$family.provenance.json" \
+              --tests-log "$RUNNER_TEMP/$family.tests.log"
+            diff -u "results/$family-reference.ndjson" "$RUNNER_TEMP/$family.ndjson"
+            diff -u "results/provenance/$family.json" "$RUNNER_TEMP/$family.provenance.json"
+          done
+          python3 scripts/record_app_smoke.py --zed _build/zed \
+            --output "$RUNNER_TEMP/app-smoke.json"
+          diff -u results/provenance/app-smoke.json "$RUNNER_TEMP/app-smoke.json"
+      - name: Rebuild the retained reports from recorded candidate observations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/check_gpui_oracle.py
+          for snapshot in frontier/history/*; do
+            revision=${snapshot##*/}
+            if [[ ! -d "$snapshot" || ! "$revision" =~ ^[0-9a-f]{40}$ ]]; then continue; fi
+            output="$RUNNER_TEMP/frontier/$revision"
+            python3 scripts/frontier_report.py --reports "$snapshot" \
+              --candidate-revision "$revision" --output "$output"
+            diff -u "$snapshot/report.json" "$output/report.json"
+            diff -u "$snapshot/report.md" "$output/report.md"
+          done
+          python3 scripts/render_progression.py --output "$RUNNER_TEMP/PROGRESSION.md"
+          diff -u frontier/PROGRESSION.md "$RUNNER_TEMP/PROGRESSION.md"
