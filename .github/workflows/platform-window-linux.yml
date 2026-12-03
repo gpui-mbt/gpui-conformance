@@ -41,7 +41,7 @@ jobs:
             _build/target
           key: gpui-oracle-linux-${{ hashFiles('_build/zed/Cargo.lock', 'adapters/gpui_oracle/Cargo.lock') }}
       - name: Install Linux build dependencies
-        run: sudo --preserve-env bash _build/zed/script/linux
+        run: bash _build/zed/script/linux
       - name: Record the Linux-only platform window observations
         run: |
           python3 scripts/record_gpui_oracle.py --zed _build/zed --family platform-window \
@@ -50,6 +50,7 @@ jobs:
             --provenance "$RUNNER_TEMP/platform-window.provenance.json" \
             --tests-log "$RUNNER_TEMP/platform-window.tests.log"
       - name: Upload the recorded observations
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: platform-window-linux-evidence
@@ -57,7 +58,8 @@ jobs:
             ${{ runner.temp }}/platform-window.ndjson
             ${{ runner.temp }}/platform-window.provenance.json
             ${{ runner.temp }}/platform-window.tests.log
-          if-no-files-found: error
+            _build/gpui-oracle/build.log
+          if-no-files-found: warn
       - name: Verify the committed evidence when present
         shell: bash
         run: |
