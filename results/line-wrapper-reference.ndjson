@@ -35,3 +35,22 @@
 {"id":"test_multiline_truncation_preserves_breaks_after_empty_lines:34","value":{"text":"\naaa requir…","runs":[14]}}
 {"id":"test_multiline_truncation_preserves_breaks_after_empty_lines:35","value":{"text":"\n\naaa requir…","runs":[15]}}
 {"id":"test_multiline_truncation_preserves_breaks_after_empty_lines:36","value":{"text":"hello\n\naaa requir…","runs":[20]}}
+{"id":"test_extra_columns_overflow_guard:0","value":[{"ix":9,"next_indent":0}]}
+{"id":"test_extra_columns_overflow_guard:1","value":[{"ix":9,"next_indent":8},{"ix":11,"next_indent":8},{"ix":12,"next_indent":8},{"ix":14,"next_indent":8},{"ix":15,"next_indent":8}]}
+{"id":"test_extra_columns_overflow_guard:2","value":[{"ix":17,"next_indent":0}]}
+{"id":"test_extra_columns_overflow_guard:3","value":[{"ix":2,"next_indent":1}]}
+{"id":"test_extra_columns_overflow_guard:4","value":[{"ix":2,"next_indent":0}]}
+{"id":"test_extra_columns_overflow_guard:5","value":[{"ix":2,"next_indent":0}]}
+{"id":"test_extra_columns_overflow_guard:6","value":[{"ix":10,"next_indent":8},{"ix":12,"next_indent":0},{"ix":15,"next_indent":8}]}
+{"id":"test_extra_columns_overflow_guard:7","value":[{"ix":10,"next_indent":0}]}
+{"id":"test_extra_columns_overflow_guard:8","value":[{"ix":10,"next_indent":0},{"ix":20,"next_indent":6},{"ix":23,"next_indent":6}]}
+{"id":"test_extra_columns_overflow_guard:9","value":[{"ix":10,"next_indent":2},{"ix":18,"next_indent":2},{"ix":21,"next_indent":0}]}
+{"id":"test_extra_columns_overflow_guard:10","value":[{"ix":4,"next_indent":0},{"ix":8,"next_indent":0}]}
+{"id":"test_truncate_line_middle:11","value":{"text":"hello world","runs":[11]}}
+{"id":"test_truncate_line_middle:12","value":{"text":"abcdef…xyz","runs":[9,3]}}
+{"id":"test_truncate_line_middle:13","value":{"text":"…","runs":[3]}}
+{"id":"test_truncate_line_middle:14","value":{"text":"abcdef…xyz","runs":[9,3]}}
+{"id":"test_multiline_truncation_fits_within_wrapped_lines:15","value":{"text":"aa bbbbbb…","runs":[12],"wrap_count":2}}
+{"id":"test_multiline_truncation_three_lines:16","value":{"text":"aa bbb cccc ddddd…","runs":[20],"wrap_count":3}}
+{"id":"test_multiline_truncation_with_newlines:17","value":{"text":"hello\nworld…","runs":[14],"wrap_count":2}}
+{"id":"test_multiline_truncation_newline_on_last_line:18","value":{"text":"hello\nworld…","runs":[14],"wrap_count":2}}

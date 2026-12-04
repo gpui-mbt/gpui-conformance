@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `52aebef`
+## Measured result at `ec06568`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 84 | 0 | 553 | 108 |
-| js | 84 | 0 | 553 | 108 |
-| wasm | 84 | 0 | 553 | 108 |
-| wasm-gc | 84 | 0 | 553 | 108 |
+| native | 90 | 0 | 547 | 114 |
+| js | 90 | 0 | 547 | 114 |
+| wasm | 90 | 0 | 547 | 114 |
+| wasm-gc | 90 | 0 | 547 | 114 |
 
-Compatibility is 84/637 by the published denominator: seventy-one raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 90/637 by the published denominator: seventy-seven raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,16 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Wrapper precision, extra columns, and multiline clamps
+
+Six more wrapper declarations are recorded: the extra-column overflow guard
+(including full-width emoji and oversized inline elements), middle truncation,
+and four multiline truncation declarations whose wrap-count and affix
+properties are checked by the recorder. The wrapper now emulates the upstream
+`f32` pixel arithmetic bit-for-bit: an exact-boundary wrap flipped only after
+converting accumulated widths back through f32 rounding. This is the kind of
+divergence the differential probe exists to catch.
 
 ## Truncation and styled runs
 
