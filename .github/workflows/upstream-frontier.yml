@@ -69,6 +69,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          python3 scripts/record_line_wrapper_assertions.py --zed _build/zed \
+            --reference "$RUNNER_TEMP/line-wrap-assertions-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/line-wrap-assertions.json" \
+            --tests-log "$RUNNER_TEMP/line-wrap-assertions.tests.log"
+          diff -u line-wrap-assertions-reference.ndjson "$RUNNER_TEMP/line-wrap-assertions-reference.ndjson"
+          diff -u results/provenance/line-wrap-assertions.json "$RUNNER_TEMP/line-wrap-assertions.json"
           python3 scripts/record_app_smoke.py --zed _build/zed \
             --output "$RUNNER_TEMP/app-smoke.json"
           diff -u results/provenance/app-smoke.json "$RUNNER_TEMP/app-smoke.json"
