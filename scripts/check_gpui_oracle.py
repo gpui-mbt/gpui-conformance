@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    profiler_window = json.loads((ROOT / 'results/provenance/profiler-window.json').read_text())
+    if (profiler_window.get('kind') != 'gpui-test-assertions'
+            or profiler_window.get('zed_revision') != PIN
+            or profiler_window.get('zed_clean') is not True
+            or profiler_window.get('source_path') != 'crates/gpui/src/profiler.rs'
+            or profiler_window.get('upstream_tests_passed') is not True
+            or profiler_window.get('upstream_tests_failed') != 0
+            or len(profiler_window.get('upstream_tests_ran', [])) != 16
+            or profiler_window.get('cases_sha256') != sha(ROOT / 'profiler_window_cases.json')
+            or profiler_window.get('reference_sha256') != sha(ROOT / 'profiler-window-reference.ndjson')):
+        raise ValueError('profiler window assertion evidence is invalid')
     platform_atlas = json.loads((ROOT / 'results/provenance/platform-atlas.json').read_text())
     if (platform_atlas.get('kind') != 'gpui-test-assertions'
             or platform_atlas.get('zed_revision') != PIN
