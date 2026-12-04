@@ -7,3 +7,5 @@
 {"id":"test_force_width_multiple_combining_marks","value":[0.0,0.0,0.0,8.0]}
 {"id":"test_force_width_corrects_drifted_base_positions","value":[0.5,8.0,16.0]}
 {"id":"test_force_width_combining_mark_after_within_tolerance_base","value":[0.5,0.5]}
+{"id":"test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache","value":{"equal":true}}
+{"id":"test_wrap_cache_distinguishes_max_lines","value":{"unclamped_many":true,"clamped_empty":true}}

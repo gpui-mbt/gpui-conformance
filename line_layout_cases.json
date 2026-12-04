@@ -107,5 +107,22 @@
       0.5,
       0.5
     ]
+  },
+  {
+    "id": "test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache",
+    "op": "cache_zero_width",
+    "expected": {
+      "equal": true
+    }
+  },
+  {
+    "id": "test_wrap_cache_distinguishes_max_lines",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_cache_distinguishes_max_lines",
+    "op": "cache_max_lines",
+    "expected": {
+      "unclamped_many": true,
+      "clamped_empty": true
+    }
   }
 ]

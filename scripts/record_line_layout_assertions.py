@@ -27,6 +27,8 @@ TESTS = (
     'test_force_width_multiple_combining_marks',
     'test_force_width_corrects_drifted_base_positions',
     'test_force_width_combining_mark_after_within_tolerance_base',
+    'test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache',
+    'test_wrap_cache_distinguishes_max_lines',
 )
 
 

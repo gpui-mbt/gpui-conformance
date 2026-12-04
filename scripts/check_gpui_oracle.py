@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = '990565e563c9973425dac6dd72606b0d2dd9e21f'
-FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32', 'app-entity', 'color-hex', 'keymap-context', 'keymap-bindings', 'platform-window', 'rgba-float', 'line-wrapper')
+FAMILIES = ('bounds-intersects', 'bounds-join', 'bounds-contains', 'pixels-to-i32', 'app-entity', 'color-hex', 'keymap-context', 'keymap-bindings', 'platform-window', 'rgba-float', 'line-wrapper', 'color-background')
 REQUIRED = {'kind', 'zed_revision', 'zed_clean', 'gpui_crate', 'gpui_features', 'toolchain',
             'command', 'upstream_tests', 'upstream_tests_passed', 'upstream_tests_ran',
             'upstream_tests_failed', 'upstream_tests_sha256',
@@ -59,7 +59,7 @@ def main():
             or line_layout.get('source_path') != 'crates/gpui/src/text_system/line_layout.rs'
             or line_layout.get('upstream_tests_passed') is not True
             or line_layout.get('upstream_tests_failed') != 0
-            or len(line_layout.get('upstream_tests_ran', [])) != 9
+            or len(line_layout.get('upstream_tests_ran', [])) != 11
             or line_layout.get('cases_sha256') != sha(ROOT / 'line_layout_cases.json')
             or line_layout.get('reference_sha256') != sha(ROOT / 'line-layout-reference.ndjson')):
         raise ValueError('line layout assertion evidence is invalid')
