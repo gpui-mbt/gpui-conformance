@@ -805,5 +805,438 @@
         20
       ]
     }
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:0",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "      ab cd ef gh"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:8",
+    "expected": [
+      {
+        "ix": 9,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:1",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "      ab cd ef gh"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:2",
+    "expected": [
+      {
+        "ix": 9,
+        "next_indent": 8
+      },
+      {
+        "ix": 11,
+        "next_indent": 8
+      },
+      {
+        "ix": 12,
+        "next_indent": 8
+      },
+      {
+        "ix": 14,
+        "next_indent": 8
+      },
+      {
+        "ix": 15,
+        "next_indent": 8
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:2",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": " \ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:8",
+    "expected": [
+      {
+        "ix": 17,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:3",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "a abcdefghi"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:1",
+    "expected": [
+      {
+        "ix": 2,
+        "next_indent": 1
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:4",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "a abcdefghi"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:2",
+    "expected": [
+      {
+        "ix": 2,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:5",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "a abcdefghij"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:8",
+    "expected": [
+      {
+        "ix": 2,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:6",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "abcdefghijk "
+      },
+      {
+        "element": {
+          "width": 76.80000305175781,
+          "len_utf8": 1
+        }
+      },
+      {
+        "text": "z 12"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:8",
+    "expected": [
+      {
+        "ix": 10,
+        "next_indent": 8
+      },
+      {
+        "ix": 12,
+        "next_indent": 0
+      },
+      {
+        "ix": 15,
+        "next_indent": 8
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:7",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "                    "
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:8",
+    "expected": [
+      {
+        "ix": 10,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:8",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "              ab cd ef gh"
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:2",
+    "expected": [
+      {
+        "ix": 10,
+        "next_indent": 0
+      },
+      {
+        "ix": 20,
+        "next_indent": 6
+      },
+      {
+        "ix": 23,
+        "next_indent": 6
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:9",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaaaaaaaaaaaaaaaaaa a"
+      },
+      {
+        "element": {
+          "width": 96.0,
+          "len_utf8": 1
+        }
+      }
+    ],
+    "width": 96.0,
+    "indent": "extra:2",
+    "expected": [
+      {
+        "ix": 10,
+        "next_indent": 2
+      },
+      {
+        "ix": 18,
+        "next_indent": 2
+      },
+      {
+        "ix": 21,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_extra_columns_overflow_guard:10",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "  aaaaaaaa"
+      }
+    ],
+    "width": 38.400001525878906,
+    "indent": "extra:4294967295",
+    "expected": [
+      {
+        "ix": 4,
+        "next_indent": 0
+      },
+      {
+        "ix": 8,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_truncate_line_middle:11",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_middle",
+    "op": "truncate",
+    "text": "hello world",
+    "width": 10000.0,
+    "affix": "\u2026",
+    "runs": [
+      11
+    ],
+    "from": "middle",
+    "expected": {
+      "text": "hello world",
+      "runs": [
+        11
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_middle:12",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_middle",
+    "op": "truncate",
+    "text": "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz",
+    "width": 100.0,
+    "affix": "\u2026",
+    "runs": [
+      62
+    ],
+    "from": "middle",
+    "expected": {
+      "text": "abcdef\u2026xyz",
+      "runs": [
+        9,
+        3
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_middle:13",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_middle",
+    "op": "truncate",
+    "text": "abcdef",
+    "width": 1.0,
+    "affix": "\u2026",
+    "runs": [
+      6
+    ],
+    "from": "middle",
+    "expected": {
+      "text": "\u2026",
+      "runs": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_middle:14",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_middle",
+    "op": "truncate",
+    "text": "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmnopqrstuvwxyz",
+    "width": 100.0,
+    "affix": "\u2026",
+    "runs": [
+      20,
+      20,
+      22
+    ],
+    "from": "middle",
+    "expected": {
+      "text": "abcdef\u2026xyz",
+      "runs": [
+        9,
+        3
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_fits_within_wrapped_lines:15",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_fits_within_wrapped_lines",
+    "op": "truncate_wrapped",
+    "text": "aa bbbbbb cccccc dddddd eeee ffff",
+    "width": 72.0,
+    "max_lines": 2,
+    "affix": "\u2026",
+    "runs": [
+      33
+    ],
+    "from": "end",
+    "check_wrap": true,
+    "expected": {
+      "text": "aa bbbbbb\u2026",
+      "runs": [
+        12
+      ],
+      "wrap_count": 2
+    },
+    "checks": {
+      "ends_with": "\u2026",
+      "wrap_lines_lte": 2
+    }
+  },
+  {
+    "id": "test_multiline_truncation_three_lines:16",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_three_lines",
+    "op": "truncate_wrapped",
+    "text": "aa bbb cccc ddddd eeee ffff gggg hhhh iiii jjjj",
+    "width": 72.0,
+    "max_lines": 3,
+    "affix": "\u2026",
+    "runs": [
+      47
+    ],
+    "from": "end",
+    "check_wrap": true,
+    "expected": {
+      "text": "aa bbb cccc ddddd\u2026",
+      "runs": [
+        20
+      ],
+      "wrap_count": 3
+    },
+    "checks": {
+      "ends_with": "\u2026",
+      "wrap_lines_lte": 3
+    }
+  },
+  {
+    "id": "test_multiline_truncation_with_newlines:17",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_with_newlines",
+    "op": "truncate_wrapped",
+    "text": "hello\nworld foo bar baz",
+    "width": 72.0,
+    "max_lines": 2,
+    "affix": "\u2026",
+    "runs": [
+      23
+    ],
+    "from": "end",
+    "check_wrap": true,
+    "expected": {
+      "text": "hello\nworld\u2026",
+      "runs": [
+        14
+      ],
+      "wrap_count": 2
+    },
+    "checks": {
+      "ends_with": "\u2026",
+      "line_prefix": "hello"
+    }
+  },
+  {
+    "id": "test_multiline_truncation_newline_on_last_line:18",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_newline_on_last_line",
+    "op": "truncate_wrapped",
+    "text": "hello\nworld\nmore",
+    "width": 72.0,
+    "max_lines": 2,
+    "affix": "\u2026",
+    "runs": [
+      16
+    ],
+    "from": "end",
+    "check_wrap": true,
+    "expected": {
+      "text": "hello\nworld\u2026",
+      "runs": [
+        14
+      ],
+      "wrap_count": 2
+    },
+    "checks": {
+      "ends_with": "\u2026",
+      "line_prefix": "hello"
+    }
   }
 ]

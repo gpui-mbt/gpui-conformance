@@ -123,7 +123,19 @@ fn main() {
                     &case_runs,
                     truncate_from(&case),
                 );
-                truncation_value(text, &result_runs)
+                let mut value = truncation_value(text, &result_runs);
+                if case["check_wrap"].as_bool() == Some(true) {
+                    let count = wrapper
+                        .wrap_line(
+                            &[gpui::LineFragment::text(value["text"].as_str().unwrap())],
+                            wrap_width,
+                            IndentAdjustment::SameIndent,
+                        )
+                        .count()
+                        + 1;
+                    value["wrap_count"] = serde_json::json!(count);
+                }
+                value
             }
             other => panic!("unknown operation {other}"),
         };

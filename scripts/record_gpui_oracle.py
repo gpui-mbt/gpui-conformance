@@ -86,8 +86,14 @@ UPSTREAM = {
          'text_system::line_wrapper::tests::test_multiline_truncation_no_truncation_needed',
          'text_system::line_wrapper::tests::test_multiline_truncation_newline_fits_exactly',
          'text_system::line_wrapper::tests::test_multiline_truncation_trailing_newline',
-         'text_system::line_wrapper::tests::test_multiline_truncation_preserves_breaks_after_empty_lines'],
-        10),
+         'text_system::line_wrapper::tests::test_multiline_truncation_preserves_breaks_after_empty_lines',
+         'text_system::line_wrapper::tests::test_extra_columns_overflow_guard',
+         'text_system::line_wrapper::tests::test_truncate_line_middle',
+         'text_system::line_wrapper::tests::test_multiline_truncation_fits_within_wrapped_lines',
+         'text_system::line_wrapper::tests::test_multiline_truncation_three_lines',
+         'text_system::line_wrapper::tests::test_multiline_truncation_with_newlines',
+         'text_system::line_wrapper::tests::test_multiline_truncation_newline_on_last_line'],
+        16),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
@@ -275,10 +281,29 @@ def main():
         for line in observations.splitlines():
             row = json.loads(line)
             actual[row['id']] = row['value']
+
+        def width_of(text):
+            width = 0.0
+            for character in text:
+                width += 9.6 if ord(character) < 0x10000 else 19.2
+            return width
+
         for case in cases:
-            if actual.get(case['id']) != case['expected']:
+            value = actual.get(case['id'])
+            if value != case['expected']:
                 raise ValueError(f"case {case['id']} disagrees with the pinned observation: "
-                                 f"{actual.get(case['id'])!r} != {case['expected']!r}")
+                                 f"{value!r} != {case['expected']!r}")
+            checks = case.get('checks', {})
+            if 'ends_with' in checks and not value['text'].endswith(checks['ends_with']):
+                raise ValueError(f"case {case['id']} lost the truncation affix")
+            if 'line_prefix' in checks and value['text'].split('\n')[0] != checks['line_prefix']:
+                raise ValueError(f"case {case['id']} lost the first physical line")
+            if 'wrap_lines_lte' in checks and value.get('wrap_count', 0) > checks['wrap_lines_lte']:
+                raise ValueError(f"case {case['id']} wraps into too many lines")
+            if 'second_line_width_lte' in checks:
+                lines = value['text'].split('\n')
+                if len(lines) > 1 and width_of(lines[1]) > checks['second_line_width_lte']:
+                    raise ValueError(f"case {case['id']} second line overflows")
     if args.family == 'rgba-float':
         cases = json.loads(args.cases.read_text())
         actual = {}
