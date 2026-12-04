@@ -69,6 +69,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          python3 scripts/record_hang_incidents_assertions.py --zed _build/zed \
+            --reference "$RUNNER_TEMP/hang-incidents-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/hang-incidents.json" \
+            --tests-log "$RUNNER_TEMP/hang-incidents.tests.log"
+          diff -u hang-incidents-reference.ndjson "$RUNNER_TEMP/hang-incidents-reference.ndjson"
+          diff -u results/provenance/hang-incidents.json "$RUNNER_TEMP/hang-incidents.json"
           for family in observer-subscriptions priority-queue; do
             python3 scripts/record_runtime_primitives_assertions.py --zed _build/zed \
               --family "$family" \
