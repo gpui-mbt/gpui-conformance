@@ -1,0 +1,25 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/text_system/line.rs",
+  "source_sha256": "01d8ae325880fd49e6cc713d19afb348f75b15c69d48f384d76061aa53be32b6",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "text_system::line::tests::test_split_at_decorations",
+    "text_system::line::tests::test_split_at_glyph_rebasing",
+    "text_system::line::tests::test_split_at_invariants"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "60ac2650f19eb91e6e64796d1b17f3d2558bd5e90c8d367d61faa2a5666f5956",
+  "cases_sha256": "e7352e5c264c8507cbc2c1d7d439cc1d5609ed1084a9fc0107dc7ead98cbf751",
+  "reference_sha256": "0af5cd5fefdef44c88041601af2c44c8929f9dc0d0139c3cddf717311d22ba39",
+  "limitation": "The upstream tests build ShapedLine literals inside the crate. The candidate exposes a portable constructor over the same synthetic glyph runs and asserts the structural invariants."
+}
