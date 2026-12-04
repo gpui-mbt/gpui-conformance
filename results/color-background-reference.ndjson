@@ -1,1 +1,2 @@
 {"id":"test_background_solid","value":{"solid":{"h":0.9,"s":1.0,"l":0.5,"a":1.0},"opacity":{"h":0.9,"s":1.0,"l":0.5,"a":0.5},"solid_transparent":false,"zero_transparent":true,"transparent_background":true}}
+{"id":"test_background_linear_gradient","value":{"tag_ok":true,"from":{"h":0.9,"s":1.0,"l":0.5,"a":1.0},"to":{"h":0.433333,"s":1.0,"l":0.5,"a":1.0},"opacity_from":{"h":0.9,"s":1.0,"l":0.5,"a":0.5},"opacity_to":{"h":0.433333,"s":1.0,"l":0.5,"a":0.5},"transparent":false,"zero_transparent":true}}

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "all_rendered_characters_have_glyphs",
+  "upstream_test": "test:crates/gpui/src/debug_overlay.rs::all_rendered_characters_have_glyphs",
+  "op": "glyphs",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "percentile_lows_are_reported_as_times",
+  "upstream_test": "test:crates/gpui/src/debug_overlay.rs::percentile_lows_are_reported_as_times",
+  "op": "percentiles",
+  "expected": {
+   "lines": [
+    "CUR 100.0 MS",
+    "1%   99.0 MS",
+    "10%  90.0 MS",
+    "MAX 100.0 MS",
+    "FRAMES   100"
+   ]
+  }
+ },
+ {
+  "id": "reset_clears_durations_but_keeps_frame_count",
+  "upstream_test": "test:crates/gpui/src/debug_overlay.rs::reset_clears_durations_but_keeps_frame_count",
+  "op": "reset",
+  "expected": {
+   "reset_lines": [
+    "CUR    -- MS",
+    "MAX    -- MS",
+    "FRAMES    10"
+   ],
+   "record_lines": [
+    "CUR  20.0 MS",
+    "FRAMES    11"
+   ]
+  }
+ },
+ {
+  "id": "frame_count_accumulates_across_mode_changes",
+  "upstream_test": "test:crates/gpui/src/debug_overlay.rs::frame_count_accumulates_across_mode_changes",
+  "op": "mode_changes",
+  "expected": {
+   "minimal": [
+    " 10.0 MS"
+   ],
+   "full_first": "FRAMES     4",
+   "full_second": "FRAMES     5"
+  }
+ },
+ {
+  "id": "frame_count_is_right_aligned_and_saturates",
+  "upstream_test": "test:crates/gpui/src/debug_overlay.rs::frame_count_is_right_aligned_and_saturates",
+  "op": "alignment",
+  "expected": {
+   "first": "FRAMES     1",
+   "saturated": "FRAMES 99999",
+   "lots": "FRAMES  LOTS"
+  }
+ },
+ {
+  "id": "toggling_on_shows_previous_frame_immediately",
+  "upstream_test": "test:crates/gpui/src/debug_overlay.rs::toggling_on_shows_previous_frame_immediately",
+  "op": "toggling",
+  "expected": {
+   "lines": [
+    " 10.0 MS"
+   ]
+  }
+ }
+]

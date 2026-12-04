@@ -1,0 +1,40 @@
+{
+  "family": "color-background",
+  "target": "wasm-gc",
+  "passed": false,
+  "results": [],
+  "candidate_revision": "701736558a189a8f3c713e45fcf0c4769823ea6d",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "cases_sha256": "c81fcd230cb37bfb213a8bcfbef229ffdc98ecb21f67412d368f22b702bf0641",
+  "reference_sha256": "1a22b3a480a38150e35c3fde1d23341da338914cc05c7d57a6af389fe9dbb81a",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- color::tests::test_background_solid; cargo test -p gpui --lib --locked -- color::tests::test_background_linear_gradient",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "color::tests::test_background_linear_gradient",
+      "color::tests::test_background_solid"
+    ],
+    "upstream_tests_sha256": "408275eb3d1eb0a9a5c7a5cfbf1e950723dffe677a06277428a15a9ec1bfeb02",
+    "provenance_sha256": "4bb03a256ecd679d0e339ebde2ea9f2644ecf5d3c501dbb9b6a5c3bd200c2aa0",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "upstream_tests": [
+    "test:crates/gpui/src/color.rs::test_background_linear_gradient",
+    "test:crates/gpui/src/color.rs::test_background_solid"
+  ],
+  "baseline_revision": "89028015c33ffc56b39cd7485431b89d17ef3449",
+  "error": "prior passing case removed or changed: test_background_solid"
+}

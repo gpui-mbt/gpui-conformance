@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    debug_overlay = json.loads((ROOT / 'results/provenance/debug-overlay.json').read_text())
+    if (debug_overlay.get('kind') != 'gpui-test-assertions'
+            or debug_overlay.get('zed_revision') != PIN
+            or debug_overlay.get('zed_clean') is not True
+            or debug_overlay.get('source_path') != 'crates/gpui/src/debug_overlay.rs'
+            or debug_overlay.get('upstream_tests_passed') is not True
+            or debug_overlay.get('upstream_tests_failed') != 0
+            or len(debug_overlay.get('upstream_tests_ran', [])) != 6
+            or debug_overlay.get('cases_sha256') != sha(ROOT / 'debug_overlay_cases.json')
+            or debug_overlay.get('reference_sha256') != sha(ROOT / 'debug-overlay-reference.ndjson')):
+        raise ValueError('debug overlay assertion evidence is invalid')
     bounds_tree = json.loads((ROOT / 'results/provenance/bounds-tree.json').read_text())
     if (bounds_tree.get('kind') != 'gpui-test-assertions'
             or bounds_tree.get('zed_revision') != PIN
