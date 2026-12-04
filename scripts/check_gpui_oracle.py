@@ -63,7 +63,7 @@ def main():
             or len(wrap_assertion.get('upstream_tests_ran', [])) != 4
             or wrap_assertion.get('cases_sha256') != sha(ROOT / 'line_wrap_assertions_cases.json')
             or wrap_assertion.get('reference_sha256')
-            != sha(ROOT / 'results/line-wrap-assertions-reference.ndjson')):
+            != sha(ROOT / 'line-wrap-assertions-reference.ndjson')):
         raise ValueError('line wrapper assertion evidence is invalid')
     assertion = json.loads((ROOT / 'results/provenance/tab-stop.json').read_text())
     if (assertion.get('kind') != 'gpui-test-assertions'
