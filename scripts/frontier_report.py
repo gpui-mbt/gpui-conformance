@@ -36,6 +36,7 @@ REFERENCES = {
     'rgba-float': (None, 'rgba_float_cases.json', 'results/rgba-float-reference.ndjson'),
     'line-wrapper': (None, 'line_wrapper_cases.json', 'results/line-wrapper-reference.ndjson'),
     'line-wrap-assertions': (None, 'line_wrap_assertions_cases.json', 'line-wrap-assertions-reference.ndjson'),
+    'subscription-set': (None, 'subscription_set_cases.json', 'subscription-set-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -165,7 +166,7 @@ def verify_rows(family, cases, ref, rows):
     for x, o in zip(rows, oracle):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
-                      'line-wrap-assertions'):
+                      'line-wrap-assertions', 'subscription-set'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}
