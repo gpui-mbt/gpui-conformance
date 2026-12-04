@@ -34,3 +34,4 @@ Generated from `frontier/history/progression.jsonl`. A row may not be rewritten.
 | `39d2399e24c1` | `990565e563c9` | unrecorded | 122/637 | 122/637 | 122/637 | 122/637 |
 | `936560f7bb91` | `990565e563c9` | unrecorded | 127/637 | 127/637 | 127/637 | 127/637 |
 | `ba0050b66e04` | `990565e563c9` | unrecorded | 138/637 | 138/637 | 138/637 | 138/637 |
+| `0325ba00e9b4` | `990565e563c9` | unrecorded | 151/637 | 151/637 | 151/637 | 151/637 |

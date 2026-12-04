@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    a11y_tree = json.loads((ROOT / 'results/provenance/a11y-tree.json').read_text())
+    if (a11y_tree.get('kind') != 'gpui-test-assertions'
+            or a11y_tree.get('zed_revision') != PIN
+            or a11y_tree.get('zed_clean') is not True
+            or a11y_tree.get('source_path') != 'crates/gpui/src/window/a11y.rs'
+            or a11y_tree.get('upstream_tests_passed') is not True
+            or a11y_tree.get('upstream_tests_failed') != 0
+            or len(a11y_tree.get('upstream_tests_ran', [])) != 13
+            or a11y_tree.get('cases_sha256') != sha(ROOT / 'a11y_tree_cases.json')
+            or a11y_tree.get('reference_sha256') != sha(ROOT / 'a11y-tree-reference.ndjson')):
+        raise ValueError('a11y tree assertion evidence is invalid')
     spring = json.loads((ROOT / 'results/provenance/spring.json').read_text())
     if (spring.get('kind') != 'gpui-test-assertions'
             or spring.get('zed_revision') != PIN

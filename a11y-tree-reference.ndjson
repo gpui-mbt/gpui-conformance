@@ -1,0 +1,13 @@
+{"id":"accessibility_enabled_is_independent_of_activation","value":{"enabled":true,"active":true}}
+{"id":"active_descendant_honored_when_container_focused","value":{"push_container":true,"focus_ok":true,"push_item":true,"gate":true,"active_ok":true,"focus_final":2}}
+{"id":"active_descendant_honored_for_deep_descendant","value":{"gate":true,"focus_final":3}}
+{"id":"active_descendant_ignored_when_focus_in_other_subtree","value":{"gate":false,"focus_final":2}}
+{"id":"active_descendant_ignored_when_nothing_focused","value":{"gate":false,"focus_final":0}}
+{"id":"regular_focus_used_when_no_active_descendant","value":{"focus_final":1}}
+{"id":"focus_is_ancestor_excludes_self_and_non_ancestors","value":{"gate_self":false,"gate_child":true}}
+{"id":"multiple_active_descendant_claims_panic_in_debug","value":{"first_ok":true,"second_rejected":true}}
+{"id":"setting_focus_twice_panics_in_debug","value":{"first_ok":true,"second_rejected":true}}
+{"id":"set_focus_without_set_focusable","value":{"focus_rejected":true}}
+{"id":"set_active_descendant_on_focused_node","value":{"focus_ok":true,"active_rejected":true}}
+{"id":"two_siblings_claiming_active_descendant","value":{"first_ok":true,"second_rejected":true}}
+{"id":"active_descendant_in_unfocused_subtree_keeps_real_focus","value":{"focus_final":1}}
