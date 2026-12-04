@@ -1,0 +1,5 @@
+{"id":"test_accessed_entity_scopes","value":{"inner":[1],"outer":[0,1],"taken":[0,1],"after_release":[0]}}
+{"id":"test_entity_map_slot_assignment_before_cleanup","value":{"len":2,"values":[1,2]}}
+{"id":"test_entity_map_weak_upgrade_before_cleanup","value":{"upgrade_none":true,"len":1,"values":[1]}}
+{"id":"test_leak_detector_snapshot_no_leaks","value":{"no_leaks":true}}
+{"id":"test_leak_detector_snapshot_detects_new_leak","value":{"detected":true}}

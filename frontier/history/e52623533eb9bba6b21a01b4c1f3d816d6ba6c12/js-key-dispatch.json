@@ -1,0 +1,121 @@
+{
+  "family": "key-dispatch",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_keybinding_for_action_bounds",
+      "expected": {
+        "found": true,
+        "action_ok": true
+      },
+      "actual": {
+        "found": true,
+        "action_ok": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_bindings_for_action_hides_targeted_unbind_in_active_context",
+      "expected": {
+        "test_empty": true,
+        "highest_none": true,
+        "secondary_len": 1,
+        "secondary_action_ok": true
+      },
+      "actual": {
+        "test_empty": true,
+        "highest_none": true,
+        "secondary_len": 1,
+        "secondary_action_ok": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_bindings_for_action_keeps_targeted_binding_outside_unbind_context",
+      "expected": {
+        "len": 1,
+        "action_ok": true,
+        "highest_present": true
+      },
+      "actual": {
+        "len": 1,
+        "action_ok": true,
+        "highest_present": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_overlay_after_base_restores_shadowed_picker_binding",
+      "expected": {
+        "shadowed_none": true,
+        "fixed_present": true,
+        "before_base_none": true
+      },
+      "actual": {
+        "shadowed_none": true,
+        "fixed_present": true,
+        "before_base_none": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_has_binding_state",
+      "expected": {
+        "first_pending": 1,
+        "first_has": false,
+        "second_pending": 0,
+        "second_bindings": 1,
+        "second_has": false,
+        "third_pending": 1,
+        "third_has": false
+      },
+      "actual": {
+        "first_pending": 1,
+        "first_has": false,
+        "second_pending": 0,
+        "second_bindings": 1,
+        "second_has": false,
+        "third_pending": 1,
+        "third_has": false
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "e52623533eb9bba6b21a01b4c1f3d816d6ba6c12",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/key_dispatch.rs::test_bindings_for_action_hides_targeted_unbind_in_active_context",
+    "test:crates/gpui/src/key_dispatch.rs::test_bindings_for_action_keeps_targeted_binding_outside_unbind_context",
+    "test:crates/gpui/src/key_dispatch.rs::test_keybinding_for_action_bounds",
+    "test:crates/gpui/src/key_dispatch.rs::test_overlay_after_base_restores_shadowed_picker_binding",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_has_binding_state"
+  ],
+  "cases_sha256": "fd3eb74e14c7e9d2f4341e5427793a6f1495cb272b8d91be1c72c7e57a39533a",
+  "reference_sha256": "25724d908e8c13085f80570e90ef0cb47ac4a08604b0106a6fbd7c563f578b8b",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/key_dispatch.rs",
+    "source_sha256": "71fec6b948c1f997b4b3bf58e52b8d24ca5d9079c7341d73ce9154b83ebf81c4",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- key_dispatch::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "key_dispatch::tests::test_bindings_for_action_hides_targeted_unbind_in_active_context",
+      "key_dispatch::tests::test_bindings_for_action_keeps_targeted_binding_outside_unbind_context",
+      "key_dispatch::tests::test_keybinding_for_action_bounds",
+      "key_dispatch::tests::test_overlay_after_base_restores_shadowed_picker_binding",
+      "key_dispatch::tests::test_pending_has_binding_state"
+    ],
+    "upstream_tests_sha256": "7cfd671091fed34a11f5d37c7e56f4719af77ae614eeb5eab2b5af191288fd71",
+    "provenance_sha256": "2a4cf4071e4e10d2bfa9b23862575b67aab9c32ad27a6861ee91c1a88916f0a8"
+  },
+  "baseline_revision": "7d04ba5c8c56c92f0fb4f46de3a66b7f1cc38cdb"
+}
