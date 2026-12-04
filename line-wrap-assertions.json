@@ -4,10 +4,11 @@
     "test:crates/gpui/src/text_system/line_wrapper.rs::test_emergency_wrap_elements_and_graphemes",
     "test:crates/gpui/src/text_system/line_wrapper.rs::test_emergency_wrap_exact_boundaries",
     "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_graphemes",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
     "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncation_preserves_graphemes"
   ],
-  "cases_sha256": "8edb6ff914a89dbd889d7f84f5e4be3cadb72db247c8111785974aa49bdd7cf6",
-  "reference_sha256": "6c794d4ab6756a88ec5d54023f7956538a00e8240852722200daf95cf97a73ed",
+  "cases_sha256": "1db67c1d80af531af3b7ed6c4351ef592b134677abc9856396d0b9c297382980",
+  "reference_sha256": "e9fd561233b6f8b144613e449a8526104818a8f604c3c5df9395c17b24bc4bea",
   "oracle": {
     "kind": "gpui-test-assertions",
     "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
@@ -24,9 +25,10 @@
       "text_system::line_wrapper::tests::test_emergency_wrap_elements_and_graphemes",
       "text_system::line_wrapper::tests::test_emergency_wrap_exact_boundaries",
       "text_system::line_wrapper::tests::test_multiline_truncation_preserves_graphemes",
+      "text_system::line_wrapper::tests::test_truncate_runs_preserves_affix_style",
       "text_system::line_wrapper::tests::test_truncation_preserves_graphemes"
     ],
-    "upstream_tests_sha256": "f4f2e0387665ed80ffbb1a794b6e57bc1d179462d3571b93e2095c2f9dbd51e5",
-    "provenance_sha256": "5dde5f7f6ad22729360784ec3072b6b463a76b3d5096f3e33e66dc6132d59931"
+    "upstream_tests_sha256": "038ea69785d75a66cf81f6d70767fce49205db3018278aee5e602af69992dec4",
+    "provenance_sha256": "0706237c2343606c67b9d3597ef768ea7ee167b00d456905c29be51513930bde"
   }
 }

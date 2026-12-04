@@ -52,6 +52,19 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    elements_a11y = json.loads(
+        (ROOT / 'results/provenance/elements-a11y.json').read_text())
+    if (elements_a11y.get('kind') != 'gpui-test-assertions'
+            or elements_a11y.get('zed_revision') != PIN
+            or elements_a11y.get('zed_clean') is not True
+            or elements_a11y.get('source_path') != 'crates/gpui/src/elements/div.rs'
+            or elements_a11y.get('upstream_tests_passed') is not True
+            or elements_a11y.get('upstream_tests_failed') != 0
+            or len(elements_a11y.get('upstream_tests_ran', [])) != 2
+            or elements_a11y.get('cases_sha256') != sha(ROOT / 'elements_a11y_cases.json')
+            or elements_a11y.get('reference_sha256')
+            != sha(ROOT / 'elements-a11y-reference.ndjson')):
+        raise ValueError('element accessibility assertion evidence is invalid')
     subscription = json.loads(
         (ROOT / 'results/provenance/subscription-set.json').read_text())
     if (subscription.get('kind') != 'gpui-test-assertions'
@@ -73,7 +86,7 @@ def main():
             or wrap_assertion.get('source_path') != 'crates/gpui/src/text_system/line_wrapper.rs'
             or wrap_assertion.get('upstream_tests_passed') is not True
             or wrap_assertion.get('upstream_tests_failed') != 0
-            or len(wrap_assertion.get('upstream_tests_ran', [])) != 4
+            or len(wrap_assertion.get('upstream_tests_ran', [])) != 5
             or wrap_assertion.get('cases_sha256') != sha(ROOT / 'line_wrap_assertions_cases.json')
             or wrap_assertion.get('reference_sha256')
             != sha(ROOT / 'line-wrap-assertions-reference.ndjson')):

@@ -49,3 +49,14 @@
 {"id":"test_multiline_truncation_preserves_graphemes:48","value":{"text":"abc\nx\u2026","runs_sum":8,"text_len":8}}
 {"id":"test_multiline_truncation_preserves_graphemes:49","value":{"text":"abc\r\nx\u2026","runs_sum":9,"text_len":9}}
 {"id":"test_multiline_truncation_preserves_graphemes:50","value":{"text":"abc\n\ne\u0301\u2026","runs_sum":11,"text_len":11}}
+{"id":"test_truncate_runs_preserves_affix_style:51","value":[[3,1],[4,2],[4,3]]}
+{"id":"test_truncate_runs_preserves_affix_style:52","value":[[4,1],[5,2]]}
+{"id":"test_truncate_runs_preserves_affix_style:53","value":[[4,1],[4,2],[3,3]]}
+{"id":"test_truncate_runs_preserves_affix_style:54","value":[[4,1],[3,2],[4,3]]}
+{"id":"test_truncate_runs_preserves_affix_style:55","value":[[5,1],[2,3]]}
+{"id":"test_truncate_runs_preserves_affix_style:56","value":[[4,1],[1,1],[4,2],[4,3]]}
+{"id":"test_truncate_runs_preserves_affix_style:57","value":[[4,1],[4,3]]}
+{"id":"test_truncate_runs_preserves_affix_style:58","value":[[3,3]]}
+{"id":"test_truncate_runs_preserves_affix_style:59","value":[[3,1]]}
+{"id":"test_truncate_runs_preserves_affix_style:60","value":[[3,1]]}
+{"id":"test_truncate_runs_preserves_affix_style:61","value":[[7,1]]}

@@ -23,6 +23,7 @@ TESTS = (
     'test_emergency_wrap_elements_and_graphemes',
     'test_truncation_preserves_graphemes',
     'test_multiline_truncation_preserves_graphemes',
+    'test_truncate_runs_preserves_affix_style',
 )
 
 
@@ -53,7 +54,13 @@ def main():
         if case['upstream_test'] not in declared:
             raise ValueError(f"unknown upstream test for {case['id']}")
         expected = case.get('expected')
-        if case['op'].startswith('truncate'):
+        if case['op'] == 'truncate_runs':
+            if (not isinstance(expected, list)
+                    or not all(isinstance(pair, list) and len(pair) == 2
+                               and all(type(value) is int for value in pair)
+                               for pair in expected)):
+                raise ValueError(f"{case['id']}: malformed run-split expectation")
+        elif case['op'].startswith('truncate'):
             if not isinstance(expected, dict) or expected.keys() != {'text', 'runs_sum', 'text_len'}:
                 raise ValueError(f"{case['id']}: malformed truncation expectation")
             length = len(expected['text'].encode())

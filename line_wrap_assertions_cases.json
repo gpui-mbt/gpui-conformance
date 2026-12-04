@@ -1411,5 +1411,357 @@
       "text_len": 11
     },
     "from": "end"
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:51",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      0,
+      4
+    ],
+    "affix": "\u2026",
+    "from": "start",
+    "expected": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:52",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      6,
+      12
+    ],
+    "affix": "\u2026",
+    "from": "end",
+    "expected": [
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:53",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      8,
+      12
+    ],
+    "affix": "\u2026",
+    "from": "end",
+    "expected": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:54",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      4,
+      8
+    ],
+    "affix": "\u2026",
+    "from": "middle",
+    "expected": [
+      [
+        4,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:55",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      2,
+      10
+    ],
+    "affix": "\u2026",
+    "from": "middle",
+    "expected": [
+      [
+        5,
+        1
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:56",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      1,
+      3
+    ],
+    "affix": "\u2026",
+    "from": "middle",
+    "expected": [
+      [
+        4,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:57",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      4,
+      8
+    ],
+    "affix": "",
+    "from": "middle",
+    "expected": [
+      [
+        4,
+        1
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:58",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      0,
+      12
+    ],
+    "affix": "\u2026",
+    "from": "start",
+    "expected": [
+      [
+        3,
+        3
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:59",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      0,
+      12
+    ],
+    "affix": "\u2026",
+    "from": "end",
+    "expected": [
+      [
+        3,
+        1
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:60",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "styles": [
+      1,
+      2,
+      3
+    ],
+    "removed": [
+      0,
+      12
+    ],
+    "affix": "\u2026",
+    "from": "middle",
+    "expected": [
+      [
+        3,
+        1
+      ]
+    ],
+    "width": 0.0
+  },
+  {
+    "id": "test_truncate_runs_preserves_affix_style:61",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style",
+    "op": "truncate_runs",
+    "runs": [
+      12
+    ],
+    "styles": [
+      1
+    ],
+    "removed": [
+      4,
+      12
+    ],
+    "affix": "\u2026",
+    "from": "end",
+    "expected": [
+      [
+        7,
+        1
+      ]
+    ],
+    "width": 0.0
   }
 ]
