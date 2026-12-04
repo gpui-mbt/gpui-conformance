@@ -21,3 +21,4 @@ Generated from `frontier/history/progression.jsonl`. A row may not be rewritten.
 | `c5ba103e3b00` | `990565e563c9` | rustc 1.100.1 (20ddd0171 2026-11-25) | 48/637 | 48/637 | 48/637 | 48/637 |
 | `36e5f1d081dd` | `990565e563c9` | rustc 1.100.1 (20ddd0171 2026-11-25) | 57/637 | 57/637 | 57/637 | 57/637 |
 | `77798b3caf59` | `990565e563c9` | unrecorded | 72/637 | 72/637 | 72/637 | 72/637 |
+| `ecc07b4ae1be` | `990565e563c9` | unrecorded | 74/637 | 74/637 | 74/637 | 74/637 |

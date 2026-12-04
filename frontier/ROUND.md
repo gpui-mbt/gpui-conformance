@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `77798b3`
+## Measured result at `ecc07b4`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 72 | 0 | 565 | 96 |
-| js | 72 | 0 | 565 | 96 |
-| wasm | 72 | 0 | 565 | 96 |
-| wasm-gc | 72 | 0 | 565 | 96 |
+| native | 74 | 0 | 563 | 98 |
+| js | 74 | 0 | 563 | 98 |
+| wasm | 74 | 0 | 563 | 98 |
+| wasm-gc | 74 | 0 | 563 | 98 |
 
-Compatibility is 72/637 by the published denominator: fifty-nine raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 74/637 by the published denominator: sixty-one raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,12 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Float RGBA alpha and opacity
+
+`FloatColor::with_alpha` and `FloatColor::opacity` now match the two `Rgba`
+declarations. The probe compares rounded channel values from the real crate, so
+the f32/f64 difference is explicit rather than hidden.
 
 ## Linux platform window lane
 

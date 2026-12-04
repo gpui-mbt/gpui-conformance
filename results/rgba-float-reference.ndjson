@@ -1,0 +1,4 @@
+{"id":"test_rgba_alpha:0","value":{"red":0.2,"green":0.6,"blue":1.0,"alpha":0.25}}
+{"id":"test_rgba_alpha:1","value":{"red":0.2,"green":0.6,"blue":1.0,"alpha":1.0}}
+{"id":"test_rgba_opacity:2","value":{"red":0.2,"green":0.6,"blue":1.0,"alpha":0.4}}
+{"id":"test_rgba_opacity:3","value":{"red":0.2,"green":0.6,"blue":1.0,"alpha":0.8}}
