@@ -44,6 +44,7 @@ REFERENCES = {
     'key-dispatch': (None, 'key_dispatch_cases.json', 'key-dispatch-reference.ndjson'),
     'spring': (None, 'spring_cases.json', 'spring-reference.ndjson'),
     'a11y-tree': (None, 'a11y_tree_cases.json', 'a11y-tree-reference.ndjson'),
+    'arena': (None, 'arena_cases.json', 'arena-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -174,7 +175,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree'):
+                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}

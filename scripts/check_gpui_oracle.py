@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    arena = json.loads((ROOT / 'results/provenance/arena.json').read_text())
+    if (arena.get('kind') != 'gpui-test-assertions'
+            or arena.get('zed_revision') != PIN
+            or arena.get('zed_clean') is not True
+            or arena.get('source_path') != 'crates/gpui/src/arena.rs'
+            or arena.get('upstream_tests_passed') is not True
+            or arena.get('upstream_tests_failed') != 0
+            or len(arena.get('upstream_tests_ran', [])) != 7
+            or arena.get('cases_sha256') != sha(ROOT / 'arena_cases.json')
+            or arena.get('reference_sha256') != sha(ROOT / 'arena-reference.ndjson')):
+        raise ValueError('arena assertion evidence is invalid')
     a11y_tree = json.loads((ROOT / 'results/provenance/a11y-tree.json').read_text())
     if (a11y_tree.get('kind') != 'gpui-test-assertions'
             or a11y_tree.get('zed_revision') != PIN

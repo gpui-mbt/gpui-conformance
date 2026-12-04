@@ -69,6 +69,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          python3 scripts/record_arena_assertions.py --zed _build/zed \
+            --reference "$RUNNER_TEMP/arena-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/arena.json" \
+            --tests-log "$RUNNER_TEMP/arena.tests.log"
+          diff -u arena-reference.ndjson "$RUNNER_TEMP/arena-reference.ndjson"
+          diff -u results/provenance/arena.json "$RUNNER_TEMP/arena.json"
           python3 scripts/record_a11y_tree_assertions.py --zed _build/zed \
             --reference "$RUNNER_TEMP/a11y-tree-reference.ndjson" \
             --provenance "$RUNNER_TEMP/a11y-tree.json" \

@@ -1,0 +1,7 @@
+{"id":"test_arena","value":{"first":[1,2,3,4],"second":[5,6,7,8],"dropped":true}}
+{"id":"test_arena_grow","value":{"first":16,"second":24}}
+{"id":"test_arena_alignment","value":{"values":[1,2,3,4,5],"x1_aligned":true,"x2_aligned":true}}
+{"id":"test_arena_use_after_clear","value":{"rejected":true}}
+{"id":"test_clear_deferred_while_scope_active","value":{"outer":42,"inner":7,"drops_deferred":0,"drops_final":2}}
+{"id":"test_clear_without_scope_is_immediate","value":{"before":1,"valid_after":false}}
+{"id":"test_unbalanced_end_scope_panics","value":{"first_ok":true,"second_rejected":true}}
