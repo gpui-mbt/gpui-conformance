@@ -1,0 +1,34 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/profiler/hang.rs",
+  "source_sha256": "1d32f5e43c0b61ddbd8083662ad3a129f67f66c9c607dd555c98c9cefa041c7e",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked --features profiler -- profiler::hang::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "profiler::hang::tests::a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+    "profiler::hang::tests::a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+    "profiler::hang::tests::active_use_counts_time_within_a_minute_of_deliberate_input",
+    "profiler::hang::tests::an_interval_of_small_work_over_budget_is_an_incident",
+    "profiler::hang::tests::busy_fraction_excludes_small_polls_outside_the_active_window",
+    "profiler::hang::tests::first_present_at_latches_on_the_first_observed_presentation",
+    "profiler::hang::tests::late_frames_are_budget_hangs",
+    "profiler::hang::tests::only_single_events_over_the_frame_budget_are_blocking_work",
+    "profiler::hang::tests::phase_is_startup_until_the_first_present",
+    "profiler::hang::tests::serialized_contributors_are_chronological_with_nesting_depths",
+    "profiler::hang::tests::serialized_incident_reports_idle_seal_fields",
+    "profiler::hang::tests::serialized_incident_reports_presented_seal_fields"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "9ad377a1523c10ef53a60996f43506cac7106f56c8f4150c44acdbf5e6731ce1",
+  "cases_sha256": "13fd04aff1c70dd66fc4a12d249c76ca48efb3c0fc4be6cbfa1fe21b9093e15a",
+  "reference_sha256": "648aca4b663f0ac26b72b35d0170bf39855c444b022d59ad0b3545b27fe67bde",
+  "limitation": "The upstream detector consumes a bounded journal ring and seals intervals with explicit boundaries. The candidate builds the same snapshots from an explicit event list and applies the same detection, active-window, nesting, serialization, and active-use rules. Journal writer and monitor thread behavior are out of scope for this family."
+}

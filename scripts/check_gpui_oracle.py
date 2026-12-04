@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    hang_incidents = json.loads((ROOT / 'results/provenance/hang-incidents.json').read_text())
+    if (hang_incidents.get('kind') != 'gpui-test-assertions'
+            or hang_incidents.get('zed_revision') != PIN
+            or hang_incidents.get('zed_clean') is not True
+            or hang_incidents.get('source_path') != 'crates/gpui/src/profiler/hang.rs'
+            or hang_incidents.get('upstream_tests_passed') is not True
+            or hang_incidents.get('upstream_tests_failed') != 0
+            or len(hang_incidents.get('upstream_tests_ran', [])) != 12
+            or hang_incidents.get('cases_sha256') != sha(ROOT / 'hang_incidents_cases.json')
+            or hang_incidents.get('reference_sha256') != sha(ROOT / 'hang-incidents-reference.ndjson')):
+        raise ValueError('hang incident assertion evidence is invalid')
     observer_subscriptions = json.loads((ROOT / 'results/provenance/observer-subscriptions.json').read_text())
     if (observer_subscriptions.get('kind') != 'gpui-test-assertions'
             or observer_subscriptions.get('zed_revision') != PIN

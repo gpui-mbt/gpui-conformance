@@ -1,0 +1,244 @@
+[
+ {
+  "id": "serialized_incident_reports_presented_seal_fields",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::serialized_incident_reports_presented_seal_fields",
+  "op": "serialized_presented",
+  "expected": {
+   "phase": "steady",
+   "trigger": "threshold",
+   "during_active_use": false,
+   "start_ms": 100.0,
+   "active_ms": 300.0,
+   "stall_ms": 150.0,
+   "dirty_to_present_ms": 300.0,
+   "sealed_by": "present",
+   "busy_fraction": 0.72,
+   "event_count": 4,
+   "small_poll_count": 2,
+   "small_poll_total_ms": 1.0,
+   "dropped_events": 0,
+   "journal_discontinuous": false,
+   "contributors": [
+    {
+     "kind": "task_poll",
+     "start": 150.0,
+     "duration": 150.0,
+     "depth": 0
+    }
+   ],
+   "contributors_elided": 2
+  }
+ },
+ {
+  "id": "serialized_incident_reports_idle_seal_fields",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::serialized_incident_reports_idle_seal_fields",
+  "op": "serialized_idle",
+  "expected": {
+   "phase": "startup",
+   "trigger": "threshold",
+   "during_active_use": false,
+   "start_ms": 200.0,
+   "active_ms": 60.0,
+   "stall_ms": 60.0,
+   "dirty_to_present_ms": null,
+   "sealed_by": "idle",
+   "busy_fraction": 1.0,
+   "event_count": 1,
+   "small_poll_count": 0,
+   "small_poll_total_ms": 0.0,
+   "dropped_events": 0,
+   "journal_discontinuous": false,
+   "contributors": [
+    {
+     "kind": "task_poll",
+     "start": 200.0,
+     "duration": 60.0,
+     "depth": 0
+    }
+   ],
+   "contributors_elided": 0
+  }
+ },
+ {
+  "id": "phase_is_startup_until_the_first_present",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::phase_is_startup_until_the_first_present",
+  "op": "phase",
+  "expected": {
+   "none": "startup",
+   "after": "startup",
+   "equal": "steady",
+   "before": "steady"
+  }
+ },
+ {
+  "id": "busy_fraction_excludes_small_polls_outside_the_active_window",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::busy_fraction_excludes_small_polls_outside_the_active_window",
+  "op": "busy_excludes_small_polls",
+  "expected": {
+   "busy": 0.5
+  }
+ },
+ {
+  "id": "an_interval_of_small_work_over_budget_is_an_incident",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::an_interval_of_small_work_over_budget_is_an_incident",
+  "op": "small_work_over_budget",
+  "expected": {
+   "trigger": "late_frame",
+   "contributors": 3,
+   "first_duration": 8.0,
+   "stall": 8.0,
+   "dirty": 150.0,
+   "sealed_by": "present"
+  }
+ },
+ {
+  "id": "a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+  "op": "journal_gap",
+  "expected": {
+   "budget_none": true,
+   "observed_some": true,
+   "observed_contributors": 1,
+   "observed_discontinuous": true,
+   "clean_some": true
+  }
+ },
+ {
+  "id": "a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+  "op": "slow_frame",
+  "expected": {
+   "none": true
+  }
+ },
+ {
+  "id": "active_use_counts_time_within_a_minute_of_deliberate_input",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::active_use_counts_time_within_a_minute_of_deliberate_input",
+  "op": "active_use",
+  "expected": {
+   "values": [
+    0.0,
+    0.0,
+    3000.0,
+    8000.0,
+    1000.0,
+    0.0,
+    0.0,
+    4000.0,
+    10000.0
+   ],
+   "active_79_80": true,
+   "active_100_101": true,
+   "active_141_142": false,
+   "active_66_70": false
+  }
+ },
+ {
+  "id": "only_single_events_over_the_frame_budget_are_blocking_work",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::only_single_events_over_the_frame_budget_are_blocking_work",
+  "op": "only_single_blocking",
+  "expected": {
+   "none": true,
+   "some": true,
+   "trigger": "blocking_work",
+   "contributors": 1
+  }
+ },
+ {
+  "id": "late_frames_are_budget_hangs",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::late_frames_are_budget_hangs",
+  "op": "late_frames",
+  "expected": {
+   "late": {
+    "some": true,
+    "trigger": "late_frame",
+    "contributors": 2
+   },
+   "signal_late": {
+    "some": true,
+    "trigger": "late_frame",
+    "contributors": 1
+   },
+   "on_time": {
+    "some": false,
+    "trigger": "none",
+    "contributors": 0
+   },
+   "no_signal": {
+    "some": false,
+    "trigger": "none",
+    "contributors": 0
+   },
+   "fast_on_time": {
+    "some": false,
+    "trigger": "none",
+    "contributors": 0
+   },
+   "fast_late": {
+    "some": true,
+    "trigger": "late_frame",
+    "contributors": 1
+   }
+  }
+ },
+ {
+  "id": "serialized_contributors_are_chronological_with_nesting_depths",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::serialized_contributors_are_chronological_with_nesting_depths",
+  "op": "nesting",
+  "expected": {
+   "stall": 40.0,
+   "serialized": {
+    "phase": "steady",
+    "trigger": "threshold",
+    "during_active_use": false,
+    "start_ms": 0.0,
+    "active_ms": 80.0,
+    "stall_ms": 40.0,
+    "dirty_to_present_ms": null,
+    "sealed_by": "idle",
+    "busy_fraction": 1.0,
+    "event_count": 3,
+    "small_poll_count": 0,
+    "small_poll_total_ms": 0.0,
+    "dropped_events": 0,
+    "journal_discontinuous": false,
+    "contributors": [
+     {
+      "kind": "input",
+      "input_kind": "mouse_move",
+      "start": 0.0,
+      "duration": 40.0,
+      "caused_invalidation": true,
+      "depth": 0
+     },
+     {
+      "kind": "draw",
+      "window_id": 3037165,
+      "start": 1.0,
+      "duration": 38.0,
+      "dirty_to_draw": 39.0,
+      "invalidations": 1,
+      "depth": 1
+     },
+     {
+      "kind": "task_poll",
+      "start": 50.0,
+      "duration": 20.0,
+      "depth": 0
+     }
+    ],
+    "contributors_elided": 0
+   }
+  }
+ },
+ {
+  "id": "first_present_at_latches_on_the_first_observed_presentation",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::first_present_at_latches_on_the_first_observed_presentation",
+  "op": "first_present_latch",
+  "expected": {
+   "before_none": true,
+   "latched": 100.0,
+   "still": 100.0
+  }
+ }
+]

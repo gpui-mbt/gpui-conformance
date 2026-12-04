@@ -1,0 +1,48 @@
+{
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/profiler/hang.rs::a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+    "test:crates/gpui/src/profiler/hang.rs::a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+    "test:crates/gpui/src/profiler/hang.rs::active_use_counts_time_within_a_minute_of_deliberate_input",
+    "test:crates/gpui/src/profiler/hang.rs::an_interval_of_small_work_over_budget_is_an_incident",
+    "test:crates/gpui/src/profiler/hang.rs::busy_fraction_excludes_small_polls_outside_the_active_window",
+    "test:crates/gpui/src/profiler/hang.rs::first_present_at_latches_on_the_first_observed_presentation",
+    "test:crates/gpui/src/profiler/hang.rs::late_frames_are_budget_hangs",
+    "test:crates/gpui/src/profiler/hang.rs::only_single_events_over_the_frame_budget_are_blocking_work",
+    "test:crates/gpui/src/profiler/hang.rs::phase_is_startup_until_the_first_present",
+    "test:crates/gpui/src/profiler/hang.rs::serialized_contributors_are_chronological_with_nesting_depths",
+    "test:crates/gpui/src/profiler/hang.rs::serialized_incident_reports_idle_seal_fields",
+    "test:crates/gpui/src/profiler/hang.rs::serialized_incident_reports_presented_seal_fields"
+  ],
+  "cases_sha256": "13fd04aff1c70dd66fc4a12d249c76ca48efb3c0fc4be6cbfa1fe21b9093e15a",
+  "reference_sha256": "648aca4b663f0ac26b72b35d0170bf39855c444b022d59ad0b3545b27fe67bde",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/profiler/hang.rs",
+    "source_sha256": "1d32f5e43c0b61ddbd8083662ad3a129f67f66c9c607dd555c98c9cefa041c7e",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked --features profiler -- profiler::hang::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "profiler::hang::tests::a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+      "profiler::hang::tests::a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+      "profiler::hang::tests::active_use_counts_time_within_a_minute_of_deliberate_input",
+      "profiler::hang::tests::an_interval_of_small_work_over_budget_is_an_incident",
+      "profiler::hang::tests::busy_fraction_excludes_small_polls_outside_the_active_window",
+      "profiler::hang::tests::first_present_at_latches_on_the_first_observed_presentation",
+      "profiler::hang::tests::late_frames_are_budget_hangs",
+      "profiler::hang::tests::only_single_events_over_the_frame_budget_are_blocking_work",
+      "profiler::hang::tests::phase_is_startup_until_the_first_present",
+      "profiler::hang::tests::serialized_contributors_are_chronological_with_nesting_depths",
+      "profiler::hang::tests::serialized_incident_reports_idle_seal_fields",
+      "profiler::hang::tests::serialized_incident_reports_presented_seal_fields"
+    ],
+    "upstream_tests_sha256": "9ad377a1523c10ef53a60996f43506cac7106f56c8f4150c44acdbf5e6731ce1",
+    "provenance_sha256": "dfeba2afa60df6a1ce7c126863b224f2c05f011cb76ac96cee472de81f18a78c"
+  }
+}
