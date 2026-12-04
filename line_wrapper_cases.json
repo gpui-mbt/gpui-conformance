@@ -1,0 +1,410 @@
+[
+  {
+    "id": "test_wrap_line:0",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aa bbb cccc ddddd eeee"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 7,
+        "next_indent": 0
+      },
+      {
+        "ix": 12,
+        "next_indent": 0
+      },
+      {
+        "ix": 18,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:1",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaa aaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 4,
+        "next_indent": 0
+      },
+      {
+        "ix": 11,
+        "next_indent": 0
+      },
+      {
+        "ix": 18,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:2",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "     aaaaaaa"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 7,
+        "next_indent": 5
+      },
+      {
+        "ix": 9,
+        "next_indent": 5
+      },
+      {
+        "ix": 11,
+        "next_indent": 5
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:3",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "                            "
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 7,
+        "next_indent": 0
+      },
+      {
+        "ix": 14,
+        "next_indent": 0
+      },
+      {
+        "ix": 21,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:4",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "          aaaaaaaaaaaaaa"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 7,
+        "next_indent": 0
+      },
+      {
+        "ix": 14,
+        "next_indent": 3
+      },
+      {
+        "ix": 18,
+        "next_indent": 3
+      },
+      {
+        "ix": 22,
+        "next_indent": 3
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:5",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aa bbb "
+      },
+      {
+        "text": "cccc ddddd eeee"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 7,
+        "next_indent": 0
+      },
+      {
+        "ix": 12,
+        "next_indent": 0
+      },
+      {
+        "ix": 18,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:6",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aa "
+      },
+      {
+        "element": {
+          "width": 20,
+          "len_utf8": 1
+        }
+      },
+      {
+        "text": " bbb "
+      },
+      {
+        "element": {
+          "width": 30,
+          "len_utf8": 1
+        }
+      },
+      {
+        "text": " cccc"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 5,
+        "next_indent": 0
+      },
+      {
+        "ix": 9,
+        "next_indent": 0
+      },
+      {
+        "ix": 11,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:7",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "element": {
+          "width": 50,
+          "len_utf8": 1
+        }
+      },
+      {
+        "text": " aaaa bbbb cccc dddd"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 2,
+        "next_indent": 0
+      },
+      {
+        "ix": 7,
+        "next_indent": 0
+      },
+      {
+        "ix": 12,
+        "next_indent": 0
+      },
+      {
+        "ix": 17,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:8",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "short text "
+      },
+      {
+        "element": {
+          "width": 100,
+          "len_utf8": 1
+        }
+      },
+      {
+        "text": " more text"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 6,
+        "next_indent": 0
+      },
+      {
+        "ix": 11,
+        "next_indent": 0
+      },
+      {
+        "ix": 12,
+        "next_indent": 0
+      },
+      {
+        "ix": 18,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line:9",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "a\u202fb\u00a0c\u2011d e"
+      }
+    ],
+    "width": 72.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 12,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line_break_opportunities:10",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaa required!"
+      }
+    ],
+    "width": 115.2,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 4,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line_break_opportunities:11",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaa foo/bar"
+      }
+    ],
+    "width": 76.8,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 8,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line_break_opportunities:12",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaa (hello)"
+      }
+    ],
+    "width": 96.0,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 4,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line_break_opportunities:13",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaa \u03b1\u03b2\u03b3\u03b4\u03b5"
+      }
+    ],
+    "width": 76.8,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 4,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line_break_opportunities:14",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaa a\u00a0b"
+      }
+    ],
+    "width": 57.6,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 4,
+        "next_indent": 0
+      }
+    ]
+  },
+  {
+    "id": "test_wrap_line_break_opportunities:15",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities",
+    "op": "wrap",
+    "fragments": [
+      {
+        "text": "aaa \u4f60\u597d\uff01"
+      }
+    ],
+    "width": 57.6,
+    "indent": "same",
+    "expected": [
+      {
+        "ix": 7,
+        "next_indent": 0
+      }
+    ]
+  }
+]

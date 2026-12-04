@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-crate",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "gpui_crate": "crates/gpui",
+  "gpui_features": [
+    "test-support"
+  ],
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "command": "cargo build --manifest-path <work>/Cargo.toml && <work>/line_wrapper line-wrapper",
+  "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_wrap_line",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "text_system::line_wrapper::tests::test_wrap_line",
+    "text_system::line_wrapper::tests::test_wrap_line_break_opportunities"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "35a34401abadd4833d85a34b28b334dfdcdfdfb6ad0071bc08cc0a406c1b69bf",
+  "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+  "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb",
+  "cases_sha256": "b0490af04b66250a724ce3c353a2d4ee95e6bbc61f0fe4f41575c9a4f1ce43df",
+  "reference_sha256": "fdca04ed0c35a8c03efa3fa547b3a9974dd729a5c37a091bf8c60932121b8022"
+}

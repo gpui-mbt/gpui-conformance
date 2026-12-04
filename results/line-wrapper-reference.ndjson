@@ -1,0 +1,16 @@
+{"id":"test_wrap_line:0","value":[{"ix":7,"next_indent":0},{"ix":12,"next_indent":0},{"ix":18,"next_indent":0}]}
+{"id":"test_wrap_line:1","value":[{"ix":4,"next_indent":0},{"ix":11,"next_indent":0},{"ix":18,"next_indent":0}]}
+{"id":"test_wrap_line:2","value":[{"ix":7,"next_indent":5},{"ix":9,"next_indent":5},{"ix":11,"next_indent":5}]}
+{"id":"test_wrap_line:3","value":[{"ix":7,"next_indent":0},{"ix":14,"next_indent":0},{"ix":21,"next_indent":0}]}
+{"id":"test_wrap_line:4","value":[{"ix":7,"next_indent":0},{"ix":14,"next_indent":3},{"ix":18,"next_indent":3},{"ix":22,"next_indent":3}]}
+{"id":"test_wrap_line:5","value":[{"ix":7,"next_indent":0},{"ix":12,"next_indent":0},{"ix":18,"next_indent":0}]}
+{"id":"test_wrap_line:6","value":[{"ix":5,"next_indent":0},{"ix":9,"next_indent":0},{"ix":11,"next_indent":0}]}
+{"id":"test_wrap_line:7","value":[{"ix":2,"next_indent":0},{"ix":7,"next_indent":0},{"ix":12,"next_indent":0},{"ix":17,"next_indent":0}]}
+{"id":"test_wrap_line:8","value":[{"ix":6,"next_indent":0},{"ix":11,"next_indent":0},{"ix":12,"next_indent":0},{"ix":18,"next_indent":0}]}
+{"id":"test_wrap_line:9","value":[{"ix":12,"next_indent":0}]}
+{"id":"test_wrap_line_break_opportunities:10","value":[{"ix":4,"next_indent":0}]}
+{"id":"test_wrap_line_break_opportunities:11","value":[{"ix":8,"next_indent":0}]}
+{"id":"test_wrap_line_break_opportunities:12","value":[{"ix":4,"next_indent":0}]}
+{"id":"test_wrap_line_break_opportunities:13","value":[{"ix":4,"next_indent":0}]}
+{"id":"test_wrap_line_break_opportunities:14","value":[{"ix":4,"next_indent":0}]}
+{"id":"test_wrap_line_break_opportunities:15","value":[{"ix":7,"next_indent":0}]}
