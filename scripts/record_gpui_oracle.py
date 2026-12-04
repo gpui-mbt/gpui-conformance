@@ -77,7 +77,8 @@ UPSTREAM = {
     ], 24),
     'platform-window': (['platform::tests::'], 15),
     'rgba-float': (['color::tests::test_rgba_alpha', 'color::tests::test_rgba_opacity'], 2),
-    'color-background': (['color::tests::test_background_solid'], 1),
+    'color-background': (['color::tests::test_background_solid',
+                          'color::tests::test_background_linear_gradient'], 2),
     'line-wrapper': (
         ['text_system::line_wrapper::tests::test_wrap_line',
          'text_system::line_wrapper::tests::test_wrap_line_break_opportunities',
@@ -169,7 +170,7 @@ def tsv(family, cases_path):
             rows.append(json.dumps(case, separators=(',', ':')) + '\n')
             continue
         if family == 'color-background':
-            if not case.keys() >= {'id', 'upstream_test', 'color', 'opacity', 'expected'}:
+            if not case.keys() >= {'id', 'upstream_test', 'op', 'expected'}:
                 raise ValueError(f'invalid background case {key!r}')
             rows.append(json.dumps(case, separators=(',', ':')) + '\n')
             continue

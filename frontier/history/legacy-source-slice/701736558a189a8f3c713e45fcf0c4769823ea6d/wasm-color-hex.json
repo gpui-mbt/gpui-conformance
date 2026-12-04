@@ -1,0 +1,168 @@
+{
+  "family": "color-hex",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "three-value",
+      "expected": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "actual": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "four-value",
+      "expected": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "actual": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "six-value",
+      "expected": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "actual": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "eight-value",
+      "expected": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "actual": {
+        "rgba": [
+          255,
+          0,
+          153,
+          255
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "padded",
+      "expected": {
+        "rgba": [
+          245,
+          245,
+          245,
+          255
+        ]
+      },
+      "actual": {
+        "rgba": [
+          245,
+          245,
+          245,
+          255
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "mixed-case",
+      "expected": {
+        "rgba": [
+          222,
+          173,
+          190,
+          239
+        ]
+      },
+      "actual": {
+        "rgba": [
+          222,
+          173,
+          190,
+          239
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "701736558a189a8f3c713e45fcf0c4769823ea6d",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/color.rs::test_deserialize_three_value_hex_to_rgba",
+    "test:crates/gpui/src/color.rs::test_deserialize_four_value_hex_to_rgba",
+    "test:crates/gpui/src/color.rs::test_deserialize_six_value_hex_to_rgba",
+    "test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_to_rgba",
+    "test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_with_padding_to_rgba",
+    "test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_with_mixed_case_to_rgba"
+  ],
+  "cases_sha256": "71200381170941e19ee262e1b3e7a1b46118f2313dd509bb3648d95c8879f101",
+  "reference_sha256": "29c55e39001deef89fa05085c7d518de47fb1881fdeca88231b8ac21f0443694",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- color::tests::test_deserialize_",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "color::tests::test_deserialize_eight_value_hex_to_rgba",
+      "color::tests::test_deserialize_eight_value_hex_with_mixed_case_to_rgba",
+      "color::tests::test_deserialize_eight_value_hex_with_padding_to_rgba",
+      "color::tests::test_deserialize_four_value_hex_to_rgba",
+      "color::tests::test_deserialize_six_value_hex_to_rgba",
+      "color::tests::test_deserialize_three_value_hex_to_rgba"
+    ],
+    "upstream_tests_sha256": "03b262f958e556c767f081e18c5798d95b2911a1a2f1e860e339e25b1765e75d",
+    "provenance_sha256": "f84053cc03bc7ed6a30645a9942b3bf78a3218c3b1410feac9cd2174952387f7",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "89028015c33ffc56b39cd7485431b89d17ef3449"
+}

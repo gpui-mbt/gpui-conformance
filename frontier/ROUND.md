@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `7c1765e`
+## Measured result at `a2aaed6`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 175 | 0 | 462 | 199 |
-| js | 175 | 0 | 462 | 199 |
-| wasm | 175 | 0 | 462 | 199 |
-| wasm-gc | 175 | 0 | 462 | 199 |
+| native | 182 | 0 | 455 | 206 |
+| js | 182 | 0 | 455 | 206 |
+| wasm | 182 | 0 | 455 | 206 |
+| wasm-gc | 182 | 0 | 455 | 206 |
 
-Compatibility is 175/637 by the published denominator: seventy-eight raw-probe declarations, ninety-seven test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 182/637 by the published denominator: seventy-nine raw-probe declarations, one hundred three test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,13 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Frame overlay and gradient backgrounds
+
+`DebugFrameOverlay` keeps a rolling frame-duration window and renders the
+CUR/1%/10%/MAX/FRAMES readouts with exact column alignment, saturation, and mode
+cycling. Gradient paint fills now scale every authored stop by an opacity factor
+and report transparency. Seven more declarations are evidence.
 
 ## Bounds ordering
 

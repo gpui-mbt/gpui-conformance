@@ -1,0 +1,6 @@
+{"id":"all_rendered_characters_have_glyphs","value":{"all":true}}
+{"id":"percentile_lows_are_reported_as_times","value":{"lines":["CUR 100.0 MS","1%   99.0 MS","10%  90.0 MS","MAX 100.0 MS","FRAMES   100"]}}
+{"id":"reset_clears_durations_but_keeps_frame_count","value":{"reset_lines":["CUR    -- MS","MAX    -- MS","FRAMES    10"],"record_lines":["CUR  20.0 MS","FRAMES    11"]}}
+{"id":"frame_count_accumulates_across_mode_changes","value":{"minimal":[" 10.0 MS"],"full_first":"FRAMES     4","full_second":"FRAMES     5"}}
+{"id":"frame_count_is_right_aligned_and_saturates","value":{"first":"FRAMES     1","saturated":"FRAMES 99999","lots":"FRAMES  LOTS"}}
+{"id":"toggling_on_shows_previous_frame_immediately","value":{"lines":[" 10.0 MS"]}}
