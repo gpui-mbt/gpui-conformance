@@ -64,6 +64,7 @@ jobs:
           diff -u results/tab-stop-reference.ndjson "$RUNNER_TEMP/tab-stop-reference.ndjson"
           diff -u results/provenance/tab-stop.json "$RUNNER_TEMP/tab-stop.json"
           python3 scripts/record_util_assertions.py --zed _build/zed \
+          python3 scripts/record_line_wrapper_assertions.py --zed _build/zed \
             --output "$RUNNER_TEMP/util-rounding-reference.ndjson" \
             --provenance "$RUNNER_TEMP/util-rounding.json" \
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"

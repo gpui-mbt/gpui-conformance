@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `ec06568`
+## Measured result at `216c520`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 90 | 0 | 547 | 114 |
-| js | 90 | 0 | 547 | 114 |
-| wasm | 90 | 0 | 547 | 114 |
-| wasm-gc | 90 | 0 | 547 | 114 |
+| native | 94 | 0 | 543 | 118 |
+| js | 94 | 0 | 543 | 118 |
+| wasm | 94 | 0 | 543 | 118 |
+| wasm-gc | 94 | 0 | 543 | 118 |
 
-Compatibility is 90/637 by the published denominator: seventy-seven raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 94/637 by the published denominator: seventy-seven raw-probe declarations, seventeen test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,16 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Grapheme clusters
+
+The wrapper now segments grapheme clusters: combining marks, emoji modifiers,
+ZWJ sequences, regional-indicator pairs, CRLF, and prepended characters. Four
+grapheme-boundary declarations moved from NOT_RUN to evidence through the
+assertion lane, because the upstream tests override the private char-width
+cache. The cases use the same unit widths and are bound to the executed
+upstream tests by the assertion recorder. Fifty-one exact observations agree on
+all targets.
 
 ## Wrapper precision, extra columns, and multiline clamps
 

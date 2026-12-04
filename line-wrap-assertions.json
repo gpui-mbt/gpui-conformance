@@ -1,0 +1,32 @@
+{
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_emergency_wrap_elements_and_graphemes",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_emergency_wrap_exact_boundaries",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_graphemes",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncation_preserves_graphemes"
+  ],
+  "cases_sha256": "8edb6ff914a89dbd889d7f84f5e4be3cadb72db247c8111785974aa49bdd7cf6",
+  "reference_sha256": "6c794d4ab6756a88ec5d54023f7956538a00e8240852722200daf95cf97a73ed",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/text_system/line_wrapper.rs",
+    "source_sha256": "406db9c8f24ed87dbd7cab6a919def71e21f168226d8a3f5912b88394665e039",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "text_system::line_wrapper::tests::test_emergency_wrap_elements_and_graphemes",
+      "text_system::line_wrapper::tests::test_emergency_wrap_exact_boundaries",
+      "text_system::line_wrapper::tests::test_multiline_truncation_preserves_graphemes",
+      "text_system::line_wrapper::tests::test_truncation_preserves_graphemes"
+    ],
+    "upstream_tests_sha256": "f4f2e0387665ed80ffbb1a794b6e57bc1d179462d3571b93e2095c2f9dbd51e5",
+    "provenance_sha256": "5dde5f7f6ad22729360784ec3072b6b463a76b3d5096f3e33e66dc6132d59931"
+  }
+}

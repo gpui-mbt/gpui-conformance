@@ -52,6 +52,19 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    wrap_assertion = json.loads(
+        (ROOT / 'results/provenance/line-wrap-assertions.json').read_text())
+    if (wrap_assertion.get('kind') != 'gpui-test-assertions'
+            or wrap_assertion.get('zed_revision') != PIN
+            or wrap_assertion.get('zed_clean') is not True
+            or wrap_assertion.get('source_path') != 'crates/gpui/src/text_system/line_wrapper.rs'
+            or wrap_assertion.get('upstream_tests_passed') is not True
+            or wrap_assertion.get('upstream_tests_failed') != 0
+            or len(wrap_assertion.get('upstream_tests_ran', [])) != 4
+            or wrap_assertion.get('cases_sha256') != sha(ROOT / 'line_wrap_assertions_cases.json')
+            or wrap_assertion.get('reference_sha256')
+            != sha(ROOT / 'results/line-wrap-assertions-reference.ndjson')):
+        raise ValueError('line wrapper assertion evidence is invalid')
     assertion = json.loads((ROOT / 'results/provenance/tab-stop.json').read_text())
     if (assertion.get('kind') != 'gpui-test-assertions'
             or assertion.get('zed_revision') != PIN
