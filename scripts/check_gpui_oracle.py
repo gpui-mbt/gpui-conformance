@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    bounds_tree = json.loads((ROOT / 'results/provenance/bounds-tree.json').read_text())
+    if (bounds_tree.get('kind') != 'gpui-test-assertions'
+            or bounds_tree.get('zed_revision') != PIN
+            or bounds_tree.get('zed_clean') is not True
+            or bounds_tree.get('source_path') != 'crates/gpui/src/bounds_tree.rs'
+            or bounds_tree.get('upstream_tests_passed') is not True
+            or bounds_tree.get('upstream_tests_failed') != 0
+            or len(bounds_tree.get('upstream_tests_ran', [])) != 17
+            or bounds_tree.get('cases_sha256') != sha(ROOT / 'bounds_tree_cases.json')
+            or bounds_tree.get('reference_sha256') != sha(ROOT / 'bounds-tree-reference.ndjson')):
+        raise ValueError('bounds tree assertion evidence is invalid')
     arena = json.loads((ROOT / 'results/provenance/arena.json').read_text())
     if (arena.get('kind') != 'gpui-test-assertions'
             or arena.get('zed_revision') != PIN

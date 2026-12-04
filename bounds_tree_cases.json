@@ -1,0 +1,157 @@
+[
+ {
+  "id": "test_insert",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_insert",
+  "op": "insert_orderings",
+  "expected": {
+   "orderings": [
+    1,
+    2,
+    3,
+    1,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "test_random_iterations",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_random_iterations",
+  "op": "random_iterations",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_overlap",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_overlap",
+  "op": "oracle_overlap",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_nested_shrinking",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_nested_shrinking",
+  "op": "oracle_nested_shrinking",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_nested_growing",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_nested_growing",
+  "op": "oracle_nested_growing",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_clusters",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_clusters",
+  "op": "oracle_clusters",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_grid",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_grid",
+  "op": "oracle_grid",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_stripes",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_stripes",
+  "op": "oracle_stripes",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_overlay",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_overlay",
+  "op": "oracle_overlay",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_oracle_random",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_oracle_random",
+  "op": "oracle_random",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_union_keeps_exact_corners",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_union_keeps_exact_corners",
+  "op": "union_corners",
+  "expected": {
+   "orderings": [
+    1,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "test_nested_bounds_are_subsumed",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_nested_bounds_are_subsumed",
+  "op": "nested_subsumed",
+  "expected": {
+   "shrinking_orderings": true,
+   "shrinking_stored": 1,
+   "growing_orderings": true,
+   "growing_stored": 1,
+   "incrementing_orderings": true,
+   "incrementing_stored": 1,
+   "disjoint_stored": 2500
+  }
+ },
+ {
+  "id": "test_touching_edges",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_touching_edges",
+  "op": "touching_edges",
+  "expected": {
+   "prefix_ok": true,
+   "all": true
+  }
+ },
+ {
+  "id": "test_zero_and_negative_sizes",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_zero_and_negative_sizes",
+  "op": "zero_negative_sizes",
+  "expected": {
+   "prefix_ok": true,
+   "all": true
+  }
+ },
+ {
+  "id": "test_negative_coordinates",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_negative_coordinates",
+  "op": "negative_coordinates",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_clear_reuse",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_clear_reuse",
+  "op": "clear_reuse",
+  "expected": {
+   "all": true
+  }
+ },
+ {
+  "id": "test_scaled_pixels_edge_values",
+  "upstream_test": "test:crates/gpui/src/bounds_tree.rs::test_scaled_pixels_edge_values",
+  "op": "scaled_edge_values",
+  "expected": {
+   "all": true
+  }
+ }
+]

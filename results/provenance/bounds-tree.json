@@ -1,0 +1,39 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/bounds_tree.rs",
+  "source_sha256": "fa15ecc28895b09a655958e342459064b2a2d5b22e3673f9a6026fc358475b10",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- bounds_tree::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "bounds_tree::tests::test_clear_reuse",
+    "bounds_tree::tests::test_insert",
+    "bounds_tree::tests::test_negative_coordinates",
+    "bounds_tree::tests::test_nested_bounds_are_subsumed",
+    "bounds_tree::tests::test_oracle_clusters",
+    "bounds_tree::tests::test_oracle_grid",
+    "bounds_tree::tests::test_oracle_nested_growing",
+    "bounds_tree::tests::test_oracle_nested_shrinking",
+    "bounds_tree::tests::test_oracle_overlap",
+    "bounds_tree::tests::test_oracle_overlay",
+    "bounds_tree::tests::test_oracle_random",
+    "bounds_tree::tests::test_oracle_stripes",
+    "bounds_tree::tests::test_random_iterations",
+    "bounds_tree::tests::test_scaled_pixels_edge_values",
+    "bounds_tree::tests::test_touching_edges",
+    "bounds_tree::tests::test_union_keeps_exact_corners",
+    "bounds_tree::tests::test_zero_and_negative_sizes"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "ec9621f45839126e4a0763b190e1e6eedf5dc971abb72fd800575b5efe43a25a",
+  "cases_sha256": "b72ddf8b365cc8a916134ec6651c878d33931da0d258cf444774fa92b33b1720",
+  "reference_sha256": "3b2977fcc612b097e7d20aef0c8b01369fc8fc597537e386f4c2b11e7bfd791c",
+  "limitation": "The upstream tests assert a paged three-tier R-tree with structural invariants and Rust StdRng scenarios. The candidate assigns the same orderings and subsumption results over an unbounded entry history, regenerates pseudo-random scenarios with its own deterministic generator instead of the identical StdRng samples, and omits the internal page invariant checks; the recorded observations are the ordering sequences, property outcomes, and stored counts."
+}
