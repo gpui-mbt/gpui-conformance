@@ -52,6 +52,28 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    randomized_tree = json.loads((ROOT / 'results/provenance/randomized-tree.json').read_text())
+    if (randomized_tree.get('kind') != 'gpui-test-assertions'
+            or randomized_tree.get('zed_revision') != PIN
+            or randomized_tree.get('zed_clean') is not True
+            or randomized_tree.get('source_path') != 'crates/gpui/src/randomized_element_tree.rs'
+            or randomized_tree.get('upstream_tests_passed') is not True
+            or randomized_tree.get('upstream_tests_failed') != 0
+            or len(randomized_tree.get('upstream_tests_ran', [])) != 3
+            or randomized_tree.get('cases_sha256') != sha(ROOT / 'randomized_tree_cases.json')
+            or randomized_tree.get('reference_sha256') != sha(ROOT / 'randomized-tree-reference.ndjson')):
+        raise ValueError('randomized tree assertion evidence is invalid')
+    highlight_style = json.loads((ROOT / 'results/provenance/highlight-style.json').read_text())
+    if (highlight_style.get('kind') != 'gpui-test-assertions'
+            or highlight_style.get('zed_revision') != PIN
+            or highlight_style.get('zed_clean') is not True
+            or highlight_style.get('source_path') != 'crates/gpui/src/style.rs'
+            or highlight_style.get('upstream_tests_passed') is not True
+            or highlight_style.get('upstream_tests_failed') != 0
+            or len(highlight_style.get('upstream_tests_ran', [])) != 3
+            or highlight_style.get('cases_sha256') != sha(ROOT / 'highlight_style_cases.json')
+            or highlight_style.get('reference_sha256') != sha(ROOT / 'highlight-style-reference.ndjson')):
+        raise ValueError('highlight style assertion evidence is invalid')
     paint_scene = json.loads((ROOT / 'results/provenance/paint-scene.json').read_text())
     if (paint_scene.get('kind') != 'gpui-test-assertions'
             or paint_scene.get('zed_revision') != PIN
