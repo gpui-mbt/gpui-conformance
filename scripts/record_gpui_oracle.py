@@ -76,7 +76,18 @@ UPSTREAM = {
     ], 24),
     'platform-window': (['platform::tests::'], 15),
     'rgba-float': (['color::tests::test_rgba_alpha', 'color::tests::test_rgba_opacity'], 2),
-    'line-wrapper': (['text_system::line_wrapper::tests::test_wrap_line'], 2),
+    'line-wrapper': (
+        ['text_system::line_wrapper::tests::test_wrap_line',
+         'text_system::line_wrapper::tests::test_wrap_line_break_opportunities',
+         'text_system::line_wrapper::tests::test_truncate_line_end',
+         'text_system::line_wrapper::tests::test_truncate_line_start',
+         'text_system::line_wrapper::tests::test_truncate_multiple_runs_end',
+         'text_system::line_wrapper::tests::test_truncate_multiple_runs_start',
+         'text_system::line_wrapper::tests::test_multiline_truncation_no_truncation_needed',
+         'text_system::line_wrapper::tests::test_multiline_truncation_newline_fits_exactly',
+         'text_system::line_wrapper::tests::test_multiline_truncation_trailing_newline',
+         'text_system::line_wrapper::tests::test_multiline_truncation_preserves_breaks_after_empty_lines'],
+        10),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
