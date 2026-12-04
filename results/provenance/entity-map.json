@@ -1,0 +1,27 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/app/entity_map.rs",
+  "source_sha256": "9acc6634ba1ed8a129d6e297dab3369dfd7fb33e8c7c35fc8634a53da526c988",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- app::entity_map::test::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "app::entity_map::test::test_accessed_entity_scopes",
+    "app::entity_map::test::test_entity_map_slot_assignment_before_cleanup",
+    "app::entity_map::test::test_entity_map_weak_upgrade_before_cleanup",
+    "app::entity_map::test::test_leak_detector_snapshot_detects_new_leak",
+    "app::entity_map::test::test_leak_detector_snapshot_no_leaks"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "14124538c5231c11dd43ad5101cfb7a1b31dcf8ea3c8be9f64f024fcc3d86b37",
+  "cases_sha256": "02f9f645c59d3bfbedbbf642b40a9d32d52b9f29ca8abe76d3a3ddb2774b46be",
+  "reference_sha256": "2bbee23ca1fc9f65ba74e8202431393d613cbb647d48fdcbc08a7bcca71d5fb8",
+  "limitation": "Rust drops handles and slot values deterministically. The candidate entity map is reference-counted with explicit release calls and stores integer payloads; the leak-detector panic becomes a detection boolean. The recorded observations are scope sets, dropped payload order, weak upgrade outcome, and leak outcomes."
+}

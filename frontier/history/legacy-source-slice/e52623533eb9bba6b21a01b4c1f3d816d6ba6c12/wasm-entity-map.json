@@ -1,0 +1,10 @@
+{
+  "family": "entity-map",
+  "target": "wasm",
+  "passed": false,
+  "results": [],
+  "candidate_revision": "e52623533eb9bba6b21a01b4c1f3d816d6ba6c12",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "error": "recording manifest lacks an assertion-oracle record"
+}

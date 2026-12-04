@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    entity_map = json.loads((ROOT / 'results/provenance/entity-map.json').read_text())
+    if (entity_map.get('kind') != 'gpui-test-assertions'
+            or entity_map.get('zed_revision') != PIN
+            or entity_map.get('zed_clean') is not True
+            or entity_map.get('source_path') != 'crates/gpui/src/app/entity_map.rs'
+            or entity_map.get('upstream_tests_passed') is not True
+            or entity_map.get('upstream_tests_failed') != 0
+            or len(entity_map.get('upstream_tests_ran', [])) != 5
+            or entity_map.get('cases_sha256') != sha(ROOT / 'entity_map_cases.json')
+            or entity_map.get('reference_sha256') != sha(ROOT / 'entity-map-reference.ndjson')):
+        raise ValueError('entity map assertion evidence is invalid')
     debug_overlay = json.loads((ROOT / 'results/provenance/debug-overlay.json').read_text())
     if (debug_overlay.get('kind') != 'gpui-test-assertions'
             or debug_overlay.get('zed_revision') != PIN

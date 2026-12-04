@@ -1,0 +1,63 @@
+[
+  {
+    "id": "test_accessed_entity_scopes",
+    "upstream_test": "test:crates/gpui/src/app/entity_map.rs::test_accessed_entity_scopes",
+    "op": "accessed_scopes",
+    "expected": {
+      "inner": [
+        1
+      ],
+      "outer": [
+        0,
+        1
+      ],
+      "taken": [
+        0,
+        1
+      ],
+      "after_release": [
+        0
+      ]
+    }
+  },
+  {
+    "id": "test_entity_map_slot_assignment_before_cleanup",
+    "upstream_test": "test:crates/gpui/src/app/entity_map.rs::test_entity_map_slot_assignment_before_cleanup",
+    "op": "slot_assignment",
+    "expected": {
+      "len": 2,
+      "values": [
+        1,
+        2
+      ]
+    }
+  },
+  {
+    "id": "test_entity_map_weak_upgrade_before_cleanup",
+    "upstream_test": "test:crates/gpui/src/app/entity_map.rs::test_entity_map_weak_upgrade_before_cleanup",
+    "op": "weak_upgrade",
+    "expected": {
+      "upgrade_none": true,
+      "len": 1,
+      "values": [
+        1
+      ]
+    }
+  },
+  {
+    "id": "test_leak_detector_snapshot_no_leaks",
+    "upstream_test": "test:crates/gpui/src/app/entity_map.rs::test_leak_detector_snapshot_no_leaks",
+    "op": "no_leaks",
+    "expected": {
+      "no_leaks": true
+    }
+  },
+  {
+    "id": "test_leak_detector_snapshot_detects_new_leak",
+    "upstream_test": "test:crates/gpui/src/app/entity_map.rs::test_leak_detector_snapshot_detects_new_leak",
+    "op": "detects_leak",
+    "expected": {
+      "detected": true
+    }
+  }
+]
