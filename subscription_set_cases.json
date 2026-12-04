@@ -1,0 +1,58 @@
+[
+  {
+    "id": "test_immediate_and_pending_insertions",
+    "upstream_test": "test:crates/gpui/src/subscription.rs::test_immediate_and_pending_insertions",
+    "op": "immediate_and_pending",
+    "expected": {
+      "visited": [
+        10
+      ],
+      "removed": [
+        10,
+        20,
+        30
+      ]
+    }
+  },
+  {
+    "id": "test_single_immediate_and_pending_insertions",
+    "upstream_test": "test:crates/gpui/src/subscription.rs::test_single_immediate_and_pending_insertions",
+    "op": "single_immediate_and_pending",
+    "expected": {
+      "visited": [
+        10
+      ],
+      "removed": [
+        10,
+        20,
+        30
+      ]
+    }
+  },
+  {
+    "id": "test_activation_after_drop_during_retain",
+    "upstream_test": "test:crates/gpui/src/subscription.rs::test_activation_after_drop_during_retain",
+    "op": "activation_after_drop",
+    "expected": {
+      "visited": [
+        10
+      ],
+      "removed": [
+        10
+      ]
+    }
+  },
+  {
+    "id": "test_single_activation_after_drop_during_retain",
+    "upstream_test": "test:crates/gpui/src/subscription.rs::test_single_activation_after_drop_during_retain",
+    "op": "single_activation_after_drop",
+    "expected": {
+      "visited": [
+        10
+      ],
+      "removed": [
+        10
+      ]
+    }
+  }
+]

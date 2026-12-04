@@ -52,6 +52,19 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    subscription = json.loads(
+        (ROOT / 'results/provenance/subscription-set.json').read_text())
+    if (subscription.get('kind') != 'gpui-test-assertions'
+            or subscription.get('zed_revision') != PIN
+            or subscription.get('zed_clean') is not True
+            or subscription.get('source_path') != 'crates/gpui/src/subscription.rs'
+            or subscription.get('upstream_tests_passed') is not True
+            or subscription.get('upstream_tests_failed') != 0
+            or len(subscription.get('upstream_tests_ran', [])) != 4
+            or subscription.get('cases_sha256') != sha(ROOT / 'subscription_set_cases.json')
+            or subscription.get('reference_sha256')
+            != sha(ROOT / 'subscription-set-reference.ndjson')):
+        raise ValueError('subscription assertion evidence is invalid')
     wrap_assertion = json.loads(
         (ROOT / 'results/provenance/line-wrap-assertions.json').read_text())
     if (wrap_assertion.get('kind') != 'gpui-test-assertions'

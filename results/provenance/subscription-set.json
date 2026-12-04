@@ -1,0 +1,26 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/subscription.rs",
+  "source_sha256": "e60c45c816357b93100f0ad4604b5c5b72de2afc8eabae84121027721e8571a1",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- subscription::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "subscription::tests::test_activation_after_drop_during_retain",
+    "subscription::tests::test_immediate_and_pending_insertions",
+    "subscription::tests::test_single_activation_after_drop_during_retain",
+    "subscription::tests::test_single_immediate_and_pending_insertions"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "3ef632e50f577a02f572372ef67e4a07528922d8f882d306717ddb29d7b66a85",
+  "cases_sha256": "4cf7bd2d29ffc694ebdd3e8d4fc3d64ef52f045e42ed00efb4d65a7adbb1acf4",
+  "reference_sha256": "d0ee7d84cc88e9a409334d2ce90c67b5f9f4dd02d8a20956ba1c1d05ead51e76",
+  "limitation": "The Rust tests rely on Drop to unsubscribe; the candidate maps each drop to the explicit SubscriberSet::unsubscribe call."
+}
