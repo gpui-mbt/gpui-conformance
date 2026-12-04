@@ -1,0 +1,17 @@
+{"id":"test_insert","value":{"orderings":[1,2,3,1,1,2]}}
+{"id":"test_random_iterations","value":{"all":true}}
+{"id":"test_oracle_overlap","value":{"all":true}}
+{"id":"test_oracle_nested_shrinking","value":{"all":true}}
+{"id":"test_oracle_nested_growing","value":{"all":true}}
+{"id":"test_oracle_clusters","value":{"all":true}}
+{"id":"test_oracle_grid","value":{"all":true}}
+{"id":"test_oracle_stripes","value":{"all":true}}
+{"id":"test_oracle_overlay","value":{"all":true}}
+{"id":"test_oracle_random","value":{"all":true}}
+{"id":"test_union_keeps_exact_corners","value":{"orderings":[1,1,2]}}
+{"id":"test_nested_bounds_are_subsumed","value":{"shrinking_orderings":true,"shrinking_stored":1,"growing_orderings":true,"growing_stored":1,"incrementing_orderings":true,"incrementing_stored":1,"disjoint_stored":2500}}
+{"id":"test_touching_edges","value":{"prefix_ok":true,"all":true}}
+{"id":"test_zero_and_negative_sizes","value":{"prefix_ok":true,"all":true}}
+{"id":"test_negative_coordinates","value":{"all":true}}
+{"id":"test_clear_reuse","value":{"all":true}}
+{"id":"test_scaled_pixels_edge_values","value":{"all":true}}

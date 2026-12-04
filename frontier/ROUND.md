@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `2cf6e49`
+## Measured result at `7c1765e`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 158 | 0 | 479 | 182 |
-| js | 158 | 0 | 479 | 182 |
-| wasm | 158 | 0 | 479 | 182 |
-| wasm-gc | 158 | 0 | 479 | 182 |
+| native | 175 | 0 | 462 | 199 |
+| js | 175 | 0 | 462 | 199 |
+| wasm | 175 | 0 | 462 | 199 |
+| wasm-gc | 175 | 0 | 462 | 199 |
 
-Compatibility is 158/637 by the published denominator: seventy-eight raw-probe declarations, eighty test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 175/637 by the published denominator: seventy-eight raw-probe declarations, ninety-seven test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,15 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Bounds ordering
+
+`TreeBoundsStore` assigns paint orderings from intersecting bounds, lets a later
+bound share an ordering only when its kind is allowed to batch, subsumes nested
+bounds, and reuses orderings for disjoint bounds. Seventeen bounds-tree
+declarations are assertion observations bound to executed upstream tests. The
+paged tier invariants are not reproduced; only the observable orderings,
+subsumption counts, and property outcomes are.
 
 ## Frame arena
 
