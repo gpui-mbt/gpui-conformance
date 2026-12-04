@@ -69,6 +69,15 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          for family in observer-subscriptions priority-queue; do
+            python3 scripts/record_runtime_primitives_assertions.py --zed _build/zed \
+              --family "$family" \
+              --reference "$RUNNER_TEMP/$family-reference.ndjson" \
+              --provenance "$RUNNER_TEMP/$family.json" \
+              --tests-log "$RUNNER_TEMP/$family.tests.log"
+            diff -u "$family-reference.ndjson" "$RUNNER_TEMP/$family-reference.ndjson"
+            diff -u "results/provenance/$family.json" "$RUNNER_TEMP/$family.json"
+          done
           python3 scripts/record_gestures_assertions.py --zed _build/zed \
             --reference "$RUNNER_TEMP/gestures-reference.ndjson" \
             --provenance "$RUNNER_TEMP/gestures.json" \

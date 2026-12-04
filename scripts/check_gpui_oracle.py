@@ -52,6 +52,28 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    observer_subscriptions = json.loads((ROOT / 'results/provenance/observer-subscriptions.json').read_text())
+    if (observer_subscriptions.get('kind') != 'gpui-test-assertions'
+            or observer_subscriptions.get('zed_revision') != PIN
+            or observer_subscriptions.get('zed_clean') is not True
+            or observer_subscriptions.get('source_path') != 'crates/gpui/src/subscription.rs'
+            or observer_subscriptions.get('upstream_tests_passed') is not True
+            or observer_subscriptions.get('upstream_tests_failed') != 0
+            or len(observer_subscriptions.get('upstream_tests_ran', [])) != 4
+            or observer_subscriptions.get('cases_sha256') != sha(ROOT / 'observer_subscriptions_cases.json')
+            or observer_subscriptions.get('reference_sha256') != sha(ROOT / 'observer-subscriptions-reference.ndjson')):
+        raise ValueError('observer subscription assertion evidence is invalid')
+    priority_queue = json.loads((ROOT / 'results/provenance/priority-queue.json').read_text())
+    if (priority_queue.get('kind') != 'gpui-test-assertions'
+            or priority_queue.get('zed_revision') != PIN
+            or priority_queue.get('zed_clean') is not True
+            or priority_queue.get('source_path') != 'crates/gpui/src/queue.rs'
+            or priority_queue.get('upstream_tests_passed') is not True
+            or priority_queue.get('upstream_tests_failed') != 0
+            or len(priority_queue.get('upstream_tests_ran', [])) != 3
+            or priority_queue.get('cases_sha256') != sha(ROOT / 'priority_queue_cases.json')
+            or priority_queue.get('reference_sha256') != sha(ROOT / 'priority-queue-reference.ndjson')):
+        raise ValueError('priority queue assertion evidence is invalid')
     gestures = json.loads((ROOT / 'results/provenance/gestures.json').read_text())
     if (gestures.get('kind') != 'gpui-test-assertions'
             or gestures.get('zed_revision') != PIN

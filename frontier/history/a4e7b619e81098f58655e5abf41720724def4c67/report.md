@@ -1,0 +1,399 @@
+# Portable upstream test frontier
+
+Upstream `zed-industries/zed@990565e563c9973425dac6dd72606b0d2dd9e21f`.
+Candidate `a4e7b619e81098f58655e5abf41720724def4c67` with `moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon
+moonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc
+moonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun`.
+Reference `gpui-crate, gpui-test-assertions` at `990565e563c9973425dac6dd72606b0d2dd9e21f` on `aarch64-apple-darwin, x86_64-unknown-linux-gnu` with `rustc 1.100.1 (20ddd0171 2026-11-25)`.
+Discovered 637 Rust tests and 47 examples.
+
+A PASS means every recorded observation for that declaration agreed with the reference. Evidence is either a raw probe against the pinned crate or an order assertion translated from an upstream test that was executed. It does not mean the upstream test body ran against MoonBit, and it is not whole-framework compatibility.
+
+Denominator: discovered Rust test declarations, not replayable probes. UNSUPPORTED, SKIP and NOT_RUN stay in the denominator and never count as passes. executed = PASS, MISMATCH, TIMEOUT, HARNESS_ERROR.
+
+| Target | PASS | MISMATCH | NOT_RUN | Compatibility | Execution coverage |
+|---|---:|---:|---:|---:|---:|
+| native | 252 | 0 | 385 | 252/637 | 252/637 |
+| js | 252 | 0 | 385 | 252/637 | 252/637 |
+| wasm | 252 | 0 | 385 | 252/637 | 252/637 |
+| wasm-gc | 252 | 0 | 385 | 252/637 | 252/637 |
+
+## By domain
+
+| Target | Domain | Applicable | PASS |
+|---|---|---:|---:|
+| native | app | 32 | 6 |
+| native | arena | 7 | 7 |
+| native | asset_cache | 5 | 0 |
+| native | assets | 1 | 0 |
+| native | debug_overlay | 6 | 6 |
+| native | elements-layout | 134 | 2 |
+| native | examples | 13 | 0 |
+| native | executor | 2 | 0 |
+| native | geometry | 20 | 20 |
+| native | hot_reload | 2 | 0 |
+| native | input | 114 | 86 |
+| native | painting | 31 | 10 |
+| native | platform-window | 112 | 33 |
+| native | platform_scheduler | 6 | 0 |
+| native | profiler | 69 | 16 |
+| native | queue | 3 | 3 |
+| native | seeds | 1 | 0 |
+| native | spring | 11 | 11 |
+| native | subscription | 8 | 8 |
+| native | tests | 3 | 0 |
+| native | text | 53 | 41 |
+| native | util | 4 | 3 |
+| js | app | 32 | 6 |
+| js | arena | 7 | 7 |
+| js | asset_cache | 5 | 0 |
+| js | assets | 1 | 0 |
+| js | debug_overlay | 6 | 6 |
+| js | elements-layout | 134 | 2 |
+| js | examples | 13 | 0 |
+| js | executor | 2 | 0 |
+| js | geometry | 20 | 20 |
+| js | hot_reload | 2 | 0 |
+| js | input | 114 | 86 |
+| js | painting | 31 | 10 |
+| js | platform-window | 112 | 33 |
+| js | platform_scheduler | 6 | 0 |
+| js | profiler | 69 | 16 |
+| js | queue | 3 | 3 |
+| js | seeds | 1 | 0 |
+| js | spring | 11 | 11 |
+| js | subscription | 8 | 8 |
+| js | tests | 3 | 0 |
+| js | text | 53 | 41 |
+| js | util | 4 | 3 |
+| wasm | app | 32 | 6 |
+| wasm | arena | 7 | 7 |
+| wasm | asset_cache | 5 | 0 |
+| wasm | assets | 1 | 0 |
+| wasm | debug_overlay | 6 | 6 |
+| wasm | elements-layout | 134 | 2 |
+| wasm | examples | 13 | 0 |
+| wasm | executor | 2 | 0 |
+| wasm | geometry | 20 | 20 |
+| wasm | hot_reload | 2 | 0 |
+| wasm | input | 114 | 86 |
+| wasm | painting | 31 | 10 |
+| wasm | platform-window | 112 | 33 |
+| wasm | platform_scheduler | 6 | 0 |
+| wasm | profiler | 69 | 16 |
+| wasm | queue | 3 | 3 |
+| wasm | seeds | 1 | 0 |
+| wasm | spring | 11 | 11 |
+| wasm | subscription | 8 | 8 |
+| wasm | tests | 3 | 0 |
+| wasm | text | 53 | 41 |
+| wasm | util | 4 | 3 |
+| wasm-gc | app | 32 | 6 |
+| wasm-gc | arena | 7 | 7 |
+| wasm-gc | asset_cache | 5 | 0 |
+| wasm-gc | assets | 1 | 0 |
+| wasm-gc | debug_overlay | 6 | 6 |
+| wasm-gc | elements-layout | 134 | 2 |
+| wasm-gc | examples | 13 | 0 |
+| wasm-gc | executor | 2 | 0 |
+| wasm-gc | geometry | 20 | 20 |
+| wasm-gc | hot_reload | 2 | 0 |
+| wasm-gc | input | 114 | 86 |
+| wasm-gc | painting | 31 | 10 |
+| wasm-gc | platform-window | 112 | 33 |
+| wasm-gc | platform_scheduler | 6 | 0 |
+| wasm-gc | profiler | 69 | 16 |
+| wasm-gc | queue | 3 | 3 |
+| wasm-gc | seeds | 1 | 0 |
+| wasm-gc | spring | 11 | 11 |
+| wasm-gc | subscription | 8 | 8 |
+| wasm-gc | tests | 3 | 0 |
+| wasm-gc | text | 53 | 41 |
+| wasm-gc | util | 4 | 3 |
+
+## By requested category
+
+| Category | Applicable | PASS |
+|---|---:|---:|
+| Application and entity lifecycle | 32 | 6 |
+| Context, ownership, notifications, subscriptions | 15 | 15 |
+| Element lifecycle | 110 | 2 |
+| Focus and key bindings | 45 | 44 |
+| Input routing and propagation | 69 | 42 |
+| Layout and geometry | 41 | 20 |
+| Rendering | 27 | 10 |
+| Scene construction | 4 | 0 |
+| Scheduling and timers | 11 | 3 |
+| Text measurement and editing | 53 | 41 |
+| Window lifecycle | 112 | 33 |
+| unclassified | 118 | 36 |
+
+## Corpus
+
+| Upstream declaration | Evidence | Probes | Inputs | Reference |
+|---|---|---:|---|---|
+| `test:crates/gpui/src/geometry.rs::test_bounds_intersects` | gpui-crate | 9 | `9defa96202dd` | `477b6b4cc860` |
+| `test:crates/gpui/src/geometry.rs::test_bounds_join` | gpui-crate | 8 | `ab32f6f223dd` | `53e666153569` |
+| `test:crates/gpui/src/geometry.rs::test_pixels_to_i32` | gpui-crate | 7 | `38c57c7a68a5` | `225bb0b5b89e` |
+| `test:crates/gpui/src/app/test_app.rs::test_entity_creation` | gpui-crate | 4 | `b7c6a03aad89` | `63a4670da96e` |
+| `test:crates/gpui/src/tab_stop.rs::test_tab_handles` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_tab_non_stop_filtering` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_insert_after_sorting` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_with_disabled_tab_stop` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_with_multiple_disabled_tab_stops` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_tab_group_functionality` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_sibling_groups` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_nested_group` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_sibling_nested_groups` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/tab_stop.rs::test_sibling_nested_groups_out_of_order` | gpui-test-assertions | 1 | `ad62f0bc9131` | `465b39ad1222` |
+| `test:crates/gpui/src/color.rs::test_deserialize_three_value_hex_to_rgba` | gpui-crate | 1 | `712003811709` | `29c55e39001d` |
+| `test:crates/gpui/src/color.rs::test_deserialize_four_value_hex_to_rgba` | gpui-crate | 1 | `712003811709` | `29c55e39001d` |
+| `test:crates/gpui/src/color.rs::test_deserialize_six_value_hex_to_rgba` | gpui-crate | 1 | `712003811709` | `29c55e39001d` |
+| `test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_to_rgba` | gpui-crate | 1 | `712003811709` | `29c55e39001d` |
+| `test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_with_padding_to_rgba` | gpui-crate | 1 | `712003811709` | `29c55e39001d` |
+| `test:crates/gpui/src/color.rs::test_deserialize_eight_value_hex_with_mixed_case_to_rgba` | gpui-crate | 1 | `712003811709` | `29c55e39001d` |
+| `test:crates/gpui/src/util.rs::test_round_half_toward_zero` | gpui-test-assertions | 1 | `4d6de15a67dc` | `8f963ac4272d` |
+| `test:crates/gpui/src/util.rs::test_round_half_toward_zero_f64` | gpui-test-assertions | 1 | `4d6de15a67dc` | `8f963ac4272d` |
+| `test:crates/gpui/src/util.rs::test_device_pixel_helpers` | gpui-test-assertions | 1 | `4d6de15a67dc` | `8f963ac4272d` |
+| `test:crates/gpui/src/keymap/context.rs::test_parse_context` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_parse_identifiers` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_parse_negations` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_parse_equality_operators` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_parse_boolean_operators` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_parse_parenthesized_expressions` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_context_display` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_is_superset` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_child_operator` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap/context.rs::test_not_operator` | gpui-crate | 1 | `e5709619edff` | `788588759123` |
+| `test:crates/gpui/src/keymap.rs::test_keymap` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_depth_precedence` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_keymap_disabled` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_multiple_keystroke_binding_disabled` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_override_multikey` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_simple_disable` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_fail_to_disable` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_disable_deeper` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_context_precedence_with_same_source` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_source_precedence_sorting` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_disable_weaker_sources_only` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_bindings_for_action` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_targeted_unbind_ignores_target_context` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_bindings_for_action_keeps_binding_for_narrower_targeted_unbind` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_bindings_for_action_removes_binding_for_broader_targeted_unbind` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_pending_match_enabled` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_pending_match_enabled_extended` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_overriding_prefix` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_null_bindings` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_unbound_bindings` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_possible_next_bindings_keep_user_binding_over_base_keymap_null` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_possible_next_bindings_apply_disabling_by_context` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_longer_chord_disabled_in_deeper_context` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/keymap.rs::test_possible_next_bindings_exclude_disabled_bindings_with_typed_input` | gpui-crate | 1 | `092c4b2c6040` | `e3a48f7d7820` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_standard` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_right_only` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_left_only` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_with_whitespace` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_empty` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_intentionally_empty` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_invalid_buttons` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_deduplicates_same_side_buttons` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_deduplicates_buttons_across_sides` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_gnome_style` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_elementary_style` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_linux_default` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_window_button_layout_parse_all_invalid` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz` | gpui-crate | 1 | `075321dc1125` | `243f3596790b` |
+| `test:crates/gpui/src/color.rs::test_rgba_alpha` | gpui-crate | 1 | `89465e12e716` | `37f22eb11274` |
+| `test:crates/gpui/src/color.rs::test_rgba_opacity` | gpui-crate | 1 | `89465e12e716` | `37f22eb11274` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_end` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_start` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_end` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_start` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_no_truncation_needed` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_newline_fits_exactly` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_trailing_newline` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_breaks_after_empty_lines` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_extra_columns_overflow_guard` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_middle` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_fits_within_wrapped_lines` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_three_lines` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_with_newlines` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_newline_on_last_line` | gpui-crate | 1 | `90470f00c9e0` | `be3a3bb1417b` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_emergency_wrap_exact_boundaries` | gpui-test-assertions | 1 | `1db67c1d80af` | `e9fd561233b6` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_emergency_wrap_elements_and_graphemes` | gpui-test-assertions | 1 | `1db67c1d80af` | `e9fd561233b6` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_truncation_preserves_graphemes` | gpui-test-assertions | 1 | `1db67c1d80af` | `e9fd561233b6` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_graphemes` | gpui-test-assertions | 1 | `1db67c1d80af` | `e9fd561233b6` |
+| `test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_runs_preserves_affix_style` | gpui-test-assertions | 1 | `1db67c1d80af` | `e9fd561233b6` |
+| `test:crates/gpui/src/subscription.rs::test_immediate_and_pending_insertions` | gpui-test-assertions | 1 | `4cf7bd2d29ff` | `d0ee7d84cc88` |
+| `test:crates/gpui/src/subscription.rs::test_single_immediate_and_pending_insertions` | gpui-test-assertions | 1 | `4cf7bd2d29ff` | `d0ee7d84cc88` |
+| `test:crates/gpui/src/subscription.rs::test_activation_after_drop_during_retain` | gpui-test-assertions | 1 | `4cf7bd2d29ff` | `d0ee7d84cc88` |
+| `test:crates/gpui/src/subscription.rs::test_single_activation_after_drop_during_retain` | gpui-test-assertions | 1 | `4cf7bd2d29ff` | `d0ee7d84cc88` |
+| `test:crates/gpui/src/elements/div.rs::test_accessibility_id_builder_writes_author_id` | gpui-test-assertions | 1 | `c15a4945322a` | `348c52f7cf14` |
+| `test:crates/gpui/src/elements/div.rs::test_write_a11y_info_string_and_numeric_properties` | gpui-test-assertions | 1 | `c15a4945322a` | `348c52f7cf14` |
+| `test:crates/gpui/src/text_system/line.rs::test_split_at_invariants` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_split_at_glyph_rebasing` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_split_at_decorations` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_shaping_metadata_across_runs` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_existing_visual_order_splitting` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_cursor_partitions_one_decoration_across_three_chunks` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_cursor_matches_successive_splits_at_ordered_boundaries` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_cursor_empty_chunks_and_repeated_boundaries` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line.rs::test_cursor_rejects_invalid_boundaries` | gpui-test-assertions | 1 | `426fc70e2f8b` | `e6b7a059a5b8` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_wrap_preserves_shaped_clusters` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_wrap_right_to_left_text` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_wrap_ignores_breaks_inside_shaped_clusters` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_force_width_latin_unchanged` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_force_width_combining_marks_not_advanced` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_force_width_base_after_combining_mark` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_force_width_multiple_combining_marks` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_force_width_corrects_drifted_base_positions` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_force_width_combining_mark_after_within_tolerance_base` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/text_system/line_layout.rs::test_wrap_cache_distinguishes_max_lines` | gpui-test-assertions | 1 | `21fdfeef9ffa` | `a2c550010b85` |
+| `test:crates/gpui/src/color.rs::test_background_solid` | gpui-crate | 1 | `c81fcd230cb3` | `1a22b3a480a3` |
+| `test:crates/gpui/src/color.rs::test_background_linear_gradient` | gpui-crate | 1 | `c81fcd230cb3` | `1a22b3a480a3` |
+| `test:crates/gpui/src/key_dispatch.rs::test_keybinding_for_action_bounds` | gpui-test-assertions | 1 | `fd3eb74e14c7` | `25724d908e8c` |
+| `test:crates/gpui/src/key_dispatch.rs::test_bindings_for_action_hides_targeted_unbind_in_active_context` | gpui-test-assertions | 1 | `fd3eb74e14c7` | `25724d908e8c` |
+| `test:crates/gpui/src/key_dispatch.rs::test_bindings_for_action_keeps_targeted_binding_outside_unbind_context` | gpui-test-assertions | 1 | `fd3eb74e14c7` | `25724d908e8c` |
+| `test:crates/gpui/src/key_dispatch.rs::test_overlay_after_base_restores_shadowed_picker_binding` | gpui-test-assertions | 1 | `fd3eb74e14c7` | `25724d908e8c` |
+| `test:crates/gpui/src/key_dispatch.rs::test_pending_has_binding_state` | gpui-test-assertions | 1 | `fd3eb74e14c7` | `25724d908e8c` |
+| `test:crates/gpui/src/spring.rs::spring_targets_resolve_typed_outputs` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::animation_phases_interpolate_over_arbitrary_ranges` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::hsla_interpolation_takes_the_shortest_hue_path` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::propagators_compose_and_have_expected_determinant` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::step_preserves_semigroup_for_every_damping_regime` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::ramp_tracks_steady_state_lag` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::settling_requires_low_velocity` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::settle_time_is_conservative_for_every_damping_regime` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::settle_time_accounts_for_motion_outside_an_instantaneous_tolerance` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::undamped_spring_never_settles` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/spring.rs::sampled_easing_has_exact_endpoints_and_can_overshoot` | gpui-test-assertions | 1 | `c6f61e2d49f1` | `7c430938b92f` |
+| `test:crates/gpui/src/window/a11y.rs::accessibility_enabled_is_independent_of_activation` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::active_descendant_honored_when_container_focused` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::active_descendant_honored_for_deep_descendant` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::active_descendant_ignored_when_focus_in_other_subtree` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::active_descendant_ignored_when_nothing_focused` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::regular_focus_used_when_no_active_descendant` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::focus_is_ancestor_excludes_self_and_non_ancestors` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::multiple_active_descendant_claims_panic_in_debug` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::setting_focus_twice_panics_in_debug` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::set_focus_without_set_focusable` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::set_active_descendant_on_focused_node` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::two_siblings_claiming_active_descendant` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/window/a11y.rs::active_descendant_in_unfocused_subtree_keeps_real_focus` | gpui-test-assertions | 1 | `ae6502ab5622` | `972ea7d027ee` |
+| `test:crates/gpui/src/arena.rs::test_arena` | gpui-test-assertions | 1 | `311b735e4c79` | `fd928f76f8bd` |
+| `test:crates/gpui/src/arena.rs::test_arena_grow` | gpui-test-assertions | 1 | `311b735e4c79` | `fd928f76f8bd` |
+| `test:crates/gpui/src/arena.rs::test_arena_alignment` | gpui-test-assertions | 1 | `311b735e4c79` | `fd928f76f8bd` |
+| `test:crates/gpui/src/arena.rs::test_arena_use_after_clear` | gpui-test-assertions | 1 | `311b735e4c79` | `fd928f76f8bd` |
+| `test:crates/gpui/src/arena.rs::test_clear_deferred_while_scope_active` | gpui-test-assertions | 1 | `311b735e4c79` | `fd928f76f8bd` |
+| `test:crates/gpui/src/arena.rs::test_clear_without_scope_is_immediate` | gpui-test-assertions | 1 | `311b735e4c79` | `fd928f76f8bd` |
+| `test:crates/gpui/src/arena.rs::test_unbalanced_end_scope_panics` | gpui-test-assertions | 1 | `311b735e4c79` | `fd928f76f8bd` |
+| `test:crates/gpui/src/bounds_tree.rs::test_insert` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_random_iterations` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_overlap` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_nested_shrinking` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_nested_growing` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_clusters` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_grid` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_stripes` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_overlay` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_oracle_random` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_union_keeps_exact_corners` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_nested_bounds_are_subsumed` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_touching_edges` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_zero_and_negative_sizes` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_negative_coordinates` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_clear_reuse` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/bounds_tree.rs::test_scaled_pixels_edge_values` | gpui-test-assertions | 1 | `b72ddf8b365c` | `3b2977fcc612` |
+| `test:crates/gpui/src/debug_overlay.rs::all_rendered_characters_have_glyphs` | gpui-test-assertions | 1 | `7bdb716fd56f` | `79d8980a1c4b` |
+| `test:crates/gpui/src/debug_overlay.rs::percentile_lows_are_reported_as_times` | gpui-test-assertions | 1 | `7bdb716fd56f` | `79d8980a1c4b` |
+| `test:crates/gpui/src/debug_overlay.rs::reset_clears_durations_but_keeps_frame_count` | gpui-test-assertions | 1 | `7bdb716fd56f` | `79d8980a1c4b` |
+| `test:crates/gpui/src/debug_overlay.rs::frame_count_accumulates_across_mode_changes` | gpui-test-assertions | 1 | `7bdb716fd56f` | `79d8980a1c4b` |
+| `test:crates/gpui/src/debug_overlay.rs::frame_count_is_right_aligned_and_saturates` | gpui-test-assertions | 1 | `7bdb716fd56f` | `79d8980a1c4b` |
+| `test:crates/gpui/src/debug_overlay.rs::toggling_on_shows_previous_frame_immediately` | gpui-test-assertions | 1 | `7bdb716fd56f` | `79d8980a1c4b` |
+| `test:crates/gpui/src/app/entity_map.rs::test_accessed_entity_scopes` | gpui-test-assertions | 1 | `02f9f645c59d` | `2bbee23ca1fc` |
+| `test:crates/gpui/src/app/entity_map.rs::test_entity_map_slot_assignment_before_cleanup` | gpui-test-assertions | 1 | `02f9f645c59d` | `2bbee23ca1fc` |
+| `test:crates/gpui/src/app/entity_map.rs::test_entity_map_weak_upgrade_before_cleanup` | gpui-test-assertions | 1 | `02f9f645c59d` | `2bbee23ca1fc` |
+| `test:crates/gpui/src/app/entity_map.rs::test_leak_detector_snapshot_no_leaks` | gpui-test-assertions | 1 | `02f9f645c59d` | `2bbee23ca1fc` |
+| `test:crates/gpui/src/app/entity_map.rs::test_leak_detector_snapshot_detects_new_leak` | gpui-test-assertions | 1 | `02f9f645c59d` | `2bbee23ca1fc` |
+| `test:crates/gpui/src/platform.rs::only_successful_inserts_are_cached` | gpui-test-assertions | 1 | `f8712dbc5a6f` | `8e01b5d26eb1` |
+| `test:crates/gpui/src/platform.rs::remove_and_clear_invalidate_keys` | gpui-test-assertions | 1 | `f8712dbc5a6f` | `8e01b5d26eb1` |
+| `test:crates/gpui/src/platform.rs::remove_where_evicts_matching_entries` | gpui-test-assertions | 1 | `f8712dbc5a6f` | `8e01b5d26eb1` |
+| `test:crates/gpui/src/platform.rs::coalesced_signals_retain_the_earliest_until_drained` | gpui-test-assertions | 1 | `f8712dbc5a6f` | `8e01b5d26eb1` |
+| `test:crates/gpui/src/platform.rs::disabled_profiling_does_not_capture_or_store_timestamps` | gpui-test-assertions | 1 | `f8712dbc5a6f` | `8e01b5d26eb1` |
+| `test:crates/gpui/src/profiler.rs::frame_work_starts_at_the_later_of_signal_and_invalidation` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::interruptions_drop_latency_samples_but_hiding_keeps_draw_work` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::frames_are_split_by_refresh_interval_and_classified` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::records_draw_events_only_while_tracing` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::records_present_events_for_newly_drawn_frames` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::disabling_tracing_clears_frame_events` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::records_intervals_only_between_animation_frames` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::missed_frames_stretch_the_recorded_interval` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::ignores_re_presents_of_unchanged_frames` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::records_intervals_between_presents_of_gpu_scene_animations` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::skips_intervals_for_inactive_windows` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::records_dirty_to_present_durations` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::records_every_draw_duration` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::records_input_latency_at_the_frame_presentation_timestamp` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::excludes_input_that_arrives_during_a_draw` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/profiler.rs::overlapping_trace_scopes_keep_tracing_enabled` | gpui-test-assertions | 1 | `a49e33c523d5` | `f707b07946a8` |
+| `test:crates/gpui/src/gestures.rs::ongoing_scroll_locks_to_dominant_axis` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::ongoing_scroll_unlocks_when_direction_changes` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::ongoing_scroll_starts_new_gesture_at_timeout_boundary` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::ongoing_scroll_ignores_zero_delta_and_resets_when_ended` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::ongoing_scroll_ignores_zero_delta_movement` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::ongoing_scroll_supports_moved_only_platforms` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::touch_within_slop_resolves_to_tap` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::consecutive_taps_accumulate_tap_count` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::touch_beyond_slop_resolves_to_pan` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::touch_pan_stays_locked_to_its_initial_dominant_axis` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::touch_pan_locks_to_horizontal_axis` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::predicted_positions_lead_the_pan_but_totals_converge_on_release` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::predicted_positions_do_not_emit_false_reversals` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::predicted_overshoot_folds_into_the_fling_without_scrolling_backwards` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::fast_release_starts_momentum_that_decays_to_a_stop` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::diagonal_release_flings_only_on_locked_axis` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::slow_release_does_not_start_momentum` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::new_touch_interrupts_momentum` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::catching_a_fling_pans_immediately_and_never_taps` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::catching_a_fling_takes_the_axis_from_the_new_touch` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::cancelled_pan_emits_cancelled_scroll_and_no_tap` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::concurrent_touches_are_ignored_while_one_is_active` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::spline_position_table_matches_the_bezier_curve` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::fling_curves_are_sane_for_both_physics` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::momentum_is_frame_rate_independent` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::flick_velocity_reflects_release_speed_not_window_average` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::samples_before_a_pause_do_not_contribute_velocity` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::claimed_touch_drag_emits_phased_stream_without_pan_or_tap` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::unclaimed_touch_drag_remains_a_pan_candidate` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::claimed_long_press_emits_phased_stream_without_tap` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::unclaimed_long_press_remains_a_tap_candidate` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::unclaimed_long_press_can_still_become_a_pan` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::long_press_offer_is_one_shot_and_specific_to_pending_touch` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::long_press_cannot_be_offered_after_pending_touch_resolves` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::claimed_long_press_emits_cancelled_for_its_touch_only` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::unrelated_touch_cannot_end_or_cancel_pending_touch` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/gestures.rs::completed_touch_id_cannot_claim_replacement_touch` | gpui-test-assertions | 1 | `579f7905566d` | `6b6486ec01ae` |
+| `test:crates/gpui/src/subscription.rs::test_subscription_drop` | gpui-test-assertions | 1 | `134a1dd57057` | `872bd2cc9962` |
+| `test:crates/gpui/src/subscription.rs::test_self_drop_during_callback` | gpui-test-assertions | 1 | `134a1dd57057` | `872bd2cc9962` |
+| `test:crates/gpui/src/subscription.rs::test_callback_dropped_by_earlier_callback_does_not_fire` | gpui-test-assertions | 1 | `134a1dd57057` | `872bd2cc9962` |
+| `test:crates/gpui/src/subscription.rs::test_unsubscribe_during_callback_with_insert` | gpui-test-assertions | 1 | `134a1dd57057` | `872bd2cc9962` |
+| `test:crates/gpui/src/queue.rs::all_tasks_get_yielded` | gpui-test-assertions | 1 | `658bcfcdd1a7` | `c9e2dddff87d` |
+| `test:crates/gpui/src/queue.rs::new_high_prio_task_get_scheduled_quickly` | gpui-test-assertions | 1 | `658bcfcdd1a7` | `c9e2dddff87d` |
+| `test:crates/gpui/src/queue.rs::blocked_receivers_end_when_the_sender_drops` | gpui-test-assertions | 1 | `658bcfcdd1a7` | `c9e2dddff87d` |
+
+Evidence: probe 79, test-assertions 173
+Compatibility-family probes per target: 276. Supplemental symbol probes: 7 (excluded from compatibility).
+The full inventory has 637 test declarations and 47 examples; this table is the executed subset.
+
+
+## Supplemental symbol probes (excluded from compatibility)
+
+| Probe | Status | Probes per target |
+|---|---|---:|
+| symbol:crates/gpui/src/geometry.rs::Bounds::contains | PASS | 7 |
+
+Corpus manifest: `frontier/upstream.json` (`8590910d3400297e0b9d87b831957e31db3ae9bd3ce5eaadddaa30f6bdd966f8`).

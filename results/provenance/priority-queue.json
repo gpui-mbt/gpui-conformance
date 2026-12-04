@@ -1,0 +1,25 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/queue.rs",
+  "source_sha256": "bac722c7e46f0f3684a74ccd218399054b3aef5f2ffff2f4561e4c756c06d726",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- queue::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "queue::tests::all_tasks_get_yielded",
+    "queue::tests::blocked_receivers_end_when_the_sender_drops",
+    "queue::tests::new_high_prio_task_get_scheduled_quickly"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "0fa8d99d72098c37b5cfd56aeb06bbb6173ea980ef30974c7deff2fea70e9487",
+  "cases_sha256": "658bcfcdd1a75d16ad8ce94bd69fae1e8af42adcf7fc50ad27ff132c1f41a8a2",
+  "reference_sha256": "c9e2dddff87d35c61dd44c8f9ff06ed65a48f5a91c24bafdd6a778af7a5bed2f",
+  "limitation": "The upstream queue is shared across threads and blocks receivers until the sender drops. The candidate models one shared queue with explicit close and drain, observing priority order and sender-drop termination rather than synchronization."
+}
