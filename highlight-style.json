@@ -1,0 +1,30 @@
+{
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/style.rs::test_basic_highlight_style_combination",
+    "test:crates/gpui/src/style.rs::test_combine_highlights",
+    "test:crates/gpui/src/style.rs::test_text_style_refinement"
+  ],
+  "cases_sha256": "db593b117a4c3c57199572c839b2299a172c06fef6ba6790595147019023a279",
+  "reference_sha256": "ba7e1ae46174273e9e629c1828b68014f2a7b5d9d027b9bf0c8a873506b75f0a",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/style.rs",
+    "source_sha256": "3f90c0668df1b491003a97bc4043f990d8d0df66b03cc8ffba593e19532321a8",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- style::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "style::tests::test_basic_highlight_style_combination",
+      "style::tests::test_combine_highlights",
+      "style::tests::test_text_style_refinement"
+    ],
+    "upstream_tests_sha256": "619d64a7fe83609f555edc44791080649f4d7ee1ddc3af961199f997f3d6d661",
+    "provenance_sha256": "d435d15e37bd679ef8ef36428a458ca8a2dc6ad10ade91d18d1fe1162f23b0ab"
+  }
+}

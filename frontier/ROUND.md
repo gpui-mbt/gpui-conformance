@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `cb5e701`
+## Measured result at `401a45c`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 268 | 0 | 369 | 292 |
-| js | 268 | 0 | 369 | 292 |
-| wasm | 268 | 0 | 369 | 292 |
-| wasm-gc | 268 | 0 | 369 | 292 |
+| native | 274 | 0 | 363 | 298 |
+| js | 274 | 0 | 363 | 298 |
+| wasm | 274 | 0 | 363 | 298 |
+| wasm-gc | 274 | 0 | 363 | 298 |
 
-Compatibility is 268/637 by the published denominator: seventy-nine raw-probe declarations, one hundred eighty-nine test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 274/637 by the published denominator: seventy-nine raw-probe declarations, one hundred ninety-five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,15 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Randomized trees and highlight styles
+
+The randomized-element-tree family reproduces sampled configuration ranges,
+deterministic topology shapes (wide/deep/narrow/empty), and stable element
+identities across mutations, reorder, insertion, and removal. The highlight
+style family reproduces upstream style merging, HSLA color blending, segment
+combination, and text-style refinement. Six declarations are assertion
+observations bound to executed upstream tests.
 
 ## Layered paint scene
 

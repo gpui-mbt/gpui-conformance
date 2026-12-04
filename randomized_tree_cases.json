@@ -1,0 +1,43 @@
+[
+ {
+  "id": "bounds_sample_within_range_and_reproduce_from_the_seed",
+  "upstream_test": "test:crates/gpui/src/randomized_element_tree.rs::bounds_sample_within_range_and_reproduce_from_the_seed",
+  "op": "bounds",
+  "expected": {
+   "in_range": true,
+   "tall": true,
+   "entity_ok": true,
+   "handler_ok": true,
+   "reproducible": true,
+   "both_topologies": true,
+   "seed_diff": true
+  }
+ },
+ {
+  "id": "generated_topologies_include_wide_deep_narrow_and_empty_trees",
+  "upstream_test": "test:crates/gpui/src/randomized_element_tree.rs::generated_topologies_include_wide_deep_narrow_and_empty_trees",
+  "op": "topologies",
+  "expected": {
+   "wide_children": 64,
+   "wide_depth": 1,
+   "deep_children": 1,
+   "deep_depth": 64,
+   "narrow_descendants": 64,
+   "narrow_depth_gt_1": true,
+   "empty_descendants": 0,
+   "empty_depth": 0
+  }
+ },
+ {
+  "id": "randomized_element_ids_are_unique_and_stable",
+  "upstream_test": "test:crates/gpui/src/randomized_element_tree.rs::randomized_element_ids_are_unique_and_stable",
+  "op": "ids",
+  "expected": {
+   "initial_unique": true,
+   "mutation_stable": true,
+   "reorder_same_set": true,
+   "inserted_ok": true,
+   "remaining_ok": true
+  }
+ }
+]

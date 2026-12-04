@@ -55,6 +55,8 @@ REFERENCES = {
     'priority-queue': (None, 'priority_queue_cases.json', 'priority-queue-reference.ndjson'),
     'hang-incidents': (None, 'hang_incidents_cases.json', 'hang-incidents-reference.ndjson'),
     'paint-scene': (None, 'paint_scene_cases.json', 'paint-scene-reference.ndjson'),
+    'randomized-tree': (None, 'randomized_tree_cases.json', 'randomized-tree-reference.ndjson'),
+    'highlight-style': (None, 'highlight_style_cases.json', 'highlight-style-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -185,7 +187,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene'):
+                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}
