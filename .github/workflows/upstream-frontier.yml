@@ -69,6 +69,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          python3 scripts/record_gestures_assertions.py --zed _build/zed \
+            --reference "$RUNNER_TEMP/gestures-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/gestures.json" \
+            --tests-log "$RUNNER_TEMP/gestures.tests.log"
+          diff -u gestures-reference.ndjson "$RUNNER_TEMP/gestures-reference.ndjson"
+          diff -u results/provenance/gestures.json "$RUNNER_TEMP/gestures.json"
           python3 scripts/record_profiler_window_assertions.py --zed _build/zed \
             --reference "$RUNNER_TEMP/profiler-window-reference.ndjson" \
             --provenance "$RUNNER_TEMP/profiler-window.json" \

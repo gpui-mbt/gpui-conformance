@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    gestures = json.loads((ROOT / 'results/provenance/gestures.json').read_text())
+    if (gestures.get('kind') != 'gpui-test-assertions'
+            or gestures.get('zed_revision') != PIN
+            or gestures.get('zed_clean') is not True
+            or gestures.get('source_path') != 'crates/gpui/src/gestures.rs'
+            or gestures.get('upstream_tests_passed') is not True
+            or gestures.get('upstream_tests_failed') != 0
+            or len(gestures.get('upstream_tests_ran', [])) != 37
+            or gestures.get('cases_sha256') != sha(ROOT / 'gestures_cases.json')
+            or gestures.get('reference_sha256') != sha(ROOT / 'gestures-reference.ndjson')):
+        raise ValueError('gesture assertion evidence is invalid')
     profiler_window = json.loads((ROOT / 'results/provenance/profiler-window.json').read_text())
     if (profiler_window.get('kind') != 'gpui-test-assertions'
             or profiler_window.get('zed_revision') != PIN

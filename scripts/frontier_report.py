@@ -50,6 +50,7 @@ REFERENCES = {
     'entity-map': (None, 'entity_map_cases.json', 'entity-map-reference.ndjson'),
     'platform-atlas': (None, 'platform_atlas_cases.json', 'platform-atlas-reference.ndjson'),
     'profiler-window': (None, 'profiler_window_cases.json', 'profiler-window-reference.ndjson'),
+    'gestures': (None, 'gestures_cases.json', 'gestures-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -180,7 +181,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window'):
+                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}
