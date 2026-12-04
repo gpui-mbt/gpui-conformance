@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    key_dispatch = json.loads((ROOT / 'results/provenance/key-dispatch.json').read_text())
+    if (key_dispatch.get('kind') != 'gpui-test-assertions'
+            or key_dispatch.get('zed_revision') != PIN
+            or key_dispatch.get('zed_clean') is not True
+            or key_dispatch.get('source_path') != 'crates/gpui/src/key_dispatch.rs'
+            or key_dispatch.get('upstream_tests_passed') is not True
+            or key_dispatch.get('upstream_tests_failed') != 0
+            or len(key_dispatch.get('upstream_tests_ran', [])) != 5
+            or key_dispatch.get('cases_sha256') != sha(ROOT / 'key_dispatch_cases.json')
+            or key_dispatch.get('reference_sha256') != sha(ROOT / 'key-dispatch-reference.ndjson')):
+        raise ValueError('key dispatch assertion evidence is invalid')
     line_layout = json.loads((ROOT / 'results/provenance/line-layout.json').read_text())
     if (line_layout.get('kind') != 'gpui-test-assertions'
             or line_layout.get('zed_revision') != PIN

@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `39d2399`
+## Measured result at `936560f`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 122 | 0 | 515 | 146 |
-| js | 122 | 0 | 515 | 146 |
-| wasm | 122 | 0 | 515 | 146 |
-| wasm-gc | 122 | 0 | 515 | 146 |
+| native | 127 | 0 | 510 | 151 |
+| js | 127 | 0 | 510 | 151 |
+| wasm | 127 | 0 | 510 | 151 |
+| wasm-gc | 127 | 0 | 510 | 151 |
 
-Compatibility is 122/637 by the published denominator: seventy-eight raw-probe declarations, forty-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 127/637 by the published denominator: seventy-eight raw-probe declarations, forty-nine test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,14 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Dispatch tree
+
+`DispatchTree` resolves key bindings against a stack of `KeyContext`s. It
+supports action-binding queries, highest-precedence lookup, context-sensitive
+unbinds, equal-depth load-order ties, and pending keystroke prefixes. Five
+key-dispatch declarations are assertion observations bound to executed upstream
+tests.
 
 ## Layout cache and HSLA backgrounds
 
