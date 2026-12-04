@@ -1,0 +1,521 @@
+[
+ {
+  "id": "ongoing_scroll_locks_to_dominant_axis",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::ongoing_scroll_locks_to_dominant_axis",
+  "op": "ongoing_locks",
+  "expected": {
+   "axis1": "horizontal",
+   "delta1": [
+    10.0,
+    0.0
+   ],
+   "axis2": "horizontal",
+   "delta2": [
+    3.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "ongoing_scroll_unlocks_when_direction_changes",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::ongoing_scroll_unlocks_when_direction_changes",
+  "op": "ongoing_unlocks",
+  "expected": {
+   "axis": "none",
+   "delta": [
+    2.0,
+    10.0
+   ]
+  }
+ },
+ {
+  "id": "ongoing_scroll_starts_new_gesture_at_timeout_boundary",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::ongoing_scroll_starts_new_gesture_at_timeout_boundary",
+  "op": "ongoing_timeout",
+  "expected": {
+   "first_axis": "horizontal",
+   "first_delta": [
+    10.0,
+    0.0
+   ],
+   "second_axis": "vertical",
+   "second_delta": [
+    0.0,
+    10.0
+   ]
+  }
+ },
+ {
+  "id": "ongoing_scroll_ignores_zero_delta_and_resets_when_ended",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::ongoing_scroll_ignores_zero_delta_and_resets_when_ended",
+  "op": "ongoing_zero_ended",
+  "expected": {
+   "axis_after_end": "none",
+   "axis": "vertical",
+   "delta": [
+    0.0,
+    3.0
+   ]
+  }
+ },
+ {
+  "id": "ongoing_scroll_ignores_zero_delta_movement",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::ongoing_scroll_ignores_zero_delta_movement",
+  "op": "ongoing_zero_moved",
+  "expected": {
+   "axis": "vertical",
+   "delta": [
+    0.0,
+    10.0
+   ]
+  }
+ },
+ {
+  "id": "ongoing_scroll_supports_moved_only_platforms",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::ongoing_scroll_supports_moved_only_platforms",
+  "op": "ongoing_moved_only",
+  "expected": {
+   "axis": "horizontal",
+   "delta": [
+    10.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "touch_within_slop_resolves_to_tap",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::touch_within_slop_resolves_to_tap",
+  "op": "tap",
+  "expected": {
+   "empty_before": true,
+   "kinds": [
+    "tap"
+   ],
+   "click_count": 1,
+   "position": [
+    12.0,
+    11.0
+   ]
+  }
+ },
+ {
+  "id": "consecutive_taps_accumulate_tap_count",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::consecutive_taps_accumulate_tap_count",
+  "op": "tap_count",
+  "expected": {
+   "counts": [
+    2,
+    1
+   ]
+  }
+ },
+ {
+  "id": "touch_beyond_slop_resolves_to_pan",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::touch_beyond_slop_resolves_to_pan",
+  "op": "beyond_slop_plain",
+  "expected": {
+   "first": [
+    {
+     "kind": "scroll",
+     "phase": "started",
+     "position": [
+      100.0,
+      100.0
+     ],
+     "delta": [
+      0.0,
+      20.0
+     ]
+    }
+   ],
+   "second": [
+    {
+     "kind": "scroll",
+     "phase": "moved",
+     "position": [
+      100.0,
+      100.0
+     ],
+     "delta": [
+      0.0,
+      15.0
+     ]
+    }
+   ],
+   "third": [
+    {
+     "kind": "scroll",
+     "phase": "ended",
+     "position": [
+      100.0,
+      100.0
+     ],
+     "delta": [
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "touch_pan_stays_locked_to_its_initial_dominant_axis",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::touch_pan_stays_locked_to_its_initial_dominant_axis",
+  "op": "pan_axis_lock",
+  "expected": {
+   "first": [
+    0.0,
+    20.0
+   ],
+   "second": [
+    0.0,
+    5.0
+   ]
+  }
+ },
+ {
+  "id": "touch_pan_locks_to_horizontal_axis",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::touch_pan_locks_to_horizontal_axis",
+  "op": "pan_horizontal",
+  "expected": {
+   "delta": [
+    20.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "predicted_positions_lead_the_pan_but_totals_converge_on_release",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::predicted_positions_lead_the_pan_but_totals_converge_on_release",
+  "op": "predictions",
+  "expected": {
+   "first": [
+    0.0,
+    28.0
+   ],
+   "second": [
+    0.0,
+    6.0
+   ],
+   "phase": "ended",
+   "momentum": false,
+   "release": [
+    0.0,
+    -4.0
+   ]
+  }
+ },
+ {
+  "id": "predicted_positions_do_not_emit_false_reversals",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::predicted_positions_do_not_emit_false_reversals",
+  "op": "no_false_reversals",
+  "expected": {
+   "deltas": [
+    [
+     0.0,
+     30.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     6.0
+    ],
+    [
+     0.0,
+     -12.0
+    ]
+   ]
+  }
+ },
+ {
+  "id": "predicted_overshoot_folds_into_the_fling_without_scrolling_backwards",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::predicted_overshoot_folds_into_the_fling_without_scrolling_backwards",
+  "op": "overshoot_folds",
+  "expected": {
+   "no_backward": true,
+   "totals_close": true
+  }
+ },
+ {
+  "id": "fast_release_starts_momentum_that_decays_to_a_stop",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::fast_release_starts_momentum_that_decays_to_a_stop",
+  "op": "fast_release",
+  "expected": {
+   "momentum": true,
+   "phase": "moved",
+   "position": [
+    100.0,
+    300.0
+   ],
+   "dy_negative": true,
+   "dx_small": true,
+   "last_phase": "ended",
+   "ticks_lt_1000": true,
+   "after_none": true
+  }
+ },
+ {
+  "id": "diagonal_release_flings_only_on_locked_axis",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::diagonal_release_flings_only_on_locked_axis",
+  "op": "diagonal_release",
+  "expected": {
+   "all_x_zero": true,
+   "momentum": true,
+   "dy_non_positive": true
+  }
+ },
+ {
+  "id": "slow_release_does_not_start_momentum",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::slow_release_does_not_start_momentum",
+  "op": "slow_release",
+  "expected": {
+   "momentum": false
+  }
+ },
+ {
+  "id": "new_touch_interrupts_momentum",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::new_touch_interrupts_momentum",
+  "op": "new_touch_interrupts",
+  "expected": {
+   "momentum_before": true,
+   "momentum_after": false,
+   "closing_phase": "ended",
+   "closing_zero": true,
+   "opening_phase": "started",
+   "opening_zero": true
+  }
+ },
+ {
+  "id": "catching_a_fling_pans_immediately_and_never_taps",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::catching_a_fling_pans_immediately_and_never_taps",
+  "op": "catching_fling",
+  "expected": {
+   "moved_phase": "moved",
+   "moved_delta": [
+    0.0,
+    -3.0
+   ],
+   "ended_phase": "ended"
+  }
+ },
+ {
+  "id": "catching_a_fling_takes_the_axis_from_the_new_touch",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::catching_a_fling_takes_the_axis_from_the_new_touch",
+  "op": "catching_axis",
+  "expected": {
+   "first": [
+    0.0,
+    -20.0
+   ],
+   "second": [
+    0.0,
+    -20.0
+   ]
+  }
+ },
+ {
+  "id": "cancelled_pan_emits_cancelled_scroll_and_no_tap",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::cancelled_pan_emits_cancelled_scroll_and_no_tap",
+  "op": "cancelled_pan",
+  "expected": {
+   "phase": "cancelled",
+   "momentum": false,
+   "tap_cancelled_empty": true
+  }
+ },
+ {
+  "id": "concurrent_touches_are_ignored_while_one_is_active",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::concurrent_touches_are_ignored_while_one_is_active",
+  "op": "concurrent_touches",
+  "expected": {
+   "ignored_empty": true,
+   "phase": "started",
+   "delta": [
+    0.0,
+    50.0
+   ]
+  }
+ },
+ {
+  "id": "spline_position_table_matches_the_bezier_curve",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::spline_position_table_matches_the_bezier_curve",
+  "op": "spline_table",
+  "expected": {
+   "first_small": true,
+   "last_one": true,
+   "strictly_increasing": true,
+   "on_bezier": true
+  }
+ },
+ {
+  "id": "fling_curves_are_sane_for_both_physics",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::fling_curves_are_sane_for_both_physics",
+  "op": "fling_curves",
+  "expected": {
+   "ios": {
+    "slow_positive": true,
+    "fast_gt_slow": true,
+    "half_between": true,
+    "clamp": true,
+    "faster_further": true
+   },
+   "android": {
+    "slow_positive": true,
+    "fast_gt_slow": true,
+    "half_between": true,
+    "clamp": true,
+    "faster_further": true
+   }
+  }
+ },
+ {
+  "id": "momentum_is_frame_rate_independent",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::momentum_is_frame_rate_independent",
+  "op": "frame_rate_independent",
+  "expected": {
+   "close": true
+  }
+ },
+ {
+  "id": "flick_velocity_reflects_release_speed_not_window_average",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::flick_velocity_reflects_release_speed_not_window_average",
+  "op": "flick_velocity",
+  "expected": {
+   "close": true,
+   "x_zero": true
+  }
+ },
+ {
+  "id": "samples_before_a_pause_do_not_contribute_velocity",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::samples_before_a_pause_do_not_contribute_velocity",
+  "op": "velocity_pause",
+  "expected": {
+   "vy_lt_200": true
+  }
+ },
+ {
+  "id": "claimed_touch_drag_emits_phased_stream_without_pan_or_tap",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::claimed_touch_drag_emits_phased_stream_without_pan_or_tap",
+  "op": "claimed_touch_drag",
+  "expected": {
+   "started_phase": "started",
+   "started_start": [
+    10.0,
+    20.0
+   ],
+   "moved_phase": "moved",
+   "moved_position": [
+    40.0,
+    50.0
+   ],
+   "ended_phase": "ended",
+   "ended_position": [
+    45.0,
+    55.0
+   ]
+  }
+ },
+ {
+  "id": "unclaimed_touch_drag_remains_a_pan_candidate",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::unclaimed_touch_drag_remains_a_pan_candidate",
+  "op": "unclaimed_touch_drag",
+  "expected": {
+   "offered": true,
+   "scroll_started": true
+  }
+ },
+ {
+  "id": "claimed_long_press_emits_phased_stream_without_tap",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::claimed_long_press_emits_phased_stream_without_tap",
+  "op": "claimed_long_press",
+  "expected": {
+   "started_phase": "started",
+   "started_start": [
+    10.0,
+    20.0
+   ],
+   "moved_phase": "moved",
+   "ended_phase": "ended"
+  }
+ },
+ {
+  "id": "unclaimed_long_press_remains_a_tap_candidate",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::unclaimed_long_press_remains_a_tap_candidate",
+  "op": "unclaimed_long_press_tap",
+  "expected": {
+   "offered": true,
+   "tap": true
+  }
+ },
+ {
+  "id": "unclaimed_long_press_can_still_become_a_pan",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::unclaimed_long_press_can_still_become_a_pan",
+  "op": "unclaimed_long_press_pan",
+  "expected": {
+   "offered": true,
+   "scroll_started": true
+  }
+ },
+ {
+  "id": "long_press_offer_is_one_shot_and_specific_to_pending_touch",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::long_press_offer_is_one_shot_and_specific_to_pending_touch",
+  "op": "offer_one_shot",
+  "expected": {
+   "other_moved_empty": true,
+   "other_offer_none": true,
+   "first_some": true,
+   "second_none": true
+  }
+ },
+ {
+  "id": "long_press_cannot_be_offered_after_pending_touch_resolves",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::long_press_cannot_be_offered_after_pending_touch_resolves",
+  "op": "offer_after_resolve",
+  "expected": {
+   "all_none": true
+  }
+ },
+ {
+  "id": "claimed_long_press_emits_cancelled_for_its_touch_only",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::claimed_long_press_emits_cancelled_for_its_touch_only",
+  "op": "claimed_long_press_cancelled",
+  "expected": {
+   "offered": true,
+   "other_empty": true,
+   "phase": "cancelled",
+   "start": [
+    4.0,
+    5.0
+   ],
+   "position": [
+    6.0,
+    7.0
+   ]
+  }
+ },
+ {
+  "id": "unrelated_touch_cannot_end_or_cancel_pending_touch",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::unrelated_touch_cannot_end_or_cancel_pending_touch",
+  "op": "unrelated_touch",
+  "expected": {
+   "other_empty": true,
+   "offer_some": true
+  }
+ },
+ {
+  "id": "completed_touch_id_cannot_claim_replacement_touch",
+  "upstream_test": "test:crates/gpui/src/gestures.rs::completed_touch_id_cannot_claim_replacement_touch",
+  "op": "completed_touch_id",
+  "expected": {
+   "completed_none": true,
+   "replacement_some": true
+  }
+ }
+]

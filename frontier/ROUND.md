@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `69f07d2`
+## Measured result at `dc07134`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 208 | 0 | 429 | 232 |
-| js | 208 | 0 | 429 | 232 |
-| wasm | 208 | 0 | 429 | 232 |
-| wasm-gc | 208 | 0 | 429 | 232 |
+| native | 245 | 0 | 392 | 269 |
+| js | 245 | 0 | 392 | 269 |
+| wasm | 245 | 0 | 392 | 269 |
+| wasm-gc | 245 | 0 | 392 | 269 |
 
-Compatibility is 208/637 by the published denominator: seventy-nine raw-probe declarations, one hundred twenty-nine test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 245/637 by the published denominator: seventy-nine raw-probe declarations, one hundred sixty-six test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,16 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Touch gestures
+
+`OngoingScroll` locks filtered deltas to a dominant axis with an unlock
+threshold and timeout. `TouchGestureRecognizer` resolves taps with multi-tap
+accumulation, axis-locked pans with predicted-position lead and no false
+reversals, post-release momentum based on a least-squares velocity estimate,
+and one-shot long-press/touch-drag offers. Both iOS exponential and Android
+friction-spline fling physics are modeled. Thirty-seven gesture declarations
+are assertion observations bound to executed upstream tests.
 
 ## Window profiler
 
