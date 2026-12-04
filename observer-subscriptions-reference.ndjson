@@ -1,0 +1,4 @@
+{"id":"test_subscription_drop","value":{"count":0,"active":false}}
+{"id":"test_self_drop_during_callback","value":{"first":1,"second":1,"active":false}}
+{"id":"test_callback_dropped_by_earlier_callback_does_not_fire","value":{"later_count":0,"later_active":false}}
+{"id":"test_unsubscribe_during_callback_with_insert","value":{"first_a":1,"first_b":1,"second_a":1,"second_b":1,"active":1}}

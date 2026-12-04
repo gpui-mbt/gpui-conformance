@@ -1,0 +1,169 @@
+{
+  "family": "arena",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_arena",
+      "expected": {
+        "first": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "second": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dropped": true
+      },
+      "actual": {
+        "first": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "second": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dropped": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_arena_grow",
+      "expected": {
+        "first": 16,
+        "second": 24
+      },
+      "actual": {
+        "first": 16,
+        "second": 24
+      },
+      "match": true
+    },
+    {
+      "id": "test_arena_alignment",
+      "expected": {
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "x1_aligned": true,
+        "x2_aligned": true
+      },
+      "actual": {
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "x1_aligned": true,
+        "x2_aligned": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_arena_use_after_clear",
+      "expected": {
+        "rejected": true
+      },
+      "actual": {
+        "rejected": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_clear_deferred_while_scope_active",
+      "expected": {
+        "outer": 42,
+        "inner": 7,
+        "drops_deferred": 0,
+        "drops_final": 2
+      },
+      "actual": {
+        "outer": 42,
+        "inner": 7,
+        "drops_deferred": 0,
+        "drops_final": 2
+      },
+      "match": true
+    },
+    {
+      "id": "test_clear_without_scope_is_immediate",
+      "expected": {
+        "before": 1,
+        "valid_after": false
+      },
+      "actual": {
+        "before": 1,
+        "valid_after": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_unbalanced_end_scope_panics",
+      "expected": {
+        "first_ok": true,
+        "second_rejected": true
+      },
+      "actual": {
+        "first_ok": true,
+        "second_rejected": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "a4e7b619e81098f58655e5abf41720724def4c67",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/arena.rs::test_arena",
+    "test:crates/gpui/src/arena.rs::test_arena_alignment",
+    "test:crates/gpui/src/arena.rs::test_arena_grow",
+    "test:crates/gpui/src/arena.rs::test_arena_use_after_clear",
+    "test:crates/gpui/src/arena.rs::test_clear_deferred_while_scope_active",
+    "test:crates/gpui/src/arena.rs::test_clear_without_scope_is_immediate",
+    "test:crates/gpui/src/arena.rs::test_unbalanced_end_scope_panics"
+  ],
+  "cases_sha256": "311b735e4c799587909083d3aa98337b63c71941312226a908ddb489c454a670",
+  "reference_sha256": "fd928f76f8bd884a54f15eeed86edf970f35bd4e69e690285743b176fa518d44",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/arena.rs",
+    "source_sha256": "262e6403f8fa505592dddb674028f43c0e41beb1f51aa97e37c917215052580b",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- arena::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "arena::tests::test_arena",
+      "arena::tests::test_arena_alignment",
+      "arena::tests::test_arena_grow",
+      "arena::tests::test_arena_use_after_clear",
+      "arena::tests::test_clear_deferred_while_scope_active",
+      "arena::tests::test_clear_without_scope_is_immediate",
+      "arena::tests::test_unbalanced_end_scope_panics"
+    ],
+    "upstream_tests_sha256": "a3cd969e65d8a0e4d704b0b6c99e29ed02de7c60031b561d6d0198480fc59b18",
+    "provenance_sha256": "b171c156e3f14e0a53514007d86c122ce7db40750a7ae7b6756232428c5bcfbe"
+  },
+  "baseline_revision": "e1dd42a36104043400fa347e2365d11b5afb4bff"
+}

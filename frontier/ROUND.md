@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `dc07134`
+## Measured result at `a4e7b61`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 245 | 0 | 392 | 269 |
-| js | 245 | 0 | 392 | 269 |
-| wasm | 245 | 0 | 392 | 269 |
-| wasm-gc | 245 | 0 | 392 | 269 |
+| native | 252 | 0 | 385 | 276 |
+| js | 252 | 0 | 385 | 276 |
+| wasm | 252 | 0 | 385 | 276 |
+| wasm-gc | 252 | 0 | 385 | 276 |
 
-Compatibility is 245/637 by the published denominator: seventy-nine raw-probe declarations, one hundred sixty-six test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 252/637 by the published denominator: seventy-nine raw-probe declarations, one hundred seventy-three test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,15 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Observer subscriptions and the priority queue
+
+Global observers dispatch over a snapshot: a subscription dropped by an earlier
+callback does not fire, self-dropping stops later dispatches, and observers
+inserted during dispatch run next time. The priority queue drains high before
+medium before low, preserves FIFO within a priority, and terminates waiting
+receivers when its sender closes. Seven declarations are assertion
+observations bound to executed upstream tests.
 
 ## Touch gestures
 

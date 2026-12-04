@@ -1,0 +1,39 @@
+[
+ {
+  "id": "all_tasks_get_yielded",
+  "upstream_test": "test:crates/gpui/src/queue.rs::all_tasks_get_yielded",
+  "op": "all_yielded",
+  "expected": {
+   "sorted": [
+    10,
+    20,
+    21,
+    30,
+    31
+   ]
+  }
+ },
+ {
+  "id": "new_high_prio_task_get_scheduled_quickly",
+  "upstream_test": "test:crates/gpui/src/queue.rs::new_high_prio_task_get_scheduled_quickly",
+  "op": "high_priority",
+  "expected": {
+   "first": 1,
+   "second": 3,
+   "third": 1
+  }
+ },
+ {
+  "id": "blocked_receivers_end_when_the_sender_drops",
+  "upstream_test": "test:crates/gpui/src/queue.rs::blocked_receivers_end_when_the_sender_drops",
+  "op": "blocked_receivers",
+  "expected": {
+   "closed_before": false,
+   "received": [
+    7
+   ],
+   "receivers": 2,
+   "closed_after": true
+  }
+ }
+]
