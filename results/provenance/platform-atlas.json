@@ -1,0 +1,27 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/platform.rs",
+  "source_sha256": "2352dfbb1957e0eb91bfd1a1fd19041cc29814eb87b4c7ca860cdde405a144bc",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- platform::atlas_tests::; cargo test -p gpui --lib --locked --features profiler -- platform::frame_signal_tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "platform::atlas_tests::only_successful_inserts_are_cached",
+    "platform::atlas_tests::remove_and_clear_invalidate_keys",
+    "platform::atlas_tests::remove_where_evicts_matching_entries",
+    "platform::frame_signal_tests::coalesced_signals_retain_the_earliest_until_drained",
+    "platform::frame_signal_tests::disabled_profiling_does_not_capture_or_store_timestamps"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "b2e4ae00523657161621b6710fdff4b8e4eb4ef8a00f106975cf5ab272432912",
+  "cases_sha256": "f8712dbc5a6f1e5ee5b433f41f47a2ff3a7ed23085c10a0d78ba90d33568528d",
+  "reference_sha256": "8e01b5d26eb10229dc75655c5f267bb169f4fd8ef68d0f1d1f1f21f240fc8ffa",
+  "limitation": "The upstream atlas is generic over a backend trait and its keys carry image parameters; the candidate fixes one recording backend and integer image ids. Frame signals are feature-gated upstream; both the enabled and disabled variants are covered by running each with its compiling feature set."
+}

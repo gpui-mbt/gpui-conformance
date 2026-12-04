@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    platform_atlas = json.loads((ROOT / 'results/provenance/platform-atlas.json').read_text())
+    if (platform_atlas.get('kind') != 'gpui-test-assertions'
+            or platform_atlas.get('zed_revision') != PIN
+            or platform_atlas.get('zed_clean') is not True
+            or platform_atlas.get('source_path') != 'crates/gpui/src/platform.rs'
+            or platform_atlas.get('upstream_tests_passed') is not True
+            or platform_atlas.get('upstream_tests_failed') != 0
+            or len(platform_atlas.get('upstream_tests_ran', [])) != 5
+            or platform_atlas.get('cases_sha256') != sha(ROOT / 'platform_atlas_cases.json')
+            or platform_atlas.get('reference_sha256') != sha(ROOT / 'platform-atlas-reference.ndjson')):
+        raise ValueError('platform atlas assertion evidence is invalid')
     entity_map = json.loads((ROOT / 'results/provenance/entity-map.json').read_text())
     if (entity_map.get('kind') != 'gpui-test-assertions'
             or entity_map.get('zed_revision') != PIN

@@ -1,0 +1,446 @@
+{
+  "family": "keymap-context",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "parse_context:0",
+      "expected": "baz foo=bar",
+      "actual": "baz foo=bar",
+      "match": true
+    },
+    {
+      "id": "parse_context:1",
+      "expected": "baz foo=bar",
+      "actual": "baz foo=bar",
+      "match": true
+    },
+    {
+      "id": "parse_context:2",
+      "expected": "baz foo=bar",
+      "actual": "baz foo=bar",
+      "match": true
+    },
+    {
+      "id": "parse_context:3",
+      "expected": "baz foo=bar",
+      "actual": "baz foo=bar",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:4",
+      "expected": "abc12",
+      "actual": "abc12",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:5",
+      "expected": "_1a",
+      "actual": "_1a",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:6",
+      "expected": "!abc",
+      "actual": "!abc",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:7",
+      "expected": "!(!abc)",
+      "actual": "!(!abc)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:8",
+      "expected": "a == b",
+      "actual": "a == b",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:9",
+      "expected": "c != d",
+      "actual": "c != d",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:10",
+      "expected": "a || b",
+      "actual": "a || b",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:11",
+      "expected": "a || (!b && c)",
+      "actual": "a || (!b && c)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:12",
+      "expected": "(a && b) || (c && d)",
+      "actual": "(a && b) || (c && d)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:13",
+      "expected": "(a == b && c) || (d == e && f)",
+      "actual": "(a == b && c) || (d == e && f)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:14",
+      "expected": "a && b && c && d",
+      "actual": "a && b && c && d",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:15",
+      "expected": "a && (b == c || d != e)",
+      "actual": "a && (b == c || d != e)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:16",
+      "expected": "a || b",
+      "actual": "a || b",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:17",
+      "expected": "!(a && b)",
+      "actual": "!(a && b)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:18",
+      "expected": "!(a || b)",
+      "actual": "!(a || b)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:19",
+      "expected": "a && b && c",
+      "actual": "a && b && c",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:20",
+      "expected": "a || (b && c)",
+      "actual": "a || (b && c)",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:21",
+      "expected": "a && b == c && !(d > e) && f == g",
+      "actual": "a && b == c && !(d > e) && f == g",
+      "match": true
+    },
+    {
+      "id": "parse_predicate:22",
+      "expected": "error:operands of == must be identifiers",
+      "actual": "error:operands of == must be identifiers",
+      "match": true
+    },
+    {
+      "id": "superset:23",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "superset:24",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "superset:25",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "superset:26",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "superset:27",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "superset:28",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "superset:29",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "superset:30",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "superset:31",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:32",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:33",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:34",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:35",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:36",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:37",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:38",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:39",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:40",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:41",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:42",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:43",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:44",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:45",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:46",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:47",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:48",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:49",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:50",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:51",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:52",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:53",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:54",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:55",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:56",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:57",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:58",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:59",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:60",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:61",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:62",
+      "expected": false,
+      "actual": false,
+      "match": true
+    },
+    {
+      "id": "eval:63",
+      "expected": true,
+      "actual": true,
+      "match": true
+    },
+    {
+      "id": "eval:64",
+      "expected": false,
+      "actual": false,
+      "match": true
+    }
+  ],
+  "candidate_revision": "4d8eb36ba51bd83f6428344d40a29151ca92b445",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/keymap/context.rs::test_parse_context",
+    "test:crates/gpui/src/keymap/context.rs::test_parse_identifiers",
+    "test:crates/gpui/src/keymap/context.rs::test_parse_negations",
+    "test:crates/gpui/src/keymap/context.rs::test_parse_equality_operators",
+    "test:crates/gpui/src/keymap/context.rs::test_parse_boolean_operators",
+    "test:crates/gpui/src/keymap/context.rs::test_parse_parenthesized_expressions",
+    "test:crates/gpui/src/keymap/context.rs::test_context_display",
+    "test:crates/gpui/src/keymap/context.rs::test_is_superset",
+    "test:crates/gpui/src/keymap/context.rs::test_child_operator",
+    "test:crates/gpui/src/keymap/context.rs::test_not_operator"
+  ],
+  "cases_sha256": "e5709619edff86ccafa5b65b676a8c19c9351e4ab3a17193bdcd60603fe0ac02",
+  "reference_sha256": "788588759123367ae940a7f1206773ba21ffa6c00eaf5a5bf3a9f6485ef92a9c",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- keymap::context::tests::test_parse_context; cargo test -p gpui --lib --locked -- keymap::context::tests::test_parse_identifiers; cargo test -p gpui --lib --locked -- keymap::context::tests::test_parse_negations; cargo test -p gpui --lib --locked -- keymap::context::tests::test_parse_equality_operators; cargo test -p gpui --lib --locked -- keymap::context::tests::test_parse_boolean_operators; cargo test -p gpui --lib --locked -- keymap::context::tests::test_parse_parenthesized_expressions; cargo test -p gpui --lib --locked -- keymap::context::tests::test_is_superset; cargo test -p gpui --lib --locked -- keymap::context::tests::test_child_operator; cargo test -p gpui --lib --locked -- keymap::context::tests::test_not_operator; cargo test -p gpui --lib --locked -- keymap::context::tests::test_context_display",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "keymap::context::tests::test_child_operator",
+      "keymap::context::tests::test_context_display",
+      "keymap::context::tests::test_is_superset",
+      "keymap::context::tests::test_not_operator",
+      "keymap::context::tests::test_parse_boolean_operators",
+      "keymap::context::tests::test_parse_context",
+      "keymap::context::tests::test_parse_equality_operators",
+      "keymap::context::tests::test_parse_identifiers",
+      "keymap::context::tests::test_parse_negations",
+      "keymap::context::tests::test_parse_parenthesized_expressions"
+    ],
+    "upstream_tests_sha256": "9dd849f98d08f6387d6e1995ab927dfb466987bb1510730a95fa79e08459a1cd",
+    "provenance_sha256": "d5f4590db4ba83e823ec4a3172c256d0a29f16bea2d4f6a152ba73d7a6545ace",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "c95ab0c26d720ebb65a9875e52a6942c9a4abfc7"
+}

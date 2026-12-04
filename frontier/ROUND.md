@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `8a0172e`
+## Measured result at `4d8eb36`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 187 | 0 | 450 | 211 |
-| js | 187 | 0 | 450 | 211 |
-| wasm | 187 | 0 | 450 | 211 |
-| wasm-gc | 187 | 0 | 450 | 211 |
+| native | 192 | 0 | 445 | 216 |
+| js | 192 | 0 | 445 | 216 |
+| wasm | 192 | 0 | 445 | 216 |
+| wasm-gc | 192 | 0 | 445 | 216 |
 
-Compatibility is 187/637 by the published denominator: seventy-nine raw-probe declarations, one hundred eight test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 192/637 by the published denominator: seventy-nine raw-probe declarations, one hundred thirteen test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,14 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Atlas cache and frame signals
+
+`AtlasState` caches built tiles by key, records backend inserts and removals,
+and only caches successful builds. `PlatformFrameSignal` coalesces frame
+requests to the earliest timestamp and is a no-op when profiling is disabled.
+Five platform declarations are assertion observations bound to executed
+upstream tests, run with the feature set that compiles each variant.
 
 ## Entity map access tracking
 

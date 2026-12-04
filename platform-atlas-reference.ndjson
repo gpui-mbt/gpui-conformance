@@ -1,0 +1,5 @@
+{"id":"only_successful_inserts_are_cached","value":{"none_result":true,"builder_error":true,"not_cached":true,"insert_calls_after_builder":0,"backend_error":true,"insert_calls_after_backend":1,"tile_kind":true,"cache_hit_same":true,"builder_not_called":true,"contains":true,"insert_calls_final":2}}
+{"id":"remove_and_clear_invalidate_keys","value":{"contains_key":false,"contains_other":true,"removed_once":1,"removed_tile":true,"reset_calls":1,"contains_after_clear":false,"removed_after_clear":1}}
+{"id":"remove_where_evicts_matching_entries","value":{"key_one":false,"key_two":true,"key_three":false,"removed":2,"removed_tile_one":true,"removed_tile_three":true}}
+{"id":"coalesced_signals_retain_the_earliest_until_drained","value":{"capture":true,"empty":true,"coalesced":true,"drained":true,"next":true}}
+{"id":"disabled_profiling_does_not_capture_or_store_timestamps","value":{"capture_none":true,"closure_not_called":true,"take_none":true}}
