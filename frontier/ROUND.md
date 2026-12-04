@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `4d8eb36`
+## Measured result at `69f07d2`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 192 | 0 | 445 | 216 |
-| js | 192 | 0 | 445 | 216 |
-| wasm | 192 | 0 | 445 | 216 |
-| wasm-gc | 192 | 0 | 445 | 216 |
+| native | 208 | 0 | 429 | 232 |
+| js | 208 | 0 | 429 | 232 |
+| wasm | 208 | 0 | 429 | 232 |
+| wasm-gc | 208 | 0 | 429 | 232 |
 
-Compatibility is 192/637 by the published denominator: seventy-nine raw-probe declarations, one hundred thirteen test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 208/637 by the published denominator: seventy-nine raw-probe declarations, one hundred twenty-nine test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,14 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Window profiler
+
+`WindowProfiler` records draw durations, dirty-to-present latency, present
+intervals during animations, input latency, and per-refresh-interval frame
+classification. Frame events are retained only while tracing and are cleared
+when tracing is disabled. Sixteen profiler declarations are assertion
+observations bound to executed upstream tests.
 
 ## Atlas cache and frame signals
 
