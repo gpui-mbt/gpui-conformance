@@ -22,6 +22,12 @@ TESTS = (
     'test_split_at_invariants',
     'test_split_at_glyph_rebasing',
     'test_split_at_decorations',
+    'test_cursor_preserves_shaping_metadata_across_runs',
+    'test_cursor_preserves_existing_visual_order_splitting',
+    'test_cursor_partitions_one_decoration_across_three_chunks',
+    'test_cursor_matches_successive_splits_at_ordered_boundaries',
+    'test_cursor_empty_chunks_and_repeated_boundaries',
+    'test_cursor_rejects_invalid_boundaries',
 )
 
 
