@@ -69,6 +69,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          python3 scripts/record_spring_assertions.py --zed _build/zed \
+            --reference "$RUNNER_TEMP/spring-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/spring.json" \
+            --tests-log "$RUNNER_TEMP/spring.tests.log"
+          diff -u spring-reference.ndjson "$RUNNER_TEMP/spring-reference.ndjson"
+          diff -u results/provenance/spring.json "$RUNNER_TEMP/spring.json"
           python3 scripts/record_key_dispatch_assertions.py --zed _build/zed \
             --reference "$RUNNER_TEMP/key-dispatch-reference.ndjson" \
             --provenance "$RUNNER_TEMP/key-dispatch.json" \

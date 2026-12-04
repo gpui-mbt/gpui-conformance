@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    spring = json.loads((ROOT / 'results/provenance/spring.json').read_text())
+    if (spring.get('kind') != 'gpui-test-assertions'
+            or spring.get('zed_revision') != PIN
+            or spring.get('zed_clean') is not True
+            or spring.get('source_path') != 'crates/gpui/src/spring.rs'
+            or spring.get('upstream_tests_passed') is not True
+            or spring.get('upstream_tests_failed') != 0
+            or len(spring.get('upstream_tests_ran', [])) != 11
+            or spring.get('cases_sha256') != sha(ROOT / 'spring_cases.json')
+            or spring.get('reference_sha256') != sha(ROOT / 'spring-reference.ndjson')):
+        raise ValueError('spring assertion evidence is invalid')
     key_dispatch = json.loads((ROOT / 'results/provenance/key-dispatch.json').read_text())
     if (key_dispatch.get('kind') != 'gpui-test-assertions'
             or key_dispatch.get('zed_revision') != PIN

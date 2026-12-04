@@ -1,0 +1,111 @@
+[
+ {
+  "id": "spring_targets_resolve_typed_outputs",
+  "upstream_test": "test:crates/gpui/src/spring.rs::spring_targets_resolve_typed_outputs",
+  "op": "targets",
+  "expected": {
+   "float_target": true,
+   "float_resolve": true,
+   "pixels_target": true,
+   "pixels_resolve": true,
+   "bool_false": true,
+   "bool_true": true,
+   "phase_resolve": true
+  }
+ },
+ {
+  "id": "animation_phases_interpolate_over_arbitrary_ranges",
+  "upstream_test": "test:crates/gpui/src/spring.rs::animation_phases_interpolate_over_arbitrary_ranges",
+  "op": "phases",
+  "expected": {
+   "stretched": true,
+   "clamped": true,
+   "extrapolated": true
+  }
+ },
+ {
+  "id": "hsla_interpolation_takes_the_shortest_hue_path",
+  "upstream_test": "test:crates/gpui/src/spring.rs::hsla_interpolation_takes_the_shortest_hue_path",
+  "op": "hsla",
+  "expected": {
+   "hue": true,
+   "saturation": true,
+   "lightness": true,
+   "alpha": true
+  }
+ },
+ {
+  "id": "propagators_compose_and_have_expected_determinant",
+  "upstream_test": "test:crates/gpui/src/spring.rs::propagators_compose_and_have_expected_determinant",
+  "op": "propagator",
+  "expected": {
+   "composed": true,
+   "determinant": true
+  }
+ },
+ {
+  "id": "step_preserves_semigroup_for_every_damping_regime",
+  "upstream_test": "test:crates/gpui/src/spring.rs::step_preserves_semigroup_for_every_damping_regime",
+  "op": "semigroup",
+  "expected": {
+   "positions": true,
+   "velocities": true
+  }
+ },
+ {
+  "id": "ramp_tracks_steady_state_lag",
+  "upstream_test": "test:crates/gpui/src/spring.rs::ramp_tracks_steady_state_lag",
+  "op": "ramp",
+  "expected": {
+   "position": true,
+   "velocity": true
+  }
+ },
+ {
+  "id": "settling_requires_low_velocity",
+  "upstream_test": "test:crates/gpui/src/spring.rs::settling_requires_low_velocity",
+  "op": "settling",
+  "expected": {
+   "moving": true,
+   "slow": true
+  }
+ },
+ {
+  "id": "settle_time_is_conservative_for_every_damping_regime",
+  "upstream_test": "test:crates/gpui/src/spring.rs::settle_time_is_conservative_for_every_damping_regime",
+  "op": "settle_time",
+  "expected": {
+   "finite": true,
+   "settled": true
+  }
+ },
+ {
+  "id": "settle_time_accounts_for_motion_outside_an_instantaneous_tolerance",
+  "upstream_test": "test:crates/gpui/src/spring.rs::settle_time_accounts_for_motion_outside_an_instantaneous_tolerance",
+  "op": "settle_time_tolerance",
+  "expected": {
+   "initially_settled": true,
+   "positive": true,
+   "settled_after": true
+  }
+ },
+ {
+  "id": "undamped_spring_never_settles",
+  "upstream_test": "test:crates/gpui/src/spring.rs::undamped_spring_never_settles",
+  "op": "undamped",
+  "expected": {
+   "never_settles": true
+  }
+ },
+ {
+  "id": "sampled_easing_has_exact_endpoints_and_can_overshoot",
+  "upstream_test": "test:crates/gpui/src/spring.rs::sampled_easing_has_exact_endpoints_and_can_overshoot",
+  "op": "sampled_easing",
+  "expected": {
+   "finite": true,
+   "start": true,
+   "end": true,
+   "overshoot": true
+  }
+ }
+]

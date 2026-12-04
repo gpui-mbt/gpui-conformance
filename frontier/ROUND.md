@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `936560f`
+## Measured result at `ba0050b`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 127 | 0 | 510 | 151 |
-| js | 127 | 0 | 510 | 151 |
-| wasm | 127 | 0 | 510 | 151 |
-| wasm-gc | 127 | 0 | 510 | 151 |
+| native | 138 | 0 | 499 | 162 |
+| js | 138 | 0 | 499 | 162 |
+| wasm | 138 | 0 | 499 | 162 |
+| wasm-gc | 138 | 0 | 499 | 162 |
 
-Compatibility is 127/637 by the published denominator: seventy-eight raw-probe declarations, forty-nine test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 138/637 by the published denominator: seventy-eight raw-probe declarations, sixty test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,15 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Analytic springs
+
+`SpringConfig` now computes the exact state-transition propagator for
+underdamped, critical, and overdamped regimes, plus `step`, `step_ramp`,
+`is_settled`, `settle_time`, and sampled easing. `AnimationPhase` interpolates
+over arbitrary ranges and `FloatHsla` interpolation follows the shortest hue
+path. Eleven spring declarations are assertion observations bound to executed
+upstream tests.
 
 ## Dispatch tree
 
