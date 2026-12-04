@@ -1,0 +1,215 @@
+{
+  "family": "line-layout",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_wrap_preserves_shaped_clusters",
+      "expected": {
+        "first": [
+          [
+            0,
+            2
+          ]
+        ],
+        "second": []
+      },
+      "actual": {
+        "first": [
+          [
+            0,
+            2
+          ]
+        ],
+        "second": []
+      },
+      "match": true
+    },
+    {
+      "id": "test_wrap_right_to_left_text",
+      "expected": {
+        "hebrew": [
+          [
+            0,
+            4
+          ]
+        ],
+        "mixed": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "actual": {
+        "hebrew": [
+          [
+            0,
+            4
+          ]
+        ],
+        "mixed": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_wrap_ignores_breaks_inside_shaped_clusters",
+      "expected": {
+        "boundaries": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "actual": {
+        "boundaries": [
+          [
+            0,
+            2
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_force_width_latin_unchanged",
+      "expected": [
+        0.0,
+        8.0,
+        16.0
+      ],
+      "actual": [
+        0,
+        8,
+        16
+      ],
+      "match": true
+    },
+    {
+      "id": "test_force_width_combining_marks_not_advanced",
+      "expected": [
+        0.0,
+        0.0
+      ],
+      "actual": [
+        0,
+        0
+      ],
+      "match": true
+    },
+    {
+      "id": "test_force_width_base_after_combining_mark",
+      "expected": [
+        0.0,
+        0.0,
+        8.0
+      ],
+      "actual": [
+        0,
+        0,
+        8
+      ],
+      "match": true
+    },
+    {
+      "id": "test_force_width_multiple_combining_marks",
+      "expected": [
+        0.0,
+        0.0,
+        0.0,
+        8.0
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        8
+      ],
+      "match": true
+    },
+    {
+      "id": "test_force_width_corrects_drifted_base_positions",
+      "expected": [
+        0.5,
+        8.0,
+        16.0
+      ],
+      "actual": [
+        0.5,
+        8,
+        16
+      ],
+      "match": true
+    },
+    {
+      "id": "test_force_width_combining_mark_after_within_tolerance_base",
+      "expected": [
+        0.5,
+        0.5
+      ],
+      "actual": [
+        0.5,
+        0.5
+      ],
+      "match": true
+    }
+  ],
+  "candidate_revision": "cac74f7c7b2dd2880873dcc25d1ab72a4ab66806",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_base_after_combining_mark",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_combining_mark_after_within_tolerance_base",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_combining_marks_not_advanced",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_corrects_drifted_base_positions",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_latin_unchanged",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_multiple_combining_marks",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_ignores_breaks_inside_shaped_clusters",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_preserves_shaped_clusters",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_right_to_left_text"
+  ],
+  "cases_sha256": "f144b19bc0311ab335ba37e3ae7eef4025b7046ade15ca074f04e60234f9b857",
+  "reference_sha256": "f3522c7d452aec558c8efbe5da11c79c5e6fdb517b94c587058ca314a22812b4",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/text_system/line_layout.rs",
+    "source_sha256": "ee85ce4328cbc878183b7f0594188755bcc2da7fcbc5179b8b1d23ab4f382da5",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line_layout::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "text_system::line_layout::tests::test_force_width_base_after_combining_mark",
+      "text_system::line_layout::tests::test_force_width_combining_mark_after_within_tolerance_base",
+      "text_system::line_layout::tests::test_force_width_combining_marks_not_advanced",
+      "text_system::line_layout::tests::test_force_width_corrects_drifted_base_positions",
+      "text_system::line_layout::tests::test_force_width_latin_unchanged",
+      "text_system::line_layout::tests::test_force_width_multiple_combining_marks",
+      "text_system::line_layout::tests::test_wrap_ignores_breaks_inside_shaped_clusters",
+      "text_system::line_layout::tests::test_wrap_preserves_shaped_clusters",
+      "text_system::line_layout::tests::test_wrap_right_to_left_text"
+    ],
+    "upstream_tests_sha256": "87b24359319e562631e6eae34f9f685f732ad1c4b17c5642d581eafca862776d",
+    "provenance_sha256": "aaed12dce3cb67f3060b1a5b8455e7288865b779826efa07583968926e1326e4"
+  },
+  "baseline_revision": "be814c856fb352c1a9715e464bc7a3937b975bca"
+}

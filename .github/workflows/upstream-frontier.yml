@@ -69,6 +69,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          python3 scripts/record_line_layout_assertions.py --zed _build/zed \
+            --reference "$RUNNER_TEMP/line-layout-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/line-layout.json" \
+            --tests-log "$RUNNER_TEMP/line-layout.tests.log"
+          diff -u line-layout-reference.ndjson "$RUNNER_TEMP/line-layout-reference.ndjson"
+          diff -u results/provenance/line-layout.json "$RUNNER_TEMP/line-layout.json"
           python3 scripts/record_line_split_assertions.py --zed _build/zed \
             --reference "$RUNNER_TEMP/line-split-reference.ndjson" \
             --provenance "$RUNNER_TEMP/line-split.json" \

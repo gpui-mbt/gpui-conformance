@@ -1,0 +1,111 @@
+[
+  {
+    "id": "test_wrap_preserves_shaped_clusters",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_preserves_shaped_clusters",
+    "op": "wrap_clusters",
+    "expected": {
+      "first": [
+        [
+          0,
+          2
+        ]
+      ],
+      "second": []
+    }
+  },
+  {
+    "id": "test_wrap_right_to_left_text",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_right_to_left_text",
+    "op": "wrap_rtl",
+    "expected": {
+      "hebrew": [
+        [
+          0,
+          4
+        ]
+      ],
+      "mixed": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "id": "test_wrap_ignores_breaks_inside_shaped_clusters",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_ignores_breaks_inside_shaped_clusters",
+    "op": "wrap_ignore_clusters",
+    "expected": {
+      "boundaries": [
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "id": "test_force_width_latin_unchanged",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_latin_unchanged",
+    "op": "force_width:0,8,16",
+    "expected": [
+      0.0,
+      8.0,
+      16.0
+    ]
+  },
+  {
+    "id": "test_force_width_combining_marks_not_advanced",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_combining_marks_not_advanced",
+    "op": "force_width:0,0",
+    "expected": [
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "test_force_width_base_after_combining_mark",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_base_after_combining_mark",
+    "op": "force_width:0,0,8",
+    "expected": [
+      0.0,
+      0.0,
+      8.0
+    ]
+  },
+  {
+    "id": "test_force_width_multiple_combining_marks",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_multiple_combining_marks",
+    "op": "force_width:0,0,0,8",
+    "expected": [
+      0.0,
+      0.0,
+      0.0,
+      8.0
+    ]
+  },
+  {
+    "id": "test_force_width_corrects_drifted_base_positions",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_corrects_drifted_base_positions",
+    "op": "force_width:0.5,10.2,19.8",
+    "expected": [
+      0.5,
+      8.0,
+      16.0
+    ]
+  },
+  {
+    "id": "test_force_width_combining_mark_after_within_tolerance_base",
+    "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_combining_mark_after_within_tolerance_base",
+    "op": "force_width:0.5,0.5",
+    "expected": [
+      0.5,
+      0.5
+    ]
+  }
+]

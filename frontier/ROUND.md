@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `edda156`
+## Measured result at `cac74f7`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 110 | 0 | 527 | 134 |
-| js | 110 | 0 | 527 | 134 |
-| wasm | 110 | 0 | 527 | 134 |
-| wasm-gc | 110 | 0 | 527 | 134 |
+| native | 119 | 0 | 518 | 143 |
+| js | 119 | 0 | 518 | 143 |
+| wasm | 119 | 0 | 518 | 143 |
+| wasm-gc | 119 | 0 | 518 | 143 |
 
-Compatibility is 110/637 by the published denominator: seventy-seven raw-probe declarations, thirty-three test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 119/637 by the published denominator: seventy-seven raw-probe declarations, forty-two test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,15 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Line-layout wrapping
+
+`LineLayout::compute_wrap_boundaries` and `apply_force_width` are ported:
+shaped clusters that span a break opportunity stay together, right-to-left
+glyph order uses segment transitions rather than index matches, and forced cell
+widths snap base glyphs while combining marks follow their base. Nine
+line-layout declarations are assertion observations bound to executed upstream
+tests.
 
 ## Shaped-line cursor
 
