@@ -39,6 +39,7 @@ REFERENCES = {
     'subscription-set': (None, 'subscription_set_cases.json', 'subscription-set-reference.ndjson'),
     'elements-a11y': (None, 'elements_a11y_cases.json', 'elements-a11y-reference.ndjson'),
     'line-split': (None, 'line_split_cases.json', 'line-split-reference.ndjson'),
+    'line-layout': (None, 'line_layout_cases.json', 'line-layout-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -169,7 +170,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split'):
+                      'line-split', 'line-layout'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}

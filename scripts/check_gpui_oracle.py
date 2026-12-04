@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    line_layout = json.loads((ROOT / 'results/provenance/line-layout.json').read_text())
+    if (line_layout.get('kind') != 'gpui-test-assertions'
+            or line_layout.get('zed_revision') != PIN
+            or line_layout.get('zed_clean') is not True
+            or line_layout.get('source_path') != 'crates/gpui/src/text_system/line_layout.rs'
+            or line_layout.get('upstream_tests_passed') is not True
+            or line_layout.get('upstream_tests_failed') != 0
+            or len(line_layout.get('upstream_tests_ran', [])) != 9
+            or line_layout.get('cases_sha256') != sha(ROOT / 'line_layout_cases.json')
+            or line_layout.get('reference_sha256') != sha(ROOT / 'line-layout-reference.ndjson')):
+        raise ValueError('line layout assertion evidence is invalid')
     line_split = json.loads((ROOT / 'results/provenance/line-split.json').read_text())
     if (line_split.get('kind') != 'gpui-test-assertions'
             or line_split.get('zed_revision') != PIN
