@@ -1,0 +1,74 @@
+[
+  {
+    "id": "test_rgba_alpha:0",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_rgba_alpha",
+    "op": "alpha",
+    "color": [
+      0.2,
+      0.6,
+      1.0,
+      0.8
+    ],
+    "value": 0.25,
+    "expected": {
+      "red": 0.2,
+      "green": 0.6,
+      "blue": 1.0,
+      "alpha": 0.25
+    }
+  },
+  {
+    "id": "test_rgba_alpha:1",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_rgba_alpha",
+    "op": "alpha",
+    "color": [
+      0.2,
+      0.6,
+      1.0,
+      0.8
+    ],
+    "value": 1.5,
+    "expected": {
+      "red": 0.2,
+      "green": 0.6,
+      "blue": 1.0,
+      "alpha": 1.0
+    }
+  },
+  {
+    "id": "test_rgba_opacity:2",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_rgba_opacity",
+    "op": "opacity",
+    "color": [
+      0.2,
+      0.6,
+      1.0,
+      0.8
+    ],
+    "value": 0.5,
+    "expected": {
+      "red": 0.2,
+      "green": 0.6,
+      "blue": 1.0,
+      "alpha": 0.4
+    }
+  },
+  {
+    "id": "test_rgba_opacity:3",
+    "upstream_test": "test:crates/gpui/src/color.rs::test_rgba_opacity",
+    "op": "opacity",
+    "color": [
+      0.2,
+      0.6,
+      1.0,
+      0.8
+    ],
+    "value": 2.0,
+    "expected": {
+      "red": 0.2,
+      "green": 0.6,
+      "blue": 1.0,
+      "alpha": 0.8
+    }
+  }
+]
