@@ -19,13 +19,15 @@
     "text_system::line_layout::tests::test_force_width_corrects_drifted_base_positions",
     "text_system::line_layout::tests::test_force_width_latin_unchanged",
     "text_system::line_layout::tests::test_force_width_multiple_combining_marks",
+    "text_system::line_layout::tests::test_wrap_cache_distinguishes_max_lines",
     "text_system::line_layout::tests::test_wrap_ignores_breaks_inside_shaped_clusters",
+    "text_system::line_layout::tests::test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache",
     "text_system::line_layout::tests::test_wrap_preserves_shaped_clusters",
     "text_system::line_layout::tests::test_wrap_right_to_left_text"
   ],
   "upstream_tests_failed": 0,
-  "upstream_tests_sha256": "87b24359319e562631e6eae34f9f685f732ad1c4b17c5642d581eafca862776d",
-  "cases_sha256": "f144b19bc0311ab335ba37e3ae7eef4025b7046ade15ca074f04e60234f9b857",
-  "reference_sha256": "f3522c7d452aec558c8efbe5da11c79c5e6fdb517b94c587058ca314a22812b4",
+  "upstream_tests_sha256": "eb0f93a00fb919475f12a94b05bbbd64e8fbbd66aff350b381b3cf6913e49905",
+  "cases_sha256": "21fdfeef9ffade160c639ac676ac93823fac8c5f2be2d81e8475ddf0d921a603",
+  "reference_sha256": "a2c550010b853e12654a4d0420e400ed2855661d42ded8d6f0a8e543e4cce71b",
   "limitation": "The upstream tests build LineLayout values inside the crate. The candidate exposes the same synthetic-layout entry points and asserts the wrap boundaries and forced glyph positions."
 }

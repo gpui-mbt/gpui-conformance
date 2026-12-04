@@ -7,12 +7,14 @@
     "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_corrects_drifted_base_positions",
     "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_latin_unchanged",
     "test:crates/gpui/src/text_system/line_layout.rs::test_force_width_multiple_combining_marks",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_cache_distinguishes_max_lines",
     "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_ignores_breaks_inside_shaped_clusters",
+    "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache",
     "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_preserves_shaped_clusters",
     "test:crates/gpui/src/text_system/line_layout.rs::test_wrap_right_to_left_text"
   ],
-  "cases_sha256": "f144b19bc0311ab335ba37e3ae7eef4025b7046ade15ca074f04e60234f9b857",
-  "reference_sha256": "f3522c7d452aec558c8efbe5da11c79c5e6fdb517b94c587058ca314a22812b4",
+  "cases_sha256": "21fdfeef9ffade160c639ac676ac93823fac8c5f2be2d81e8475ddf0d921a603",
+  "reference_sha256": "a2c550010b853e12654a4d0420e400ed2855661d42ded8d6f0a8e543e4cce71b",
   "oracle": {
     "kind": "gpui-test-assertions",
     "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
@@ -32,11 +34,13 @@
       "text_system::line_layout::tests::test_force_width_corrects_drifted_base_positions",
       "text_system::line_layout::tests::test_force_width_latin_unchanged",
       "text_system::line_layout::tests::test_force_width_multiple_combining_marks",
+      "text_system::line_layout::tests::test_wrap_cache_distinguishes_max_lines",
       "text_system::line_layout::tests::test_wrap_ignores_breaks_inside_shaped_clusters",
+      "text_system::line_layout::tests::test_wrap_ignores_the_sign_of_a_zero_wrap_width_in_the_cache",
       "text_system::line_layout::tests::test_wrap_preserves_shaped_clusters",
       "text_system::line_layout::tests::test_wrap_right_to_left_text"
     ],
-    "upstream_tests_sha256": "87b24359319e562631e6eae34f9f685f732ad1c4b17c5642d581eafca862776d",
-    "provenance_sha256": "aaed12dce3cb67f3060b1a5b8455e7288865b779826efa07583968926e1326e4"
+    "upstream_tests_sha256": "eb0f93a00fb919475f12a94b05bbbd64e8fbbd66aff350b381b3cf6913e49905",
+    "provenance_sha256": "54170a41ba180173667db3bc6f0321c0601ecc816ade161666cb74dfc93a92bb"
   }
 }
