@@ -1,0 +1,29 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/arena.rs",
+  "source_sha256": "262e6403f8fa505592dddb674028f43c0e41beb1f51aa97e37c917215052580b",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- arena::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "arena::tests::test_arena",
+    "arena::tests::test_arena_alignment",
+    "arena::tests::test_arena_grow",
+    "arena::tests::test_arena_use_after_clear",
+    "arena::tests::test_clear_deferred_while_scope_active",
+    "arena::tests::test_clear_without_scope_is_immediate",
+    "arena::tests::test_unbalanced_end_scope_panics"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "a3cd969e65d8a0e4d704b0b6c99e29ed02de7c60031b561d6d0198480fc59b18",
+  "cases_sha256": "311b735e4c799587909083d3aa98337b63c71941312226a908ddb489c454a670",
+  "reference_sha256": "fd928f76f8bd884a54f15eeed86edf970f35bd4e69e690285743b176fa518d44",
+  "limitation": "The upstream arena is a raw-pointer bump allocator with Rust Drop and pointer alignment. The candidate models chunk arithmetic over synthetic addresses, explicit drop hooks, and generation-checked references; the recorded observations are the same values, capacities, alignment checks, drop counts, and validity/panic outcomes."
+}

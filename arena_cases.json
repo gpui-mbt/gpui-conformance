@@ -1,0 +1,84 @@
+[
+ {
+  "id": "test_arena",
+  "upstream_test": "test:crates/gpui/src/arena.rs::test_arena",
+  "op": "basic",
+  "expected": {
+   "first": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "second": [
+    5,
+    6,
+    7,
+    8
+   ],
+   "dropped": true
+  }
+ },
+ {
+  "id": "test_arena_grow",
+  "upstream_test": "test:crates/gpui/src/arena.rs::test_arena_grow",
+  "op": "grow",
+  "expected": {
+   "first": 16,
+   "second": 24
+  }
+ },
+ {
+  "id": "test_arena_alignment",
+  "upstream_test": "test:crates/gpui/src/arena.rs::test_arena_alignment",
+  "op": "alignment",
+  "expected": {
+   "values": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "x1_aligned": true,
+   "x2_aligned": true
+  }
+ },
+ {
+  "id": "test_arena_use_after_clear",
+  "upstream_test": "test:crates/gpui/src/arena.rs::test_arena_use_after_clear",
+  "op": "use_after_clear",
+  "expected": {
+   "rejected": true
+  }
+ },
+ {
+  "id": "test_clear_deferred_while_scope_active",
+  "upstream_test": "test:crates/gpui/src/arena.rs::test_clear_deferred_while_scope_active",
+  "op": "deferred_clear",
+  "expected": {
+   "outer": 42,
+   "inner": 7,
+   "drops_deferred": 0,
+   "drops_final": 2
+  }
+ },
+ {
+  "id": "test_clear_without_scope_is_immediate",
+  "upstream_test": "test:crates/gpui/src/arena.rs::test_clear_without_scope_is_immediate",
+  "op": "immediate_clear",
+  "expected": {
+   "before": 1,
+   "valid_after": false
+  }
+ },
+ {
+  "id": "test_unbalanced_end_scope_panics",
+  "upstream_test": "test:crates/gpui/src/arena.rs::test_unbalanced_end_scope_panics",
+  "op": "unbalanced_scope",
+  "expected": {
+   "first_ok": true,
+   "second_rejected": true
+  }
+ }
+]
