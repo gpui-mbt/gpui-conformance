@@ -30,6 +30,7 @@ FAMILIES = {
     'keymap-bindings': ('keymap_bindings_cases.json', 'keymap-bindings'),
     'platform-window': ('platform_window_cases.json', 'platform-window'),
     'rgba-float': ('rgba_float_cases.json', 'rgba-float'),
+    'line-wrapper': ('line_wrapper_cases.json', 'line-wrapper'),
 }
 # Family -> (test filters, expected upstream test prefix/count)
 UPSTREAM = {
@@ -75,6 +76,7 @@ UPSTREAM = {
     ], 24),
     'platform-window': (['platform::tests::'], 15),
     'rgba-float': (['color::tests::test_rgba_alpha', 'color::tests::test_rgba_opacity'], 2),
+    'line-wrapper': (['text_system::line_wrapper::tests::test_wrap_line'], 2),
 }
 DEFAULT_UPSTREAM = (['geometry::tests::'], 3)
 
@@ -142,6 +144,11 @@ def tsv(family, cases_path):
                 raise ValueError(f'invalid rgba case {key!r}')
             rows.append(json.dumps(case, separators=(',', ':')) + '\n')
             continue
+        if family == 'line-wrapper':
+            if not case.keys() >= {'id', 'upstream_test', 'op', 'expected'}:
+                raise ValueError(f'invalid line wrapper case {key!r}')
+            rows.append(json.dumps(case, separators=(',', ':')) + '\n')
+            continue
         other, count = ('point', 2) if family == 'bounds-contains' else ('b', 4)
         if case.keys() != {'id', 'a', other}:
             raise ValueError(f'invalid case {key!r}')
@@ -174,6 +181,7 @@ def materialize(work, zed):
     shutil.copy(CRATE / 'keymap_bindings.rs', bin_dir / 'keymap_bindings.rs')
     shutil.copy(CRATE / 'platform_window.rs', bin_dir / 'platform_window.rs')
     shutil.copy(CRATE / 'rgba_float.rs', bin_dir / 'rgba_float.rs')
+    shutil.copy(CRATE / 'line_wrapper.rs', bin_dir / 'line_wrapper.rs')
     lock = CRATE / 'Cargo.lock'
     if lock.is_file():
         shutil.copy(lock, work / 'Cargo.lock')
@@ -206,7 +214,8 @@ def run_oracle(work, family, data):
             'keymap-context': 'keymap_context',
             'keymap-bindings': 'keymap_bindings',
             'platform-window': 'platform_window',
-            'rgba-float': 'rgba_float'}.get(family, 'gpui-conformance-oracle')
+            'rgba-float': 'rgba_float',
+            'line-wrapper': 'line_wrapper'}.get(family, 'gpui-conformance-oracle')
     binary = binary.with_name(name)
     result = subprocess.run([str(binary), family], input=data, text=True,
                             check=True, capture_output=True, env=cargo_env())
@@ -249,6 +258,16 @@ def main():
     build_log = build(args.work)
     (args.work / 'build.log').write_text(build_log)
     observations = run_oracle(args.work, args.family, data)
+    if args.family == 'line-wrapper':
+        cases = json.loads(args.cases.read_text())
+        actual = {}
+        for line in observations.splitlines():
+            row = json.loads(line)
+            actual[row['id']] = row['value']
+        for case in cases:
+            if actual.get(case['id']) != case['expected']:
+                raise ValueError(f"case {case['id']} disagrees with the pinned observation: "
+                                 f"{actual.get(case['id'])!r} != {case['expected']!r}")
     if args.family == 'rgba-float':
         cases = json.loads(args.cases.read_text())
         actual = {}
@@ -319,7 +338,8 @@ def main():
                        'keymap-context': 'keymap_context',
                        'keymap-bindings': 'keymap_bindings',
                        'platform-window': 'platform_window',
-                       'rgba-float': 'rgba_float'}.get(
+                       'rgba-float': 'rgba_float',
+                       'line-wrapper': 'line_wrapper'}.get(
                         args.family, 'gpui-conformance-oracle')
                     + f' {args.family}'),
         'upstream_tests': '; '.join(

@@ -1,0 +1,464 @@
+{
+  "family": "line-wrapper",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_wrap_line:0",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:1",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:2",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 5
+        },
+        {
+          "ix": 9,
+          "next_indent": 5
+        },
+        {
+          "ix": 11,
+          "next_indent": 5
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 5
+        },
+        {
+          "ix": 9,
+          "next_indent": 5
+        },
+        {
+          "ix": 11,
+          "next_indent": 5
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:3",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 0
+        },
+        {
+          "ix": 21,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 0
+        },
+        {
+          "ix": 21,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:4",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 3
+        },
+        {
+          "ix": 18,
+          "next_indent": 3
+        },
+        {
+          "ix": 22,
+          "next_indent": 3
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 3
+        },
+        {
+          "ix": 18,
+          "next_indent": 3
+        },
+        {
+          "ix": 22,
+          "next_indent": 3
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:5",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:6",
+      "expected": [
+        {
+          "ix": 5,
+          "next_indent": 0
+        },
+        {
+          "ix": 9,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 5,
+          "next_indent": 0
+        },
+        {
+          "ix": 9,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:7",
+      "expected": [
+        {
+          "ix": 2,
+          "next_indent": 0
+        },
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 17,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 2,
+          "next_indent": 0
+        },
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 17,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:8",
+      "expected": [
+        {
+          "ix": 6,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 6,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:9",
+      "expected": [
+        {
+          "ix": 12,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 12,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:10",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:11",
+      "expected": [
+        {
+          "ix": 8,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 8,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:12",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:13",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:14",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:15",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    }
+  ],
+  "candidate_revision": "179543adf24fb62f5167c32fa246351c57e19a34",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities"
+  ],
+  "cases_sha256": "b0490af04b66250a724ce3c353a2d4ee95e6bbc61f0fe4f41575c9a4f1ce43df",
+  "reference_sha256": "fdca04ed0c35a8c03efa3fa547b3a9974dd729a5c37a091bf8c60932121b8022",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_wrap_line",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "text_system::line_wrapper::tests::test_wrap_line",
+      "text_system::line_wrapper::tests::test_wrap_line_break_opportunities"
+    ],
+    "upstream_tests_sha256": "35a34401abadd4833d85a34b28b334dfdcdfdfb6ad0071bc08cc0a406c1b69bf",
+    "provenance_sha256": "190d94d001a4500a5d9dfe90db127313953a525fc90b727f421e17d0890edfac",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "bc19d0172e177b35dc7a9f20e814598959e3a8ff"
+}

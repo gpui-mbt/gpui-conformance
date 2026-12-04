@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `ecc07b4`
+## Measured result at `179543a`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 74 | 0 | 563 | 98 |
-| js | 74 | 0 | 563 | 98 |
-| wasm | 74 | 0 | 563 | 98 |
-| wasm-gc | 74 | 0 | 563 | 98 |
+| native | 76 | 0 | 561 | 100 |
+| js | 76 | 0 | 561 | 100 |
+| wasm | 76 | 0 | 561 | 100 |
+| wasm-gc | 76 | 0 | 561 | 100 |
 
-Compatibility is 74/637 by the published denominator: sixty-one raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 76/637 by the published denominator: sixty-three raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,17 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Line wrapping
+
+The first text-system declarations are in. `text_layout.LineWrapper` takes a
+caller-supplied character width and ports the upstream wrap loop: break
+opportunities, soft-wrap candidates, continuation indents, element fragments,
+emergency wrapping, and grapheme-safe boundaries for the tested scripts. Two
+declarations (`test_wrap_line`, `test_wrap_line_break_opportunities`) are raw
+probes through the real public `TextSystem::line_wrapper` API with the test
+font. Sixteen boundary sequences agree on all targets. Grapheme segmentation is
+still scalar-based; combining-mark clusters are not yet covered.
 
 ## Float RGBA alpha and opacity
 
