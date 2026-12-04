@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `02780a1`
+## Measured result at `3eea4d6`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 98 | 0 | 539 | 122 |
-| js | 98 | 0 | 539 | 122 |
-| wasm | 98 | 0 | 539 | 122 |
-| wasm-gc | 98 | 0 | 539 | 122 |
+| native | 101 | 0 | 536 | 125 |
+| js | 101 | 0 | 536 | 125 |
+| wasm | 101 | 0 | 536 | 125 |
+| wasm-gc | 101 | 0 | 536 | 125 |
 
-Compatibility is 98/637 by the published denominator: seventy-seven raw-probe declarations, twenty-one test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 101/637 by the published denominator: seventy-seven raw-probe declarations, twenty-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,13 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Styled run splitting and accessibility metadata
+
+`LineWrapper::truncate_runs` is now a public utility and reproduces the affix
+style vectors. Accessibility nodes carry author id, aria label/value,
+placeholder, and numeric range metadata, projected to the committed semantic
+node. Three more assertions are bound to executed upstream tests.
 
 ## Deferred-activation subscribers
 

@@ -1,0 +1,25 @@
+[
+  {
+    "id": "test_accessibility_id_builder_writes_author_id",
+    "upstream_test": "test:crates/gpui/src/elements/div.rs::test_accessibility_id_builder_writes_author_id",
+    "op": "author_id",
+    "expected": {
+      "author_id": "settings.buffer-font-size"
+    }
+  },
+  {
+    "id": "test_write_a11y_info_string_and_numeric_properties",
+    "upstream_test": "test:crates/gpui/src/elements/div.rs::test_write_a11y_info_string_and_numeric_properties",
+    "op": "string_and_numeric",
+    "expected": {
+      "author_id": "settings.buffer-font-size",
+      "label": "Buffer Font Size",
+      "value": "15",
+      "placeholder": "Search",
+      "numeric_value": 15.0,
+      "min_numeric_value": 6.0,
+      "max_numeric_value": 72.0,
+      "numeric_value_step": 1.0
+    }
+  }
+]

@@ -16,11 +16,12 @@
     "text_system::line_wrapper::tests::test_emergency_wrap_elements_and_graphemes",
     "text_system::line_wrapper::tests::test_emergency_wrap_exact_boundaries",
     "text_system::line_wrapper::tests::test_multiline_truncation_preserves_graphemes",
+    "text_system::line_wrapper::tests::test_truncate_runs_preserves_affix_style",
     "text_system::line_wrapper::tests::test_truncation_preserves_graphemes"
   ],
   "upstream_tests_failed": 0,
-  "upstream_tests_sha256": "f4f2e0387665ed80ffbb1a794b6e57bc1d179462d3571b93e2095c2f9dbd51e5",
-  "cases_sha256": "8edb6ff914a89dbd889d7f84f5e4be3cadb72db247c8111785974aa49bdd7cf6",
-  "reference_sha256": "6c794d4ab6756a88ec5d54023f7956538a00e8240852722200daf95cf97a73ed",
+  "upstream_tests_sha256": "038ea69785d75a66cf81f6d70767fce49205db3018278aee5e602af69992dec4",
+  "cases_sha256": "1db67c1d80af531af3b7ed6c4351ef592b134677abc9856396d0b9c297382980",
+  "reference_sha256": "e9fd561233b6f8b144613e449a8526104818a8f604c3c5df9395c17b24bc4bea",
   "limitation": "The tests override the wrapper char-width cache, which is private; the candidate probes the same inputs with a unit-width callback."
 }

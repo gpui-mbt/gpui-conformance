@@ -1,0 +1,24 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/elements/div.rs",
+  "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::div::tests::test_accessibility_id_builder_writes_author_id",
+    "elements::div::tests::test_write_a11y_info_string_and_numeric_properties"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "e21f785a356befc9274fc10020ff64f50bbef29a4847e8d3499f32c58182a2fa",
+  "cases_sha256": "c15a4945322a8a1aaeede5b4bdf6cb3cb0791b178ff3c3cdad7d04a6a03bbe53",
+  "reference_sha256": "348c52f7cf14acaac129f52b3e0369dbeec1c14f290ac12c9ac84318fa2e2b59",
+  "limitation": "The upstream tests write into an accesskit::Node through a private projection; the candidate asserts the same properties on its semantic accessibility node after publishing a snapshot."
+}
