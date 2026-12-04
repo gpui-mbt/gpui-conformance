@@ -1,0 +1,63 @@
+[
+ {
+  "id": "a_native_view_in_a_layer_is_covered_by_what_the_layer_paints_after_it",
+  "upstream_test": "test:crates/gpui/src/scene.rs::a_native_view_in_a_layer_is_covered_by_what_the_layer_paints_after_it",
+  "op": "layer_native",
+  "expected": {
+   "labels": [
+    "quads (1)",
+    "native views (1)",
+    "quads (2)"
+   ]
+  }
+ },
+ {
+  "id": "a_native_view_painted_twice_is_kept_where_it_was_painted_first",
+  "upstream_test": "test:crates/gpui/src/scene.rs::a_native_view_painted_twice_is_kept_where_it_was_painted_first",
+  "op": "native_dedup",
+  "expected": {
+   "native_xs": [
+    0.0
+   ]
+  }
+ },
+ {
+  "id": "layers_are_drawn_in_paint_order",
+  "upstream_test": "test:crates/gpui/src/scene.rs::layers_are_drawn_in_paint_order",
+  "op": "layers",
+  "expected": {
+   "first": [
+    "quads (1)",
+    "underlines (2)",
+    "quads (1)"
+   ],
+   "second": [
+    "underlines (1)",
+    "quads (1)"
+   ]
+  }
+ },
+ {
+  "id": "nested_layers_are_drawn_above_their_parents",
+  "upstream_test": "test:crates/gpui/src/scene.rs::nested_layers_are_drawn_above_their_parents",
+  "op": "nested",
+  "expected": {
+   "first": [
+    "underlines (2)",
+    "quads (1)"
+   ],
+   "second": [
+    "quads (3)"
+   ],
+   "second_quads": [
+    0.0,
+    8.0,
+    5.0
+   ],
+   "third": [
+    "underlines (1)",
+    "quads (1)"
+   ]
+  }
+ }
+]

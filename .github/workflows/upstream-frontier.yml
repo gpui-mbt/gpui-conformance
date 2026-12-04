@@ -69,6 +69,12 @@ jobs:
             --tests-log "$RUNNER_TEMP/util-rounding.tests.log"
           diff -u results/util-rounding-reference.ndjson "$RUNNER_TEMP/util-rounding-reference.ndjson"
           diff -u results/provenance/util-rounding.json "$RUNNER_TEMP/util-rounding.json"
+          python3 scripts/record_paint_scene_assertions.py --zed _build/zed \
+            --reference "$RUNNER_TEMP/paint-scene-reference.ndjson" \
+            --provenance "$RUNNER_TEMP/paint-scene.json" \
+            --tests-log "$RUNNER_TEMP/paint-scene.tests.log"
+          diff -u paint-scene-reference.ndjson "$RUNNER_TEMP/paint-scene-reference.ndjson"
+          diff -u results/provenance/paint-scene.json "$RUNNER_TEMP/paint-scene.json"
           python3 scripts/record_hang_incidents_assertions.py --zed _build/zed \
             --reference "$RUNNER_TEMP/hang-incidents-reference.ndjson" \
             --provenance "$RUNNER_TEMP/hang-incidents.json" \
