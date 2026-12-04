@@ -1,0 +1,76 @@
+{
+  "family": "color-background",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_background_solid",
+      "expected": {
+        "solid": {
+          "h": 0.9,
+          "s": 1.0,
+          "l": 0.5,
+          "a": 1.0
+        },
+        "opacity": {
+          "h": 0.9,
+          "s": 1.0,
+          "l": 0.5,
+          "a": 0.5
+        },
+        "solid_transparent": false,
+        "zero_transparent": true,
+        "transparent_background": true
+      },
+      "actual": {
+        "solid": {
+          "h": 0.9,
+          "s": 1,
+          "l": 0.5,
+          "a": 1
+        },
+        "opacity": {
+          "h": 0.9,
+          "s": 1,
+          "l": 0.5,
+          "a": 0.5
+        },
+        "solid_transparent": false,
+        "zero_transparent": true,
+        "transparent_background": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "936560f7bb911837c3ba34beea50009fcf496205",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "cases_sha256": "692bbfb4cfe96a8cc1135fe1f39f9bb4677fdefa9e82449112c4c764ab2babe2",
+  "reference_sha256": "356af95d74eef198bad621a006fe89eec2fc4bf324393123de8241f9aeb44f7a",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- color::tests::test_background_solid",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "color::tests::test_background_solid"
+    ],
+    "upstream_tests_sha256": "9510bdeba0d67845032262ef6fdf0c5ca402fc7194dbc9c4eeee46411a4269a0",
+    "provenance_sha256": "8a7fcfdd07202d7efa86674f7296eb9a457f452cabc7b5b3af6e6381a4a7367a",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "upstream_tests": [
+    "test:crates/gpui/src/color.rs::test_background_solid"
+  ],
+  "baseline_revision": "adf8e442477c4afef7d329bedb9384d43aa61bfe"
+}

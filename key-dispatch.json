@@ -1,0 +1,34 @@
+{
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/key_dispatch.rs::test_bindings_for_action_hides_targeted_unbind_in_active_context",
+    "test:crates/gpui/src/key_dispatch.rs::test_bindings_for_action_keeps_targeted_binding_outside_unbind_context",
+    "test:crates/gpui/src/key_dispatch.rs::test_keybinding_for_action_bounds",
+    "test:crates/gpui/src/key_dispatch.rs::test_overlay_after_base_restores_shadowed_picker_binding",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_has_binding_state"
+  ],
+  "cases_sha256": "fd3eb74e14c7e9d2f4341e5427793a6f1495cb272b8d91be1c72c7e57a39533a",
+  "reference_sha256": "25724d908e8c13085f80570e90ef0cb47ac4a08604b0106a6fbd7c563f578b8b",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/key_dispatch.rs",
+    "source_sha256": "71fec6b948c1f997b4b3bf58e52b8d24ca5d9079c7341d73ce9154b83ebf81c4",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- key_dispatch::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "key_dispatch::tests::test_bindings_for_action_hides_targeted_unbind_in_active_context",
+      "key_dispatch::tests::test_bindings_for_action_keeps_targeted_binding_outside_unbind_context",
+      "key_dispatch::tests::test_keybinding_for_action_bounds",
+      "key_dispatch::tests::test_overlay_after_base_restores_shadowed_picker_binding",
+      "key_dispatch::tests::test_pending_has_binding_state"
+    ],
+    "upstream_tests_sha256": "7cfd671091fed34a11f5d37c7e56f4719af77ae614eeb5eab2b5af191288fd71",
+    "provenance_sha256": "2a4cf4071e4e10d2bfa9b23862575b67aab9c32ad27a6861ee91c1a88916f0a8"
+  }
+}
