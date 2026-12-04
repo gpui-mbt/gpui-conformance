@@ -406,5 +406,404 @@
         "next_indent": 0
       }
     ]
+  },
+  {
+    "id": "test_truncate_line_end:16",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_end",
+    "op": "truncate",
+    "text": "aa bbb cccc ddddd eeee ffff gggg",
+    "width": 220.0,
+    "affix": "",
+    "runs": [
+      32
+    ],
+    "from": "end",
+    "expected": {
+      "text": "aa bbb cccc ddddd eeee",
+      "runs": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_end:17",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_end",
+    "op": "truncate",
+    "text": "aa bbb cccc ddddd eeee ffff gggg",
+    "width": 220.0,
+    "affix": "\u2026",
+    "runs": [
+      32
+    ],
+    "from": "end",
+    "expected": {
+      "text": "aa bbb cccc ddddd eee\u2026",
+      "runs": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_end:18",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_end",
+    "op": "truncate",
+    "text": "aa bbb cccc ddddd eeee ffff gggg",
+    "width": 220.0,
+    "affix": "......",
+    "runs": [
+      32
+    ],
+    "from": "end",
+    "expected": {
+      "text": "aa bbb cccc dddd......",
+      "runs": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_end:19",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_end",
+    "op": "truncate",
+    "text": "aa bbb cccc \ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80 eeee ffff gggg",
+    "width": 220.0,
+    "affix": "\u2026",
+    "runs": [
+      47
+    ],
+    "from": "end",
+    "expected": {
+      "text": "aa bbb cccc \ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\u2026",
+      "runs": [
+        31
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_start:20",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_start",
+    "op": "truncate",
+    "text": "aaaa bbbb cccc ddddd eeee fff gg",
+    "width": 220.0,
+    "affix": "",
+    "runs": [
+      32
+    ],
+    "from": "start",
+    "expected": {
+      "text": "cccc ddddd eeee fff gg",
+      "runs": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_start:21",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_start",
+    "op": "truncate",
+    "text": "aaaa bbbb cccc ddddd eeee fff gg",
+    "width": 220.0,
+    "affix": "\u2026",
+    "runs": [
+      32
+    ],
+    "from": "start",
+    "expected": {
+      "text": "\u2026ccc ddddd eeee fff gg",
+      "runs": [
+        24
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_start:22",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_start",
+    "op": "truncate",
+    "text": "aaaa bbbb cccc ddddd eeee fff gg",
+    "width": 220.0,
+    "affix": "......",
+    "runs": [
+      32
+    ],
+    "from": "start",
+    "expected": {
+      "text": "......dddd eeee fff gg",
+      "runs": [
+        22
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_line_start:23",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_start",
+    "op": "truncate",
+    "text": "aaaa bbbb cccc \ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80 eeee fff gg",
+    "width": 220.0,
+    "affix": "\u2026",
+    "runs": [
+      47
+    ],
+    "from": "start",
+    "expected": {
+      "text": "\u2026\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80 eeee fff gg",
+      "runs": [
+        31
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_multiple_runs_end:24",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_end",
+    "op": "truncate",
+    "text": "abcdefghijkl",
+    "width": 50.0,
+    "affix": "\u2026",
+    "runs": [
+      12
+    ],
+    "from": "end",
+    "expected": {
+      "text": "abcd\u2026",
+      "runs": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_multiple_runs_end:25",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_end",
+    "op": "truncate",
+    "text": "abcdefghijkl",
+    "width": 70.0,
+    "affix": "\u2026",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "from": "end",
+    "expected": {
+      "text": "abcdef\u2026",
+      "runs": [
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_multiple_runs_end:26",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_end",
+    "op": "truncate",
+    "text": "abcdefghijkl",
+    "width": 90.0,
+    "affix": "\u2026",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "from": "end",
+    "expected": {
+      "text": "abcdefgh\u2026",
+      "runs": [
+        4,
+        4,
+        3
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_multiple_runs_start:27",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_start",
+    "op": "truncate",
+    "text": "abcdefghijkl",
+    "width": 50.0,
+    "affix": "\u2026",
+    "runs": [
+      12
+    ],
+    "from": "start",
+    "expected": {
+      "text": "\u2026ijkl",
+      "runs": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_multiple_runs_start:28",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_start",
+    "op": "truncate",
+    "text": "abcdefghijkl",
+    "width": 70.0,
+    "affix": "\u2026",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "from": "start",
+    "expected": {
+      "text": "\u2026ghijkl",
+      "runs": [
+        5,
+        4
+      ]
+    }
+  },
+  {
+    "id": "test_truncate_multiple_runs_start:29",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_start",
+    "op": "truncate",
+    "text": "abcdefghijkl",
+    "width": 90.0,
+    "affix": "\u2026",
+    "runs": [
+      4,
+      4,
+      4
+    ],
+    "from": "start",
+    "expected": {
+      "text": "\u2026efghijkl",
+      "runs": [
+        3,
+        4,
+        4
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_no_truncation_needed:30",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_no_truncation_needed",
+    "op": "truncate_wrapped",
+    "text": "aa bbb cccccc",
+    "width": 72.0,
+    "max_lines": 2,
+    "affix": "\u2026",
+    "runs": [
+      13
+    ],
+    "from": "end",
+    "expected": {
+      "text": "aa bbb cccccc",
+      "runs": [
+        13
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_newline_fits_exactly:31",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_newline_fits_exactly",
+    "op": "truncate_wrapped",
+    "text": "hello\nworld",
+    "width": 72.0,
+    "max_lines": 2,
+    "affix": "\u2026",
+    "runs": [
+      11
+    ],
+    "from": "end",
+    "expected": {
+      "text": "hello\nworld",
+      "runs": [
+        11
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_trailing_newline:32",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_trailing_newline",
+    "op": "truncate_wrapped",
+    "text": "hello\nworld\n",
+    "width": 72.0,
+    "max_lines": 2,
+    "affix": "\u2026",
+    "runs": [
+      12
+    ],
+    "from": "end",
+    "expected": {
+      "text": "hello\nworld\n",
+      "runs": [
+        12
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:33",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_breaks_after_empty_lines",
+    "op": "truncate_wrapped",
+    "text": "aaa required! more words follow",
+    "width": 72.0,
+    "max_lines": 2,
+    "affix": "\u2026",
+    "runs": [
+      31
+    ],
+    "from": "end",
+    "expected": {
+      "text": "aaa requir\u2026",
+      "runs": [
+        13
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:34",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_breaks_after_empty_lines",
+    "op": "truncate_wrapped",
+    "text": "\naaa required! more words follow",
+    "width": 72.0,
+    "max_lines": 3,
+    "affix": "\u2026",
+    "runs": [
+      32
+    ],
+    "from": "end",
+    "expected": {
+      "text": "\naaa requir\u2026",
+      "runs": [
+        14
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:35",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_breaks_after_empty_lines",
+    "op": "truncate_wrapped",
+    "text": "\n\naaa required! more words follow",
+    "width": 72.0,
+    "max_lines": 4,
+    "affix": "\u2026",
+    "runs": [
+      33
+    ],
+    "from": "end",
+    "expected": {
+      "text": "\n\naaa requir\u2026",
+      "runs": [
+        15
+      ]
+    }
+  },
+  {
+    "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:36",
+    "upstream_test": "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_breaks_after_empty_lines",
+    "op": "truncate_wrapped",
+    "text": "hello\n\naaa required! more words follow",
+    "width": 72.0,
+    "max_lines": 4,
+    "affix": "\u2026",
+    "runs": [
+      38
+    ],
+    "from": "end",
+    "expected": {
+      "text": "hello\n\naaa requir\u2026",
+      "runs": [
+        20
+      ]
+    }
   }
 ]

@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `179543a`
+## Measured result at `52aebef`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 76 | 0 | 561 | 100 |
-| js | 76 | 0 | 561 | 100 |
-| wasm | 76 | 0 | 561 | 100 |
-| wasm-gc | 76 | 0 | 561 | 100 |
+| native | 84 | 0 | 553 | 108 |
+| js | 84 | 0 | 553 | 108 |
+| wasm | 84 | 0 | 553 | 108 |
+| wasm-gc | 84 | 0 | 553 | 108 |
 
-Compatibility is 76/637 by the published denominator: sixty-three raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 84/637 by the published denominator: seventy-one raw-probe declarations, ten tab-stop assertions, and three rounding assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,17 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Truncation and styled runs
+
+`LineWrapper` now truncates lines and pre-wrapped text: `Start`/`End`/`Middle`
+directions, affix-width accounting, trailing punctuation trimming, newline
+handling for multi-line clamps, and run splitting that keeps the affix on the
+adjacent style. Eight more wrapper declarations are raw probes: line
+end/start with single and multiple runs, plus multiline no-op and
+empty-line/newline boundary cases. The suite caught a real portability issue:
+MoonBit string indexing is UTF-16 based while the upstream wrapper reports
+UTF-8 byte offsets, so slices now translate byte offsets first.
 
 ## Line wrapping
 

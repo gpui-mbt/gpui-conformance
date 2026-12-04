@@ -1,0 +1,828 @@
+{
+  "family": "line-wrapper",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_wrap_line:0",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:1",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:2",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 5
+        },
+        {
+          "ix": 9,
+          "next_indent": 5
+        },
+        {
+          "ix": 11,
+          "next_indent": 5
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 5
+        },
+        {
+          "ix": 9,
+          "next_indent": 5
+        },
+        {
+          "ix": 11,
+          "next_indent": 5
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:3",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 0
+        },
+        {
+          "ix": 21,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 0
+        },
+        {
+          "ix": 21,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:4",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 3
+        },
+        {
+          "ix": 18,
+          "next_indent": 3
+        },
+        {
+          "ix": 22,
+          "next_indent": 3
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 14,
+          "next_indent": 3
+        },
+        {
+          "ix": 18,
+          "next_indent": 3
+        },
+        {
+          "ix": 22,
+          "next_indent": 3
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:5",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:6",
+      "expected": [
+        {
+          "ix": 5,
+          "next_indent": 0
+        },
+        {
+          "ix": 9,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 5,
+          "next_indent": 0
+        },
+        {
+          "ix": 9,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:7",
+      "expected": [
+        {
+          "ix": 2,
+          "next_indent": 0
+        },
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 17,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 2,
+          "next_indent": 0
+        },
+        {
+          "ix": 7,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 17,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:8",
+      "expected": [
+        {
+          "ix": 6,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 6,
+          "next_indent": 0
+        },
+        {
+          "ix": 11,
+          "next_indent": 0
+        },
+        {
+          "ix": 12,
+          "next_indent": 0
+        },
+        {
+          "ix": 18,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line:9",
+      "expected": [
+        {
+          "ix": 12,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 12,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:10",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:11",
+      "expected": [
+        {
+          "ix": 8,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 8,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:12",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:13",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:14",
+      "expected": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 4,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_wrap_line_break_opportunities:15",
+      "expected": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        }
+      ],
+      "actual": [
+        {
+          "ix": 7,
+          "next_indent": 0
+        }
+      ],
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_end:16",
+      "expected": {
+        "text": "aa bbb cccc ddddd eeee",
+        "runs": [
+          22
+        ]
+      },
+      "actual": {
+        "text": "aa bbb cccc ddddd eeee",
+        "runs": [
+          22
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_end:17",
+      "expected": {
+        "text": "aa bbb cccc ddddd eee\u2026",
+        "runs": [
+          24
+        ]
+      },
+      "actual": {
+        "text": "aa bbb cccc ddddd eee\u2026",
+        "runs": [
+          24
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_end:18",
+      "expected": {
+        "text": "aa bbb cccc dddd......",
+        "runs": [
+          22
+        ]
+      },
+      "actual": {
+        "text": "aa bbb cccc dddd......",
+        "runs": [
+          22
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_end:19",
+      "expected": {
+        "text": "aa bbb cccc \ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\u2026",
+        "runs": [
+          31
+        ]
+      },
+      "actual": {
+        "text": "aa bbb cccc \ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80\u2026",
+        "runs": [
+          31
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_start:20",
+      "expected": {
+        "text": "cccc ddddd eeee fff gg",
+        "runs": [
+          22
+        ]
+      },
+      "actual": {
+        "text": "cccc ddddd eeee fff gg",
+        "runs": [
+          22
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_start:21",
+      "expected": {
+        "text": "\u2026ccc ddddd eeee fff gg",
+        "runs": [
+          24
+        ]
+      },
+      "actual": {
+        "text": "\u2026ccc ddddd eeee fff gg",
+        "runs": [
+          24
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_start:22",
+      "expected": {
+        "text": "......dddd eeee fff gg",
+        "runs": [
+          22
+        ]
+      },
+      "actual": {
+        "text": "......dddd eeee fff gg",
+        "runs": [
+          22
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_line_start:23",
+      "expected": {
+        "text": "\u2026\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80 eeee fff gg",
+        "runs": [
+          31
+        ]
+      },
+      "actual": {
+        "text": "\u2026\ud83e\udd80\ud83e\udd80\ud83e\udd80\ud83e\udd80 eeee fff gg",
+        "runs": [
+          31
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_multiple_runs_end:24",
+      "expected": {
+        "text": "abcd\u2026",
+        "runs": [
+          7
+        ]
+      },
+      "actual": {
+        "text": "abcd\u2026",
+        "runs": [
+          7
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_multiple_runs_end:25",
+      "expected": {
+        "text": "abcdef\u2026",
+        "runs": [
+          4,
+          5
+        ]
+      },
+      "actual": {
+        "text": "abcdef\u2026",
+        "runs": [
+          4,
+          5
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_multiple_runs_end:26",
+      "expected": {
+        "text": "abcdefgh\u2026",
+        "runs": [
+          4,
+          4,
+          3
+        ]
+      },
+      "actual": {
+        "text": "abcdefgh\u2026",
+        "runs": [
+          4,
+          4,
+          3
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_multiple_runs_start:27",
+      "expected": {
+        "text": "\u2026ijkl",
+        "runs": [
+          7
+        ]
+      },
+      "actual": {
+        "text": "\u2026ijkl",
+        "runs": [
+          7
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_multiple_runs_start:28",
+      "expected": {
+        "text": "\u2026ghijkl",
+        "runs": [
+          5,
+          4
+        ]
+      },
+      "actual": {
+        "text": "\u2026ghijkl",
+        "runs": [
+          5,
+          4
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_truncate_multiple_runs_start:29",
+      "expected": {
+        "text": "\u2026efghijkl",
+        "runs": [
+          3,
+          4,
+          4
+        ]
+      },
+      "actual": {
+        "text": "\u2026efghijkl",
+        "runs": [
+          3,
+          4,
+          4
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_multiline_truncation_no_truncation_needed:30",
+      "expected": {
+        "text": "aa bbb cccccc",
+        "runs": [
+          13
+        ]
+      },
+      "actual": {
+        "text": "aa bbb cccccc",
+        "runs": [
+          13
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_multiline_truncation_newline_fits_exactly:31",
+      "expected": {
+        "text": "hello\nworld",
+        "runs": [
+          11
+        ]
+      },
+      "actual": {
+        "text": "hello\nworld",
+        "runs": [
+          11
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_multiline_truncation_trailing_newline:32",
+      "expected": {
+        "text": "hello\nworld\n",
+        "runs": [
+          12
+        ]
+      },
+      "actual": {
+        "text": "hello\nworld\n",
+        "runs": [
+          12
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:33",
+      "expected": {
+        "text": "aaa requir\u2026",
+        "runs": [
+          13
+        ]
+      },
+      "actual": {
+        "text": "aaa requir\u2026",
+        "runs": [
+          13
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:34",
+      "expected": {
+        "text": "\naaa requir\u2026",
+        "runs": [
+          14
+        ]
+      },
+      "actual": {
+        "text": "\naaa requir\u2026",
+        "runs": [
+          14
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:35",
+      "expected": {
+        "text": "\n\naaa requir\u2026",
+        "runs": [
+          15
+        ]
+      },
+      "actual": {
+        "text": "\n\naaa requir\u2026",
+        "runs": [
+          15
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_multiline_truncation_preserves_breaks_after_empty_lines:36",
+      "expected": {
+        "text": "hello\n\naaa requir\u2026",
+        "runs": [
+          20
+        ]
+      },
+      "actual": {
+        "text": "hello\n\naaa requir\u2026",
+        "runs": [
+          20
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "52aebef0837b585cdcbb28d73a6e3205e6ccb01f",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_wrap_line_break_opportunities",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_end",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_line_start",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_end",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_truncate_multiple_runs_start",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_no_truncation_needed",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_newline_fits_exactly",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_trailing_newline",
+    "test:crates/gpui/src/text_system/line_wrapper.rs::test_multiline_truncation_preserves_breaks_after_empty_lines"
+  ],
+  "cases_sha256": "c46b1861a314b903d87f6bbb39e08f63bdc46cc8ae6bffb060cefc9f12a7c69a",
+  "reference_sha256": "ab439bd5647ec127fec0433813e5e555c61a6aabaf6ad78a5081da93a6c1910b",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_wrap_line; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_wrap_line_break_opportunities; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_truncate_line_end; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_truncate_line_start; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_truncate_multiple_runs_end; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_truncate_multiple_runs_start; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_multiline_truncation_no_truncation_needed; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_multiline_truncation_newline_fits_exactly; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_multiline_truncation_trailing_newline; cargo test -p gpui --lib --locked -- text_system::line_wrapper::tests::test_multiline_truncation_preserves_breaks_after_empty_lines",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "text_system::line_wrapper::tests::test_multiline_truncation_newline_fits_exactly",
+      "text_system::line_wrapper::tests::test_multiline_truncation_no_truncation_needed",
+      "text_system::line_wrapper::tests::test_multiline_truncation_preserves_breaks_after_empty_lines",
+      "text_system::line_wrapper::tests::test_multiline_truncation_trailing_newline",
+      "text_system::line_wrapper::tests::test_truncate_line_end",
+      "text_system::line_wrapper::tests::test_truncate_line_start",
+      "text_system::line_wrapper::tests::test_truncate_multiple_runs_end",
+      "text_system::line_wrapper::tests::test_truncate_multiple_runs_start",
+      "text_system::line_wrapper::tests::test_wrap_line",
+      "text_system::line_wrapper::tests::test_wrap_line_break_opportunities"
+    ],
+    "upstream_tests_sha256": "4cb0046217b86cc0bfa01c3a42b6ed1d23b9061a4e0a6bee7758d3f9b15086d6",
+    "provenance_sha256": "4a36b72acef599168421c75a28a255b6eb6c37693c9907aebef3f6b525122b14",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "01a02179b2be8ab77194b077215a5fd1e8893d27"
+}

@@ -14,3 +14,24 @@
 {"id":"test_wrap_line_break_opportunities:13","value":[{"ix":4,"next_indent":0}]}
 {"id":"test_wrap_line_break_opportunities:14","value":[{"ix":4,"next_indent":0}]}
 {"id":"test_wrap_line_break_opportunities:15","value":[{"ix":7,"next_indent":0}]}
+{"id":"test_truncate_line_end:16","value":{"text":"aa bbb cccc ddddd eeee","runs":[22]}}
+{"id":"test_truncate_line_end:17","value":{"text":"aa bbb cccc ddddd eee…","runs":[24]}}
+{"id":"test_truncate_line_end:18","value":{"text":"aa bbb cccc dddd......","runs":[22]}}
+{"id":"test_truncate_line_end:19","value":{"text":"aa bbb cccc 🦀🦀🦀🦀…","runs":[31]}}
+{"id":"test_truncate_line_start:20","value":{"text":"cccc ddddd eeee fff gg","runs":[22]}}
+{"id":"test_truncate_line_start:21","value":{"text":"…ccc ddddd eeee fff gg","runs":[24]}}
+{"id":"test_truncate_line_start:22","value":{"text":"......dddd eeee fff gg","runs":[22]}}
+{"id":"test_truncate_line_start:23","value":{"text":"…🦀🦀🦀🦀 eeee fff gg","runs":[31]}}
+{"id":"test_truncate_multiple_runs_end:24","value":{"text":"abcd…","runs":[7]}}
+{"id":"test_truncate_multiple_runs_end:25","value":{"text":"abcdef…","runs":[4,5]}}
+{"id":"test_truncate_multiple_runs_end:26","value":{"text":"abcdefgh…","runs":[4,4,3]}}
+{"id":"test_truncate_multiple_runs_start:27","value":{"text":"…ijkl","runs":[7]}}
+{"id":"test_truncate_multiple_runs_start:28","value":{"text":"…ghijkl","runs":[5,4]}}
+{"id":"test_truncate_multiple_runs_start:29","value":{"text":"…efghijkl","runs":[3,4,4]}}
+{"id":"test_multiline_truncation_no_truncation_needed:30","value":{"text":"aa bbb cccccc","runs":[13]}}
+{"id":"test_multiline_truncation_newline_fits_exactly:31","value":{"text":"hello\nworld","runs":[11]}}
+{"id":"test_multiline_truncation_trailing_newline:32","value":{"text":"hello\nworld\n","runs":[12]}}
+{"id":"test_multiline_truncation_preserves_breaks_after_empty_lines:33","value":{"text":"aaa requir…","runs":[13]}}
+{"id":"test_multiline_truncation_preserves_breaks_after_empty_lines:34","value":{"text":"\naaa requir…","runs":[14]}}
+{"id":"test_multiline_truncation_preserves_breaks_after_empty_lines:35","value":{"text":"\n\naaa requir…","runs":[15]}}
+{"id":"test_multiline_truncation_preserves_breaks_after_empty_lines:36","value":{"text":"hello\n\naaa requir…","runs":[20]}}
