@@ -1,0 +1,61 @@
+[
+  {
+    "id": "test_split_at_invariants",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_split_at_invariants",
+    "op": "invariants",
+    "expected": {
+      "all_true": true,
+      "left_runs_at_0": 0,
+      "right_glyphs_at_0": 6,
+      "left_glyphs_at_6": 6,
+      "right_runs_at_6": 0
+    }
+  },
+  {
+    "id": "test_split_at_glyph_rebasing",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_split_at_glyph_rebasing",
+    "op": "rebasing",
+    "expected": {
+      "first_text": "ab",
+      "first_runs": 1,
+      "first_font": 0,
+      "remainder_text": "cdef",
+      "remainder_runs": 2,
+      "rem0_font": 0,
+      "rem0_glyphs": 1,
+      "rem0_index": 0,
+      "rem0_x": 0.0,
+      "rem1_font": 1,
+      "rem1_first_index": 1,
+      "rem1_first_x": 10.0,
+      "second_text": "cd",
+      "final_text": "ef",
+      "final_first_index": 0,
+      "final_first_x": 0.0,
+      "width_sum_ok": true
+    }
+  },
+  {
+    "id": "test_split_at_decorations",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_split_at_decorations",
+    "op": "decorations",
+    "expected": {
+      "left_lens": [
+        2,
+        1
+      ],
+      "left_colors": [
+        1,
+        2
+      ],
+      "right_lens": [
+        2,
+        1
+      ],
+      "right_colors": [
+        2,
+        3
+      ]
+    }
+  }
+]

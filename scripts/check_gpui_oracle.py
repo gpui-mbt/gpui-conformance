@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    line_split = json.loads((ROOT / 'results/provenance/line-split.json').read_text())
+    if (line_split.get('kind') != 'gpui-test-assertions'
+            or line_split.get('zed_revision') != PIN
+            or line_split.get('zed_clean') is not True
+            or line_split.get('source_path') != 'crates/gpui/src/text_system/line.rs'
+            or line_split.get('upstream_tests_passed') is not True
+            or line_split.get('upstream_tests_failed') != 0
+            or len(line_split.get('upstream_tests_ran', [])) != 3
+            or line_split.get('cases_sha256') != sha(ROOT / 'line_split_cases.json')
+            or line_split.get('reference_sha256') != sha(ROOT / 'line-split-reference.ndjson')):
+        raise ValueError('line split assertion evidence is invalid')
     elements_a11y = json.loads(
         (ROOT / 'results/provenance/elements-a11y.json').read_text())
     if (elements_a11y.get('kind') != 'gpui-test-assertions'
