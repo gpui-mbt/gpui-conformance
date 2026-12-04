@@ -1,0 +1,35 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/window/a11y.rs",
+  "source_sha256": "031ac1e0ce064259dbe94036b69cd1418790d47a288860422940264d633b106d",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- window::a11y::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "window::a11y::tests::accessibility_enabled_is_independent_of_activation",
+    "window::a11y::tests::active_descendant_honored_for_deep_descendant",
+    "window::a11y::tests::active_descendant_honored_when_container_focused",
+    "window::a11y::tests::active_descendant_ignored_when_focus_in_other_subtree",
+    "window::a11y::tests::active_descendant_ignored_when_nothing_focused",
+    "window::a11y::tests::active_descendant_in_unfocused_subtree_keeps_real_focus",
+    "window::a11y::tests::focus_is_ancestor_excludes_self_and_non_ancestors",
+    "window::a11y::tests::multiple_active_descendant_claims_panic_in_debug",
+    "window::a11y::tests::regular_focus_used_when_no_active_descendant",
+    "window::a11y::tests::set_active_descendant_on_focused_node",
+    "window::a11y::tests::set_focus_without_set_focusable",
+    "window::a11y::tests::setting_focus_twice_panics_in_debug",
+    "window::a11y::tests::two_siblings_claiming_active_descendant"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "0306d4b24529228b683c8d250f807e1cbc358133d1a61316ee91ed58f9668086",
+  "cases_sha256": "ae6502ab5622678106d9376d026474e8cafaf53b60d64b5eef4eeb4b09e2cad4",
+  "reference_sha256": "972ea7d027ee21b67a7aa4de562d0f593a2217839327ef03af8b6eb04553ec5f",
+  "limitation": "The upstream tests use accesskit node ids and debug-only panics. The candidate models the same focus and active-descendant state machine over numeric node ids; debug panics are reported as explicit error returns."
+}

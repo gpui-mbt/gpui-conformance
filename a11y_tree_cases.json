@@ -1,0 +1,120 @@
+[
+ {
+  "id": "accessibility_enabled_is_independent_of_activation",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::accessibility_enabled_is_independent_of_activation",
+  "op": "enabled_flags",
+  "expected": {
+   "enabled": true,
+   "active": true
+  }
+ },
+ {
+  "id": "active_descendant_honored_when_container_focused",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::active_descendant_honored_when_container_focused",
+  "op": "active_container",
+  "expected": {
+   "push_container": true,
+   "focus_ok": true,
+   "push_item": true,
+   "gate": true,
+   "active_ok": true,
+   "focus_final": 2
+  }
+ },
+ {
+  "id": "active_descendant_honored_for_deep_descendant",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::active_descendant_honored_for_deep_descendant",
+  "op": "active_deep",
+  "expected": {
+   "gate": true,
+   "focus_final": 3
+  }
+ },
+ {
+  "id": "active_descendant_ignored_when_focus_in_other_subtree",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::active_descendant_ignored_when_focus_in_other_subtree",
+  "op": "other_subtree",
+  "expected": {
+   "gate": false,
+   "focus_final": 2
+  }
+ },
+ {
+  "id": "active_descendant_ignored_when_nothing_focused",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::active_descendant_ignored_when_nothing_focused",
+  "op": "nothing_focused",
+  "expected": {
+   "gate": false,
+   "focus_final": 0
+  }
+ },
+ {
+  "id": "regular_focus_used_when_no_active_descendant",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::regular_focus_used_when_no_active_descendant",
+  "op": "regular_focus",
+  "expected": {
+   "focus_final": 1
+  }
+ },
+ {
+  "id": "focus_is_ancestor_excludes_self_and_non_ancestors",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::focus_is_ancestor_excludes_self_and_non_ancestors",
+  "op": "gate_self",
+  "expected": {
+   "gate_self": false,
+   "gate_child": true
+  }
+ },
+ {
+  "id": "multiple_active_descendant_claims_panic_in_debug",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::multiple_active_descendant_claims_panic_in_debug",
+  "op": "double_active",
+  "expected": {
+   "first_ok": true,
+   "second_rejected": true
+  }
+ },
+ {
+  "id": "setting_focus_twice_panics_in_debug",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::setting_focus_twice_panics_in_debug",
+  "op": "focus_twice",
+  "expected": {
+   "first_ok": true,
+   "second_rejected": true
+  }
+ },
+ {
+  "id": "set_focus_without_set_focusable",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::set_focus_without_set_focusable",
+  "op": "focus_unregistered",
+  "expected": {
+   "focus_rejected": true
+  }
+ },
+ {
+  "id": "set_active_descendant_on_focused_node",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::set_active_descendant_on_focused_node",
+  "op": "active_on_focused",
+  "expected": {
+   "focus_ok": true,
+   "active_rejected": true
+  }
+ },
+ {
+  "id": "two_siblings_claiming_active_descendant",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::two_siblings_claiming_active_descendant",
+  "op": "two_siblings",
+  "expected": {
+   "first_ok": true,
+   "second_rejected": true
+  }
+ },
+ {
+  "id": "active_descendant_in_unfocused_subtree_keeps_real_focus",
+  "upstream_test": "test:crates/gpui/src/window/a11y.rs::active_descendant_in_unfocused_subtree_keeps_real_focus",
+  "op": "unfocused_subtree",
+  "expected": {
+   "focus_final": 1
+  }
+ }
+]
