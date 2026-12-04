@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    paint_scene = json.loads((ROOT / 'results/provenance/paint-scene.json').read_text())
+    if (paint_scene.get('kind') != 'gpui-test-assertions'
+            or paint_scene.get('zed_revision') != PIN
+            or paint_scene.get('zed_clean') is not True
+            or paint_scene.get('source_path') != 'crates/gpui/src/scene.rs'
+            or paint_scene.get('upstream_tests_passed') is not True
+            or paint_scene.get('upstream_tests_failed') != 0
+            or len(paint_scene.get('upstream_tests_ran', [])) != 4
+            or paint_scene.get('cases_sha256') != sha(ROOT / 'paint_scene_cases.json')
+            or paint_scene.get('reference_sha256') != sha(ROOT / 'paint-scene-reference.ndjson')):
+        raise ValueError('paint scene assertion evidence is invalid')
     hang_incidents = json.loads((ROOT / 'results/provenance/hang-incidents.json').read_text())
     if (hang_incidents.get('kind') != 'gpui-test-assertions'
             or hang_incidents.get('zed_revision') != PIN

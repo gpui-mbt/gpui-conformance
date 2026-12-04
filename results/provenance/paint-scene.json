@@ -1,0 +1,26 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/scene.rs",
+  "source_sha256": "ab0f7e206bf5895f3a76e4f26a6c160f7356a12768a7752cae70d4ec75fcc5b0",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- scene::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "scene::tests::a_native_view_in_a_layer_is_covered_by_what_the_layer_paints_after_it",
+    "scene::tests::a_native_view_painted_twice_is_kept_where_it_was_painted_first",
+    "scene::tests::layers_are_drawn_in_paint_order",
+    "scene::tests::nested_layers_are_drawn_above_their_parents"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "a39f1f1a178c448fc20343ef778329cffec3f026e4f609c9c6430a21ff1ba264",
+  "cases_sha256": "3c294a085e3942182e94c07a21701704f5bd28f462437214e552c7d3998a4758",
+  "reference_sha256": "ac30124c987d2d834f5810476b19d0dac1338418db136f584ac1bba272622ce1",
+  "limitation": "The upstream scene tracks every primitive kind and batches by atlas texture. The candidate models the layered ordering used by these tests (quads, underlines, native views), including native-view layer splitting and first-painted deduplication, and compares batch labels and painted order rather than GPU submission."
+}
