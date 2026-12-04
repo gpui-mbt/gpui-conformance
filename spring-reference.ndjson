@@ -1,0 +1,11 @@
+{"id":"spring_targets_resolve_typed_outputs","value":{"float_target":true,"float_resolve":true,"pixels_target":true,"pixels_resolve":true,"bool_false":true,"bool_true":true,"phase_resolve":true}}
+{"id":"animation_phases_interpolate_over_arbitrary_ranges","value":{"stretched":true,"clamped":true,"extrapolated":true}}
+{"id":"hsla_interpolation_takes_the_shortest_hue_path","value":{"hue":true,"saturation":true,"lightness":true,"alpha":true}}
+{"id":"propagators_compose_and_have_expected_determinant","value":{"composed":true,"determinant":true}}
+{"id":"step_preserves_semigroup_for_every_damping_regime","value":{"positions":true,"velocities":true}}
+{"id":"ramp_tracks_steady_state_lag","value":{"position":true,"velocity":true}}
+{"id":"settling_requires_low_velocity","value":{"moving":true,"slow":true}}
+{"id":"settle_time_is_conservative_for_every_damping_regime","value":{"finite":true,"settled":true}}
+{"id":"settle_time_accounts_for_motion_outside_an_instantaneous_tolerance","value":{"initially_settled":true,"positive":true,"settled_after":true}}
+{"id":"undamped_spring_never_settles","value":{"never_settles":true}}
+{"id":"sampled_easing_has_exact_endpoints_and_can_overshoot","value":{"finite":true,"start":true,"end":true,"overshoot":true}}
