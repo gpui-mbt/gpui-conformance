@@ -1,3 +1,9 @@
 {"id":"test_split_at_invariants","value":{"all_true":true,"left_runs_at_0":0,"right_glyphs_at_0":6,"left_glyphs_at_6":6,"right_runs_at_6":0}}
 {"id":"test_split_at_glyph_rebasing","value":{"first_text":"ab","first_runs":1,"first_font":0,"remainder_text":"cdef","remainder_runs":2,"rem0_font":0,"rem0_glyphs":1,"rem0_index":0,"rem0_x":0.0,"rem1_font":1,"rem1_first_index":1,"rem1_first_x":10.0,"second_text":"cd","final_text":"ef","final_first_index":0,"final_first_x":0.0,"width_sum_ok":true}}
 {"id":"test_split_at_decorations","value":{"left_lens":[2,1],"left_colors":[1,2],"right_lens":[2,1],"right_colors":[2,3]}}
+{"id":"test_cursor_preserves_shaping_metadata_across_runs","value":{"first_text":"a\ud83d\ude00","first_font":3,"first_ids":[11,12,13],"first_indices":[0,1,1],"first_xs":[0.0,17.0,19.0],"first_ys":[1.0,1.0,-1.0],"first_emoji":[true,false,false],"first_offset":25.0,"second_text":"bc","second_font":8,"second_id":21,"second_index":0,"second_x":0.0,"second_offset":41.0,"final_text":"def","final_font":8,"final_id":22,"final_index":0,"final_x":0.0}}
+{"id":"test_cursor_preserves_existing_visual_order_splitting","value":{"all_match":true,"offsets_ok":true}}
+{"id":"test_cursor_partitions_one_decoration_across_three_chunks","value":{"lens":[2,2,2]}}
+{"id":"test_cursor_matches_successive_splits_at_ordered_boundaries","value":{"all_match":true}}
+{"id":"test_cursor_empty_chunks_and_repeated_boundaries","value":{"texts":["","","a","b",""],"empty_ok":true}}
+{"id":"test_cursor_rejects_invalid_boundaries","value":{"inside_rejected":true,"beyond_rejected":true,"backwards_rejected":true}}

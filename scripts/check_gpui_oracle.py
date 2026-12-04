@@ -59,7 +59,7 @@ def main():
             or line_split.get('source_path') != 'crates/gpui/src/text_system/line.rs'
             or line_split.get('upstream_tests_passed') is not True
             or line_split.get('upstream_tests_failed') != 0
-            or len(line_split.get('upstream_tests_ran', [])) != 3
+            or len(line_split.get('upstream_tests_ran', [])) != 9
             or line_split.get('cases_sha256') != sha(ROOT / 'line_split_cases.json')
             or line_split.get('reference_sha256') != sha(ROOT / 'line-split-reference.ndjson')):
         raise ValueError('line split assertion evidence is invalid')

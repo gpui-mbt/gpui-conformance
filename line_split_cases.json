@@ -57,5 +57,105 @@
         3
       ]
     }
+  },
+  {
+    "id": "test_cursor_preserves_shaping_metadata_across_runs",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_shaping_metadata_across_runs",
+    "op": "cursor_metadata",
+    "expected": {
+      "first_text": "a\ud83d\ude00",
+      "first_font": 3,
+      "first_ids": [
+        11,
+        12,
+        13
+      ],
+      "first_indices": [
+        0,
+        1,
+        1
+      ],
+      "first_xs": [
+        0.0,
+        17.0,
+        19.0
+      ],
+      "first_ys": [
+        1.0,
+        1.0,
+        -1.0
+      ],
+      "first_emoji": [
+        true,
+        false,
+        false
+      ],
+      "first_offset": 25.0,
+      "second_text": "bc",
+      "second_font": 8,
+      "second_id": 21,
+      "second_index": 0,
+      "second_x": 0.0,
+      "second_offset": 41.0,
+      "final_text": "def",
+      "final_font": 8,
+      "final_id": 22,
+      "final_index": 0,
+      "final_x": 0.0
+    }
+  },
+  {
+    "id": "test_cursor_preserves_existing_visual_order_splitting",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_existing_visual_order_splitting",
+    "op": "cursor_visual_order",
+    "expected": {
+      "all_match": true,
+      "offsets_ok": true
+    }
+  },
+  {
+    "id": "test_cursor_partitions_one_decoration_across_three_chunks",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_cursor_partitions_one_decoration_across_three_chunks",
+    "op": "cursor_decorations",
+    "expected": {
+      "lens": [
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  {
+    "id": "test_cursor_matches_successive_splits_at_ordered_boundaries",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_cursor_matches_successive_splits_at_ordered_boundaries",
+    "op": "cursor_successive",
+    "expected": {
+      "all_match": true
+    }
+  },
+  {
+    "id": "test_cursor_empty_chunks_and_repeated_boundaries",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_cursor_empty_chunks_and_repeated_boundaries",
+    "op": "cursor_empty_chunks",
+    "expected": {
+      "texts": [
+        "",
+        "",
+        "a",
+        "b",
+        ""
+      ],
+      "empty_ok": true
+    }
+  },
+  {
+    "id": "test_cursor_rejects_invalid_boundaries",
+    "upstream_test": "test:crates/gpui/src/text_system/line.rs::test_cursor_rejects_invalid_boundaries",
+    "op": "cursor_rejects",
+    "expected": {
+      "inside_rejected": true,
+      "beyond_rejected": true,
+      "backwards_rejected": true
+    }
   }
 ]

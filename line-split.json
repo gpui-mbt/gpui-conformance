@@ -1,12 +1,18 @@
 {
   "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
   "upstream_tests": [
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_empty_chunks_and_repeated_boundaries",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_matches_successive_splits_at_ordered_boundaries",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_partitions_one_decoration_across_three_chunks",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_existing_visual_order_splitting",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_shaping_metadata_across_runs",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_rejects_invalid_boundaries",
     "test:crates/gpui/src/text_system/line.rs::test_split_at_decorations",
     "test:crates/gpui/src/text_system/line.rs::test_split_at_glyph_rebasing",
     "test:crates/gpui/src/text_system/line.rs::test_split_at_invariants"
   ],
-  "cases_sha256": "e7352e5c264c8507cbc2c1d7d439cc1d5609ed1084a9fc0107dc7ead98cbf751",
-  "reference_sha256": "0af5cd5fefdef44c88041601af2c44c8929f9dc0d0139c3cddf717311d22ba39",
+  "cases_sha256": "426fc70e2f8b6355a64b9389f1d00093f3a78248d1417b718cfc581ea360ed90",
+  "reference_sha256": "e6b7a059a5b8d636b6419068489601be71dac3bfc6d73afb74d89ef26ac61c1c",
   "oracle": {
     "kind": "gpui-test-assertions",
     "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
@@ -20,11 +26,17 @@
     "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line::tests::",
     "upstream_tests_passed": true,
     "upstream_tests_ran": [
+      "text_system::line::tests::test_cursor_empty_chunks_and_repeated_boundaries",
+      "text_system::line::tests::test_cursor_matches_successive_splits_at_ordered_boundaries",
+      "text_system::line::tests::test_cursor_partitions_one_decoration_across_three_chunks",
+      "text_system::line::tests::test_cursor_preserves_existing_visual_order_splitting",
+      "text_system::line::tests::test_cursor_preserves_shaping_metadata_across_runs",
+      "text_system::line::tests::test_cursor_rejects_invalid_boundaries",
       "text_system::line::tests::test_split_at_decorations",
       "text_system::line::tests::test_split_at_glyph_rebasing",
       "text_system::line::tests::test_split_at_invariants"
     ],
-    "upstream_tests_sha256": "60ac2650f19eb91e6e64796d1b17f3d2558bd5e90c8d367d61faa2a5666f5956",
-    "provenance_sha256": "99ec1b44e62f4e1e48f2087d4db2668acdf264071d2e2290e63c2dc87063507c"
+    "upstream_tests_sha256": "be7d1795a970c18da21d02407cfcc3e8d7bc245d61d03666c0e7e4b4aebe09aa",
+    "provenance_sha256": "eaa5b8e6c06b24fc2347e39f1c9583e6a4c90f432c537287d4b293b631de9549"
   }
 }
