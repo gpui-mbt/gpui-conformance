@@ -157,6 +157,28 @@ FAMILIES = {
                        'events and timer advances. It does not render elements or route platform '
                        'input through the real hitbox tree.'),
     },
+    'window-state': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_state_cases.json',
+        'reference': 'window-state-reference.ndjson',
+        'provenance': 'results/provenance/window-state.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_debug_state_reports_cached_and_platform_values',
+                'test_window_visibility',
+                'test_fullscreen_toggle_reports_current_bounds',
+                'test_scale_factor_change_preserves_bounds_and_survives_resize',
+                'test_appearance_change_runs_after_app_update',
+                'test_window_reports_no_raw_handle_instead_of_panicking',
+            ),
+        },
+        'limitation': ('The candidate models cached/platform visibility, change-only visibility '
+                       'observers, fullscreen toggling and bounds observers, scale-factor '
+                       'preservation, deferred appearance delivery, and unsupported raw '
+                       'handles. It does not open real windows.'),
+    },
     'frame-loop': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',

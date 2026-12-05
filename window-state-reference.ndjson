@@ -1,0 +1,6 @@
+{"id":"test_debug_state_reports_cached_and_platform_values","value":{"before":["Visible","Visible"],"after":["Hidden","Hidden"]}}
+{"id":"test_window_visibility","value":{"hidden_count":1,"duplicate_count":1,"sequence":["Hidden","Visible"],"visible":true,"wakes":0}}
+{"id":"test_fullscreen_toggle_reports_current_bounds","value":{"initial":[800,600],"after_toggle":[true,[800,600],1],"after_exit":[false,[800,600]]}}
+{"id":"test_scale_factor_change_preserves_bounds_and_survives_resize","value":{"rows":[[1,[1024,768],[1024,768]],[1.25,[800,600],[800,600]],[2,[640,480],[640,480]]]}}
+{"id":"test_appearance_change_runs_after_app_update","value":{"before":null,"after":"Dark"}}
+{"id":"test_window_reports_no_raw_handle_instead_of_panicking","value":{"window_not_supported":true,"display_not_supported":true}}

@@ -1,0 +1,185 @@
+{
+  "family": "asset-cache",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "cached_load_caches_success_and_error",
+      "expected": {
+        "before": [
+          null,
+          null
+        ],
+        "success": [
+          42,
+          42
+        ],
+        "failure": [
+          "load failed",
+          "load failed"
+        ]
+      },
+      "actual": {
+        "before": [
+          null,
+          null
+        ],
+        "success": [
+          42,
+          42
+        ],
+        "failure": [
+          "load failed",
+          "load failed"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "completed_load_without_subscribers_is_cached_and_deduplicated",
+      "expected": {
+        "first": null,
+        "second": null,
+        "loads": 1,
+        "sent": true,
+        "after": [
+          42,
+          42
+        ],
+        "loads_after": 1
+      },
+      "actual": {
+        "first": null,
+        "second": null,
+        "loads": 1,
+        "sent": true,
+        "after": [
+          42,
+          42
+        ],
+        "loads_after": 1
+      },
+      "match": true
+    },
+    {
+      "id": "load_completion_notifies_each_observing_entity_once",
+      "expected": {
+        "before": [
+          null,
+          null,
+          null
+        ],
+        "notifications": [
+          1,
+          1
+        ],
+        "after": [
+          42,
+          42
+        ]
+      },
+      "actual": {
+        "before": [
+          null,
+          null,
+          null
+        ],
+        "notifications": [
+          1,
+          1
+        ],
+        "after": [
+          42,
+          42
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion",
+      "expected": {
+        "first": null,
+        "loads": 1,
+        "has_after": false,
+        "stale_sent": false,
+        "replacement": null,
+        "loads_after": 2,
+        "replacement_sent": true,
+        "final": "replacement failed"
+      },
+      "actual": {
+        "first": null,
+        "loads": 1,
+        "has_after": false,
+        "stale_sent": false,
+        "replacement": null,
+        "loads_after": 2,
+        "replacement_sent": true,
+        "final": "replacement failed"
+      },
+      "match": true
+    },
+    {
+      "id": "eviction_after_worker_completion_does_not_publish_into_replacement",
+      "expected": {
+        "first": null,
+        "sent": true,
+        "completions": 1,
+        "before_park": null,
+        "replacement": null,
+        "after_park": null,
+        "replacement_sent": true,
+        "final": 2,
+        "loads": 2
+      },
+      "actual": {
+        "first": null,
+        "sent": true,
+        "completions": 1,
+        "before_park": null,
+        "replacement": null,
+        "after_park": null,
+        "replacement_sent": true,
+        "final": 2,
+        "loads": 2
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "4b3fb714dfbb4bc4d725d984aff575e7eb3c1c14",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/asset_cache.rs::cached_load_caches_success_and_error",
+    "test:crates/gpui/src/asset_cache.rs::completed_load_without_subscribers_is_cached_and_deduplicated",
+    "test:crates/gpui/src/asset_cache.rs::eviction_after_worker_completion_does_not_publish_into_replacement",
+    "test:crates/gpui/src/asset_cache.rs::load_completion_notifies_each_observing_entity_once",
+    "test:crates/gpui/src/asset_cache.rs::removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion"
+  ],
+  "cases_sha256": "59db6c4a2f136c52436e65bd5f68c0b4ee371cf62084803d35fde91e3a2bb9a2",
+  "reference_sha256": "df00ce0718b9b7b2a44c51fbc0a5d9c3f51e0b4ac80ae2574087d5f84a569613",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/asset_cache.rs",
+    "source_sha256": "5cc31a2a8aa1a74c2d507f0b3cce2c77a07ccfdd8045d15fdce4b0d7ca6a08a6",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- asset_cache::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "asset_cache::tests::cached_load_caches_success_and_error",
+      "asset_cache::tests::completed_load_without_subscribers_is_cached_and_deduplicated",
+      "asset_cache::tests::eviction_after_worker_completion_does_not_publish_into_replacement",
+      "asset_cache::tests::load_completion_notifies_each_observing_entity_once",
+      "asset_cache::tests::removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion"
+    ],
+    "upstream_tests_sha256": "fc994f101045b9c234573a6b86dc1b339851a801bd60244b62eeece4a37a0a81",
+    "provenance_sha256": "68cbd347d08e4084a3f9ec76ef37348a1ed7c6425227dc7751bc9c392e40bd47"
+  },
+  "baseline_revision": "a86165504ac091e06f11f6be5389560f1097474b"
+}

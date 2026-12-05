@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/window.rs",
+  "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "window::tests::test_appearance_change_runs_after_app_update",
+    "window::tests::test_debug_state_reports_cached_and_platform_values",
+    "window::tests::test_fullscreen_toggle_reports_current_bounds",
+    "window::tests::test_scale_factor_change_preserves_bounds_and_survives_resize",
+    "window::tests::test_window_reports_no_raw_handle_instead_of_panicking",
+    "window::tests::test_window_visibility"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "ea43368e7ca3a36dda2f4e7d65b6b5e927dbb5ee756944583ea78c41bd4865a4",
+  "cases_sha256": "4e1c1b7749552dc68d80743f77bf99ab24459ac483ffbad05d4f37af369b3058",
+  "reference_sha256": "c340907221f6ced311893b857c7cf8635f0bf89068fc70dd05b14543fd993cac",
+  "limitation": "The candidate models cached/platform visibility, change-only visibility observers, fullscreen toggling and bounds observers, scale-factor preservation, deferred appearance delivery, and unsupported raw handles. It does not open real windows."
+}

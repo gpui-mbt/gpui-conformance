@@ -1,0 +1,923 @@
+{
+  "family": "gestures",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "ongoing_scroll_locks_to_dominant_axis",
+      "expected": {
+        "axis1": "horizontal",
+        "delta1": [
+          10.0,
+          0.0
+        ],
+        "axis2": "horizontal",
+        "delta2": [
+          3.0,
+          0.0
+        ]
+      },
+      "actual": {
+        "axis1": "horizontal",
+        "delta1": [
+          10,
+          0
+        ],
+        "axis2": "horizontal",
+        "delta2": [
+          3,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "ongoing_scroll_unlocks_when_direction_changes",
+      "expected": {
+        "axis": "none",
+        "delta": [
+          2.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "axis": "none",
+        "delta": [
+          2,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "ongoing_scroll_starts_new_gesture_at_timeout_boundary",
+      "expected": {
+        "first_axis": "horizontal",
+        "first_delta": [
+          10.0,
+          0.0
+        ],
+        "second_axis": "vertical",
+        "second_delta": [
+          0.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "first_axis": "horizontal",
+        "first_delta": [
+          10,
+          0
+        ],
+        "second_axis": "vertical",
+        "second_delta": [
+          0,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "ongoing_scroll_ignores_zero_delta_and_resets_when_ended",
+      "expected": {
+        "axis_after_end": "none",
+        "axis": "vertical",
+        "delta": [
+          0.0,
+          3.0
+        ]
+      },
+      "actual": {
+        "axis_after_end": "none",
+        "axis": "vertical",
+        "delta": [
+          0,
+          3
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "ongoing_scroll_ignores_zero_delta_movement",
+      "expected": {
+        "axis": "vertical",
+        "delta": [
+          0.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "axis": "vertical",
+        "delta": [
+          0,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "ongoing_scroll_supports_moved_only_platforms",
+      "expected": {
+        "axis": "horizontal",
+        "delta": [
+          10.0,
+          0.0
+        ]
+      },
+      "actual": {
+        "axis": "horizontal",
+        "delta": [
+          10,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "touch_within_slop_resolves_to_tap",
+      "expected": {
+        "empty_before": true,
+        "kinds": [
+          "tap"
+        ],
+        "click_count": 1,
+        "position": [
+          12.0,
+          11.0
+        ]
+      },
+      "actual": {
+        "empty_before": true,
+        "kinds": [
+          "tap"
+        ],
+        "click_count": 1,
+        "position": [
+          12,
+          11
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "consecutive_taps_accumulate_tap_count",
+      "expected": {
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "actual": {
+        "counts": [
+          2,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "touch_beyond_slop_resolves_to_pan",
+      "expected": {
+        "first": [
+          {
+            "kind": "scroll",
+            "phase": "started",
+            "position": [
+              100.0,
+              100.0
+            ],
+            "delta": [
+              0.0,
+              20.0
+            ]
+          }
+        ],
+        "second": [
+          {
+            "kind": "scroll",
+            "phase": "moved",
+            "position": [
+              100.0,
+              100.0
+            ],
+            "delta": [
+              0.0,
+              15.0
+            ]
+          }
+        ],
+        "third": [
+          {
+            "kind": "scroll",
+            "phase": "ended",
+            "position": [
+              100.0,
+              100.0
+            ],
+            "delta": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "first": [
+          {
+            "kind": "scroll",
+            "phase": "started",
+            "position": [
+              100,
+              100
+            ],
+            "delta": [
+              0,
+              20
+            ]
+          }
+        ],
+        "second": [
+          {
+            "kind": "scroll",
+            "phase": "moved",
+            "position": [
+              100,
+              100
+            ],
+            "delta": [
+              0,
+              15
+            ]
+          }
+        ],
+        "third": [
+          {
+            "kind": "scroll",
+            "phase": "ended",
+            "position": [
+              100,
+              100
+            ],
+            "delta": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "touch_pan_stays_locked_to_its_initial_dominant_axis",
+      "expected": {
+        "first": [
+          0.0,
+          20.0
+        ],
+        "second": [
+          0.0,
+          5.0
+        ]
+      },
+      "actual": {
+        "first": [
+          0,
+          20
+        ],
+        "second": [
+          0,
+          5
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "touch_pan_locks_to_horizontal_axis",
+      "expected": {
+        "delta": [
+          20.0,
+          0.0
+        ]
+      },
+      "actual": {
+        "delta": [
+          20,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "predicted_positions_lead_the_pan_but_totals_converge_on_release",
+      "expected": {
+        "first": [
+          0.0,
+          28.0
+        ],
+        "second": [
+          0.0,
+          6.0
+        ],
+        "phase": "ended",
+        "momentum": false,
+        "release": [
+          0.0,
+          -4.0
+        ]
+      },
+      "actual": {
+        "first": [
+          0,
+          28
+        ],
+        "second": [
+          0,
+          6
+        ],
+        "phase": "ended",
+        "momentum": false,
+        "release": [
+          0,
+          -4
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "predicted_positions_do_not_emit_false_reversals",
+      "expected": {
+        "deltas": [
+          [
+            0.0,
+            30.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            6.0
+          ],
+          [
+            0.0,
+            -12.0
+          ]
+        ]
+      },
+      "actual": {
+        "deltas": [
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            0,
+            -12
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "predicted_overshoot_folds_into_the_fling_without_scrolling_backwards",
+      "expected": {
+        "no_backward": true,
+        "totals_close": true
+      },
+      "actual": {
+        "no_backward": true,
+        "totals_close": true
+      },
+      "match": true
+    },
+    {
+      "id": "fast_release_starts_momentum_that_decays_to_a_stop",
+      "expected": {
+        "momentum": true,
+        "phase": "moved",
+        "position": [
+          100.0,
+          300.0
+        ],
+        "dy_negative": true,
+        "dx_small": true,
+        "last_phase": "ended",
+        "ticks_lt_1000": true,
+        "after_none": true
+      },
+      "actual": {
+        "momentum": true,
+        "phase": "moved",
+        "position": [
+          100,
+          300
+        ],
+        "dy_negative": true,
+        "dx_small": true,
+        "last_phase": "ended",
+        "ticks_lt_1000": true,
+        "after_none": true
+      },
+      "match": true
+    },
+    {
+      "id": "diagonal_release_flings_only_on_locked_axis",
+      "expected": {
+        "all_x_zero": true,
+        "momentum": true,
+        "dy_non_positive": true
+      },
+      "actual": {
+        "all_x_zero": true,
+        "momentum": true,
+        "dy_non_positive": true
+      },
+      "match": true
+    },
+    {
+      "id": "slow_release_does_not_start_momentum",
+      "expected": {
+        "momentum": false
+      },
+      "actual": {
+        "momentum": false
+      },
+      "match": true
+    },
+    {
+      "id": "new_touch_interrupts_momentum",
+      "expected": {
+        "momentum_before": true,
+        "momentum_after": false,
+        "closing_phase": "ended",
+        "closing_zero": true,
+        "opening_phase": "started",
+        "opening_zero": true
+      },
+      "actual": {
+        "momentum_before": true,
+        "momentum_after": false,
+        "closing_phase": "ended",
+        "closing_zero": true,
+        "opening_phase": "started",
+        "opening_zero": true
+      },
+      "match": true
+    },
+    {
+      "id": "catching_a_fling_pans_immediately_and_never_taps",
+      "expected": {
+        "moved_phase": "moved",
+        "moved_delta": [
+          0.0,
+          -3.0
+        ],
+        "ended_phase": "ended"
+      },
+      "actual": {
+        "moved_phase": "moved",
+        "moved_delta": [
+          0,
+          -3
+        ],
+        "ended_phase": "ended"
+      },
+      "match": true
+    },
+    {
+      "id": "catching_a_fling_takes_the_axis_from_the_new_touch",
+      "expected": {
+        "first": [
+          0.0,
+          -20.0
+        ],
+        "second": [
+          0.0,
+          -20.0
+        ]
+      },
+      "actual": {
+        "first": [
+          0,
+          -20
+        ],
+        "second": [
+          0,
+          -20
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "cancelled_pan_emits_cancelled_scroll_and_no_tap",
+      "expected": {
+        "phase": "cancelled",
+        "momentum": false,
+        "tap_cancelled_empty": true
+      },
+      "actual": {
+        "phase": "cancelled",
+        "momentum": false,
+        "tap_cancelled_empty": true
+      },
+      "match": true
+    },
+    {
+      "id": "concurrent_touches_are_ignored_while_one_is_active",
+      "expected": {
+        "ignored_empty": true,
+        "phase": "started",
+        "delta": [
+          0.0,
+          50.0
+        ]
+      },
+      "actual": {
+        "ignored_empty": true,
+        "phase": "started",
+        "delta": [
+          0,
+          50
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "spline_position_table_matches_the_bezier_curve",
+      "expected": {
+        "first_small": true,
+        "last_one": true,
+        "strictly_increasing": true,
+        "on_bezier": true
+      },
+      "actual": {
+        "first_small": true,
+        "last_one": true,
+        "strictly_increasing": true,
+        "on_bezier": true
+      },
+      "match": true
+    },
+    {
+      "id": "fling_curves_are_sane_for_both_physics",
+      "expected": {
+        "ios": {
+          "slow_positive": true,
+          "fast_gt_slow": true,
+          "half_between": true,
+          "clamp": true,
+          "faster_further": true
+        },
+        "android": {
+          "slow_positive": true,
+          "fast_gt_slow": true,
+          "half_between": true,
+          "clamp": true,
+          "faster_further": true
+        }
+      },
+      "actual": {
+        "ios": {
+          "slow_positive": true,
+          "fast_gt_slow": true,
+          "half_between": true,
+          "clamp": true,
+          "faster_further": true
+        },
+        "android": {
+          "slow_positive": true,
+          "fast_gt_slow": true,
+          "half_between": true,
+          "clamp": true,
+          "faster_further": true
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "momentum_is_frame_rate_independent",
+      "expected": {
+        "close": true
+      },
+      "actual": {
+        "close": true
+      },
+      "match": true
+    },
+    {
+      "id": "flick_velocity_reflects_release_speed_not_window_average",
+      "expected": {
+        "close": true,
+        "x_zero": true
+      },
+      "actual": {
+        "close": true,
+        "x_zero": true
+      },
+      "match": true
+    },
+    {
+      "id": "samples_before_a_pause_do_not_contribute_velocity",
+      "expected": {
+        "vy_lt_200": true
+      },
+      "actual": {
+        "vy_lt_200": true
+      },
+      "match": true
+    },
+    {
+      "id": "claimed_touch_drag_emits_phased_stream_without_pan_or_tap",
+      "expected": {
+        "started_phase": "started",
+        "started_start": [
+          10.0,
+          20.0
+        ],
+        "moved_phase": "moved",
+        "moved_position": [
+          40.0,
+          50.0
+        ],
+        "ended_phase": "ended",
+        "ended_position": [
+          45.0,
+          55.0
+        ]
+      },
+      "actual": {
+        "started_phase": "started",
+        "started_start": [
+          10,
+          20
+        ],
+        "moved_phase": "moved",
+        "moved_position": [
+          40,
+          50
+        ],
+        "ended_phase": "ended",
+        "ended_position": [
+          45,
+          55
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "unclaimed_touch_drag_remains_a_pan_candidate",
+      "expected": {
+        "offered": true,
+        "scroll_started": true
+      },
+      "actual": {
+        "offered": true,
+        "scroll_started": true
+      },
+      "match": true
+    },
+    {
+      "id": "claimed_long_press_emits_phased_stream_without_tap",
+      "expected": {
+        "started_phase": "started",
+        "started_start": [
+          10.0,
+          20.0
+        ],
+        "moved_phase": "moved",
+        "ended_phase": "ended"
+      },
+      "actual": {
+        "started_phase": "started",
+        "started_start": [
+          10,
+          20
+        ],
+        "moved_phase": "moved",
+        "ended_phase": "ended"
+      },
+      "match": true
+    },
+    {
+      "id": "unclaimed_long_press_remains_a_tap_candidate",
+      "expected": {
+        "offered": true,
+        "tap": true
+      },
+      "actual": {
+        "offered": true,
+        "tap": true
+      },
+      "match": true
+    },
+    {
+      "id": "unclaimed_long_press_can_still_become_a_pan",
+      "expected": {
+        "offered": true,
+        "scroll_started": true
+      },
+      "actual": {
+        "offered": true,
+        "scroll_started": true
+      },
+      "match": true
+    },
+    {
+      "id": "long_press_offer_is_one_shot_and_specific_to_pending_touch",
+      "expected": {
+        "other_moved_empty": true,
+        "other_offer_none": true,
+        "first_some": true,
+        "second_none": true
+      },
+      "actual": {
+        "other_moved_empty": true,
+        "other_offer_none": true,
+        "first_some": true,
+        "second_none": true
+      },
+      "match": true
+    },
+    {
+      "id": "long_press_cannot_be_offered_after_pending_touch_resolves",
+      "expected": {
+        "all_none": true
+      },
+      "actual": {
+        "all_none": true
+      },
+      "match": true
+    },
+    {
+      "id": "claimed_long_press_emits_cancelled_for_its_touch_only",
+      "expected": {
+        "offered": true,
+        "other_empty": true,
+        "phase": "cancelled",
+        "start": [
+          4.0,
+          5.0
+        ],
+        "position": [
+          6.0,
+          7.0
+        ]
+      },
+      "actual": {
+        "offered": true,
+        "other_empty": true,
+        "phase": "cancelled",
+        "start": [
+          4,
+          5
+        ],
+        "position": [
+          6,
+          7
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "unrelated_touch_cannot_end_or_cancel_pending_touch",
+      "expected": {
+        "other_empty": true,
+        "offer_some": true
+      },
+      "actual": {
+        "other_empty": true,
+        "offer_some": true
+      },
+      "match": true
+    },
+    {
+      "id": "completed_touch_id_cannot_claim_replacement_touch",
+      "expected": {
+        "completed_none": true,
+        "replacement_some": true
+      },
+      "actual": {
+        "completed_none": true,
+        "replacement_some": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "4b3fb714dfbb4bc4d725d984aff575e7eb3c1c14",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/gestures.rs::cancelled_pan_emits_cancelled_scroll_and_no_tap",
+    "test:crates/gpui/src/gestures.rs::catching_a_fling_pans_immediately_and_never_taps",
+    "test:crates/gpui/src/gestures.rs::catching_a_fling_takes_the_axis_from_the_new_touch",
+    "test:crates/gpui/src/gestures.rs::claimed_long_press_emits_cancelled_for_its_touch_only",
+    "test:crates/gpui/src/gestures.rs::claimed_long_press_emits_phased_stream_without_tap",
+    "test:crates/gpui/src/gestures.rs::claimed_touch_drag_emits_phased_stream_without_pan_or_tap",
+    "test:crates/gpui/src/gestures.rs::completed_touch_id_cannot_claim_replacement_touch",
+    "test:crates/gpui/src/gestures.rs::concurrent_touches_are_ignored_while_one_is_active",
+    "test:crates/gpui/src/gestures.rs::consecutive_taps_accumulate_tap_count",
+    "test:crates/gpui/src/gestures.rs::diagonal_release_flings_only_on_locked_axis",
+    "test:crates/gpui/src/gestures.rs::fast_release_starts_momentum_that_decays_to_a_stop",
+    "test:crates/gpui/src/gestures.rs::flick_velocity_reflects_release_speed_not_window_average",
+    "test:crates/gpui/src/gestures.rs::fling_curves_are_sane_for_both_physics",
+    "test:crates/gpui/src/gestures.rs::long_press_cannot_be_offered_after_pending_touch_resolves",
+    "test:crates/gpui/src/gestures.rs::long_press_offer_is_one_shot_and_specific_to_pending_touch",
+    "test:crates/gpui/src/gestures.rs::momentum_is_frame_rate_independent",
+    "test:crates/gpui/src/gestures.rs::new_touch_interrupts_momentum",
+    "test:crates/gpui/src/gestures.rs::ongoing_scroll_ignores_zero_delta_and_resets_when_ended",
+    "test:crates/gpui/src/gestures.rs::ongoing_scroll_ignores_zero_delta_movement",
+    "test:crates/gpui/src/gestures.rs::ongoing_scroll_locks_to_dominant_axis",
+    "test:crates/gpui/src/gestures.rs::ongoing_scroll_starts_new_gesture_at_timeout_boundary",
+    "test:crates/gpui/src/gestures.rs::ongoing_scroll_supports_moved_only_platforms",
+    "test:crates/gpui/src/gestures.rs::ongoing_scroll_unlocks_when_direction_changes",
+    "test:crates/gpui/src/gestures.rs::predicted_overshoot_folds_into_the_fling_without_scrolling_backwards",
+    "test:crates/gpui/src/gestures.rs::predicted_positions_do_not_emit_false_reversals",
+    "test:crates/gpui/src/gestures.rs::predicted_positions_lead_the_pan_but_totals_converge_on_release",
+    "test:crates/gpui/src/gestures.rs::samples_before_a_pause_do_not_contribute_velocity",
+    "test:crates/gpui/src/gestures.rs::slow_release_does_not_start_momentum",
+    "test:crates/gpui/src/gestures.rs::spline_position_table_matches_the_bezier_curve",
+    "test:crates/gpui/src/gestures.rs::touch_beyond_slop_resolves_to_pan",
+    "test:crates/gpui/src/gestures.rs::touch_pan_locks_to_horizontal_axis",
+    "test:crates/gpui/src/gestures.rs::touch_pan_stays_locked_to_its_initial_dominant_axis",
+    "test:crates/gpui/src/gestures.rs::touch_within_slop_resolves_to_tap",
+    "test:crates/gpui/src/gestures.rs::unclaimed_long_press_can_still_become_a_pan",
+    "test:crates/gpui/src/gestures.rs::unclaimed_long_press_remains_a_tap_candidate",
+    "test:crates/gpui/src/gestures.rs::unclaimed_touch_drag_remains_a_pan_candidate",
+    "test:crates/gpui/src/gestures.rs::unrelated_touch_cannot_end_or_cancel_pending_touch"
+  ],
+  "cases_sha256": "579f7905566da1540e1b60a90ee8ac410b69ec55a68400171b6a01d6c9417f9d",
+  "reference_sha256": "6b6486ec01aeba7a36759434c6ebca04442261d54af45c5d91c507c6697ab5d2",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/gestures.rs",
+    "source_sha256": "7bd16e63297ddbf193660d0867846a11780acf7fdcb4168d95cba6806ac5e0a8",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- gestures::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "gestures::tests::cancelled_pan_emits_cancelled_scroll_and_no_tap",
+      "gestures::tests::catching_a_fling_pans_immediately_and_never_taps",
+      "gestures::tests::catching_a_fling_takes_the_axis_from_the_new_touch",
+      "gestures::tests::claimed_long_press_emits_cancelled_for_its_touch_only",
+      "gestures::tests::claimed_long_press_emits_phased_stream_without_tap",
+      "gestures::tests::claimed_touch_drag_emits_phased_stream_without_pan_or_tap",
+      "gestures::tests::completed_touch_id_cannot_claim_replacement_touch",
+      "gestures::tests::concurrent_touches_are_ignored_while_one_is_active",
+      "gestures::tests::consecutive_taps_accumulate_tap_count",
+      "gestures::tests::diagonal_release_flings_only_on_locked_axis",
+      "gestures::tests::fast_release_starts_momentum_that_decays_to_a_stop",
+      "gestures::tests::flick_velocity_reflects_release_speed_not_window_average",
+      "gestures::tests::fling_curves_are_sane_for_both_physics",
+      "gestures::tests::long_press_cannot_be_offered_after_pending_touch_resolves",
+      "gestures::tests::long_press_offer_is_one_shot_and_specific_to_pending_touch",
+      "gestures::tests::momentum_is_frame_rate_independent",
+      "gestures::tests::new_touch_interrupts_momentum",
+      "gestures::tests::ongoing_scroll_ignores_zero_delta_and_resets_when_ended",
+      "gestures::tests::ongoing_scroll_ignores_zero_delta_movement",
+      "gestures::tests::ongoing_scroll_locks_to_dominant_axis",
+      "gestures::tests::ongoing_scroll_starts_new_gesture_at_timeout_boundary",
+      "gestures::tests::ongoing_scroll_supports_moved_only_platforms",
+      "gestures::tests::ongoing_scroll_unlocks_when_direction_changes",
+      "gestures::tests::predicted_overshoot_folds_into_the_fling_without_scrolling_backwards",
+      "gestures::tests::predicted_positions_do_not_emit_false_reversals",
+      "gestures::tests::predicted_positions_lead_the_pan_but_totals_converge_on_release",
+      "gestures::tests::samples_before_a_pause_do_not_contribute_velocity",
+      "gestures::tests::slow_release_does_not_start_momentum",
+      "gestures::tests::spline_position_table_matches_the_bezier_curve",
+      "gestures::tests::touch_beyond_slop_resolves_to_pan",
+      "gestures::tests::touch_pan_locks_to_horizontal_axis",
+      "gestures::tests::touch_pan_stays_locked_to_its_initial_dominant_axis",
+      "gestures::tests::touch_within_slop_resolves_to_tap",
+      "gestures::tests::unclaimed_long_press_can_still_become_a_pan",
+      "gestures::tests::unclaimed_long_press_remains_a_tap_candidate",
+      "gestures::tests::unclaimed_touch_drag_remains_a_pan_candidate",
+      "gestures::tests::unrelated_touch_cannot_end_or_cancel_pending_touch"
+    ],
+    "upstream_tests_sha256": "39e65d16bf66c6a5d108871f40431efbc02c4b992c0660da618c69803df813f1",
+    "provenance_sha256": "4b1572adae9b3f706fedbba0a1fe100ad8d3d0f0f627884f06c026374c706963"
+  },
+  "baseline_revision": "a86165504ac091e06f11f6be5389560f1097474b"
+}

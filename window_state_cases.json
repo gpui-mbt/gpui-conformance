@@ -1,0 +1,118 @@
+[
+ {
+  "id": "test_debug_state_reports_cached_and_platform_values",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_debug_state_reports_cached_and_platform_values",
+  "op": "debug_state",
+  "expected": {
+   "before": [
+    "Visible",
+    "Visible"
+   ],
+   "after": [
+    "Hidden",
+    "Hidden"
+   ]
+  }
+ },
+ {
+  "id": "test_window_visibility",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_window_visibility",
+  "op": "visibility",
+  "expected": {
+   "hidden_count": 1,
+   "duplicate_count": 1,
+   "sequence": [
+    "Hidden",
+    "Visible"
+   ],
+   "visible": true,
+   "wakes": 0
+  }
+ },
+ {
+  "id": "test_fullscreen_toggle_reports_current_bounds",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_fullscreen_toggle_reports_current_bounds",
+  "op": "fullscreen",
+  "expected": {
+   "initial": [
+    800,
+    600
+   ],
+   "after_toggle": [
+    true,
+    [
+     800,
+     600
+    ],
+    1
+   ],
+   "after_exit": [
+    false,
+    [
+     800,
+     600
+    ]
+   ]
+  }
+ },
+ {
+  "id": "test_scale_factor_change_preserves_bounds_and_survives_resize",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_scale_factor_change_preserves_bounds_and_survives_resize",
+  "op": "scale_factor",
+  "expected": {
+   "rows": [
+    [
+     1,
+     [
+      1024,
+      768
+     ],
+     [
+      1024,
+      768
+     ]
+    ],
+    [
+     1.25,
+     [
+      800,
+      600
+     ],
+     [
+      800,
+      600
+     ]
+    ],
+    [
+     2,
+     [
+      640,
+      480
+     ],
+     [
+      640,
+      480
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "test_appearance_change_runs_after_app_update",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_appearance_change_runs_after_app_update",
+  "op": "appearance",
+  "expected": {
+   "before": null,
+   "after": "Dark"
+  }
+ },
+ {
+  "id": "test_window_reports_no_raw_handle_instead_of_panicking",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_window_reports_no_raw_handle_instead_of_panicking",
+  "op": "raw_handles",
+  "expected": {
+   "window_not_supported": true,
+   "display_not_supported": true
+  }
+ }
+]
