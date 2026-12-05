@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `401a45c`
+## Measured result at `1e727b8`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 274 | 0 | 363 | 298 |
-| js | 274 | 0 | 363 | 298 |
-| wasm | 274 | 0 | 363 | 298 |
-| wasm-gc | 274 | 0 | 363 | 298 |
+| native | 282 | 0 | 355 | 306 |
+| js | 282 | 0 | 355 | 306 |
+| wasm | 282 | 0 | 355 | 306 |
+| wasm-gc | 282 | 0 | 355 | 306 |
 
-Compatibility is 274/637 by the published denominator: seventy-nine raw-probe declarations, one hundred ninety-five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 282/637 by the published denominator: seventy-nine raw-probe declarations, two hundred three test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,15 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Text system and builder helpers
+
+The text-system family reproduces the font-id cache with fallback resolution,
+line-wrapper pooling that does not retain the text system, and the bounded
+missing-glyph report channel. The builder-helpers family reproduces application
+menu builders, the randomized-test seed schedule, and stroke-snapped border
+conversion. Eight declarations are assertion observations bound to executed
+upstream tests.
 
 ## Randomized trees and highlight styles
 

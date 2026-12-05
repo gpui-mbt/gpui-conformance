@@ -1,0 +1,66 @@
+[
+ {
+  "id": "test_menu",
+  "upstream_test": "test:crates/gpui/src/platform/app_menu.rs::test_menu",
+  "op": "app_menu",
+  "expected": {
+   "name": "App",
+   "items": 2,
+   "disabled": true
+  }
+ },
+ {
+  "id": "test_menu_item_builder",
+  "upstream_test": "test:crates/gpui/src/platform/app_menu.rs::test_menu_item_builder",
+  "op": "menu_item",
+  "expected": {
+   "name": "Test Action",
+   "checked": false,
+   "disabled": false,
+   "checked_after": true,
+   "disabled_after": true,
+   "submenu_name": "Submenu",
+   "submenu_checked": false,
+   "submenu_disabled": true
+  }
+ },
+ {
+  "id": "seeds_follow_iterations_explicit_seeds_and_seed_variable",
+  "upstream_test": "test:crates/gpui/src/seeds.rs::seeds_follow_iterations_explicit_seeds_and_seed_variable",
+  "op": "seeds",
+  "expected": {
+   "default": [
+    0
+   ],
+   "three": [
+    0,
+    1,
+    2
+   ],
+   "explicit_only": [
+    10,
+    20
+   ],
+   "explicit_appended": [
+    0,
+    1,
+    10
+   ],
+   "env_seed": [
+    7,
+    8
+   ]
+  }
+ },
+ {
+  "id": "border_widths_to_taffy_use_stroke_snapping",
+  "upstream_test": "test:crates/gpui/src/taffy.rs::border_widths_to_taffy_use_stroke_snapping",
+  "op": "taffy_border",
+  "expected": {
+   "top": 0,
+   "right": 1,
+   "bottom": 1,
+   "left": 2
+  }
+ }
+]

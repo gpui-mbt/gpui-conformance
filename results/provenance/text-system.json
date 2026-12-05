@@ -1,0 +1,26 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/text_system.rs",
+  "source_sha256": "0b641613d3a59b5b88891e7e6f819833c5312702cb59280134f1f383fdb69073",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::font_resolution_tests:: text_system::line_wrapper_pool_tests:: text_system::missing_glyph_tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "text_system::font_resolution_tests::caches_resolved_font_fallbacks",
+    "text_system::line_wrapper_pool_tests::pooled_line_wrappers_do_not_retain_text_system",
+    "text_system::missing_glyph_tests::bounds_retained_missing_glyphs",
+    "text_system::missing_glyph_tests::dropping_receiver_closes_and_clears_reports"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "01a83e25d52e7bd65fee6eb41458b420516e0bc82ee372263ed158b7ced3ee93",
+  "cases_sha256": "97e2cca82f717ba8a9d301154362ae550b4b5db0703cd8060356e3e3a108442c",
+  "reference_sha256": "14aea3d3040d661d681f6164de259f526865dff3637d3b282c742baf9f7ac935",
+  "limitation": "The candidate models the font-id cache with its fallback stack, an explicitly reference-counted text system for wrapper pooling, and the bounded missing-glyph report channel. It observes resolution, retention, and report bounds rather than shaping glyphs."
+}

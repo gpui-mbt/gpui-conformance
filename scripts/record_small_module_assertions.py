@@ -30,6 +30,49 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'text-system': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/text_system.rs',
+        'module': 'text_system::',
+        'cases': 'text_system_cases.json',
+        'reference': 'text-system-reference.ndjson',
+        'provenance': 'results/provenance/text-system.json',
+        'tests': {
+            'text_system.rs::text_system::font_resolution_tests::': ('caches_resolved_font_fallbacks',),
+            'text_system.rs::text_system::line_wrapper_pool_tests::': ('pooled_line_wrappers_do_not_retain_text_system',),
+            'text_system.rs::text_system::missing_glyph_tests::': (
+                'bounds_retained_missing_glyphs',
+                'dropping_receiver_closes_and_clears_reports',
+            ),
+        },
+        'limitation': ('The candidate models the font-id cache with its fallback stack, an '
+                       'explicitly reference-counted text system for wrapper pooling, and the '
+                       'bounded missing-glyph report channel. It observes resolution, retention, '
+                       'and report bounds rather than shaping glyphs.'),
+    },
+    'builder-helpers': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/platform/app_menu.rs,crates/gpui/src/seeds.rs,crates/gpui/src/taffy.rs',
+        'module': '',
+        'cases': 'builder_helpers_cases.json',
+        'reference': 'builder-helpers-reference.ndjson',
+        'provenance': 'results/provenance/builder-helpers.json',
+        'tests': {
+            'platform/app_menu.rs::platform::app_menu::tests::': (
+                'test_menu',
+                'test_menu_item_builder',
+            ),
+            'seeds.rs::seeds::tests::': (
+                'seeds_follow_iterations_explicit_seeds_and_seed_variable',
+            ),
+            'taffy.rs::taffy::tests::': (
+                'border_widths_to_taffy_use_stroke_snapping',
+            ),
+        },
+        'limitation': ('The candidate models the menu builders, seed schedule, and stroke-snapping '
+                       'border conversion as pure helpers. It observes builder state and numeric '
+                       'conversions, not native menu installation or layout.'),
+    },
     'highlight-style': {
         'prefix': 'test:crates/gpui/src/style.rs::',
         'source': 'crates/gpui/src/style.rs',
@@ -65,27 +108,45 @@ def main():
 
     spec = FAMILIES[args.family]
     cases = json.loads((args.cases or ROOT / spec['cases']).read_text())
-    declared = sorted({case['upstream_test'] for case in cases})
-    if declared != sorted(spec['prefix'] + name for name in spec['tests']):
+    tasks = []
+    if isinstance(spec['tests'], dict):
+        for module, names in spec['tests'].items():
+            for name in names:
+                tasks.append((module, name))
+    else:
+        for name in spec['tests']:
+            tasks.append((spec['module'], name))
+    if isinstance(spec['tests'], dict):
+        declared = sorted(case['upstream_test'] for case in cases)
+        expected = sorted(
+            spec['prefix'] + module.split('::')[0] + '::' + name
+            for module, name in tasks)
+    else:
+        declared = sorted({case['upstream_test'] for case in cases})
+        expected = sorted(spec['prefix'] + name for name in spec['tests'])
+    if declared != expected:
         raise ValueError('cases do not cover the declared upstream tests')
 
     logs = []
     ran = []
-    for name in spec['tests']:
-        full = spec['module'] + name
+    for module, name in tasks:
+        cargo_module = '::'.join(module.split('::')[1:]) if isinstance(spec['tests'], dict) else module
+        full = cargo_module + name
         result = oracle.command('cargo', 'test', '-p', 'gpui', '--lib', '--locked', '--',
                                 full, cwd=args.zed, env=oracle.cargo_env())
         log = result.stdout + result.stderr
         logs.append(log)
         passed = [line.split()[1] for line in log.splitlines()
-                  if line.startswith('test ' + spec['module'])
+                  if line.startswith('test ' + cargo_module)
                   and line.endswith('... ok')]
         if passed.count(full) != 1:
             raise ValueError(f'{full}: did not run exactly once: {passed}')
         ran.append(full)
     args.tests_log.write_text('\n'.join(logs))
     ran = sorted(ran)
-    source_sha = sha(args.zed / spec['source'])
+    source_files = spec['source'].split(',')
+    source_sha = (sha(args.zed / source_files[0]) if len(source_files) == 1
+                  else {path: sha(args.zed / path) for path in source_files})
     toolchain = json.loads(
         (ROOT / 'results/provenance/line-wrapper.json').read_text())['toolchain']
     reference = args.reference or ROOT / spec['reference']
@@ -100,7 +161,9 @@ def main():
         'source_path': spec['source'],
         'source_sha256': source_sha,
         'toolchain': toolchain,
-        'upstream_tests': 'cargo test -p gpui --lib --locked -- ' + spec['module'],
+        'upstream_tests': 'cargo test -p gpui --lib --locked -- ' + (
+            ' '.join(sorted({'::'.join(module.split('::')[1:]) for module, _ in tasks})) if isinstance(spec['tests'], dict)
+            else spec['module']),
         'upstream_tests_passed': True,
         'upstream_tests_ran': ran,
         'upstream_tests_failed': 0,
