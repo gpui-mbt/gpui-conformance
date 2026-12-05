@@ -1,0 +1,110 @@
+[
+ {
+  "id": "test_large_animated_image_evicts_inactive_frames",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_large_animated_image_evicts_inactive_frames",
+  "op": "large_animated_image",
+  "expected": {
+   "stages": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     false,
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "id": "test_small_animated_image_retains_frames_within_budget",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_small_animated_image_retains_frames_within_budget",
+  "op": "small_animated_image",
+  "expected": {
+   "frames": [
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "id": "test_inactive_static_images_evict_lru_above_budget",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_inactive_static_images_evict_lru_above_budget",
+  "op": "inactive_static_lru",
+  "expected": {
+   "stages": [
+    [
+     true,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     false
+    ],
+    [
+     false,
+     true,
+     true
+    ]
+   ]
+  }
+ },
+ {
+  "id": "test_inactive_budget_accounts_for_retained_texture_bytes",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_inactive_budget_accounts_for_retained_texture_bytes",
+  "op": "inactive_retained_texture_bytes",
+  "expected": {
+   "retained": [
+    true,
+    true
+   ],
+   "after_idle": [
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "id": "test_dropping_last_render_image_arc_reaps_atlas_entry",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_dropping_last_render_image_arc_reaps_atlas_entry",
+  "op": "dropping_last_render_image_arc",
+  "expected": {
+   "after_first": true,
+   "after_unpainted": true,
+   "after_reap": false
+  }
+ },
+ {
+  "id": "test_app_drop_image_with_none_reaches_current_window_and_respects_cached_paint",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_app_drop_image_with_none_reaches_current_window_and_respects_cached_paint",
+  "op": "app_drop_image_with_none",
+  "expected": {
+   "painted_once": true,
+   "cached": true,
+   "uncached": false
+  }
+ },
+ {
+  "id": "test_scale_factor_change_evicts_stale_glyphs_and_svgs",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_scale_factor_change_evicts_stale_glyphs_and_svgs",
+  "op": "scale_factor_change",
+  "expected": {
+   "kept": [
+    "image:1"
+   ],
+   "glyph": false,
+   "svg": false,
+   "image": true
+  }
+ }
+]

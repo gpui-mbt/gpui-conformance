@@ -1,0 +1,80 @@
+{
+  "family": "core-identity",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "pixels_hash_agrees_with_equality_on_signed_zero",
+      "expected": {
+        "equal": true
+      },
+      "actual": {
+        "equal": true
+      },
+      "match": true
+    },
+    {
+      "id": "render_glyph_params_hash_agrees_with_equality_on_signed_zero",
+      "expected": {
+        "equal": true
+      },
+      "actual": {
+        "equal": true
+      },
+      "match": true
+    },
+    {
+      "id": "empty_render_image_does_not_panic",
+      "expected": {
+        "frames": 0,
+        "size": 0,
+        "bytes": null,
+        "delay_ms": 100,
+        "debug_nonempty": true
+      },
+      "actual": {
+        "frames": 0,
+        "size": 0,
+        "bytes": null,
+        "delay_ms": 100,
+        "debug_nonempty": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "9c956593cdb76b993d6a8e47527b4ea54b58be7a",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/assets.rs::empty_render_image_does_not_panic",
+    "test:crates/gpui/tests/eq_hash.rs::pixels_hash_agrees_with_equality_on_signed_zero",
+    "test:crates/gpui/tests/eq_hash.rs::render_glyph_params_hash_agrees_with_equality_on_signed_zero"
+  ],
+  "cases_sha256": "b48ce3f4877c6b6e6684de6c0b1cf8c044566acecaecab3896c65f1b57b09fe0",
+  "reference_sha256": "7502fafc2047ada67628f197ef4291ec7a2d39210a6b154d5bb8381dea5b7064",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/tests/eq_hash.rs,crates/gpui/src/assets.rs",
+    "source_sha256": {
+      "crates/gpui/tests/eq_hash.rs": "982c5e9108d0f9d2fec1a295c6999543e416897e034e38239ee8476239de720e",
+      "crates/gpui/src/assets.rs": "b4395f139c047f69035371937790b66b25dd324cd15eb53139d7572e4c4f32b8"
+    },
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked --  assets::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "assets::tests::empty_render_image_does_not_panic",
+      "pixels_hash_agrees_with_equality_on_signed_zero",
+      "render_glyph_params_hash_agrees_with_equality_on_signed_zero"
+    ],
+    "upstream_tests_sha256": "39df6dda8ba214d31dee18afc319ec5ef8ced896b512c09bcfb03ab8ca18faf2",
+    "provenance_sha256": "5e95a63a4f89afe56b25343f3d8a74b3814fba8b89383f5131586a8ed0fa7c60"
+  },
+  "baseline_revision": "b30430846d3397dee7881c70803367aa79fe13aa"
+}

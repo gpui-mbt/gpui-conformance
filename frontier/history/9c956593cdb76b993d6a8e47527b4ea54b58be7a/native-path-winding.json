@@ -1,0 +1,93 @@
+{
+  "family": "path-winding",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "rectangle_is_nine_tiles",
+      "expected": {
+        "tiles": 9,
+        "painted": 1
+      },
+      "actual": {
+        "tiles": 9,
+        "painted": 1
+      },
+      "match": true
+    },
+    {
+      "id": "huge_path_paints_only_visible_tiles",
+      "expected": {
+        "tiles": 9,
+        "under_limit": true,
+        "painted": 1,
+        "painted_ok": true
+      },
+      "actual": {
+        "tiles": 9,
+        "under_limit": true,
+        "painted": 1,
+        "painted_ok": true
+      },
+      "match": true
+    },
+    {
+      "id": "overflowing_paths_are_skipped",
+      "expected": {
+        "small_nonempty": true,
+        "scaled_empty": true,
+        "extreme_empty": true
+      },
+      "actual": {
+        "small_nonempty": true,
+        "scaled_empty": true,
+        "extreme_empty": true
+      },
+      "match": true
+    },
+    {
+      "id": "non_finite_point_fails_path",
+      "expected": {
+        "fails": true
+      },
+      "actual": {
+        "fails": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "9c956593cdb76b993d6a8e47527b4ea54b58be7a",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/path_winding.rs::huge_path_paints_only_visible_tiles",
+    "test:crates/gpui/src/path_winding.rs::non_finite_point_fails_path",
+    "test:crates/gpui/src/path_winding.rs::overflowing_paths_are_skipped",
+    "test:crates/gpui/src/path_winding.rs::rectangle_is_nine_tiles"
+  ],
+  "cases_sha256": "e39284834f2d3cf0102201995b53373e14af78859754c2912584e50118d5c5e4",
+  "reference_sha256": "9e5a105083f506e580761636e3ad83a2b45fe98f1d61cfa947e3f97904108590",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/path_winding.rs",
+    "source_sha256": "6353c5487b4012b9518a5d78fd213657c4853e54c3ae8acfb28057ba6045a6fe",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- path_winding::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "path_winding::tests::huge_path_paints_only_visible_tiles",
+      "path_winding::tests::non_finite_point_fails_path",
+      "path_winding::tests::overflowing_paths_are_skipped",
+      "path_winding::tests::rectangle_is_nine_tiles"
+    ],
+    "upstream_tests_sha256": "74ae9060ce326c463d092faec77ad64cbc8845015812abe352e7ec3a7e7f5579",
+    "provenance_sha256": "2c0f9eadb3064f660ab3685e32fac8ee44c653e09b1b8a23fab891bed46549fa"
+  },
+  "baseline_revision": "b30430846d3397dee7881c70803367aa79fe13aa"
+}
