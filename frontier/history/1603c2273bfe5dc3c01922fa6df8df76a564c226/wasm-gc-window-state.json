@@ -1,0 +1,241 @@
+{
+  "family": "window-state",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_debug_state_reports_cached_and_platform_values",
+      "expected": {
+        "before": [
+          "Visible",
+          "Visible"
+        ],
+        "after": [
+          "Hidden",
+          "Hidden"
+        ]
+      },
+      "actual": {
+        "before": [
+          "Visible",
+          "Visible"
+        ],
+        "after": [
+          "Hidden",
+          "Hidden"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_visibility",
+      "expected": {
+        "hidden_count": 1,
+        "duplicate_count": 1,
+        "sequence": [
+          "Hidden",
+          "Visible"
+        ],
+        "visible": true,
+        "wakes": 0
+      },
+      "actual": {
+        "hidden_count": 1,
+        "duplicate_count": 1,
+        "sequence": [
+          "Hidden",
+          "Visible"
+        ],
+        "visible": true,
+        "wakes": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_fullscreen_toggle_reports_current_bounds",
+      "expected": {
+        "initial": [
+          800,
+          600
+        ],
+        "after_toggle": [
+          true,
+          [
+            800,
+            600
+          ],
+          1
+        ],
+        "after_exit": [
+          false,
+          [
+            800,
+            600
+          ]
+        ]
+      },
+      "actual": {
+        "initial": [
+          800,
+          600
+        ],
+        "after_toggle": [
+          true,
+          [
+            800,
+            600
+          ],
+          1
+        ],
+        "after_exit": [
+          false,
+          [
+            800,
+            600
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_scale_factor_change_preserves_bounds_and_survives_resize",
+      "expected": {
+        "rows": [
+          [
+            1,
+            [
+              1024,
+              768
+            ],
+            [
+              1024,
+              768
+            ]
+          ],
+          [
+            1.25,
+            [
+              800,
+              600
+            ],
+            [
+              800,
+              600
+            ]
+          ],
+          [
+            2,
+            [
+              640,
+              480
+            ],
+            [
+              640,
+              480
+            ]
+          ]
+        ]
+      },
+      "actual": {
+        "rows": [
+          [
+            1,
+            [
+              1024,
+              768
+            ],
+            [
+              1024,
+              768
+            ]
+          ],
+          [
+            1.25,
+            [
+              800,
+              600
+            ],
+            [
+              800,
+              600
+            ]
+          ],
+          [
+            2,
+            [
+              640,
+              480
+            ],
+            [
+              640,
+              480
+            ]
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_appearance_change_runs_after_app_update",
+      "expected": {
+        "before": null,
+        "after": "Dark"
+      },
+      "actual": {
+        "before": null,
+        "after": "Dark"
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_reports_no_raw_handle_instead_of_panicking",
+      "expected": {
+        "window_not_supported": true,
+        "display_not_supported": true
+      },
+      "actual": {
+        "window_not_supported": true,
+        "display_not_supported": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "1603c2273bfe5dc3c01922fa6df8df76a564c226",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::test_appearance_change_runs_after_app_update",
+    "test:crates/gpui/src/window.rs::test_debug_state_reports_cached_and_platform_values",
+    "test:crates/gpui/src/window.rs::test_fullscreen_toggle_reports_current_bounds",
+    "test:crates/gpui/src/window.rs::test_scale_factor_change_preserves_bounds_and_survives_resize",
+    "test:crates/gpui/src/window.rs::test_window_reports_no_raw_handle_instead_of_panicking",
+    "test:crates/gpui/src/window.rs::test_window_visibility"
+  ],
+  "cases_sha256": "4e1c1b7749552dc68d80743f77bf99ab24459ac483ffbad05d4f37af369b3058",
+  "reference_sha256": "c340907221f6ced311893b857c7cf8635f0bf89068fc70dd05b14543fd993cac",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::test_appearance_change_runs_after_app_update",
+      "window::tests::test_debug_state_reports_cached_and_platform_values",
+      "window::tests::test_fullscreen_toggle_reports_current_bounds",
+      "window::tests::test_scale_factor_change_preserves_bounds_and_survives_resize",
+      "window::tests::test_window_reports_no_raw_handle_instead_of_panicking",
+      "window::tests::test_window_visibility"
+    ],
+    "upstream_tests_sha256": "ea43368e7ca3a36dda2f4e7d65b6b5e927dbb5ee756944583ea78c41bd4865a4",
+    "provenance_sha256": "d1970264c08ef80f94d336492d3a95fc3e9eef8a89fb082cd1f45a4daeb58936"
+  },
+  "baseline_revision": "66d96baf96a415a05f7497766a5e6e7edea9793d"
+}

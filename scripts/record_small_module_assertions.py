@@ -70,6 +70,29 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'list-insets': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/list.rs',
+        'module': '',
+        'cases': 'list_insets_cases.json',
+        'reference': 'list-insets-reference.ndjson',
+        'provenance': 'results/provenance/list-insets.json',
+        'tests': {
+            'elements/list.rs::elements::list::test::': (
+                'test_horizontal_padding_insets_items',
+                'test_inferred_width_includes_horizontal_padding',
+                'test_autoscroll_above_item_top_with_horizontal_padding',
+                'test_horizontal_padding_change_remeasures_items',
+                'test_border_and_padding_inset_items',
+                'test_reset_after_paint_before_scroll',
+                'test_child_scroll_handler_can_stop_list_scroll',
+            ),
+        },
+        'limitation': ('The candidate models row inset geometry from borders and padding, '
+                       'inferred list width, autoscroll overshoot clamping, padding-change '
+                       'remeasurement, dropped scrolls before the next paint, and child scroll '
+                       'propagation stops. It does not render list rows.'),
+    },
     'list-remeasure': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/list.rs',

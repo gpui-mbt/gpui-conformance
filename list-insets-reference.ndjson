@@ -1,0 +1,7 @@
+{"id":"test_horizontal_padding_insets_items","value":{"insets":{"x":10,"width":60,"height":30},"total":300,"maximum":200}}
+{"id":"test_inferred_width_includes_horizontal_padding","value":{"x":10,"width":50,"list_width":90}}
+{"id":"test_autoscroll_above_item_top_with_horizontal_padding","value":{"item":1,"offset":0}}
+{"id":"test_horizontal_padding_change_remeasures_items","value":{"first":200,"second":300,"height_first":30,"height_second":40}}
+{"id":"test_border_and_padding_inset_items","value":{"insets":{"x":10,"width":60,"height":30},"maximum":200}}
+{"id":"test_reset_after_paint_before_scroll","value":{"applied":false,"offset":0}}
+{"id":"test_child_scroll_handler_can_stop_list_scroll","value":{"applied":false,"offset":0}}
