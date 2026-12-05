@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `3bd2a73`
+## Measured result at `5823ab4`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 289 | 0 | 348 | 313 |
-| js | 289 | 0 | 348 | 313 |
-| wasm | 289 | 0 | 348 | 313 |
-| wasm-gc | 289 | 0 | 348 | 313 |
+| native | 310 | 0 | 327 | 334 |
+| js | 310 | 0 | 327 | 334 |
+| wasm | 310 | 0 | 327 | 334 |
+| wasm-gc | 310 | 0 | 327 | 334 |
 
-Compatibility is 289/637 by the published denominator: seventy-nine raw-probe declarations, two hundred ten test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 310/637 by the published denominator: seventy-nine raw-probe declarations, two hundred thirty-one test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -62,6 +62,15 @@ input. Twenty public-resolution cases agree on all targets. The `binding_enabled
 depth checks from `test_keymap` are observed through the public resolution results
 (which action appears), so this family records behavior rather than the private
 method's numeric depth.
+
+## Journal writer and interval sealer
+
+The journal-writer family reproduces the foreground journal writer state
+machine — turn nesting, idle boundaries, pending-frame deadlines, small-poll
+folding and flush points, frame skips, window closure, visibility and power
+transitions — together with the pure interval sealer's boundary handling,
+event cap, loss accounting, and occupancy apportionment. Twenty-one
+declarations are assertion observations bound to executed upstream tests.
 
 ## Journal ring and SVG font resolution
 
