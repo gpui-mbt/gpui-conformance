@@ -157,6 +157,25 @@ FAMILIES = {
                        'events and timer advances. It does not render elements or route platform '
                        'input through the real hitbox tree.'),
     },
+    'frame-loop': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'frame_loop_cases.json',
+        'reference': 'frame-loop-reference.ndjson',
+        'provenance': 'results/provenance/frame-loop.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_frame_waker_fires_on_frame_demand',
+                'queued_frame_callback_wakes_a_parked_render_loop',
+                'pending_presentation_wakes_a_parked_render_loop',
+                'callback_queued_during_a_frame_requests_a_follow_up',
+            ),
+        },
+        'limitation': ('The candidate models frame demand wake accounting and the parked '
+                       'render loop compositor callbacks, presentation waits, and callbacks '
+                       'queued during a frame. It does not drive the platform frame source.'),
+    },
     'frame-pacing': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',

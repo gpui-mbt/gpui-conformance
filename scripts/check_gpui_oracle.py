@@ -118,6 +118,17 @@ def main():
             or window_touch.get('cases_sha256') != sha(ROOT / 'window_touch_cases.json')
             or window_touch.get('reference_sha256') != sha(ROOT / 'window-touch-reference.ndjson')):
         raise ValueError('window touch assertion evidence is invalid')
+    frame_loop = json.loads((ROOT / 'results/provenance/frame-loop.json').read_text())
+    if (frame_loop.get('kind') != 'gpui-test-assertions'
+            or frame_loop.get('zed_revision') != PIN
+            or frame_loop.get('zed_clean') is not True
+            or frame_loop.get('source_path') != 'crates/gpui/src/window.rs'
+            or frame_loop.get('upstream_tests_passed') is not True
+            or frame_loop.get('upstream_tests_failed') != 0
+            or len(frame_loop.get('upstream_tests_ran', [])) != 4
+            or frame_loop.get('cases_sha256') != sha(ROOT / 'frame_loop_cases.json')
+            or frame_loop.get('reference_sha256') != sha(ROOT / 'frame-loop-reference.ndjson')):
+        raise ValueError('frame loop assertion evidence is invalid')
     frame_pacing = json.loads((ROOT / 'results/provenance/frame-pacing.json').read_text())
     if (frame_pacing.get('kind') != 'gpui-test-assertions'
             or frame_pacing.get('zed_revision') != PIN

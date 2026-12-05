@@ -1,0 +1,97 @@
+{
+  "family": "observer-subscriptions",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_subscription_drop",
+      "expected": {
+        "count": 0,
+        "active": false
+      },
+      "actual": {
+        "count": 0,
+        "active": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_self_drop_during_callback",
+      "expected": {
+        "first": 1,
+        "second": 1,
+        "active": false
+      },
+      "actual": {
+        "first": 1,
+        "second": 1,
+        "active": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_callback_dropped_by_earlier_callback_does_not_fire",
+      "expected": {
+        "later_count": 0,
+        "later_active": false
+      },
+      "actual": {
+        "later_count": 0,
+        "later_active": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_unsubscribe_during_callback_with_insert",
+      "expected": {
+        "first_a": 1,
+        "first_b": 1,
+        "second_a": 1,
+        "second_b": 1,
+        "active": 1
+      },
+      "actual": {
+        "first_a": 1,
+        "first_b": 1,
+        "second_a": 1,
+        "second_b": 1,
+        "active": 1
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "cbe62d6aae07f7a9145aa76a2f3b4b44248056cf",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/subscription.rs::test_callback_dropped_by_earlier_callback_does_not_fire",
+    "test:crates/gpui/src/subscription.rs::test_self_drop_during_callback",
+    "test:crates/gpui/src/subscription.rs::test_subscription_drop",
+    "test:crates/gpui/src/subscription.rs::test_unsubscribe_during_callback_with_insert"
+  ],
+  "cases_sha256": "134a1dd57057b565ee6a6502b01d9ead1ea3dfe5b59fea512ef3d8b33f7aa2ca",
+  "reference_sha256": "872bd2cc996263c90b66cf4eb47c2aa915797a6226110d37558c0dc292f9fda1",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/subscription.rs",
+    "source_sha256": "e60c45c816357b93100f0ad4604b5c5b72de2afc8eabae84121027721e8571a1",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- subscription::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "subscription::tests::test_callback_dropped_by_earlier_callback_does_not_fire",
+      "subscription::tests::test_self_drop_during_callback",
+      "subscription::tests::test_subscription_drop",
+      "subscription::tests::test_unsubscribe_during_callback_with_insert"
+    ],
+    "upstream_tests_sha256": "96d8ec521c0290fdbf0e01ed25fff829954e505ff6e90321283b96f8b7bab7e0",
+    "provenance_sha256": "0a365209703635eed6639417b769a9b8dd88742ece801f7309779760c1a1f7d5"
+  },
+  "baseline_revision": "0aa2f98c51a69fd8439b4fce5b33fcb149034dae"
+}

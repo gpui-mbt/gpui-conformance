@@ -1,0 +1,179 @@
+{
+  "family": "frame-pacing",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "frame_throttle_tracks_display_refreshes",
+      "expected": {
+        "outcomes": [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ]
+      },
+      "actual": {
+        "outcomes": [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "frame_throttle_preserves_cadence_without_catching_up_after_stalls",
+      "expected": {
+        "deferred": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      "actual": {
+        "deferred": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "power_modes_preserve_frame_limits",
+      "expected": {
+        "rows": [
+          [
+            33333,
+            33333
+          ],
+          [
+            null,
+            16667
+          ],
+          [
+            null,
+            16667
+          ],
+          [
+            null,
+            16667
+          ]
+        ]
+      },
+      "actual": {
+        "rows": [
+          [
+            33333,
+            33333
+          ],
+          [
+            null,
+            16667
+          ],
+          [
+            null,
+            16667
+          ],
+          [
+            null,
+            16667
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "frame_limits_combine_enabled_intervals",
+      "expected": {
+        "observed": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          null
+        ],
+        "disabled": [
+          null
+        ]
+      },
+      "actual": {
+        "observed": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          null
+        ],
+        "disabled": [
+          null
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "cbe62d6aae07f7a9145aa76a2f3b4b44248056cf",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::frame_limits_combine_enabled_intervals",
+    "test:crates/gpui/src/window.rs::frame_throttle_preserves_cadence_without_catching_up_after_stalls",
+    "test:crates/gpui/src/window.rs::frame_throttle_tracks_display_refreshes",
+    "test:crates/gpui/src/window.rs::power_modes_preserve_frame_limits"
+  ],
+  "cases_sha256": "283100607a8fe2a6668581c8bda7a632f1a386f8401522670f2858cc44fe609a",
+  "reference_sha256": "9bc6023d5fb857ca8f4c2d102b032537ec7b0372725200f072ee4d1b923bd383",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::frame_limits_combine_enabled_intervals",
+      "window::tests::frame_throttle_preserves_cadence_without_catching_up_after_stalls",
+      "window::tests::frame_throttle_tracks_display_refreshes",
+      "window::tests::power_modes_preserve_frame_limits"
+    ],
+    "upstream_tests_sha256": "1cef34b61c31d3101013b8c39fcecbbadba5378a78397cf16365945eb7a5db6a",
+    "provenance_sha256": "d189973be30c1f8b6c6b775aac52a85e27faee47c990a3ae0ece493540439f14"
+  },
+  "baseline_revision": "0aa2f98c51a69fd8439b4fce5b33fcb149034dae"
+}
