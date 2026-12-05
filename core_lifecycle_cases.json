@@ -1,0 +1,36 @@
+[
+ {
+  "id": "shape_line_shares_its_text_with_the_layout_cache",
+  "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::shape_line_shares_its_text_with_the_layout_cache",
+  "op": "shape_line_shares_text",
+  "expected": {
+   "shared": true,
+   "len": 7
+  }
+ },
+ {
+  "id": "layouts_held_outside_the_cache_outlive_frames_that_dont_use_them",
+  "upstream_test": "test:crates/gpui/src/text_system/line_layout.rs::layouts_held_outside_the_cache_outlive_frames_that_dont_use_them",
+  "op": "layouts_outlive_frames",
+  "expected": {
+   "held_alive": true,
+   "dropped_upgraded": false
+  }
+ },
+ {
+  "id": "equal_paths_are_equal_and_hash_alike",
+  "upstream_test": "test:crates/gpui/src/element.rs::equal_paths_are_equal_and_hash_alike",
+  "op": "equal_paths",
+  "expected": {
+   "equal": true,
+   "hash_equal": true,
+   "accesskit_equal": true,
+   "different": true,
+   "different_hash": true,
+   "shallower": true,
+   "path_matches": true,
+   "display_equal": true,
+   "default_empty": true
+  }
+ }
+]

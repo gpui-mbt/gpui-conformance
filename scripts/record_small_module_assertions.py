@@ -30,6 +30,45 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'app-harness': {
+        'prefix': 'test:crates/gpui/',
+        'source': 'crates/gpui/src/app/test_app.rs',
+        'module': '',
+        'cases': 'app_harness_cases.json',
+        'reference': 'app-harness-reference.ndjson',
+        'provenance': 'results/provenance/app-harness.json',
+        'tests': {
+            'src/app/test_app.rs::app::test_app::tests::': (
+                'test_basic_usage',
+                'test_globals',
+                'test_simulate_scale_factor_change',
+            ),
+        },
+        'limitation': ('The candidate models a minimal test application: a counter entity behind '
+                       'one window, window scale factor and viewport, global storage, and shutdown. '
+                       'It does not build the real test dispatcher or render a window.'),
+    },
+    'core-lifecycle': {
+        'prefix': 'test:crates/gpui/',
+        'source': 'crates/gpui/src/text_system/line_layout.rs,crates/gpui/src/element.rs',
+        'module': '',
+        'cases': 'core_lifecycle_cases.json',
+        'reference': 'core-lifecycle-reference.ndjson',
+        'provenance': 'results/provenance/core-lifecycle.json',
+        'tests': {
+            'src/text_system/line_layout.rs::text_system::line_layout::tests::': (
+                'shape_line_shares_its_text_with_the_layout_cache',
+                'layouts_held_outside_the_cache_outlive_frames_that_dont_use_them',
+            ),
+            'src/element.rs::element::global_element_id_tests::': (
+                'equal_paths_are_equal_and_hash_alike',
+            ),
+        },
+        'limitation': ('The candidate models the layout cache retaining shared text and releasing '
+                       'unheld layouts after three frames, plus element identity equality, hashing, '
+                       'accesskit id, path equality, display string, and default identity. It does '
+                       'not shape glyphs or hash through the standard hasher.'),
+    },
     'path-winding': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/path_winding.rs',

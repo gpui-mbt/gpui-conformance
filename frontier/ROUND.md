@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `f14b85c`
+## Measured result at `3a2e9f8`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 325 | 0 | 312 | 349 |
-| js | 325 | 0 | 312 | 349 |
-| wasm | 325 | 0 | 312 | 349 |
-| wasm-gc | 325 | 0 | 312 | 349 |
+| native | 331 | 0 | 306 | 355 |
+| js | 331 | 0 | 306 | 355 |
+| wasm | 331 | 0 | 306 | 355 |
+| wasm-gc | 331 | 0 | 306 | 355 |
 
-Compatibility is 325/637 by the published denominator: seventy-nine raw-probe declarations, two hundred forty-six test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 331/637 by the published denominator: seventy-nine raw-probe declarations, two hundred fifty-two test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,15 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Test-app harness and core lifecycle
+
+The app-harness family models a minimal test application: a counter entity in
+one window, window scale factor and viewport, global storage, and shutdown.
+The core-lifecycle family models the layout cache retaining shared text and
+releasing unheld layouts after three frames, plus element identity equality,
+hashing, accesskit ids, path equality, display strings, and default identity.
+Six declarations are assertion observations bound to executed upstream tests.
 
 ## Path winding, signed-zero identity, and hang boundaries
 

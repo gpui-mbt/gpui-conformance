@@ -1,0 +1,31 @@
+[
+ {
+  "id": "test_basic_usage",
+  "upstream_test": "test:crates/gpui/src/app/test_app.rs::test_basic_usage",
+  "op": "basic_usage",
+  "expected": {
+   "count": 1
+  }
+ },
+ {
+  "id": "test_globals",
+  "upstream_test": "test:crates/gpui/src/app/test_app.rs::test_globals",
+  "op": "globals",
+  "expected": {
+   "before": false,
+   "after": true,
+   "first": "hello",
+   "second": "world"
+  }
+ },
+ {
+  "id": "test_simulate_scale_factor_change",
+  "upstream_test": "test:crates/gpui/src/app/test_app.rs::test_simulate_scale_factor_change",
+  "op": "scale_factor",
+  "expected": {
+   "before": 2,
+   "after": 1,
+   "viewport_unchanged": true
+  }
+ }
+]

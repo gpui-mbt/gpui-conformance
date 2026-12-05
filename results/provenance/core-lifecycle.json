@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/text_system/line_layout.rs,crates/gpui/src/element.rs",
+  "source_sha256": {
+    "crates/gpui/src/text_system/line_layout.rs": "ee85ce4328cbc878183b7f0594188755bcc2da7fcbc5179b8b1d23ab4f382da5",
+    "crates/gpui/src/element.rs": "9b782147d956b4d2a36741b3df53f6598c5732ddc18a91ced25ab67b8b71a3d9"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- element::global_element_id_tests:: text_system::line_layout::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "element::global_element_id_tests::equal_paths_are_equal_and_hash_alike",
+    "text_system::line_layout::tests::layouts_held_outside_the_cache_outlive_frames_that_dont_use_them",
+    "text_system::line_layout::tests::shape_line_shares_its_text_with_the_layout_cache"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "814399faf1790c2154df7b48100676efae592f3474f9c3b39168e5a0296c31ab",
+  "cases_sha256": "ba78789070b61d589beb60889cf3a7573746a1228b5531487e8c38ebc39d8520",
+  "reference_sha256": "21674dec78b284cb9663e80c350a24a97d56a5f8332f61468afec90103953e8f",
+  "limitation": "The candidate models the layout cache retaining shared text and releasing unheld layouts after three frames, plus element identity equality, hashing, accesskit id, path equality, display string, and default identity. It does not shape glyphs or hash through the standard hasher."
+}

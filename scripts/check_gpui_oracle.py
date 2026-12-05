@@ -52,6 +52,31 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    app_harness = json.loads((ROOT / 'results/provenance/app-harness.json').read_text())
+    if (app_harness.get('kind') != 'gpui-test-assertions'
+            or app_harness.get('zed_revision') != PIN
+            or app_harness.get('zed_clean') is not True
+            or app_harness.get('source_path') != 'crates/gpui/src/app/test_app.rs'
+            or app_harness.get('upstream_tests_passed') is not True
+            or app_harness.get('upstream_tests_failed') != 0
+            or len(app_harness.get('upstream_tests_ran', [])) != 3
+            or app_harness.get('cases_sha256') != sha(ROOT / 'app_harness_cases.json')
+            or app_harness.get('reference_sha256') != sha(ROOT / 'app-harness-reference.ndjson')):
+        raise ValueError('app harness assertion evidence is invalid')
+    core_lifecycle = json.loads((ROOT / 'results/provenance/core-lifecycle.json').read_text())
+    core_lifecycle_sources = core_lifecycle.get('source_sha256')
+    if (core_lifecycle.get('kind') != 'gpui-test-assertions'
+            or core_lifecycle.get('zed_revision') != PIN
+            or core_lifecycle.get('zed_clean') is not True
+            or core_lifecycle.get('source_path') !=
+                'crates/gpui/src/text_system/line_layout.rs,crates/gpui/src/element.rs'
+            or not isinstance(core_lifecycle_sources, dict) or len(core_lifecycle_sources) != 2
+            or core_lifecycle.get('upstream_tests_passed') is not True
+            or core_lifecycle.get('upstream_tests_failed') != 0
+            or len(core_lifecycle.get('upstream_tests_ran', [])) != 3
+            or core_lifecycle.get('cases_sha256') != sha(ROOT / 'core_lifecycle_cases.json')
+            or core_lifecycle.get('reference_sha256') != sha(ROOT / 'core-lifecycle-reference.ndjson')):
+        raise ValueError('core lifecycle assertion evidence is invalid')
     path_winding = json.loads((ROOT / 'results/provenance/path-winding.json').read_text())
     if (path_winding.get('kind') != 'gpui-test-assertions'
             or path_winding.get('zed_revision') != PIN

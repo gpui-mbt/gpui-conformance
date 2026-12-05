@@ -1,0 +1,25 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/app/test_app.rs",
+  "source_sha256": "b911a8e2568554588ddad12ee890a40eb992494826d12a28f2e55ea7e5f264cf",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- app::test_app::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "app::test_app::tests::test_basic_usage",
+    "app::test_app::tests::test_globals",
+    "app::test_app::tests::test_simulate_scale_factor_change"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "489336fcb2873292c7b2bf0479cae2c3329b9ee541633b7ffcd69cf5a96d32bd",
+  "cases_sha256": "ec1f7fd1bcca9902743bed20e83ade8f5f24df916a490ddc321851ca1d4948b6",
+  "reference_sha256": "91e58281d8bb4314b0986d1a30b5dddf86f2d71d5d6e99a07231964cdb1a55f8",
+  "limitation": "The candidate models a minimal test application: a counter entity behind one window, window scale factor and viewport, global storage, and shutdown. It does not build the real test dispatcher or render a window."
+}
