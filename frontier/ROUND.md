@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `7961842`
+## Measured result at `80b1a8d`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 383 | 0 | 254 | 407 |
-| js | 383 | 0 | 254 | 407 |
-| wasm | 383 | 0 | 254 | 407 |
-| wasm-gc | 383 | 0 | 254 | 407 |
+| native | 387 | 0 | 250 | 411 |
+| js | 387 | 0 | 250 | 411 |
+| wasm | 387 | 0 | 250 | 411 |
+| wasm-gc | 387 | 0 | 250 | 411 |
 
-Compatibility is 383/637 by the published denominator: seventy-nine raw-probe declarations, three hundred four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 387/637 by the published denominator: seventy-nine raw-probe declarations, three hundred eight test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,13 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Animation timeline scheduling
+
+The animation-timeline family models queued frame callbacks, timer-driven capped
+renders, stepped animation deadlines, chain hand-offs that shorten the active
+animation list, and synced phases shared across elements. Four declarations are
+assertion observations bound to executed upstream tests.
 
 ## Image fit and asset caching
 

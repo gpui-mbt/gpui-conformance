@@ -157,6 +157,26 @@ FAMILIES = {
                        'events and timer advances. It does not render elements or route platform '
                        'input through the real hitbox tree.'),
     },
+    'animation-timeline': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/animation.rs',
+        'module': '',
+        'cases': 'animation_timeline_cases.json',
+        'reference': 'animation-timeline-reference.ndjson',
+        'provenance': 'results/provenance/animation-timeline.json',
+        'tests': {
+            'elements/animation.rs::elements::animation::tests::': (
+                'test_max_fps_schedules_timer_driven_frames',
+                'test_steps_finish_and_repeat_on_time',
+                'test_chain_can_get_shorter_after_a_hand_off',
+                'test_synced_animations_share_phase_across_elements',
+            ),
+        },
+        'limitation': ('The candidate models frame callbacks, timer-driven capped renders, '
+                       'stepped animation deadlines, hand-offs that shorten chains, and shared '
+                       'synced phase. It does not render elements or run the real window '
+                       'scheduler.'),
+    },
     'animation': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/animation.rs',
