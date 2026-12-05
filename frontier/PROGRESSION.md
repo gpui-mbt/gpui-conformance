@@ -70,3 +70,4 @@ Generated from `frontier/history/progression.jsonl`. A row may not be rewritten.
 | `697cdf0289f8` | `990565e563c9` | unrecorded | 427/637 | 427/637 | 427/637 | 427/637 |
 | `993287b0f63d` | `990565e563c9` | unrecorded | 433/637 | 433/637 | 433/637 | 433/637 |
 | `1603c2273bfe` | `990565e563c9` | unrecorded | 440/637 | 440/637 | 440/637 | 440/637 |
+| `70f325c3b37c` | `990565e563c9` | unrecorded | 454/637 | 454/637 | 454/637 | 454/637 |

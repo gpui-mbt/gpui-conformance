@@ -1,0 +1,29 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/elements/div.rs",
+  "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::div::tests::keyboard_activation_cleared_by_intervening_key_release",
+    "elements::div::tests::keyboard_activation_cleared_by_intervening_keydown",
+    "elements::div::tests::keyboard_activation_does_not_distinguish_space_and_enter",
+    "elements::div::tests::keyboard_activation_does_not_leak_across_focus_change",
+    "elements::div::tests::keyboard_activation_does_not_leak_when_focus_returns",
+    "elements::div::tests::keyboard_activation_fires_click_on_same_element",
+    "elements::div::tests::keyboard_activation_ignores_modified_keys"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "2c569fabeb7e6ffd9e2e0710a4602148a2fe6e3f2d6d24321cd68d1f8d7c5a20",
+  "cases_sha256": "c01e26612fa23bfe40d301b3173de26a6b11bd3f7873a3d1441514fdf9752963",
+  "reference_sha256": "d959e838eb7843dc105113c586f23d5ee9b31747756629bd13c358ecd60690ff",
+  "limitation": "The candidate models the focus generation stamped on keyboard activation key-down, clearing by intervening key events, space/enter equivalence, and modified-key rejection. It does not create a window or dispatch real platform input."
+}

@@ -1,0 +1,61 @@
+[
+ {
+  "id": "tooltip_waiting_for_show_is_released_when_its_owner_disappears",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::tooltip_waiting_for_show_is_released_when_its_owner_disappears",
+  "op": "waiting_released_on_owner_removal",
+  "expected": {
+   "waiting": "waiting",
+   "after": "none"
+  }
+ },
+ {
+  "id": "tooltip_respects_custom_show_delay",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::tooltip_respects_custom_show_delay",
+  "op": "custom_show_delay",
+  "expected": {
+   "at_default": "waiting",
+   "after": "visible"
+  }
+ },
+ {
+  "id": "tooltip_is_released_when_its_owner_disappears",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::tooltip_is_released_when_its_owner_disappears",
+  "op": "visible_released_on_owner_removal",
+  "expected": {
+   "visible": "visible",
+   "after": "none"
+  }
+ },
+ {
+  "id": "tooltip_waiting_for_show_is_cancelled_by_scroll",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::tooltip_waiting_for_show_is_cancelled_by_scroll",
+  "op": "cancelled_by_scroll",
+  "expected": {
+   "state": "none"
+  }
+ },
+ {
+  "id": "tooltip_hides_when_parent_clips_the_pointer",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::tooltip_hides_when_parent_clips_the_pointer",
+  "op": "hidden_when_clipped",
+  "expected": {
+   "state": "none"
+  }
+ },
+ {
+  "id": "pending_hoverable_tooltip_does_not_show_after_target_moves",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::pending_hoverable_tooltip_does_not_show_after_target_moves",
+  "op": "target_moves_after_hover",
+  "expected": {
+   "state": "none"
+  }
+ },
+ {
+  "id": "tooltip_hides_after_mouse_leaves_origin",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::tooltip_hides_after_mouse_leaves_origin",
+  "op": "hidden_after_mouse_leaves",
+  "expected": {
+   "state": "none"
+  }
+ }
+]

@@ -1,0 +1,7 @@
+{"id":"keyboard_activation_fires_click_on_same_element","value":{"clicks":["a"]}}
+{"id":"keyboard_activation_does_not_leak_across_focus_change","value":{"clicks":[]}}
+{"id":"keyboard_activation_does_not_leak_when_focus_returns","value":{"clicks":[]}}
+{"id":"keyboard_activation_cleared_by_intervening_key_release","value":{"clicks":[]}}
+{"id":"keyboard_activation_does_not_distinguish_space_and_enter","value":{"clicks":["a"]}}
+{"id":"keyboard_activation_cleared_by_intervening_keydown","value":{"clicks":[]}}
+{"id":"keyboard_activation_ignores_modified_keys","value":{"clicks":[]}}

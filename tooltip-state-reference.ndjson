@@ -1,0 +1,7 @@
+{"id":"tooltip_waiting_for_show_is_released_when_its_owner_disappears","value":{"waiting":"waiting","after":"none"}}
+{"id":"tooltip_respects_custom_show_delay","value":{"at_default":"waiting","after":"visible"}}
+{"id":"tooltip_is_released_when_its_owner_disappears","value":{"visible":"visible","after":"none"}}
+{"id":"tooltip_waiting_for_show_is_cancelled_by_scroll","value":{"state":"none"}}
+{"id":"tooltip_hides_when_parent_clips_the_pointer","value":{"state":"none"}}
+{"id":"pending_hoverable_tooltip_does_not_show_after_target_moves","value":{"state":"none"}}
+{"id":"tooltip_hides_after_mouse_leaves_origin","value":{"state":"none"}}

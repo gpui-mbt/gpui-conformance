@@ -74,6 +74,28 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    keyboard_activation = json.loads((ROOT / 'results/provenance/keyboard-activation.json').read_text())
+    if (keyboard_activation.get('kind') != 'gpui-test-assertions'
+            or keyboard_activation.get('zed_revision') != PIN
+            or keyboard_activation.get('zed_clean') is not True
+            or keyboard_activation.get('source_path') != 'crates/gpui/src/elements/div.rs'
+            or keyboard_activation.get('upstream_tests_passed') is not True
+            or keyboard_activation.get('upstream_tests_failed') != 0
+            or len(keyboard_activation.get('upstream_tests_ran', [])) != 7
+            or keyboard_activation.get('cases_sha256') != sha(ROOT / 'keyboard_activation_cases.json')
+            or keyboard_activation.get('reference_sha256') != sha(ROOT / 'keyboard-activation-reference.ndjson')):
+        raise ValueError('keyboard activation assertion evidence is invalid')
+    tooltip_state = json.loads((ROOT / 'results/provenance/tooltip-state.json').read_text())
+    if (tooltip_state.get('kind') != 'gpui-test-assertions'
+            or tooltip_state.get('zed_revision') != PIN
+            or tooltip_state.get('zed_clean') is not True
+            or tooltip_state.get('source_path') != 'crates/gpui/src/elements/div.rs'
+            or tooltip_state.get('upstream_tests_passed') is not True
+            or tooltip_state.get('upstream_tests_failed') != 0
+            or len(tooltip_state.get('upstream_tests_ran', [])) != 7
+            or tooltip_state.get('cases_sha256') != sha(ROOT / 'tooltip_state_cases.json')
+            or tooltip_state.get('reference_sha256') != sha(ROOT / 'tooltip-state-reference.ndjson')):
+        raise ValueError('tooltip state assertion evidence is invalid')
     list_insets = json.loads((ROOT / 'results/provenance/list-insets.json').read_text())
     if (list_insets.get('kind') != 'gpui-test-assertions'
             or list_insets.get('zed_revision') != PIN

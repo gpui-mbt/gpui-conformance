@@ -1,0 +1,65 @@
+{
+  "family": "hang-boundaries",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "delayed_platform_signals_without_work_are_not_hangs",
+      "expected": {
+        "snapshots": 0
+      },
+      "actual": {
+        "snapshots": 0
+      },
+      "match": true
+    },
+    {
+      "id": "a_hang_outliving_the_frame_deadline_keeps_its_frame_association",
+      "expected": {
+        "mid": 0,
+        "snapshots": 1,
+        "boundary": "presented",
+        "task_end": 5000000,
+        "has_task": true
+      },
+      "actual": {
+        "mid": 0,
+        "snapshots": 1,
+        "boundary": "presented",
+        "task_end": 5000000,
+        "has_task": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "70f325c3b37cd249902a0386dbe01e74af17ba4b",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/profiler/hang.rs::a_hang_outliving_the_frame_deadline_keeps_its_frame_association",
+    "test:crates/gpui/src/profiler/hang.rs::delayed_platform_signals_without_work_are_not_hangs"
+  ],
+  "cases_sha256": "d9a30a733aab319827413043dea3bfb0d2d18b8e4d9db67399eb7f64d72c86f5",
+  "reference_sha256": "5e0412d800a12530391b31501211a56ec28c364875cbfa4a9824892bd4a0328b",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/profiler/hang.rs",
+    "source_sha256": "1d32f5e43c0b61ddbd8083662ad3a129f67f66c9c607dd555c98c9cefa041c7e",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- profiler::hang::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "profiler::hang::tests::a_hang_outliving_the_frame_deadline_keeps_its_frame_association",
+      "profiler::hang::tests::delayed_platform_signals_without_work_are_not_hangs"
+    ],
+    "upstream_tests_sha256": "71361dffb621a0c9ee28a8c12e5f30f88c69e69c0ef6cd93021c96e65cabd29c",
+    "provenance_sha256": "112efc05e3fa600788dc5652edd6ae7bb6cdc81e21a1322ec06ca9fca9f1a629"
+  },
+  "baseline_revision": "e560b000d0a2996efbb3756f07c0512ab624d9f5"
+}
