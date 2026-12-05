@@ -1,0 +1,129 @@
+{
+  "family": "subscription-set",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_immediate_and_pending_insertions",
+      "expected": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10,
+          20,
+          30
+        ]
+      },
+      "actual": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10,
+          20,
+          30
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_single_immediate_and_pending_insertions",
+      "expected": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10,
+          20,
+          30
+        ]
+      },
+      "actual": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10,
+          20,
+          30
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_activation_after_drop_during_retain",
+      "expected": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10
+        ]
+      },
+      "actual": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_single_activation_after_drop_during_retain",
+      "expected": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10
+        ]
+      },
+      "actual": {
+        "visited": [
+          10
+        ],
+        "removed": [
+          10
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "993287b0f63d6dcceb221405ad369ac93a34fa30",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/subscription.rs::test_activation_after_drop_during_retain",
+    "test:crates/gpui/src/subscription.rs::test_immediate_and_pending_insertions",
+    "test:crates/gpui/src/subscription.rs::test_single_activation_after_drop_during_retain",
+    "test:crates/gpui/src/subscription.rs::test_single_immediate_and_pending_insertions"
+  ],
+  "cases_sha256": "4cf7bd2d29ffc694ebdd3e8d4fc3d64ef52f045e42ed00efb4d65a7adbb1acf4",
+  "reference_sha256": "d0ee7d84cc88e9a409334d2ce90c67b5f9f4dd02d8a20956ba1c1d05ead51e76",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/subscription.rs",
+    "source_sha256": "e60c45c816357b93100f0ad4604b5c5b72de2afc8eabae84121027721e8571a1",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- subscription::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "subscription::tests::test_activation_after_drop_during_retain",
+      "subscription::tests::test_immediate_and_pending_insertions",
+      "subscription::tests::test_single_activation_after_drop_during_retain",
+      "subscription::tests::test_single_immediate_and_pending_insertions"
+    ],
+    "upstream_tests_sha256": "3ef632e50f577a02f572372ef67e4a07528922d8f882d306717ddb29d7b66a85",
+    "provenance_sha256": "14a82d8f1cff096176d29027c50d5b1c588b86cd98fb325ab6f55414896d2558"
+  },
+  "baseline_revision": "85821fe9449d89f96575e48645e787b3d054a2e1"
+}
