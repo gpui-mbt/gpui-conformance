@@ -74,6 +74,8 @@ REFERENCES = {
     'window-underline': (None, 'window_underline_cases.json', 'window-underline-reference.ndjson'),
     'window-atlas': (None, 'window_atlas_cases.json', 'window-atlas-reference.ndjson'),
     'list-query': (None, 'list_query_cases.json', 'list-query-reference.ndjson'),
+    'image-fit': (None, 'image_fit_cases.json', 'image-fit-reference.ndjson'),
+    'asset-cache': (None, 'asset_cache_cases.json', 'asset-cache-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -204,7 +206,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries', 'app-harness', 'core-lifecycle', 'profiler-properties', 'app-state', 'animation', 'window-touch', 'window-underline', 'window-atlas', 'list-query'):
+                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries', 'app-harness', 'core-lifecycle', 'profiler-properties', 'app-state', 'animation', 'window-touch', 'window-underline', 'window-atlas', 'list-query', 'image-fit', 'asset-cache'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}

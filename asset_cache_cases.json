@@ -1,0 +1,88 @@
+[
+ {
+  "id": "cached_load_caches_success_and_error",
+  "upstream_test": "test:crates/gpui/src/asset_cache.rs::cached_load_caches_success_and_error",
+  "op": "cached_load_success_error",
+  "expected": {
+   "before": [
+    null,
+    null
+   ],
+   "success": [
+    42,
+    42
+   ],
+   "failure": [
+    "load failed",
+    "load failed"
+   ]
+  }
+ },
+ {
+  "id": "completed_load_without_subscribers_is_cached_and_deduplicated",
+  "upstream_test": "test:crates/gpui/src/asset_cache.rs::completed_load_without_subscribers_is_cached_and_deduplicated",
+  "op": "completed_without_subscribers",
+  "expected": {
+   "first": null,
+   "second": null,
+   "loads": 1,
+   "sent": true,
+   "after": [
+    42,
+    42
+   ],
+   "loads_after": 1
+  }
+ },
+ {
+  "id": "load_completion_notifies_each_observing_entity_once",
+  "upstream_test": "test:crates/gpui/src/asset_cache.rs::load_completion_notifies_each_observing_entity_once",
+  "op": "completion_notifies_once",
+  "expected": {
+   "before": [
+    null,
+    null,
+    null
+   ],
+   "notifications": [
+    1,
+    1
+   ],
+   "after": [
+    42,
+    42
+   ]
+  }
+ },
+ {
+  "id": "removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion",
+  "upstream_test": "test:crates/gpui/src/asset_cache.rs::removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion",
+  "op": "removing_pending_asset",
+  "expected": {
+   "first": null,
+   "loads": 1,
+   "has_after": false,
+   "stale_sent": false,
+   "replacement": null,
+   "loads_after": 2,
+   "replacement_sent": true,
+   "final": "replacement failed"
+  }
+ },
+ {
+  "id": "eviction_after_worker_completion_does_not_publish_into_replacement",
+  "upstream_test": "test:crates/gpui/src/asset_cache.rs::eviction_after_worker_completion_does_not_publish_into_replacement",
+  "op": "eviction_does_not_publish",
+  "expected": {
+   "first": null,
+   "sent": true,
+   "completions": 1,
+   "before_park": null,
+   "replacement": null,
+   "after_park": null,
+   "replacement_sent": true,
+   "final": 2,
+   "loads": 2
+  }
+ }
+]

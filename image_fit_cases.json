@@ -1,0 +1,61 @@
+[
+ {
+  "id": "image_object_fit_cover_crops_to_element_bounds",
+  "upstream_test": "test:crates/gpui/src/elements/img.rs::image_object_fit_cover_crops_to_element_bounds",
+  "op": "cover_crop",
+  "expected": {
+   "full": {
+    "x": 0,
+    "y": 0,
+    "width": 200,
+    "height": 100
+   },
+   "cropped": {
+    "x": 50,
+    "y": 0,
+    "width": 100,
+    "height": 100
+   }
+  }
+ },
+ {
+  "id": "explicit_aspect_ratio_is_not_overridden_by_intrinsic_ratio",
+  "upstream_test": "test:crates/gpui/src/elements/img.rs::explicit_aspect_ratio_is_not_overridden_by_intrinsic_ratio",
+  "op": "contain_letterbox",
+  "expected": {
+   "bounds": {
+    "x": 25,
+    "y": 0,
+    "width": 50,
+    "height": 100
+   }
+  }
+ },
+ {
+  "id": "image_object_fit_cover_clamps_corner_radii_to_visible_bounds",
+  "upstream_test": "test:crates/gpui/src/elements/img.rs::image_object_fit_cover_clamps_corner_radii_to_visible_bounds",
+  "op": "cover_radius",
+  "expected": {
+   "radius": 50
+  }
+ },
+ {
+  "id": "stale_frame_index_is_clamped_when_image_changes",
+  "upstream_test": "test:crates/gpui/src/elements/img.rs::stale_frame_index_is_clamped_when_image_changes",
+  "op": "stale_frame",
+  "expected": {
+   "clamped": 0,
+   "normal": 2,
+   "empty": -1
+  }
+ },
+ {
+  "id": "zero_frame_image_does_not_panic_on_paint",
+  "upstream_test": "test:crates/gpui/src/elements/img.rs::zero_frame_image_does_not_panic_on_paint",
+  "op": "zero_frame",
+  "expected": {
+   "sprites": 0,
+   "panicked": false
+  }
+ }
+]
