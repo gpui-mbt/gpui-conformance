@@ -1,0 +1,6 @@
+{"id":"claimed_touch_drag_receives_movement_and_release","value":{"events":[[0,10],[1,30],[2,40]]}}
+{"id":"back_gesture_is_claimed_by_the_innermost_listener","value":{"prevented":[true,true,false],"claims":["inner","outer"]}}
+{"id":"long_press_is_claimed_only_when_started_prevents_default","value":{"responses":[{"captured":true,"phases":[0,1,2],"cleared":true},{"captured":false,"phases":[0],"cleared":true},{"captured":false,"phases":[0],"cleared":true}]}}
+{"id":"stale_default_prevention_does_not_claim_long_press","value":{"captured":false,"phases":[0]}}
+{"id":"resolved_touch_cancels_scheduled_long_press","value":{"outcomes":[[],[],[]]}}
+{"id":"stale_long_press_timer_cannot_affect_replacement_touch","value":{"after_stale":true,"final":[0]}}

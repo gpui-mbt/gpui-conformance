@@ -30,6 +30,28 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'window-touch': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_touch_cases.json',
+        'reference': 'window-touch-reference.ndjson',
+        'provenance': 'results/provenance/window-touch.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'claimed_touch_drag_receives_movement_and_release',
+                'back_gesture_is_claimed_by_the_innermost_listener',
+                'long_press_is_claimed_only_when_started_prevents_default',
+                'stale_default_prevention_does_not_claim_long_press',
+                'resolved_touch_cancels_scheduled_long_press',
+                'stale_long_press_timer_cannot_affect_replacement_touch',
+            ),
+        },
+        'limitation': ('The candidate models long-press timer/capture/replacement semantics, '
+                       'touch-drag capture, and nested back-gesture hit testing with explicit '
+                       'events and timer advances. It does not render elements or route platform '
+                       'input through the real hitbox tree.'),
+    },
     'animation': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/animation.rs',

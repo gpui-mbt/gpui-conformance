@@ -1,0 +1,105 @@
+[
+ {
+  "id": "claimed_touch_drag_receives_movement_and_release",
+  "upstream_test": "test:crates/gpui/src/window.rs::claimed_touch_drag_receives_movement_and_release",
+  "op": "claimed_touch_drag",
+  "expected": {
+   "events": [
+    [
+     0,
+     10
+    ],
+    [
+     1,
+     30
+    ],
+    [
+     2,
+     40
+    ]
+   ]
+  }
+ },
+ {
+  "id": "back_gesture_is_claimed_by_the_innermost_listener",
+  "upstream_test": "test:crates/gpui/src/window.rs::back_gesture_is_claimed_by_the_innermost_listener",
+  "op": "back_gesture",
+  "expected": {
+   "prevented": [
+    true,
+    true,
+    false
+   ],
+   "claims": [
+    "inner",
+    "outer"
+   ]
+  }
+ },
+ {
+  "id": "long_press_is_claimed_only_when_started_prevents_default",
+  "upstream_test": "test:crates/gpui/src/window.rs::long_press_is_claimed_only_when_started_prevents_default",
+  "op": "long_press_claimed",
+  "expected": {
+   "responses": [
+    {
+     "captured": true,
+     "phases": [
+      0,
+      1,
+      2
+     ],
+     "cleared": true
+    },
+    {
+     "captured": false,
+     "phases": [
+      0
+     ],
+     "cleared": true
+    },
+    {
+     "captured": false,
+     "phases": [
+      0
+     ],
+     "cleared": true
+    }
+   ]
+  }
+ },
+ {
+  "id": "stale_default_prevention_does_not_claim_long_press",
+  "upstream_test": "test:crates/gpui/src/window.rs::stale_default_prevention_does_not_claim_long_press",
+  "op": "stale_default_prevention",
+  "expected": {
+   "captured": false,
+   "phases": [
+    0
+   ]
+  }
+ },
+ {
+  "id": "resolved_touch_cancels_scheduled_long_press",
+  "upstream_test": "test:crates/gpui/src/window.rs::resolved_touch_cancels_scheduled_long_press",
+  "op": "resolved_touch",
+  "expected": {
+   "outcomes": [
+    [],
+    [],
+    []
+   ]
+  }
+ },
+ {
+  "id": "stale_long_press_timer_cannot_affect_replacement_touch",
+  "upstream_test": "test:crates/gpui/src/window.rs::stale_long_press_timer_cannot_affect_replacement_touch",
+  "op": "stale_long_press_timer",
+  "expected": {
+   "after_stale": true,
+   "final": [
+    0
+   ]
+  }
+ }
+]

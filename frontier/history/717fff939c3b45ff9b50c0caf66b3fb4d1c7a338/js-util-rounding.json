@@ -1,0 +1,243 @@
+{
+  "family": "util-rounding",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "f32-0.5",
+      "expected": 0.0,
+      "actual": 0,
+      "match": true
+    },
+    {
+      "id": "f32-1.5",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "f32-2.5",
+      "expected": 2.0,
+      "actual": 2,
+      "match": true
+    },
+    {
+      "id": "f32--0.5",
+      "expected": 0.0,
+      "actual": 0,
+      "match": true
+    },
+    {
+      "id": "f32--1.5",
+      "expected": -1.0,
+      "actual": -1,
+      "match": true
+    },
+    {
+      "id": "f32--2.5",
+      "expected": -2.0,
+      "actual": -2,
+      "match": true
+    },
+    {
+      "id": "f32-1.5001",
+      "expected": 2.0,
+      "actual": 2,
+      "match": true
+    },
+    {
+      "id": "f32-1.4999",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "f32--1.5001",
+      "expected": -2.0,
+      "actual": -2,
+      "match": true
+    },
+    {
+      "id": "f32--1.4999",
+      "expected": -1.0,
+      "actual": -1,
+      "match": true
+    },
+    {
+      "id": "f32-0.0",
+      "expected": 0.0,
+      "actual": 0,
+      "match": true
+    },
+    {
+      "id": "f32-3.0",
+      "expected": 3.0,
+      "actual": 3,
+      "match": true
+    },
+    {
+      "id": "f32--3.0",
+      "expected": -3.0,
+      "actual": -3,
+      "match": true
+    },
+    {
+      "id": "f64-0.5",
+      "expected": 0.0,
+      "actual": 0,
+      "match": true
+    },
+    {
+      "id": "f64--0.5",
+      "expected": 0.0,
+      "actual": 0,
+      "match": true
+    },
+    {
+      "id": "f64-1.5",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "f64--1.5",
+      "expected": -1.0,
+      "actual": -1,
+      "match": true
+    },
+    {
+      "id": "f64-2.5001",
+      "expected": 3.0,
+      "actual": 3,
+      "match": true
+    },
+    {
+      "id": "round-1.0-1.5",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "round-0.3-2.0",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "round-1.4-1.0",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "round-1.6-1.0",
+      "expected": 2.0,
+      "actual": 2,
+      "match": true
+    },
+    {
+      "id": "stroke-0.0-1.0",
+      "expected": 0.0,
+      "actual": 0,
+      "match": true
+    },
+    {
+      "id": "stroke-0.4-1.0",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "stroke-0.5-1.0",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "stroke-1.0-1.5",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "stroke-1.6-1.0",
+      "expected": 2.0,
+      "actual": 2,
+      "match": true
+    },
+    {
+      "id": "floor-0.3-2.0",
+      "expected": 0.0,
+      "actual": 0,
+      "match": true
+    },
+    {
+      "id": "ceil-0.3-2.0",
+      "expected": 1.0,
+      "actual": 1,
+      "match": true
+    },
+    {
+      "id": "floor-2.1-1.0",
+      "expected": 2.0,
+      "actual": 2,
+      "match": true
+    },
+    {
+      "id": "ceil-2.1-1.0",
+      "expected": 3.0,
+      "actual": 3,
+      "match": true
+    },
+    {
+      "id": "round-2.0-2.0",
+      "expected": 4.0,
+      "actual": 4,
+      "match": true
+    },
+    {
+      "id": "floor-2.0-2.0",
+      "expected": 4.0,
+      "actual": 4,
+      "match": true
+    },
+    {
+      "id": "ceil-2.0-2.0",
+      "expected": 4.0,
+      "actual": 4,
+      "match": true
+    }
+  ],
+  "candidate_revision": "717fff939c3b45ff9b50c0caf66b3fb4d1c7a338",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/util.rs::test_round_half_toward_zero",
+    "test:crates/gpui/src/util.rs::test_round_half_toward_zero_f64",
+    "test:crates/gpui/src/util.rs::test_device_pixel_helpers"
+  ],
+  "cases_sha256": "4d6de15a67dc46f18c6c9b6fe3a8b3ea36d8607984754c4ee95496b495f733a8",
+  "reference_sha256": "8f963ac4272d29285103aaa5cb60fde2fba8b65ba3e931f355066375834ea805",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/util.rs",
+    "source_sha256": "04397f667bf5d890cce690b96441cd5b8f5eb0a5dd2942ce27b0314be38fa636",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- util::tests::test_round_half_toward_zero && cargo test -p gpui --lib --locked -- util::tests::test_device_pixel_helpers",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "util::tests::test_device_pixel_helpers",
+      "util::tests::test_round_half_toward_zero",
+      "util::tests::test_round_half_toward_zero_f64"
+    ],
+    "upstream_tests_sha256": "0391da21dfdcbe1444d498faedf4f7704af4ad81ce83b3431c5d1d0fe98d0827",
+    "provenance_sha256": "04a39428eb45a9f82b0e856a9ddf6c515c053e53b1caa823bd0c8909d7d98668"
+  },
+  "baseline_revision": "218aa9fbbc45c28d3ad9b0a7e6bc38f41651a580"
+}
