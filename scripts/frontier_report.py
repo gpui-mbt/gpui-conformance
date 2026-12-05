@@ -87,6 +87,7 @@ REFERENCES = {
                             'keyboard-activation-reference.ndjson'),
     'div-interaction': (None, 'div_interaction_cases.json',
                         'div-interaction-reference.ndjson'),
+    'taffy-cache': (None, 'taffy_cache_cases.json', 'taffy-cache-reference.ndjson'),
     'tooltip-state': (None, 'tooltip_state_cases.json', 'tooltip-state-reference.ndjson'),
     'image-fit': (None, 'image_fit_cases.json', 'image-fit-reference.ndjson'),
     'asset-cache': (None, 'asset_cache_cases.json', 'asset-cache-reference.ndjson'),
@@ -220,7 +221,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries', 'app-harness', 'core-lifecycle', 'profiler-properties', 'app-state', 'animation', 'animation-timeline', 'app-events', 'frame-pacing', 'frame-loop', 'window-state', 'window-events', 'window-touch', 'window-underline', 'window-atlas', 'list-query', 'list-scroll', 'list-remeasure', 'list-insets', 'keyboard-activation', 'tooltip-state', 'div-interaction', 'image-fit', 'asset-cache'):
+                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries', 'app-harness', 'core-lifecycle', 'profiler-properties', 'app-state', 'animation', 'animation-timeline', 'app-events', 'frame-pacing', 'frame-loop', 'window-state', 'window-events', 'window-touch', 'window-underline', 'window-atlas', 'list-query', 'list-scroll', 'list-remeasure', 'list-insets', 'keyboard-activation', 'tooltip-state', 'div-interaction', 'taffy-cache', 'image-fit', 'asset-cache'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}

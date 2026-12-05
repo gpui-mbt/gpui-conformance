@@ -70,6 +70,33 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'taffy-cache': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/taffy.rs',
+        'module': '',
+        'cases': 'taffy_cache_cases.json',
+        'reference': 'taffy-cache-reference.ndjson',
+        'provenance': 'results/provenance/taffy-cache.json',
+        'tests': {
+            'taffy.rs::taffy::tests::': (
+                'stretched_root_style_is_restored_when_its_node_is_reused',
+                'root_is_detached_from_a_parent_no_longer_requested',
+                'hidden_element_is_laid_out_again_when_shown',
+                'measured_leaf_is_measured_again_only_when_its_key_changes',
+                'rem_size_changes_resolve_lengths_again',
+                'element_ids_reused_by_different_elements',
+                'text_is_measured_again_only_when_it_changes',
+                'measured_leaf_updates_when_scale_factor_changes',
+                'text_is_measured_again_when_fonts_are_added',
+                'evicted_nodes_do_not_accumulate_when_ids_change_every_frame',
+            ),
+        },
+        'limitation': ('The candidate models cache-key invalidation for measured leaves, '
+                       'text, rem size, scale factor and fonts, node-id reuse, hidden '
+                       'elements, root detachment and node eviction. Cached and uncached row '
+                       'geometry are both recomputed from resolved styles; taffy itself and '
+                       'the real text system are not used.'),
+    },
     'div-interaction': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/div.rs',

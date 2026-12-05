@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    taffy_cache = json.loads((ROOT / 'results/provenance/taffy-cache.json').read_text())
+    if (taffy_cache.get('kind') != 'gpui-test-assertions'
+            or taffy_cache.get('zed_revision') != PIN
+            or taffy_cache.get('zed_clean') is not True
+            or taffy_cache.get('source_path') != 'crates/gpui/src/taffy.rs'
+            or taffy_cache.get('upstream_tests_passed') is not True
+            or taffy_cache.get('upstream_tests_failed') != 0
+            or len(taffy_cache.get('upstream_tests_ran', [])) != 10
+            or taffy_cache.get('cases_sha256') != sha(ROOT / 'taffy_cache_cases.json')
+            or taffy_cache.get('reference_sha256') != sha(ROOT / 'taffy-cache-reference.ndjson')):
+        raise ValueError('taffy cache assertion evidence is invalid')
     div_interaction = json.loads((ROOT / 'results/provenance/div-interaction.json').read_text())
     if (div_interaction.get('kind') != 'gpui-test-assertions'
             or div_interaction.get('zed_revision') != PIN
