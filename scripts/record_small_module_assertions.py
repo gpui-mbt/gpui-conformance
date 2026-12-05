@@ -70,6 +70,35 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'list-scroll': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/list.rs',
+        'module': '',
+        'cases': 'list_scroll_cases.json',
+        'reference': 'list-scroll-reference.ndjson',
+        'provenance': 'results/provenance/list-scroll.json',
+        'tests': {
+            'elements/list.rs::elements::list::test::': (
+                'test_follow_tail_stays_at_bottom_as_items_grow',
+                'test_pause_following_tail_reengages_when_still_at_bottom',
+                'test_pause_following_tail_freezes_off_bottom',
+                'test_follow_tail_disengages_on_user_scroll',
+                'test_follow_tail_disengages_on_scrollbar_reposition',
+                'test_set_follow_tail_snaps_to_bottom',
+                'test_follow_tail_reengages_when_scrolled_back_to_bottom',
+                'test_follow_tail_reengagement_not_fooled_by_unmeasured_items',
+                'test_follow_tail_reengages_after_scrollbar_disengagement',
+                'test_follow_tail_reengages_after_scrollbar_drag_to_bottom_while_growing',
+                'test_bottom_aligned_scrollbar_offset_at_end',
+                'test_scroll_by_positive_and_negative_distance',
+            ),
+        },
+        'limitation': ('The candidate models the logical scroll anchor, follow-tail '
+                       're-anchoring, pause/re-engagement, user and scrollbar scrolling, '
+                       'scrollbar drag with growing content, bottom-aligned offsets, and '
+                       'scroll_by distances. It does not render list rows or measure '
+                       'variable-height items beyond the uniform rows the tests use.'),
+    },
     'list-query': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/list.rs',

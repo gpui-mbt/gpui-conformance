@@ -1,0 +1,163 @@
+{
+  "family": "animation-timeline",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_max_fps_schedules_timer_driven_frames",
+      "expected": {
+        "simulate": 0,
+        "deltas": [
+          0.0,
+          0.105,
+          0.21
+        ]
+      },
+      "actual": {
+        "simulate": 0,
+        "deltas": [
+          0,
+          0.105,
+          0.21
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_steps_finish_and_repeat_on_time",
+      "expected": {
+        "chained": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ],
+        "repeating": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          0.0,
+          0.25,
+          0.5
+        ],
+        "simulate": 1,
+        "last": 0.5
+      },
+      "actual": {
+        "chained": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "repeating": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          0,
+          0.25,
+          0.5
+        ],
+        "simulate": 1,
+        "last": 0.5
+      },
+      "match": true
+    },
+    {
+      "id": "test_chain_can_get_shorter_after_a_hand_off",
+      "expected": {
+        "simulate": 1,
+        "last": 0.25
+      },
+      "actual": {
+        "simulate": 1,
+        "last": 0.25
+      },
+      "match": true
+    },
+    {
+      "id": "test_synced_animations_share_phase_across_elements",
+      "expected": {
+        "initial": [
+          0.0
+        ],
+        "first_after": [
+          0.25
+        ],
+        "second_mount": 0.25,
+        "shared": [
+          0.5,
+          0.5
+        ],
+        "wrapped": [
+          0.75,
+          0.75
+        ],
+        "precise": [
+          0.25,
+          0.25
+        ]
+      },
+      "actual": {
+        "initial": [
+          0
+        ],
+        "first_after": [
+          0.25
+        ],
+        "second_mount": 0.25,
+        "shared": [
+          0.5,
+          0.5
+        ],
+        "wrapped": [
+          0.75,
+          0.75
+        ],
+        "precise": [
+          0.25,
+          0.25
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "697cdf0289f8f994911038f3c5e4642c56ada3e5",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/animation.rs::test_chain_can_get_shorter_after_a_hand_off",
+    "test:crates/gpui/src/elements/animation.rs::test_max_fps_schedules_timer_driven_frames",
+    "test:crates/gpui/src/elements/animation.rs::test_steps_finish_and_repeat_on_time",
+    "test:crates/gpui/src/elements/animation.rs::test_synced_animations_share_phase_across_elements"
+  ],
+  "cases_sha256": "ca6e05954645a0bf8c3a9e5c8eba9e7986a56a5d217a6c52651d258bccbddec7",
+  "reference_sha256": "06e5cc8d6c0d3317c52bafbb04c81c62524b50b33235b7210cfd8f34f4f0ed6b",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/animation.rs",
+    "source_sha256": "cc20534ef8a4ce307176a432768c398f6a7b9626851e8623abd7427dcc286267",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::animation::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::animation::tests::test_chain_can_get_shorter_after_a_hand_off",
+      "elements::animation::tests::test_max_fps_schedules_timer_driven_frames",
+      "elements::animation::tests::test_steps_finish_and_repeat_on_time",
+      "elements::animation::tests::test_synced_animations_share_phase_across_elements"
+    ],
+    "upstream_tests_sha256": "ddaef81448cee6c10e51850d2c83be728a3623e14ebb28a3b9702c20649d9819",
+    "provenance_sha256": "7a7afad8b1326db2f32e5ab743254a8507a9c888b7fe1bf5aaee1efb882bd9ae"
+  },
+  "baseline_revision": "ec61539911ae0340bf14c900cffe62686a433447"
+}
