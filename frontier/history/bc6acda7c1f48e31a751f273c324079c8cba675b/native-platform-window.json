@@ -1,0 +1,444 @@
+{
+  "family": "platform-window",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_window_button_layout_parse_standard:0",
+      "expected": {
+        "left": [
+          "close",
+          "minimize"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "actual": {
+        "left": [
+          "close",
+          "minimize"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_right_only:1",
+      "expected": {
+        "left": [],
+        "right": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      },
+      "actual": {
+        "left": [],
+        "right": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_left_only:2",
+      "expected": {
+        "left": [
+          "close",
+          "minimize",
+          "maximize"
+        ],
+        "right": []
+      },
+      "actual": {
+        "left": [
+          "close",
+          "minimize",
+          "maximize"
+        ],
+        "right": []
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_with_whitespace:3",
+      "expected": {
+        "left": [
+          "close",
+          "minimize"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "actual": {
+        "left": [
+          "close",
+          "minimize"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_empty:4",
+      "expected": {
+        "left": [],
+        "right": []
+      },
+      "actual": {
+        "left": [],
+        "right": []
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_intentionally_empty:5",
+      "expected": {
+        "left": [],
+        "right": []
+      },
+      "actual": {
+        "left": [],
+        "right": []
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_invalid_buttons:6",
+      "expected": {
+        "left": [
+          "close",
+          "minimize"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "actual": {
+        "left": [
+          "close",
+          "minimize"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_deduplicates_same_side_buttons:7",
+      "expected": {
+        "left": [],
+        "right": [
+          "close",
+          "minimize"
+        ]
+      },
+      "actual": {
+        "left": [],
+        "right": [
+          "close",
+          "minimize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_deduplicates_buttons_across_sides:8",
+      "expected": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "maximize",
+          "minimize"
+        ]
+      },
+      "actual": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "maximize",
+          "minimize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_gnome_style:9",
+      "expected": {
+        "left": [],
+        "right": [
+          "close"
+        ]
+      },
+      "actual": {
+        "left": [],
+        "right": [
+          "close"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_elementary_style:10",
+      "expected": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "actual": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_round_trip:11",
+      "expected": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "minimize",
+          "maximize"
+        ]
+      },
+      "actual": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "minimize",
+          "maximize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_round_trip:12",
+      "expected": {
+        "left": [
+          "minimize",
+          "maximize",
+          "close"
+        ],
+        "right": []
+      },
+      "actual": {
+        "left": [
+          "minimize",
+          "maximize",
+          "close"
+        ],
+        "right": []
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_round_trip:13",
+      "expected": {
+        "left": [],
+        "right": [
+          "close"
+        ]
+      },
+      "actual": {
+        "left": [],
+        "right": [
+          "close"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_round_trip:14",
+      "expected": {
+        "left": [
+          "close"
+        ],
+        "right": []
+      },
+      "actual": {
+        "left": [
+          "close"
+        ],
+        "right": []
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_round_trip:15",
+      "expected": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "actual": {
+        "left": [
+          "close"
+        ],
+        "right": [
+          "maximize"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_round_trip:16",
+      "expected": {
+        "left": [],
+        "right": []
+      },
+      "actual": {
+        "left": [],
+        "right": []
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_linux_default:17",
+      "expected": {
+        "left": [],
+        "right": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      },
+      "actual": {
+        "left": [],
+        "right": [
+          "minimize",
+          "maximize",
+          "close"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_button_layout_parse_all_invalid:18",
+      "expected": {
+        "error": "no-valid-buttons"
+      },
+      "actual": {
+        "error": "no-valid-buttons"
+      },
+      "match": true
+    },
+    {
+      "id": "test_refresh_interval_from_hz:19",
+      "expected": 20000000,
+      "actual": 20000000,
+      "match": true
+    },
+    {
+      "id": "test_refresh_interval_from_hz:20",
+      "expected": 8333333,
+      "actual": 8333333,
+      "match": true
+    },
+    {
+      "id": "test_refresh_interval_from_hz:21",
+      "expected": null,
+      "actual": null,
+      "match": true
+    },
+    {
+      "id": "test_refresh_interval_from_hz:22",
+      "expected": null,
+      "actual": null,
+      "match": true
+    },
+    {
+      "id": "test_refresh_interval_from_hz:23",
+      "expected": null,
+      "actual": null,
+      "match": true
+    },
+    {
+      "id": "test_refresh_interval_from_hz:24",
+      "expected": null,
+      "actual": null,
+      "match": true
+    }
+  ],
+  "candidate_revision": "bc6acda7c1f48e31a751f273c324079c8cba675b",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_standard",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_right_only",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_left_only",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_with_whitespace",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_empty",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_intentionally_empty",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_invalid_buttons",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_deduplicates_same_side_buttons",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_deduplicates_buttons_across_sides",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_gnome_style",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_elementary_style",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_round_trip",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_linux_default",
+    "test:crates/gpui/src/platform.rs::test_window_button_layout_parse_all_invalid",
+    "test:crates/gpui/src/platform.rs::test_refresh_interval_from_hz"
+  ],
+  "cases_sha256": "075321dc11257944f291ae40a2fef73caf229e97539768599cee5db8e150ffd5",
+  "reference_sha256": "243f3596790b36d615435306f998cae43607996a5854ece1d63d78f22db6db46",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "x86_64-unknown-linux-gnu"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- platform::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "platform::tests::test_refresh_interval_from_hz",
+      "platform::tests::test_window_button_layout_linux_default",
+      "platform::tests::test_window_button_layout_parse_all_invalid",
+      "platform::tests::test_window_button_layout_parse_deduplicates_buttons_across_sides",
+      "platform::tests::test_window_button_layout_parse_deduplicates_same_side_buttons",
+      "platform::tests::test_window_button_layout_parse_elementary_style",
+      "platform::tests::test_window_button_layout_parse_empty",
+      "platform::tests::test_window_button_layout_parse_gnome_style",
+      "platform::tests::test_window_button_layout_parse_intentionally_empty",
+      "platform::tests::test_window_button_layout_parse_invalid_buttons",
+      "platform::tests::test_window_button_layout_parse_left_only",
+      "platform::tests::test_window_button_layout_parse_right_only",
+      "platform::tests::test_window_button_layout_parse_standard",
+      "platform::tests::test_window_button_layout_parse_with_whitespace",
+      "platform::tests::test_window_button_layout_round_trip"
+    ],
+    "upstream_tests_sha256": "9e576e24dd3d3632b89128b1c1f46655a554df3cd90dfb798174df6197874167",
+    "provenance_sha256": "5d5d3b45afbe8e97090ceb1ab5c116352ebe7c1f1ef782ca5e493a74185d895a",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "c7d5999febca976a491975ad81985814c0800b01"
+}
