@@ -30,6 +30,46 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'asset-cache': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/asset_cache.rs',
+        'module': '',
+        'cases': 'asset_cache_cases.json',
+        'reference': 'asset-cache-reference.ndjson',
+        'provenance': 'results/provenance/asset-cache.json',
+        'tests': {
+            'asset_cache.rs::asset_cache::tests::': (
+                'cached_load_caches_success_and_error',
+                'completed_load_without_subscribers_is_cached_and_deduplicated',
+                'load_completion_notifies_each_observing_entity_once',
+                'removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion',
+                'eviction_after_worker_completion_does_not_publish_into_replacement',
+            ),
+        },
+        'limitation': ('The candidate models cached loads, worker completion, publish ordering, '
+                       'observer notification, pending-removal cancellation, replacement loads, '
+                       'and stale-completion rejection. It does not spawn background tasks.'),
+    },
+    'image-fit': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/img.rs',
+        'module': '',
+        'cases': 'image_fit_cases.json',
+        'reference': 'image-fit-reference.ndjson',
+        'provenance': 'results/provenance/image-fit.json',
+        'tests': {
+            'elements/img.rs::elements::img::tests::': (
+                'image_object_fit_cover_crops_to_element_bounds',
+                'explicit_aspect_ratio_is_not_overridden_by_intrinsic_ratio',
+                'image_object_fit_cover_clamps_corner_radii_to_visible_bounds',
+                'stale_frame_index_is_clamped_when_image_changes',
+                'zero_frame_image_does_not_panic_on_paint',
+            ),
+        },
+        'limitation': ('The candidate models object-fit cover/contain geometry, corner-radius '
+                       'clamping to visible covered bounds, stale frame-index clamping, and '
+                       'zero-frame paint outcome. It does not rasterize images.'),
+    },
     'list-query': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/list.rs',

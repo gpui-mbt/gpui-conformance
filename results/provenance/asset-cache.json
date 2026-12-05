@@ -1,0 +1,27 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/asset_cache.rs",
+  "source_sha256": "5cc31a2a8aa1a74c2d507f0b3cce2c77a07ccfdd8045d15fdce4b0d7ca6a08a6",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- asset_cache::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "asset_cache::tests::cached_load_caches_success_and_error",
+    "asset_cache::tests::completed_load_without_subscribers_is_cached_and_deduplicated",
+    "asset_cache::tests::eviction_after_worker_completion_does_not_publish_into_replacement",
+    "asset_cache::tests::load_completion_notifies_each_observing_entity_once",
+    "asset_cache::tests::removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "fc994f101045b9c234573a6b86dc1b339851a801bd60244b62eeece4a37a0a81",
+  "cases_sha256": "59db6c4a2f136c52436e65bd5f68c0b4ee371cf62084803d35fde91e3a2bb9a2",
+  "reference_sha256": "df00ce0718b9b7b2a44c51fbc0a5d9c3f51e0b4ac80ae2574087d5f84a569613",
+  "limitation": "The candidate models cached loads, worker completion, publish ordering, observer notification, pending-removal cancellation, replacement loads, and stale-completion rejection. It does not spawn background tasks."
+}

@@ -52,6 +52,28 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    image_fit = json.loads((ROOT / 'results/provenance/image-fit.json').read_text())
+    if (image_fit.get('kind') != 'gpui-test-assertions'
+            or image_fit.get('zed_revision') != PIN
+            or image_fit.get('zed_clean') is not True
+            or image_fit.get('source_path') != 'crates/gpui/src/elements/img.rs'
+            or image_fit.get('upstream_tests_passed') is not True
+            or image_fit.get('upstream_tests_failed') != 0
+            or len(image_fit.get('upstream_tests_ran', [])) != 5
+            or image_fit.get('cases_sha256') != sha(ROOT / 'image_fit_cases.json')
+            or image_fit.get('reference_sha256') != sha(ROOT / 'image-fit-reference.ndjson')):
+        raise ValueError('image fit assertion evidence is invalid')
+    asset_cache = json.loads((ROOT / 'results/provenance/asset-cache.json').read_text())
+    if (asset_cache.get('kind') != 'gpui-test-assertions'
+            or asset_cache.get('zed_revision') != PIN
+            or asset_cache.get('zed_clean') is not True
+            or asset_cache.get('source_path') != 'crates/gpui/src/asset_cache.rs'
+            or asset_cache.get('upstream_tests_passed') is not True
+            or asset_cache.get('upstream_tests_failed') != 0
+            or len(asset_cache.get('upstream_tests_ran', [])) != 5
+            or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
+            or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
+        raise ValueError('asset cache assertion evidence is invalid')
     list_query = json.loads((ROOT / 'results/provenance/list-query.json').read_text())
     if (list_query.get('kind') != 'gpui-test-assertions'
             or list_query.get('zed_revision') != PIN

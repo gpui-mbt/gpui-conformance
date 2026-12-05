@@ -1,0 +1,5 @@
+{"id":"cached_load_caches_success_and_error","value":{"before":[null,null],"success":[42,42],"failure":["load failed","load failed"]}}
+{"id":"completed_load_without_subscribers_is_cached_and_deduplicated","value":{"first":null,"second":null,"loads":1,"sent":true,"after":[42,42],"loads_after":1}}
+{"id":"load_completion_notifies_each_observing_entity_once","value":{"before":[null,null,null],"notifications":[1,1],"after":[42,42]}}
+{"id":"removing_pending_asset_cancels_it_and_replacement_ignores_stale_completion","value":{"first":null,"loads":1,"has_after":false,"stale_sent":false,"replacement":null,"loads_after":2,"replacement_sent":true,"final":"replacement failed"}}
+{"id":"eviction_after_worker_completion_does_not_publish_into_replacement","value":{"first":null,"sent":true,"completions":1,"before_park":null,"replacement":null,"after_park":null,"replacement_sent":true,"final":2,"loads":2}}
