@@ -157,6 +157,28 @@ FAMILIES = {
                        'events and timer advances. It does not render elements or route platform '
                        'input through the real hitbox tree.'),
     },
+    'window-events': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_events_cases.json',
+        'reference': 'window-events-reference.ndjson',
+        'provenance': 'results/provenance/window-events.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_display_tracking',
+                'test_window_opened_from_bounds_observer_uses_new_bounds',
+                'test_native_close_defers_app_access',
+                'test_drag_cursor_applies_before_next_paint',
+                'test_standalone_modifier_sequence_dispatches_before_timeout',
+                'test_standalone_modifier_sequence_timeout_and_recovery',
+            ),
+        },
+        'limitation': ('The candidate models app display notifications and window display '
+                       'observers, bounds-observer window opening, deferred native close, cursor '
+                       'styles during drag, and standalone modifier pending-input timeouts. It '
+                       'does not open real windows or dispatch platform events.'),
+    },
     'window-state': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',

@@ -1,0 +1,149 @@
+{
+  "family": "debug-overlay",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "all_rendered_characters_have_glyphs",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "percentile_lows_are_reported_as_times",
+      "expected": {
+        "lines": [
+          "CUR 100.0 MS",
+          "1%   99.0 MS",
+          "10%  90.0 MS",
+          "MAX 100.0 MS",
+          "FRAMES   100"
+        ]
+      },
+      "actual": {
+        "lines": [
+          "CUR 100.0 MS",
+          "1%   99.0 MS",
+          "10%  90.0 MS",
+          "MAX 100.0 MS",
+          "FRAMES   100"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "reset_clears_durations_but_keeps_frame_count",
+      "expected": {
+        "reset_lines": [
+          "CUR    -- MS",
+          "MAX    -- MS",
+          "FRAMES    10"
+        ],
+        "record_lines": [
+          "CUR  20.0 MS",
+          "FRAMES    11"
+        ]
+      },
+      "actual": {
+        "reset_lines": [
+          "CUR    -- MS",
+          "MAX    -- MS",
+          "FRAMES    10"
+        ],
+        "record_lines": [
+          "CUR  20.0 MS",
+          "FRAMES    11"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "frame_count_accumulates_across_mode_changes",
+      "expected": {
+        "minimal": [
+          " 10.0 MS"
+        ],
+        "full_first": "FRAMES     4",
+        "full_second": "FRAMES     5"
+      },
+      "actual": {
+        "minimal": [
+          " 10.0 MS"
+        ],
+        "full_first": "FRAMES     4",
+        "full_second": "FRAMES     5"
+      },
+      "match": true
+    },
+    {
+      "id": "frame_count_is_right_aligned_and_saturates",
+      "expected": {
+        "first": "FRAMES     1",
+        "saturated": "FRAMES 99999",
+        "lots": "FRAMES  LOTS"
+      },
+      "actual": {
+        "first": "FRAMES     1",
+        "saturated": "FRAMES 99999",
+        "lots": "FRAMES  LOTS"
+      },
+      "match": true
+    },
+    {
+      "id": "toggling_on_shows_previous_frame_immediately",
+      "expected": {
+        "lines": [
+          " 10.0 MS"
+        ]
+      },
+      "actual": {
+        "lines": [
+          " 10.0 MS"
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "bc6acda7c1f48e31a751f273c324079c8cba675b",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/debug_overlay.rs::all_rendered_characters_have_glyphs",
+    "test:crates/gpui/src/debug_overlay.rs::frame_count_accumulates_across_mode_changes",
+    "test:crates/gpui/src/debug_overlay.rs::frame_count_is_right_aligned_and_saturates",
+    "test:crates/gpui/src/debug_overlay.rs::percentile_lows_are_reported_as_times",
+    "test:crates/gpui/src/debug_overlay.rs::reset_clears_durations_but_keeps_frame_count",
+    "test:crates/gpui/src/debug_overlay.rs::toggling_on_shows_previous_frame_immediately"
+  ],
+  "cases_sha256": "7bdb716fd56f8285fedff1d6cae05ad83e355068d05b1017c8e045918a30081a",
+  "reference_sha256": "79d8980a1c4b5c0a076d2ea2072691e02df66dd8304fea89aa91b902904e1225",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/debug_overlay.rs",
+    "source_sha256": "c5bdef757b2ce28d4b1e584ba2dbaf988df106057bedab23c185b61451425cf4",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- debug_overlay::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "debug_overlay::tests::all_rendered_characters_have_glyphs",
+      "debug_overlay::tests::frame_count_accumulates_across_mode_changes",
+      "debug_overlay::tests::frame_count_is_right_aligned_and_saturates",
+      "debug_overlay::tests::percentile_lows_are_reported_as_times",
+      "debug_overlay::tests::reset_clears_durations_but_keeps_frame_count",
+      "debug_overlay::tests::toggling_on_shows_previous_frame_immediately"
+    ],
+    "upstream_tests_sha256": "10c448ec9a9ddc1763da2c6f8cc8b743cd65cfe1634061c4575d055a0c43051f",
+    "provenance_sha256": "1a632963452584d1d9cc22ac5f7cbacf0aad421f15f9f41d105ff02f040b46c7"
+  },
+  "baseline_revision": "c7d5999febca976a491975ad81985814c0800b01"
+}
