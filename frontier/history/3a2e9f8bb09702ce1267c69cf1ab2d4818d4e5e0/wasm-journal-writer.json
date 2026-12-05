@@ -1,0 +1,591 @@
+{
+  "family": "journal-writer",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "platform_signals_are_journaled_without_sealing_or_occupying_time",
+      "expected": {
+        "raw_ok": true,
+        "sealer_empty": true,
+        "snapshot": {
+          "boundary": "idle",
+          "start": 0,
+          "end": 10000,
+          "occupancy": 10000,
+          "events": 1,
+          "dropped": 0,
+          "dirty": null,
+          "last_duration": 10000
+        }
+      },
+      "actual": {
+        "raw_ok": true,
+        "sealer_empty": true,
+        "snapshot": {
+          "boundary": "idle",
+          "start": 0,
+          "end": 10000,
+          "occupancy": 10000,
+          "events": 1,
+          "dropped": 0,
+          "dirty": null,
+          "last_duration": 10000
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "completed_skips_seal_without_retiring_pending_demand",
+      "expected": {
+        "snapshot": {
+          "boundary": "frame_skipped",
+          "start": 0,
+          "end": 10000,
+          "occupancy": 2000,
+          "events": 1,
+          "dropped": 0,
+          "dirty": null,
+          "last_duration": 2000
+        },
+        "later_boundary": false
+      },
+      "actual": {
+        "snapshot": {
+          "boundary": "frame_skipped",
+          "start": 0,
+          "end": 10000,
+          "occupancy": 2000,
+          "events": 1,
+          "dropped": 0,
+          "dirty": null,
+          "last_duration": 2000
+        },
+        "later_boundary": false
+      },
+      "match": true
+    },
+    {
+      "id": "idle_refreshes_seal_nothing_and_keep_polls_folded",
+      "expected": {
+        "all_platform": true,
+        "entries": 3,
+        "sealer_empty": true
+      },
+      "actual": {
+        "all_platform": true,
+        "entries": 3,
+        "sealer_empty": true
+      },
+      "match": true
+    },
+    {
+      "id": "reentrant_skip_does_not_seal_the_enclosing_draw",
+      "expected": {
+        "kinds": [
+          "platform_signal",
+          "reentrant_skip"
+        ],
+        "sealer_empty": true,
+        "snapshot": {
+          "boundary": "presented",
+          "start": 0,
+          "end": 20000,
+          "occupancy": 20000,
+          "events": 2,
+          "dropped": 0,
+          "dirty": 20000,
+          "last_duration": 0
+        }
+      },
+      "actual": {
+        "kinds": [
+          "platform_signal",
+          "reentrant_skip"
+        ],
+        "sealer_empty": true,
+        "snapshot": {
+          "boundary": "presented",
+          "start": 0,
+          "end": 20000,
+          "occupancy": 20000,
+          "events": 2,
+          "dropped": 0,
+          "dirty": 20000,
+          "last_duration": 0
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "outermost_turn_seals_no_frame_work_when_idle",
+      "expected": {
+        "idle_ends": [
+          1000,
+          3000,
+          5000
+        ]
+      },
+      "actual": {
+        "idle_ends": [
+          1000,
+          3000,
+          5000
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "nested_turns_only_seal_after_the_outermost_turn",
+      "expected": {
+        "after_inner": null,
+        "after_outer": 2000
+      },
+      "actual": {
+        "after_inner": null,
+        "after_outer": 2000
+      },
+      "match": true
+    },
+    {
+      "id": "an_immediately_ready_runnable_prevents_an_idle_boundary_between_polls",
+      "expected": {
+        "first": null,
+        "second": 3000
+      },
+      "actual": {
+        "first": null,
+        "second": 3000
+      },
+      "match": true
+    },
+    {
+      "id": "a_pending_frame_prevents_idle_until_presentation",
+      "expected": {
+        "blocked": null,
+        "presented": true
+      },
+      "actual": {
+        "blocked": null,
+        "presented": true
+      },
+      "match": true
+    },
+    {
+      "id": "a_present_without_a_draw_clears_the_window_pending_state",
+      "expected": {
+        "has_present": true,
+        "idle_end": 1000
+      },
+      "actual": {
+        "has_present": true,
+        "idle_end": 1000
+      },
+      "match": true
+    },
+    {
+      "id": "an_expired_frame_no_longer_blocks_idle_boundaries",
+      "expected": {
+        "blocked": null,
+        "unblocked": 1001000
+      },
+      "actual": {
+        "blocked": null,
+        "unblocked": 1001000
+      },
+      "match": true
+    },
+    {
+      "id": "closing_a_window_unblocks_idle_boundaries",
+      "expected": {
+        "idle_end": 2000
+      },
+      "actual": {
+        "idle_end": 2000
+      },
+      "match": true
+    },
+    {
+      "id": "presenting_one_window_does_not_clear_another_pending_window",
+      "expected": {
+        "presented": true,
+        "idle_at_620": false
+      },
+      "actual": {
+        "presented": true,
+        "idle_at_620": false
+      },
+      "match": true
+    },
+    {
+      "id": "small_polls_are_flushed_immediately_before_a_retained_event",
+      "expected": {
+        "count": 2,
+        "total": 50,
+        "since": 1000,
+        "until": 3030,
+        "input_after": true
+      },
+      "actual": {
+        "count": 2,
+        "total": 50,
+        "since": 1000,
+        "until": 3030,
+        "input_after": true
+      },
+      "match": true
+    },
+    {
+      "id": "small_polls_are_flushed_before_frame_state_changes",
+      "expected": {
+        "kind_first": "small_polls",
+        "pending_after": true
+      },
+      "actual": {
+        "kind_first": "small_polls",
+        "pending_after": true
+      },
+      "match": true
+    },
+    {
+      "id": "sparse_small_polls_are_discarded_when_the_foreground_returns_to_idle",
+      "expected": {
+        "quiet_empty": true,
+        "idle_end": 161001000,
+        "has_small_polls": false
+      },
+      "actual": {
+        "quiet_empty": true,
+        "idle_end": 161001000,
+        "has_small_polls": false
+      },
+      "match": true
+    },
+    {
+      "id": "a_presentation_after_the_deadline_seals_the_whole_interval",
+      "expected": {
+        "snapshot": {
+          "boundary": "presented",
+          "start": 0,
+          "end": 1250000,
+          "occupancy": 20000,
+          "events": 2,
+          "dropped": 0,
+          "dirty": 1250000,
+          "last_duration": 0
+        }
+      },
+      "actual": {
+        "snapshot": {
+          "boundary": "presented",
+          "start": 0,
+          "end": 1250000,
+          "occupancy": 20000,
+          "events": 2,
+          "dropped": 0,
+          "dirty": 1250000,
+          "last_duration": 0
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "note_lost_is_reported_on_the_next_snapshot_only",
+      "expected": {
+        "snapshots": 2,
+        "dropped": [
+          7,
+          0
+        ]
+      },
+      "actual": {
+        "snapshots": 2,
+        "dropped": [
+          7,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "losses_alone_seal_a_snapshot_at_the_next_boundary",
+      "expected": {
+        "snapshots": 1,
+        "snapshot": {
+          "boundary": "idle",
+          "start": 0,
+          "end": 1000,
+          "occupancy": 0,
+          "events": 0,
+          "dropped": 3,
+          "dirty": null,
+          "last_duration": null
+        }
+      },
+      "actual": {
+        "snapshots": 1,
+        "snapshot": {
+          "boundary": "idle",
+          "start": 0,
+          "end": 1000,
+          "occupancy": 0,
+          "events": 0,
+          "dropped": 3,
+          "dirty": null,
+          "last_duration": null
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "interval_event_cap_counts_overflowing_events",
+      "expected": {
+        "snapshot": {
+          "boundary": "idle",
+          "start": 0,
+          "end": 16390,
+          "occupancy": 16384,
+          "events": 16384,
+          "dropped": 5,
+          "dirty": null,
+          "last_duration": 1
+        }
+      },
+      "actual": {
+        "snapshot": {
+          "boundary": "idle",
+          "start": 0,
+          "end": 16390,
+          "occupancy": 16384,
+          "events": 16384,
+          "dropped": 5,
+          "dirty": null,
+          "last_duration": 1
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "draw_waits_for_its_presentation_boundary",
+      "expected": {
+        "first": 0,
+        "snapshot": {
+          "boundary": "presented",
+          "start": 1000,
+          "end": 6000,
+          "occupancy": 3000,
+          "events": 3,
+          "dropped": 0,
+          "dirty": 5000,
+          "last_duration": 1000
+        }
+      },
+      "actual": {
+        "first": 0,
+        "snapshot": {
+          "boundary": "presented",
+          "start": 1000,
+          "end": 6000,
+          "occupancy": 3000,
+          "events": 3,
+          "dropped": 0,
+          "dirty": 5000,
+          "last_duration": 1000
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "visibility_and_power_changes_clear_pending_frames",
+      "expected": {
+        "hidden_blocked": true,
+        "second_pending": true,
+        "second_hidden": true,
+        "visible_pending": true,
+        "cleared": true,
+        "suspended_blocked": true,
+        "changed_at": 0,
+        "awake_pending": true,
+        "present_cleared": true,
+        "closed": true
+      },
+      "actual": {
+        "hidden_blocked": true,
+        "second_pending": true,
+        "second_hidden": true,
+        "visible_pending": true,
+        "cleared": true,
+        "suspended_blocked": true,
+        "changed_at": 0,
+        "awake_pending": true,
+        "present_cleared": true,
+        "closed": true
+      },
+      "match": true
+    },
+    {
+      "id": "power_interruption_drops_the_poll_before_small_poll_folding",
+      "expected": {
+        "interrupted1": true,
+        "all_power": true,
+        "small_none": true,
+        "interrupted2": false,
+        "task_poll": true
+      },
+      "actual": {
+        "interrupted1": true,
+        "all_power": true,
+        "small_none": true,
+        "interrupted2": false,
+        "task_poll": true
+      },
+      "match": true
+    },
+    {
+      "id": "a_poll_spanning_an_unnotified_suspend_is_dropped",
+      "expected": {
+        "power": true,
+        "no_task_poll": true,
+        "dirty_cleared": true,
+        "second_task_poll": true,
+        "no_second_power": true
+      },
+      "actual": {
+        "power": true,
+        "no_task_poll": true,
+        "dirty_cleared": true,
+        "second_task_poll": true,
+        "no_second_power": true
+      },
+      "match": true
+    },
+    {
+      "id": "suspend_clock_ignores_jitter_and_notified_suspends",
+      "expected": {
+        "power_transitions": 2,
+        "task_poll": true
+      },
+      "actual": {
+        "power_transitions": 2,
+        "task_poll": true
+      },
+      "match": true
+    },
+    {
+      "id": "a_presentation_seals_exactly_once_regardless_of_delay",
+      "expected": {
+        "all_ok": true,
+        "checks": 8
+      },
+      "actual": {
+        "all_ok": true,
+        "checks": 8
+      },
+      "match": true
+    },
+    {
+      "id": "occupancy_matches_interval_union_and_fold_apportionment",
+      "expected": {
+        "all_match": true,
+        "cases": 200
+      },
+      "actual": {
+        "all_match": true,
+        "cases": 200
+      },
+      "match": true
+    },
+    {
+      "id": "writer_matches_state_model_across_turn_frame_and_runnable_transitions",
+      "expected": {
+        "all_match": true,
+        "checks": 12800
+      },
+      "actual": {
+        "all_match": true,
+        "checks": 12800
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3a2e9f8bb09702ce1267c69cf1ab2d4818d4e5e0",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/profiler/journal.rs::a_pending_frame_prevents_idle_until_presentation",
+    "test:crates/gpui/src/profiler/journal.rs::a_poll_spanning_an_unnotified_suspend_is_dropped",
+    "test:crates/gpui/src/profiler/journal.rs::a_present_without_a_draw_clears_the_window_pending_state",
+    "test:crates/gpui/src/profiler/journal.rs::a_presentation_after_the_deadline_seals_the_whole_interval",
+    "test:crates/gpui/src/profiler/journal.rs::a_presentation_seals_exactly_once_regardless_of_delay",
+    "test:crates/gpui/src/profiler/journal.rs::an_expired_frame_no_longer_blocks_idle_boundaries",
+    "test:crates/gpui/src/profiler/journal.rs::an_immediately_ready_runnable_prevents_an_idle_boundary_between_polls",
+    "test:crates/gpui/src/profiler/journal.rs::closing_a_window_unblocks_idle_boundaries",
+    "test:crates/gpui/src/profiler/journal.rs::completed_skips_seal_without_retiring_pending_demand",
+    "test:crates/gpui/src/profiler/journal.rs::draw_waits_for_its_presentation_boundary",
+    "test:crates/gpui/src/profiler/journal.rs::idle_refreshes_seal_nothing_and_keep_polls_folded",
+    "test:crates/gpui/src/profiler/journal.rs::interval_event_cap_counts_overflowing_events",
+    "test:crates/gpui/src/profiler/journal.rs::losses_alone_seal_a_snapshot_at_the_next_boundary",
+    "test:crates/gpui/src/profiler/journal.rs::nested_turns_only_seal_after_the_outermost_turn",
+    "test:crates/gpui/src/profiler/journal.rs::note_lost_is_reported_on_the_next_snapshot_only",
+    "test:crates/gpui/src/profiler/journal.rs::occupancy_matches_interval_union_and_fold_apportionment",
+    "test:crates/gpui/src/profiler/journal.rs::outermost_turn_seals_no_frame_work_when_idle",
+    "test:crates/gpui/src/profiler/journal.rs::platform_signals_are_journaled_without_sealing_or_occupying_time",
+    "test:crates/gpui/src/profiler/journal.rs::power_interruption_drops_the_poll_before_small_poll_folding",
+    "test:crates/gpui/src/profiler/journal.rs::presenting_one_window_does_not_clear_another_pending_window",
+    "test:crates/gpui/src/profiler/journal.rs::reentrant_skip_does_not_seal_the_enclosing_draw",
+    "test:crates/gpui/src/profiler/journal.rs::small_polls_are_flushed_before_frame_state_changes",
+    "test:crates/gpui/src/profiler/journal.rs::small_polls_are_flushed_immediately_before_a_retained_event",
+    "test:crates/gpui/src/profiler/journal.rs::sparse_small_polls_are_discarded_when_the_foreground_returns_to_idle",
+    "test:crates/gpui/src/profiler/journal.rs::suspend_clock_ignores_jitter_and_notified_suspends",
+    "test:crates/gpui/src/profiler/journal.rs::visibility_and_power_changes_clear_pending_frames",
+    "test:crates/gpui/src/profiler/journal.rs::writer_matches_state_model_across_turn_frame_and_runnable_transitions"
+  ],
+  "cases_sha256": "b5b3ebb405ca5212b947ef8a2ad055fb0c13a8335ccf4f919e0705e1664ecd25",
+  "reference_sha256": "b4eb037786ff051275973893f02445f011acaebc52b4cce1dd7948d003fe3aac",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/profiler/journal.rs",
+    "source_sha256": "0901feeefd010c6f3cfc872a308133d729fdcb18c4a50057975473b793d24ec9",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- profiler::journal::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "profiler::journal::tests::a_pending_frame_prevents_idle_until_presentation",
+      "profiler::journal::tests::a_poll_spanning_an_unnotified_suspend_is_dropped",
+      "profiler::journal::tests::a_present_without_a_draw_clears_the_window_pending_state",
+      "profiler::journal::tests::a_presentation_after_the_deadline_seals_the_whole_interval",
+      "profiler::journal::tests::a_presentation_seals_exactly_once_regardless_of_delay",
+      "profiler::journal::tests::an_expired_frame_no_longer_blocks_idle_boundaries",
+      "profiler::journal::tests::an_immediately_ready_runnable_prevents_an_idle_boundary_between_polls",
+      "profiler::journal::tests::closing_a_window_unblocks_idle_boundaries",
+      "profiler::journal::tests::completed_skips_seal_without_retiring_pending_demand",
+      "profiler::journal::tests::draw_waits_for_its_presentation_boundary",
+      "profiler::journal::tests::idle_refreshes_seal_nothing_and_keep_polls_folded",
+      "profiler::journal::tests::interval_event_cap_counts_overflowing_events",
+      "profiler::journal::tests::losses_alone_seal_a_snapshot_at_the_next_boundary",
+      "profiler::journal::tests::nested_turns_only_seal_after_the_outermost_turn",
+      "profiler::journal::tests::note_lost_is_reported_on_the_next_snapshot_only",
+      "profiler::journal::tests::occupancy_matches_interval_union_and_fold_apportionment",
+      "profiler::journal::tests::outermost_turn_seals_no_frame_work_when_idle",
+      "profiler::journal::tests::platform_signals_are_journaled_without_sealing_or_occupying_time",
+      "profiler::journal::tests::power_interruption_drops_the_poll_before_small_poll_folding",
+      "profiler::journal::tests::presenting_one_window_does_not_clear_another_pending_window",
+      "profiler::journal::tests::reentrant_skip_does_not_seal_the_enclosing_draw",
+      "profiler::journal::tests::small_polls_are_flushed_before_frame_state_changes",
+      "profiler::journal::tests::small_polls_are_flushed_immediately_before_a_retained_event",
+      "profiler::journal::tests::sparse_small_polls_are_discarded_when_the_foreground_returns_to_idle",
+      "profiler::journal::tests::suspend_clock_ignores_jitter_and_notified_suspends",
+      "profiler::journal::tests::visibility_and_power_changes_clear_pending_frames",
+      "profiler::journal::tests::writer_matches_state_model_across_turn_frame_and_runnable_transitions"
+    ],
+    "upstream_tests_sha256": "d00e20e1b316f3e60722b1c920d12272dfa2adc9806f51618f7f6690776c2326",
+    "provenance_sha256": "caabe31f3bc7cb651d48033f394760a11ca9fcdb78855408bbd6bc6761616045"
+  },
+  "baseline_revision": "904ef3b23acb3ceac867e48cfbb73926e777dd02"
+}

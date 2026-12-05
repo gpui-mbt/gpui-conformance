@@ -65,6 +65,8 @@ REFERENCES = {
     'path-winding': (None, 'path_winding_cases.json', 'path-winding-reference.ndjson'),
     'core-identity': (None, 'core_identity_cases.json', 'core-identity-reference.ndjson'),
     'hang-boundaries': (None, 'hang_boundaries_cases.json', 'hang-boundaries-reference.ndjson'),
+    'app-harness': (None, 'app_harness_cases.json', 'app-harness-reference.ndjson'),
+    'core-lifecycle': (None, 'core_lifecycle_cases.json', 'core-lifecycle-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -195,7 +197,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries'):
+                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries', 'app-harness', 'core-lifecycle'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}
