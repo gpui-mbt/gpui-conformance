@@ -1,0 +1,77 @@
+[
+ {
+  "id": "test_horizontal_padding_insets_items",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_horizontal_padding_insets_items",
+  "op": "horizontal_padding",
+  "expected": {
+   "insets": {
+    "x": 10,
+    "width": 60,
+    "height": 30
+   },
+   "total": 300,
+   "maximum": 200
+  }
+ },
+ {
+  "id": "test_inferred_width_includes_horizontal_padding",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_inferred_width_includes_horizontal_padding",
+  "op": "inferred_width",
+  "expected": {
+   "x": 10,
+   "width": 50,
+   "list_width": 90
+  }
+ },
+ {
+  "id": "test_autoscroll_above_item_top_with_horizontal_padding",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_autoscroll_above_item_top_with_horizontal_padding",
+  "op": "autoscroll_padding",
+  "expected": {
+   "item": 1,
+   "offset": 0
+  }
+ },
+ {
+  "id": "test_horizontal_padding_change_remeasures_items",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_horizontal_padding_change_remeasures_items",
+  "op": "padding_change",
+  "expected": {
+   "first": 200,
+   "second": 300,
+   "height_first": 30,
+   "height_second": 40
+  }
+ },
+ {
+  "id": "test_border_and_padding_inset_items",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_border_and_padding_inset_items",
+  "op": "border_padding",
+  "expected": {
+   "insets": {
+    "x": 10,
+    "width": 60,
+    "height": 30
+   },
+   "maximum": 200
+  }
+ },
+ {
+  "id": "test_reset_after_paint_before_scroll",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_reset_after_paint_before_scroll",
+  "op": "reset_before_scroll",
+  "expected": {
+   "applied": false,
+   "offset": 0
+  }
+ },
+ {
+  "id": "test_child_scroll_handler_can_stop_list_scroll",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_child_scroll_handler_can_stop_list_scroll",
+  "op": "child_stops_scroll",
+  "expected": {
+   "applied": false,
+   "offset": 0
+  }
+ }
+]
