@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `cb4df11`
+## Measured result at `cbe62d6`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 399 | 0 | 238 | 423 |
-| js | 399 | 0 | 238 | 423 |
-| wasm | 399 | 0 | 238 | 423 |
-| wasm-gc | 399 | 0 | 238 | 423 |
+| native | 403 | 0 | 234 | 427 |
+| js | 403 | 0 | 234 | 427 |
+| wasm | 403 | 0 | 234 | 427 |
+| wasm-gc | 403 | 0 | 234 | 427 |
 
-Compatibility is 399/637 by the published denominator: seventy-nine raw-probe declarations, three hundred twenty test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 403/637 by the published denominator: seventy-nine raw-probe declarations, three hundred twenty-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,13 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Frame demand and render loop
+
+The frame-loop family models idle-window frame demand wake accounting, parked
+render-loop compositor callbacks, presentation waits, and callbacks queued
+during a frame. Four declarations are assertion observations bound to executed
+upstream tests.
 
 ## Frame pacing and limits
 

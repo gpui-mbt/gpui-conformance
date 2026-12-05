@@ -1,0 +1,4 @@
+{"id":"test_frame_waker_fires_on_frame_demand","value":{"open_woke":true,"idle_stable":true,"notify_woke":true,"served_idle":true,"callback_woke":true}}
+{"id":"queued_frame_callback_wakes_a_parked_render_loop","value":{"frames":[true,true,true,true,true,true,true,true]}}
+{"id":"pending_presentation_wakes_a_parked_render_loop","value":{"drained":true,"scheduled":true}}
+{"id":"callback_queued_during_a_frame_requests_a_follow_up","value":{"frames":[true,false,true,true,true]}}
