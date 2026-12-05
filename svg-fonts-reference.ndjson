@@ -1,0 +1,4 @@
+{"id":"test_is_emoji_presentation","value":{"all_match":true,"cases":16}}
+{"id":"fix_generic_font_families_sets_all_families","value":{"sans-serif":"IBM Plex Sans","serif":"IBM Plex Sans","monospace":"Lilex","cursive":"IBM Plex Sans","fantasy":"IBM Plex Sans"}}
+{"id":"fix_generic_font_families_monospace_resolves_to_lilex","value":{"family":"Lilex"}}
+{"id":"test_select_emoji_font_skips_family_without_glyph","value":{"selected":"Lilex","ibm_has":false,"selected_has":true}}

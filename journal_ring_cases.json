@@ -1,0 +1,52 @@
+[
+ {
+  "id": "collect_unseen_returns_each_entry_once_in_order",
+  "upstream_test": "test:crates/gpui/src/profiler/journal.rs::collect_unseen_returns_each_entry_once_in_order",
+  "op": "collect_unseen",
+  "expected": {
+   "first": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "second_empty": true,
+   "lost": 0
+  }
+ },
+ {
+  "id": "concurrent_collection_preserves_the_complete_logical_sequence",
+  "upstream_test": "test:crates/gpui/src/profiler/journal.rs::concurrent_collection_preserves_the_complete_logical_sequence",
+  "op": "concurrent_sequence",
+  "expected": {
+   "count": 20000,
+   "complete": true,
+   "lost": 0
+  }
+ },
+ {
+  "id": "ring_matches_reference_model_under_wrap_collisions_and_independent_cursors",
+  "upstream_test": "test:crates/gpui/src/profiler/journal.rs::ring_matches_reference_model_under_wrap_collisions_and_independent_cursors",
+  "op": "reference_model",
+  "expected": {
+   "all_match": true,
+   "operations": 1024,
+   "max_collectors": 4
+  }
+ }
+]
