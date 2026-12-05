@@ -1,0 +1,32 @@
+{
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/svg_renderer.rs::fix_generic_font_families_monospace_resolves_to_lilex",
+    "test:crates/gpui/src/svg_renderer.rs::fix_generic_font_families_sets_all_families",
+    "test:crates/gpui/src/svg_renderer.rs::test_is_emoji_presentation",
+    "test:crates/gpui/src/svg_renderer.rs::test_select_emoji_font_skips_family_without_glyph"
+  ],
+  "cases_sha256": "cd08bd06340752b0c1af3781b8e8e7940d1c2613bd8ddc90cf86a4d6d413e2cb",
+  "reference_sha256": "6845f96280b26e9b18c86124e84eafc55d948176b376e37c64c2cff0d8224376",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/svg_renderer.rs",
+    "source_sha256": "0f51bd829874ac2187f7b4718d5d8032bf8bf5372e70f1fca483320863cb124e",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- svg_renderer::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "svg_renderer::tests::fix_generic_font_families_monospace_resolves_to_lilex",
+      "svg_renderer::tests::fix_generic_font_families_sets_all_families",
+      "svg_renderer::tests::test_is_emoji_presentation",
+      "svg_renderer::tests::test_select_emoji_font_skips_family_without_glyph"
+    ],
+    "upstream_tests_sha256": "a9b781c8fec69fc840c6d27bb9de4d25a83fe1d64f494d77c6d58fb11d9fd735",
+    "provenance_sha256": "57e3da89fa5b49ca0f95ae968d62682daf07d36b627bbf00703e7a80e5dfccf2"
+  }
+}

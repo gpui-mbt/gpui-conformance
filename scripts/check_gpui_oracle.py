@@ -52,6 +52,28 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    journal_ring = json.loads((ROOT / 'results/provenance/journal-ring.json').read_text())
+    if (journal_ring.get('kind') != 'gpui-test-assertions'
+            or journal_ring.get('zed_revision') != PIN
+            or journal_ring.get('zed_clean') is not True
+            or journal_ring.get('source_path') != 'crates/gpui/src/profiler/journal.rs'
+            or journal_ring.get('upstream_tests_passed') is not True
+            or journal_ring.get('upstream_tests_failed') != 0
+            or len(journal_ring.get('upstream_tests_ran', [])) != 3
+            or journal_ring.get('cases_sha256') != sha(ROOT / 'journal_ring_cases.json')
+            or journal_ring.get('reference_sha256') != sha(ROOT / 'journal-ring-reference.ndjson')):
+        raise ValueError('journal ring assertion evidence is invalid')
+    svg_fonts = json.loads((ROOT / 'results/provenance/svg-fonts.json').read_text())
+    if (svg_fonts.get('kind') != 'gpui-test-assertions'
+            or svg_fonts.get('zed_revision') != PIN
+            or svg_fonts.get('zed_clean') is not True
+            or svg_fonts.get('source_path') != 'crates/gpui/src/svg_renderer.rs'
+            or svg_fonts.get('upstream_tests_passed') is not True
+            or svg_fonts.get('upstream_tests_failed') != 0
+            or len(svg_fonts.get('upstream_tests_ran', [])) != 4
+            or svg_fonts.get('cases_sha256') != sha(ROOT / 'svg_fonts_cases.json')
+            or svg_fonts.get('reference_sha256') != sha(ROOT / 'svg-fonts-reference.ndjson')):
+        raise ValueError('svg font assertion evidence is invalid')
     text_system = json.loads((ROOT / 'results/provenance/text-system.json').read_text())
     if (text_system.get('kind') != 'gpui-test-assertions'
             or text_system.get('zed_revision') != PIN

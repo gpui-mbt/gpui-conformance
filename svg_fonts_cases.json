@@ -1,0 +1,41 @@
+[
+ {
+  "id": "test_is_emoji_presentation",
+  "upstream_test": "test:crates/gpui/src/svg_renderer.rs::test_is_emoji_presentation",
+  "op": "emoji_presentation",
+  "expected": {
+   "all_match": true,
+   "cases": 16
+  }
+ },
+ {
+  "id": "fix_generic_font_families_sets_all_families",
+  "upstream_test": "test:crates/gpui/src/svg_renderer.rs::fix_generic_font_families_sets_all_families",
+  "op": "generic_families",
+  "expected": {
+   "sans-serif": "IBM Plex Sans",
+   "serif": "IBM Plex Sans",
+   "monospace": "Lilex",
+   "cursive": "IBM Plex Sans",
+   "fantasy": "IBM Plex Sans"
+  }
+ },
+ {
+  "id": "fix_generic_font_families_monospace_resolves_to_lilex",
+  "upstream_test": "test:crates/gpui/src/svg_renderer.rs::fix_generic_font_families_monospace_resolves_to_lilex",
+  "op": "monospace_lilex",
+  "expected": {
+   "family": "Lilex"
+  }
+ },
+ {
+  "id": "test_select_emoji_font_skips_family_without_glyph",
+  "upstream_test": "test:crates/gpui/src/svg_renderer.rs::test_select_emoji_font_skips_family_without_glyph",
+  "op": "select_emoji",
+  "expected": {
+   "selected": "Lilex",
+   "ibm_has": false,
+   "selected_has": true
+  }
+ }
+]

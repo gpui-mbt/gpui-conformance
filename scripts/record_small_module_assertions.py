@@ -30,6 +30,45 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'journal-ring': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/profiler/journal.rs',
+        'module': '',
+        'features': 'profiler',
+        'cases': 'journal_ring_cases.json',
+        'reference': 'journal-ring-reference.ndjson',
+        'provenance': 'results/provenance/journal-ring.json',
+        'tests': {
+            'profiler/journal.rs::profiler::journal::tests::': (
+                'collect_unseen_returns_each_entry_once_in_order',
+                'concurrent_collection_preserves_the_complete_logical_sequence',
+                'ring_matches_reference_model_under_wrap_collisions_and_independent_cursors',
+            ),
+        },
+        'limitation': ('The candidate models the bounded ring with independent collector cursors, '
+                       'pending publication, wrap collisions, and lost-entry accounting. The '
+                       'candidate has no slot read guards, so pin/unpin operations are modeled as '
+                       'no-ops; concurrency is serialized deterministically.'),
+    },
+    'svg-fonts': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/svg_renderer.rs',
+        'module': '',
+        'cases': 'svg_fonts_cases.json',
+        'reference': 'svg-fonts-reference.ndjson',
+        'provenance': 'results/provenance/svg-fonts.json',
+        'tests': {
+            'svg_renderer.rs::svg_renderer::tests::': (
+                'test_is_emoji_presentation',
+                'fix_generic_font_families_sets_all_families',
+                'fix_generic_font_families_monospace_resolves_to_lilex',
+                'test_select_emoji_font_skips_family_without_glyph',
+            ),
+        },
+        'limitation': ('The candidate models the Emoji_Presentation ranges relevant to the tested '
+                       'scalar classes, generic family resolution against bundled faces, and glyph '
+                       'presence for the tested character. It does not rasterize SVG.'),
+    },
     'text-system': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/text_system.rs',
@@ -132,8 +171,12 @@ def main():
     for module, name in tasks:
         cargo_module = '::'.join(module.split('::')[1:]) if isinstance(spec['tests'], dict) else module
         full = cargo_module + name
-        result = oracle.command('cargo', 'test', '-p', 'gpui', '--lib', '--locked', '--',
-                                full, cwd=args.zed, env=oracle.cargo_env())
+        test_args = ['test', '-p', 'gpui', '--lib']
+        if spec.get('features'):
+            test_args += ['--features', spec['features']]
+        test_args += ['--locked', '--', full]
+        result = oracle.command('cargo', *test_args,
+                                cwd=args.zed, env=oracle.cargo_env())
         log = result.stdout + result.stderr
         logs.append(log)
         passed = [line.split()[1] for line in log.splitlines()
