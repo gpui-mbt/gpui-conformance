@@ -1,0 +1,9 @@
+{"id":"default_hover_listener_updates_when_layout_changes_under_stationary_mouse","value":{"transitions":[true,false]}}
+{"id":"default_hover_listener_ends_after_key_press","value":{"transitions":[true,false]}}
+{"id":"input_modality_independent_hover_listener_updates_after_key_press","value":{"transitions":[true,false,true,false]}}
+{"id":"default_hover_listener_remains_hovered_during_stationary_mouse_press","value":{"transitions":[true]}}
+{"id":"group_hover_styles_update_only_on_transitions","value":{"renders":2,"paints":1,"width":10}}
+{"id":"grid_cols_max_content_sizes_columns_to_their_content","value":{"origins":[0,100,300]}}
+{"id":"focus_next_from_tab_group_container_enters_that_group","value":{"focused":"item_b"}}
+{"id":"test_fractional_padding_does_not_make_a_fitting_container_scrollable","value":{"maximum":0}}
+{"id":"test_scrolls_to_an_item_requested_before_the_first_frame","value":{"offset":-100}}

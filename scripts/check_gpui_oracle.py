@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    div_interaction = json.loads((ROOT / 'results/provenance/div-interaction.json').read_text())
+    if (div_interaction.get('kind') != 'gpui-test-assertions'
+            or div_interaction.get('zed_revision') != PIN
+            or div_interaction.get('zed_clean') is not True
+            or div_interaction.get('source_path') != 'crates/gpui/src/elements/div.rs'
+            or div_interaction.get('upstream_tests_passed') is not True
+            or div_interaction.get('upstream_tests_failed') != 0
+            or len(div_interaction.get('upstream_tests_ran', [])) != 9
+            or div_interaction.get('cases_sha256') != sha(ROOT / 'div_interaction_cases.json')
+            or div_interaction.get('reference_sha256') != sha(ROOT / 'div-interaction-reference.ndjson')):
+        raise ValueError('div interaction assertion evidence is invalid')
     keyboard_activation = json.loads((ROOT / 'results/provenance/keyboard-activation.json').read_text())
     if (keyboard_activation.get('kind') != 'gpui-test-assertions'
             or keyboard_activation.get('zed_revision') != PIN
