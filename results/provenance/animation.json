@@ -1,0 +1,29 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/elements/animation.rs",
+  "source_sha256": "cc20534ef8a4ce307176a432768c398f6a7b9626851e8623abd7427dcc286267",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::animation::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::animation::tests::test_cancelled_and_completed_springs_resolve_their_endpoints",
+    "elements::animation::tests::test_paused_spring_resumes_with_its_velocity",
+    "elements::animation::tests::test_reduce_motion_renders_single_static_frame",
+    "elements::animation::tests::test_repeating_animation_schedules_animation_frames",
+    "elements::animation::tests::test_spring_animation_preserves_velocity_when_retargeted",
+    "elements::animation::tests::test_spring_animation_respects_reduced_motion",
+    "elements::animation::tests::test_stopped_spring_resumes_without_velocity"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "7f2b7fc68926ef817451c7f106d797e193dfad4afa172a7e475f097ea4cc36cb",
+  "cases_sha256": "405339ab222f25ef72bd493b93b4cf04b3e7fd559971b62a40db35ebf22c48d4",
+  "reference_sha256": "8467f789f01e80333861a0b14ac5e36786ad5861f3d20fcfe801b84a3621657b",
+  "limitation": "The candidate models spring playback with the shared spring solver (retarget, pause, stop, cancel, complete, reduced motion) and explicit pending-frame accounting, plus delta-animation frame counts. It does not run the element renderer or the real frame scheduler."
+}

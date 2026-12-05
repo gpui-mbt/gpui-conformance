@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    animation = json.loads((ROOT / 'results/provenance/animation.json').read_text())
+    if (animation.get('kind') != 'gpui-test-assertions'
+            or animation.get('zed_revision') != PIN
+            or animation.get('zed_clean') is not True
+            or animation.get('source_path') != 'crates/gpui/src/elements/animation.rs'
+            or animation.get('upstream_tests_passed') is not True
+            or animation.get('upstream_tests_failed') != 0
+            or len(animation.get('upstream_tests_ran', [])) != 7
+            or animation.get('cases_sha256') != sha(ROOT / 'animation_cases.json')
+            or animation.get('reference_sha256') != sha(ROOT / 'animation-reference.ndjson')):
+        raise ValueError('animation assertion evidence is invalid')
     app_state = json.loads((ROOT / 'results/provenance/app-state.json').read_text())
     if (app_state.get('kind') != 'gpui-test-assertions'
             or app_state.get('zed_revision') != PIN

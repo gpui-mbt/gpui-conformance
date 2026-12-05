@@ -1,0 +1,95 @@
+{
+  "family": "priority-queue",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "all_tasks_get_yielded",
+      "expected": {
+        "sorted": [
+          10,
+          20,
+          21,
+          30,
+          31
+        ]
+      },
+      "actual": {
+        "sorted": [
+          10,
+          20,
+          21,
+          30,
+          31
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "new_high_prio_task_get_scheduled_quickly",
+      "expected": {
+        "first": 1,
+        "second": 3,
+        "third": 1
+      },
+      "actual": {
+        "first": 1,
+        "second": 3,
+        "third": 1
+      },
+      "match": true
+    },
+    {
+      "id": "blocked_receivers_end_when_the_sender_drops",
+      "expected": {
+        "closed_before": false,
+        "received": [
+          7
+        ],
+        "receivers": 2,
+        "closed_after": true
+      },
+      "actual": {
+        "closed_before": false,
+        "received": [
+          7
+        ],
+        "receivers": 2,
+        "closed_after": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "6918d3a93a548a07644e47c4dad0be5226431855",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/queue.rs::all_tasks_get_yielded",
+    "test:crates/gpui/src/queue.rs::blocked_receivers_end_when_the_sender_drops",
+    "test:crates/gpui/src/queue.rs::new_high_prio_task_get_scheduled_quickly"
+  ],
+  "cases_sha256": "658bcfcdd1a75d16ad8ce94bd69fae1e8af42adcf7fc50ad27ff132c1f41a8a2",
+  "reference_sha256": "c9e2dddff87d35c61dd44c8f9ff06ed65a48f5a91c24bafdd6a778af7a5bed2f",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/queue.rs",
+    "source_sha256": "bac722c7e46f0f3684a74ccd218399054b3aef5f2ffff2f4561e4c756c06d726",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- queue::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "queue::tests::all_tasks_get_yielded",
+      "queue::tests::blocked_receivers_end_when_the_sender_drops",
+      "queue::tests::new_high_prio_task_get_scheduled_quickly"
+    ],
+    "upstream_tests_sha256": "0fa8d99d72098c37b5cfd56aeb06bbb6173ea980ef30974c7deff2fea70e9487",
+    "provenance_sha256": "8afd5825f2d0f54f8427e690c1df785a4cda4b9526943181c7d39a3c56956512"
+  },
+  "baseline_revision": "1cfd5a2ce513ab44b6b0ef19988c1e7cf9fb791f"
+}

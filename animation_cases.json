@@ -1,0 +1,87 @@
+[
+ {
+  "id": "test_spring_animation_preserves_velocity_when_retargeted",
+  "upstream_test": "test:crates/gpui/src/elements/animation.rs::test_spring_animation_preserves_velocity_when_retargeted",
+  "op": "spring_retarget",
+  "expected": {
+   "initial": 0,
+   "first_frame": 1,
+   "moved": true,
+   "second_frame": 1,
+   "after_retarget": true
+  }
+ },
+ {
+  "id": "test_paused_spring_resumes_with_its_velocity",
+  "upstream_test": "test:crates/gpui/src/elements/animation.rs::test_paused_spring_resumes_with_its_velocity",
+  "op": "spring_paused_resumes",
+  "expected": {
+   "first_frame": 1,
+   "holds": true,
+   "second_frame": 0,
+   "resume_frame": 1,
+   "resumed_gt": true
+  }
+ },
+ {
+  "id": "test_stopped_spring_resumes_without_velocity",
+  "upstream_test": "test:crates/gpui/src/elements/animation.rs::test_stopped_spring_resumes_without_velocity",
+  "op": "spring_stopped_resumes",
+  "expected": {
+   "first_frame": 1,
+   "holds": true,
+   "second_frame": 0,
+   "resumed_same": true,
+   "resume_frame": 0
+  }
+ },
+ {
+  "id": "test_cancelled_and_completed_springs_resolve_their_endpoints",
+  "upstream_test": "test:crates/gpui/src/elements/animation.rs::test_cancelled_and_completed_springs_resolve_their_endpoints",
+  "op": "spring_cancelled_completed",
+  "expected": {
+   "initial": 20,
+   "moved": true,
+   "cancelled": 20,
+   "cancel_frame": 1,
+   "after_cancel_frame": 0,
+   "completed": 100,
+   "complete_frame": 0
+  }
+ },
+ {
+  "id": "test_spring_animation_respects_reduced_motion",
+  "upstream_test": "test:crates/gpui/src/elements/animation.rs::test_spring_animation_respects_reduced_motion",
+  "op": "spring_reduced_motion",
+  "expected": {
+   "initial": 100,
+   "frame": 0
+  }
+ },
+ {
+  "id": "test_reduce_motion_renders_single_static_frame",
+  "upstream_test": "test:crates/gpui/src/elements/animation.rs::test_reduce_motion_renders_single_static_frame",
+  "op": "reduce_motion_static",
+  "expected": {
+   "frames": 1,
+   "follow_up": 0,
+   "delta": 0
+  }
+ },
+ {
+  "id": "test_repeating_animation_schedules_animation_frames",
+  "upstream_test": "test:crates/gpui/src/elements/animation.rs::test_repeating_animation_schedules_animation_frames",
+  "op": "repeating_frames",
+  "expected": {
+   "initial": 1,
+   "counts": [
+    2,
+    3
+   ],
+   "frames": [
+    1,
+    1
+   ]
+  }
+ }
+]
