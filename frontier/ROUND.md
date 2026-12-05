@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `9fc9181`
+## Measured result at `f14b85c`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 316 | 0 | 321 | 340 |
-| js | 316 | 0 | 321 | 340 |
-| wasm | 316 | 0 | 321 | 340 |
-| wasm-gc | 316 | 0 | 321 | 340 |
+| native | 325 | 0 | 312 | 349 |
+| js | 325 | 0 | 312 | 349 |
+| wasm | 325 | 0 | 312 | 349 |
+| wasm-gc | 325 | 0 | 312 | 349 |
 
-Compatibility is 316/637 by the published denominator: seventy-nine raw-probe declarations, two hundred thirty-seven test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 325/637 by the published denominator: seventy-nine raw-probe declarations, two hundred forty-six test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,17 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Path winding, signed-zero identity, and hang boundaries
+
+The path-winding family models rectangle binning into nine tiles, clip
+visibility of the interior tile, overflow skipping at extreme device extents,
+and rejection of non-finite outlines. The core-identity family canonicalizes
+signed zero before hashing pixels and glyph parameters and models an empty
+render image. The hang-boundaries family checks that a late platform signal
+with a completed skip seals nothing and that a hang crossing the frame deadline
+keeps its task-poll contributor and presentation association. Nine
+declarations are assertion observations bound to executed upstream tests.
 
 ## Journal writer and interval sealer
 

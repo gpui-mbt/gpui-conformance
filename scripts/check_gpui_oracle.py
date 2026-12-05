@@ -52,6 +52,42 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    path_winding = json.loads((ROOT / 'results/provenance/path-winding.json').read_text())
+    if (path_winding.get('kind') != 'gpui-test-assertions'
+            or path_winding.get('zed_revision') != PIN
+            or path_winding.get('zed_clean') is not True
+            or path_winding.get('source_path') != 'crates/gpui/src/path_winding.rs'
+            or path_winding.get('upstream_tests_passed') is not True
+            or path_winding.get('upstream_tests_failed') != 0
+            or len(path_winding.get('upstream_tests_ran', [])) != 4
+            or path_winding.get('cases_sha256') != sha(ROOT / 'path_winding_cases.json')
+            or path_winding.get('reference_sha256') != sha(ROOT / 'path-winding-reference.ndjson')):
+        raise ValueError('path winding assertion evidence is invalid')
+    core_identity = json.loads((ROOT / 'results/provenance/core-identity.json').read_text())
+    core_sources = core_identity.get('source_sha256')
+    if (core_identity.get('kind') != 'gpui-test-assertions'
+            or core_identity.get('zed_revision') != PIN
+            or core_identity.get('zed_clean') is not True
+            or core_identity.get('source_path') !=
+                'crates/gpui/tests/eq_hash.rs,crates/gpui/src/assets.rs'
+            or not isinstance(core_sources, dict) or len(core_sources) != 2
+            or core_identity.get('upstream_tests_passed') is not True
+            or core_identity.get('upstream_tests_failed') != 0
+            or len(core_identity.get('upstream_tests_ran', [])) != 3
+            or core_identity.get('cases_sha256') != sha(ROOT / 'core_identity_cases.json')
+            or core_identity.get('reference_sha256') != sha(ROOT / 'core-identity-reference.ndjson')):
+        raise ValueError('core identity assertion evidence is invalid')
+    hang_boundaries = json.loads((ROOT / 'results/provenance/hang-boundaries.json').read_text())
+    if (hang_boundaries.get('kind') != 'gpui-test-assertions'
+            or hang_boundaries.get('zed_revision') != PIN
+            or hang_boundaries.get('zed_clean') is not True
+            or hang_boundaries.get('source_path') != 'crates/gpui/src/profiler/hang.rs'
+            or hang_boundaries.get('upstream_tests_passed') is not True
+            or hang_boundaries.get('upstream_tests_failed') != 0
+            or len(hang_boundaries.get('upstream_tests_ran', [])) != 2
+            or hang_boundaries.get('cases_sha256') != sha(ROOT / 'hang_boundaries_cases.json')
+            or hang_boundaries.get('reference_sha256') != sha(ROOT / 'hang-boundaries-reference.ndjson')):
+        raise ValueError('hang boundaries assertion evidence is invalid')
     journal_writer = json.loads((ROOT / 'results/provenance/journal-writer.json').read_text())
     if (journal_writer.get('kind') != 'gpui-test-assertions'
             or journal_writer.get('zed_revision') != PIN
