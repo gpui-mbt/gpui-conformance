@@ -1,0 +1,4 @@
+{"id":"test_underline_exclusions_adversarial_permutations","value":{"all_match":true,"checked":12005}}
+{"id":"test_underline_exclusions_preserve_content_mask_and_opacity","value":{"count":2,"segments":[[8,12],[16,32]],"top":20,"bottom":24,"alpha":0.125}}
+{"id":"test_empty_content_masks_remain_empty_when_snapped","value":{"all_empty":true,"checked":20}}
+{"id":"test_underline_exclusions_preserve_device_geometry","value":{"all_match":true,"checked":1440}}

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "test_underline_exclusions_adversarial_permutations",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_underline_exclusions_adversarial_permutations",
+  "op": "adversarial_exclusions",
+  "expected": {
+   "all_match": true,
+   "checked": 12005
+  }
+ },
+ {
+  "id": "test_underline_exclusions_preserve_content_mask_and_opacity",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_content_mask_and_opacity",
+  "op": "content_mask_opacity",
+  "expected": {
+   "count": 2,
+   "segments": [
+    [
+     8,
+     12
+    ],
+    [
+     16,
+     32
+    ]
+   ],
+   "top": 20,
+   "bottom": 24,
+   "alpha": 0.125
+  }
+ },
+ {
+  "id": "test_empty_content_masks_remain_empty_when_snapped",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_empty_content_masks_remain_empty_when_snapped",
+  "op": "empty_content_masks",
+  "expected": {
+   "all_empty": true,
+   "checked": 20
+  }
+ },
+ {
+  "id": "test_underline_exclusions_preserve_device_geometry",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_device_geometry",
+  "op": "device_geometry",
+  "expected": {
+   "all_match": true,
+   "checked": 1440
+  }
+ }
+]

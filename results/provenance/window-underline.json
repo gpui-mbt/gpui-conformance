@@ -1,0 +1,26 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/window.rs",
+  "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "window::tests::test_empty_content_masks_remain_empty_when_snapped",
+    "window::tests::test_underline_exclusions_adversarial_permutations",
+    "window::tests::test_underline_exclusions_preserve_content_mask_and_opacity",
+    "window::tests::test_underline_exclusions_preserve_device_geometry"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "dcec92e4ffb198cacf66604fdff32822e389dbc75cd5ea81b4649972aa74e0aa",
+  "cases_sha256": "a04f4bebfe1d4ff15bea8d5a96a28f63c0e0b3b74df87187aa27fbc13a16cc52",
+  "reference_sha256": "4d6c00573521e717435798336d59b8015ee4c700663ec163f70c4296109cda64",
+  "limitation": "The candidate reproduces device-pixel snapping for underlines at the tested scales, exclusion column filtering, content-mask segmentation and opacity composition, and empty content-mask snapping. Scene painting and wavy geometry are modeled only at the bounds level."
+}
