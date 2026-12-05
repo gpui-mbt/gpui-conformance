@@ -1,0 +1,30 @@
+[
+ {
+  "id": "pixels_hash_agrees_with_equality_on_signed_zero",
+  "upstream_test": "test:crates/gpui/tests/eq_hash.rs::pixels_hash_agrees_with_equality_on_signed_zero",
+  "op": "pixels_signed_zero",
+  "expected": {
+   "equal": true
+  }
+ },
+ {
+  "id": "render_glyph_params_hash_agrees_with_equality_on_signed_zero",
+  "upstream_test": "test:crates/gpui/tests/eq_hash.rs::render_glyph_params_hash_agrees_with_equality_on_signed_zero",
+  "op": "glyph_signed_zero",
+  "expected": {
+   "equal": true
+  }
+ },
+ {
+  "id": "empty_render_image_does_not_panic",
+  "upstream_test": "test:crates/gpui/src/assets.rs::empty_render_image_does_not_panic",
+  "op": "empty_render_image",
+  "expected": {
+   "frames": 0,
+   "size": 0,
+   "bytes": null,
+   "delay_ms": 100,
+   "debug_nonempty": true
+  }
+ }
+]

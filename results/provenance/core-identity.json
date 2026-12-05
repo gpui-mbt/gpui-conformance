@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/tests/eq_hash.rs,crates/gpui/src/assets.rs",
+  "source_sha256": {
+    "crates/gpui/tests/eq_hash.rs": "982c5e9108d0f9d2fec1a295c6999543e416897e034e38239ee8476239de720e",
+    "crates/gpui/src/assets.rs": "b4395f139c047f69035371937790b66b25dd324cd15eb53139d7572e4c4f32b8"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked --  assets::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "assets::tests::empty_render_image_does_not_panic",
+    "pixels_hash_agrees_with_equality_on_signed_zero",
+    "render_glyph_params_hash_agrees_with_equality_on_signed_zero"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "39df6dda8ba214d31dee18afc319ec5ef8ced896b512c09bcfb03ab8ca18faf2",
+  "cases_sha256": "b48ce3f4877c6b6e6684de6c0b1cf8c044566acecaecab3896c65f1b57b09fe0",
+  "reference_sha256": "7502fafc2047ada67628f197ef4291ec7a2d39210a6b154d5bb8381dea5b7064",
+  "limitation": "The candidate canonicalizes signed zero before hashing pixels and glyph parameters, and models an empty render image\u2019s frame count, size, bytes, delay, and debug string. It does not use the standard hasher or image data."
+}

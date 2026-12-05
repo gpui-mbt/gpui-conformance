@@ -1,0 +1,4 @@
+{"id":"rectangle_is_nine_tiles","value":{"tiles":9,"painted":1}}
+{"id":"huge_path_paints_only_visible_tiles","value":{"tiles":9,"under_limit":true,"painted":1,"painted_ok":true}}
+{"id":"overflowing_paths_are_skipped","value":{"small_nonempty":true,"scaled_empty":true,"extreme_empty":true}}
+{"id":"non_finite_point_fails_path","value":{"fails":true}}

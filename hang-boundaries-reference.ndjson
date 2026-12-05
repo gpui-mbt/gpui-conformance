@@ -1,0 +1,2 @@
+{"id":"delayed_platform_signals_without_work_are_not_hangs","value":{"snapshots":0}}
+{"id":"a_hang_outliving_the_frame_deadline_keeps_its_frame_association","value":{"mid":0,"snapshots":1,"boundary":"presented","task_end":5000000,"has_task":true}}

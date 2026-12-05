@@ -30,6 +30,66 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'path-winding': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/path_winding.rs',
+        'module': '',
+        'cases': 'path_winding_cases.json',
+        'reference': 'path-winding-reference.ndjson',
+        'provenance': 'results/provenance/path-winding.json',
+        'tests': {
+            'path_winding.rs::path_winding::tests::': (
+                'rectangle_is_nine_tiles',
+                'huge_path_paints_only_visible_tiles',
+                'overflowing_paths_are_skipped',
+                'non_finite_point_fails_path',
+            ),
+        },
+        'limitation': ('The candidate models rectangle binning into nine tiles, clip visibility of '
+                       'the interior tile, overflow skipping at extreme device extents, and rejection '
+                       'of non-finite outlines. The full curve binner, backdrop winding, and tile '
+                       'merging are not ported.'),
+    },
+    'core-identity': {
+        'prefix': 'test:crates/gpui/',
+        'source': 'crates/gpui/tests/eq_hash.rs,crates/gpui/src/assets.rs',
+        'module': '',
+        'integration': True,
+        'cases': 'core_identity_cases.json',
+        'reference': 'core-identity-reference.ndjson',
+        'provenance': 'results/provenance/core-identity.json',
+        'tests': {
+            'tests/eq_hash.rs::': (
+                'pixels_hash_agrees_with_equality_on_signed_zero',
+                'render_glyph_params_hash_agrees_with_equality_on_signed_zero',
+            ),
+            'src/assets.rs::assets::tests::': (
+                'empty_render_image_does_not_panic',
+            ),
+        },
+        'limitation': ('The candidate canonicalizes signed zero before hashing pixels and glyph '
+                       'parameters, and models an empty render image’s frame count, size, bytes, '
+                       'delay, and debug string. It does not use the standard hasher or image data.'),
+    },
+    'hang-boundaries': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/profiler/hang.rs',
+        'module': '',
+        'features': 'profiler',
+        'cases': 'hang_boundaries_cases.json',
+        'reference': 'hang-boundaries-reference.ndjson',
+        'provenance': 'results/provenance/hang-boundaries.json',
+        'tests': {
+            'profiler/hang.rs::profiler::hang::tests::': (
+                'delayed_platform_signals_without_work_are_not_hangs',
+                'a_hang_outliving_the_frame_deadline_keeps_its_frame_association',
+            ),
+        },
+        'limitation': ('The candidate drives the journal sealer with explicit entries; a late '
+                       'platform signal with a completed skip seals nothing, and a hang crossing '
+                       'the frame deadline seals with its presentation while the detector keeps the '
+                       'task-poll contributor.'),
+    },
     'journal-writer': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/profiler/journal.rs',
@@ -216,7 +276,9 @@ def main():
     for module, name in tasks:
         cargo_module = '::'.join(module.split('::')[1:]) if isinstance(spec['tests'], dict) else module
         full = cargo_module + name
-        test_args = ['test', '-p', 'gpui', '--lib']
+        test_args = ['test', '-p', 'gpui']
+        if not spec.get('integration'):
+            test_args.append('--lib')
         if spec.get('features'):
             test_args += ['--features', spec['features']]
         test_args += ['--locked', '--', full]
