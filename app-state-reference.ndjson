@@ -1,0 +1,8 @@
+{"id":"test_sync_tab_group_follows_platform_grouping","value":{"before":2,"merged":1,"tabs":[1,2],"resynced":1,"split":2,"first_len":1,"second_len":1}}
+{"id":"test_sync_tab_group_keeps_dragged_order","value":{"drag":[2,1],"synced":[2,1],"count":1,"final":[2,3,1]}}
+{"id":"test_add_tab_after_sync_keeps_existing_groups","value":{"count":3,"g0":[0,1],"g2":[2],"g3":[3]}}
+{"id":"test_restart_preserves_path_and_arguments","value":{"path":"updated-zed","args":["--user-data-dir","/tmp/zed data/\u00ff"]}}
+{"id":"test_restart_arguments_can_be_set_after_launch","value":{"args":["zed://open-after-restart"]}}
+{"id":"app_borrow_diagnostics","value":{"try_err":true,"shared_conflict":true,"acquired":true,"mutable_conflict":true,"origin_matches":true}}
+{"id":"test_gpui_borrow","value":{"observations":2}}
+{"id":"missing_glyph_callbacks_follow_subscription_lifetime","value":{"first":["active"],"second":["replacement","after old drop"]}}

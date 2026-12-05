@@ -1,0 +1,147 @@
+{
+  "family": "platform-atlas",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "only_successful_inserts_are_cached",
+      "expected": {
+        "none_result": true,
+        "builder_error": true,
+        "not_cached": true,
+        "insert_calls_after_builder": 0,
+        "backend_error": true,
+        "insert_calls_after_backend": 1,
+        "tile_kind": true,
+        "cache_hit_same": true,
+        "builder_not_called": true,
+        "contains": true,
+        "insert_calls_final": 2
+      },
+      "actual": {
+        "none_result": true,
+        "builder_error": true,
+        "not_cached": true,
+        "insert_calls_after_builder": 0,
+        "backend_error": true,
+        "insert_calls_after_backend": 1,
+        "tile_kind": true,
+        "cache_hit_same": true,
+        "builder_not_called": true,
+        "contains": true,
+        "insert_calls_final": 2
+      },
+      "match": true
+    },
+    {
+      "id": "remove_and_clear_invalidate_keys",
+      "expected": {
+        "contains_key": false,
+        "contains_other": true,
+        "removed_once": 1,
+        "removed_tile": true,
+        "reset_calls": 1,
+        "contains_after_clear": false,
+        "removed_after_clear": 1
+      },
+      "actual": {
+        "contains_key": false,
+        "contains_other": true,
+        "removed_once": 1,
+        "removed_tile": true,
+        "reset_calls": 1,
+        "contains_after_clear": false,
+        "removed_after_clear": 1
+      },
+      "match": true
+    },
+    {
+      "id": "remove_where_evicts_matching_entries",
+      "expected": {
+        "key_one": false,
+        "key_two": true,
+        "key_three": false,
+        "removed": 2,
+        "removed_tile_one": true,
+        "removed_tile_three": true
+      },
+      "actual": {
+        "key_one": false,
+        "key_two": true,
+        "key_three": false,
+        "removed": 2,
+        "removed_tile_one": true,
+        "removed_tile_three": true
+      },
+      "match": true
+    },
+    {
+      "id": "coalesced_signals_retain_the_earliest_until_drained",
+      "expected": {
+        "capture": true,
+        "empty": true,
+        "coalesced": true,
+        "drained": true,
+        "next": true
+      },
+      "actual": {
+        "capture": true,
+        "empty": true,
+        "coalesced": true,
+        "drained": true,
+        "next": true
+      },
+      "match": true
+    },
+    {
+      "id": "disabled_profiling_does_not_capture_or_store_timestamps",
+      "expected": {
+        "capture_none": true,
+        "closure_not_called": true,
+        "take_none": true
+      },
+      "actual": {
+        "capture_none": true,
+        "closure_not_called": true,
+        "take_none": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "4394f89fd61cacd8e9549cbe299773e6687fc4a9",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/platform.rs::coalesced_signals_retain_the_earliest_until_drained",
+    "test:crates/gpui/src/platform.rs::disabled_profiling_does_not_capture_or_store_timestamps",
+    "test:crates/gpui/src/platform.rs::only_successful_inserts_are_cached",
+    "test:crates/gpui/src/platform.rs::remove_and_clear_invalidate_keys",
+    "test:crates/gpui/src/platform.rs::remove_where_evicts_matching_entries"
+  ],
+  "cases_sha256": "f8712dbc5a6f1e5ee5b433f41f47a2ff3a7ed23085c10a0d78ba90d33568528d",
+  "reference_sha256": "8e01b5d26eb10229dc75655c5f267bb169f4fd8ef68d0f1d1f1f21f240fc8ffa",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/platform.rs",
+    "source_sha256": "2352dfbb1957e0eb91bfd1a1fd19041cc29814eb87b4c7ca860cdde405a144bc",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- platform::atlas_tests::; cargo test -p gpui --lib --locked --features profiler -- platform::frame_signal_tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "platform::atlas_tests::only_successful_inserts_are_cached",
+      "platform::atlas_tests::remove_and_clear_invalidate_keys",
+      "platform::atlas_tests::remove_where_evicts_matching_entries",
+      "platform::frame_signal_tests::coalesced_signals_retain_the_earliest_until_drained",
+      "platform::frame_signal_tests::disabled_profiling_does_not_capture_or_store_timestamps"
+    ],
+    "upstream_tests_sha256": "b2e4ae00523657161621b6710fdff4b8e4eb4ef8a00f106975cf5ab272432912",
+    "provenance_sha256": "bc98570033f52886b289f5e68c7ea04f30723a73562dbdadb7eb2df276152a51"
+  },
+  "baseline_revision": "eb618e1a4f1b0d1e30b4de86e210e9cbc73d1e80"
+}
