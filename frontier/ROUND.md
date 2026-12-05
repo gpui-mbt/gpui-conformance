@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `9c95659`
+## Measured result at `8183cd9`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 366 | 0 | 271 | 390 |
-| js | 366 | 0 | 271 | 390 |
-| wasm | 366 | 0 | 271 | 390 |
-| wasm-gc | 366 | 0 | 271 | 390 |
+| native | 373 | 0 | 264 | 397 |
+| js | 373 | 0 | 264 | 397 |
+| wasm | 373 | 0 | 264 | 397 |
+| wasm-gc | 373 | 0 | 264 | 397 |
 
-Compatibility is 366/637 by the published denominator: seventy-nine raw-probe declarations, two hundred eighty-seven test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 373/637 by the published denominator: seventy-nine raw-probe declarations, two hundred ninety-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,14 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## List viewport queries
+
+The list-query family models uniform-row list measurement, logical scroll top,
+scroll-to-end, and the painted viewport bounds used by `item_is_above_viewport`
+and `item_is_below_viewport`, including definitive answers for zero-height
+viewports and `None` before layout. Seven declarations are assertion
+observations bound to executed upstream tests.
 
 ## Window image atlas budget
 

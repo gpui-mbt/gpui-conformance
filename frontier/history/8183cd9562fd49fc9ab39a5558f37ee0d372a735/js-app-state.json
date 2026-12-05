@@ -1,0 +1,225 @@
+{
+  "family": "app-state",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_sync_tab_group_follows_platform_grouping",
+      "expected": {
+        "before": 2,
+        "merged": 1,
+        "tabs": [
+          1,
+          2
+        ],
+        "resynced": 1,
+        "split": 2,
+        "first_len": 1,
+        "second_len": 1
+      },
+      "actual": {
+        "before": 2,
+        "merged": 1,
+        "tabs": [
+          1,
+          2
+        ],
+        "resynced": 1,
+        "split": 2,
+        "first_len": 1,
+        "second_len": 1
+      },
+      "match": true
+    },
+    {
+      "id": "test_sync_tab_group_keeps_dragged_order",
+      "expected": {
+        "drag": [
+          2,
+          1
+        ],
+        "synced": [
+          2,
+          1
+        ],
+        "count": 1,
+        "final": [
+          2,
+          3,
+          1
+        ]
+      },
+      "actual": {
+        "drag": [
+          2,
+          1
+        ],
+        "synced": [
+          2,
+          1
+        ],
+        "count": 1,
+        "final": [
+          2,
+          3,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_add_tab_after_sync_keeps_existing_groups",
+      "expected": {
+        "count": 3,
+        "g0": [
+          0,
+          1
+        ],
+        "g2": [
+          2
+        ],
+        "g3": [
+          3
+        ]
+      },
+      "actual": {
+        "count": 3,
+        "g0": [
+          0,
+          1
+        ],
+        "g2": [
+          2
+        ],
+        "g3": [
+          3
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_restart_preserves_path_and_arguments",
+      "expected": {
+        "path": "updated-zed",
+        "args": [
+          "--user-data-dir",
+          "/tmp/zed data/\u00ff"
+        ]
+      },
+      "actual": {
+        "path": "updated-zed",
+        "args": [
+          "--user-data-dir",
+          "/tmp/zed data/\u00ff"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_restart_arguments_can_be_set_after_launch",
+      "expected": {
+        "args": [
+          "zed://open-after-restart"
+        ]
+      },
+      "actual": {
+        "args": [
+          "zed://open-after-restart"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "app_borrow_diagnostics",
+      "expected": {
+        "try_err": true,
+        "shared_conflict": true,
+        "acquired": true,
+        "mutable_conflict": true,
+        "origin_matches": true
+      },
+      "actual": {
+        "try_err": true,
+        "shared_conflict": true,
+        "acquired": true,
+        "mutable_conflict": true,
+        "origin_matches": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_gpui_borrow",
+      "expected": {
+        "observations": 2
+      },
+      "actual": {
+        "observations": 2
+      },
+      "match": true
+    },
+    {
+      "id": "missing_glyph_callbacks_follow_subscription_lifetime",
+      "expected": {
+        "first": [
+          "active"
+        ],
+        "second": [
+          "replacement",
+          "after old drop"
+        ]
+      },
+      "actual": {
+        "first": [
+          "active"
+        ],
+        "second": [
+          "replacement",
+          "after old drop"
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "8183cd9562fd49fc9ab39a5558f37ee0d372a735",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/app.rs::app_borrow_diagnostics",
+    "test:crates/gpui/src/app.rs::missing_glyph_callbacks_follow_subscription_lifetime",
+    "test:crates/gpui/src/app.rs::test_add_tab_after_sync_keeps_existing_groups",
+    "test:crates/gpui/src/app.rs::test_gpui_borrow",
+    "test:crates/gpui/src/app.rs::test_restart_arguments_can_be_set_after_launch",
+    "test:crates/gpui/src/app.rs::test_restart_preserves_path_and_arguments",
+    "test:crates/gpui/src/app.rs::test_sync_tab_group_follows_platform_grouping",
+    "test:crates/gpui/src/app.rs::test_sync_tab_group_keeps_dragged_order"
+  ],
+  "cases_sha256": "fe30c08554bd0ad075a6f2224c645d67963ed7ca806c24d113197f685b363d1b",
+  "reference_sha256": "2e4cffde09a680d194876ec1203ebf26406b969a298e599ae339d70579377b60",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/app.rs",
+    "source_sha256": "ce4cfe7e2a3964eedaeffd4b8c48663de97b2133d6c9e90ac7e744d4e515cc95",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- app::test::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "app::test::app_borrow_diagnostics",
+      "app::test::missing_glyph_callbacks_follow_subscription_lifetime",
+      "app::test::test_add_tab_after_sync_keeps_existing_groups",
+      "app::test::test_gpui_borrow",
+      "app::test::test_restart_arguments_can_be_set_after_launch",
+      "app::test::test_restart_preserves_path_and_arguments",
+      "app::test::test_sync_tab_group_follows_platform_grouping",
+      "app::test::test_sync_tab_group_keeps_dragged_order"
+    ],
+    "upstream_tests_sha256": "7f67146410735720e3ad24d3990fc23e95abf2205270664067a41831402f4920",
+    "provenance_sha256": "df88a3870caaca39c91fca8ecf12c1ddcc2cb160463fce1cd918912e94f4bd19"
+  },
+  "baseline_revision": "2edb3fe417b6d090f85748249b428c15a6e59368"
+}

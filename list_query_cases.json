@@ -1,0 +1,75 @@
+[
+ {
+  "id": "test_item_viewport_queries_return_none_before_layout",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_return_none_before_layout",
+  "op": "before_layout",
+  "expected": {
+   "above": null,
+   "below": null
+  }
+ },
+ {
+  "id": "test_item_viewport_queries_before_logical_scroll_top",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_before_logical_scroll_top",
+  "op": "before_logical_scroll_top",
+  "expected": {
+   "above": true,
+   "below": false
+  }
+ },
+ {
+  "id": "test_item_viewport_queries_measured_item_inside_viewport",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_measured_item_inside_viewport",
+  "op": "inside_viewport",
+  "expected": {
+   "above": false,
+   "below": false
+  }
+ },
+ {
+  "id": "test_item_viewport_queries_measured_item_above_viewport",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_measured_item_above_viewport",
+  "op": "above_viewport",
+  "expected": {
+   "above": true,
+   "below": false
+  }
+ },
+ {
+  "id": "test_item_viewport_queries_measured_item_below_viewport",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_measured_item_below_viewport",
+  "op": "below_viewport",
+  "expected": {
+   "above": false,
+   "below": true
+  }
+ },
+ {
+  "id": "test_item_viewport_queries_remain_stable_with_zero_height_viewport",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_remain_stable_with_zero_height_viewport",
+  "op": "zero_height",
+  "expected": {
+   "before": [
+    false,
+    true
+   ],
+   "after": [
+    true,
+    false,
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "id": "test_item_viewport_queries_after_scroll_to_end_before_layout",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_after_scroll_to_end_before_layout",
+  "op": "scroll_to_end",
+  "expected": {
+   "top_item": 5,
+   "item_count": 5,
+   "above": true,
+   "below": false
+  }
+ }
+]

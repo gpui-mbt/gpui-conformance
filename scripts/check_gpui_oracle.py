@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    list_query = json.loads((ROOT / 'results/provenance/list-query.json').read_text())
+    if (list_query.get('kind') != 'gpui-test-assertions'
+            or list_query.get('zed_revision') != PIN
+            or list_query.get('zed_clean') is not True
+            or list_query.get('source_path') != 'crates/gpui/src/elements/list.rs'
+            or list_query.get('upstream_tests_passed') is not True
+            or list_query.get('upstream_tests_failed') != 0
+            or len(list_query.get('upstream_tests_ran', [])) != 7
+            or list_query.get('cases_sha256') != sha(ROOT / 'list_query_cases.json')
+            or list_query.get('reference_sha256') != sha(ROOT / 'list-query-reference.ndjson')):
+        raise ValueError('list query assertion evidence is invalid')
     window_atlas = json.loads((ROOT / 'results/provenance/window-atlas.json').read_text())
     if (window_atlas.get('kind') != 'gpui-test-assertions'
             or window_atlas.get('zed_revision') != PIN
