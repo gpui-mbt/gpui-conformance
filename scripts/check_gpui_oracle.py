@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    journal_writer = json.loads((ROOT / 'results/provenance/journal-writer.json').read_text())
+    if (journal_writer.get('kind') != 'gpui-test-assertions'
+            or journal_writer.get('zed_revision') != PIN
+            or journal_writer.get('zed_clean') is not True
+            or journal_writer.get('source_path') != 'crates/gpui/src/profiler/journal.rs'
+            or journal_writer.get('upstream_tests_passed') is not True
+            or journal_writer.get('upstream_tests_failed') != 0
+            or len(journal_writer.get('upstream_tests_ran', [])) != 21
+            or journal_writer.get('cases_sha256') != sha(ROOT / 'journal_writer_cases.json')
+            or journal_writer.get('reference_sha256') != sha(ROOT / 'journal-writer-reference.ndjson')):
+        raise ValueError('journal writer assertion evidence is invalid')
     journal_ring = json.loads((ROOT / 'results/provenance/journal-ring.json').read_text())
     if (journal_ring.get('kind') != 'gpui-test-assertions'
             or journal_ring.get('zed_revision') != PIN

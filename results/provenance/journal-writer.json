@@ -1,0 +1,43 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/profiler/journal.rs",
+  "source_sha256": "0901feeefd010c6f3cfc872a308133d729fdcb18c4a50057975473b793d24ec9",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- profiler::journal::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "profiler::journal::tests::a_pending_frame_prevents_idle_until_presentation",
+    "profiler::journal::tests::a_present_without_a_draw_clears_the_window_pending_state",
+    "profiler::journal::tests::a_presentation_after_the_deadline_seals_the_whole_interval",
+    "profiler::journal::tests::an_expired_frame_no_longer_blocks_idle_boundaries",
+    "profiler::journal::tests::an_immediately_ready_runnable_prevents_an_idle_boundary_between_polls",
+    "profiler::journal::tests::closing_a_window_unblocks_idle_boundaries",
+    "profiler::journal::tests::completed_skips_seal_without_retiring_pending_demand",
+    "profiler::journal::tests::draw_waits_for_its_presentation_boundary",
+    "profiler::journal::tests::idle_refreshes_seal_nothing_and_keep_polls_folded",
+    "profiler::journal::tests::interval_event_cap_counts_overflowing_events",
+    "profiler::journal::tests::losses_alone_seal_a_snapshot_at_the_next_boundary",
+    "profiler::journal::tests::nested_turns_only_seal_after_the_outermost_turn",
+    "profiler::journal::tests::note_lost_is_reported_on_the_next_snapshot_only",
+    "profiler::journal::tests::outermost_turn_seals_no_frame_work_when_idle",
+    "profiler::journal::tests::platform_signals_are_journaled_without_sealing_or_occupying_time",
+    "profiler::journal::tests::presenting_one_window_does_not_clear_another_pending_window",
+    "profiler::journal::tests::reentrant_skip_does_not_seal_the_enclosing_draw",
+    "profiler::journal::tests::small_polls_are_flushed_before_frame_state_changes",
+    "profiler::journal::tests::small_polls_are_flushed_immediately_before_a_retained_event",
+    "profiler::journal::tests::sparse_small_polls_are_discarded_when_the_foreground_returns_to_idle",
+    "profiler::journal::tests::visibility_and_power_changes_clear_pending_frames"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "c0f4fd35455d5a5c2434b20fc8c511a090961ddd9d1701cbb8c4c405aed34065",
+  "cases_sha256": "da16ad9c8b1eb24bf6b9cc67d1653a0c3c57b53ed7e6e98f514c6d632732b40d",
+  "reference_sha256": "caf898500148b68897f13073c95d57f0c0f0c82cd64ba41816796fe5b7c9737a",
+  "limitation": "The candidate models the foreground journal writer state machine (turns, runnables, pending frames, small-poll folding, skips, power and visibility transitions) and the pure interval sealer with occupancy apportionment. The candidate drives explicit timestamps rather than the thread-local install and test suspend clocks."
+}

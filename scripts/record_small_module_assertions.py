@@ -30,6 +30,45 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'journal-writer': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/profiler/journal.rs',
+        'module': '',
+        'features': 'profiler',
+        'cases': 'journal_writer_cases.json',
+        'reference': 'journal-writer-reference.ndjson',
+        'provenance': 'results/provenance/journal-writer.json',
+        'tests': {
+            'profiler/journal.rs::profiler::journal::tests::': (
+                'platform_signals_are_journaled_without_sealing_or_occupying_time',
+                'completed_skips_seal_without_retiring_pending_demand',
+                'idle_refreshes_seal_nothing_and_keep_polls_folded',
+                'reentrant_skip_does_not_seal_the_enclosing_draw',
+                'outermost_turn_seals_no_frame_work_when_idle',
+                'nested_turns_only_seal_after_the_outermost_turn',
+                'an_immediately_ready_runnable_prevents_an_idle_boundary_between_polls',
+                'a_pending_frame_prevents_idle_until_presentation',
+                'a_present_without_a_draw_clears_the_window_pending_state',
+                'an_expired_frame_no_longer_blocks_idle_boundaries',
+                'closing_a_window_unblocks_idle_boundaries',
+                'presenting_one_window_does_not_clear_another_pending_window',
+                'small_polls_are_flushed_immediately_before_a_retained_event',
+                'small_polls_are_flushed_before_frame_state_changes',
+                'sparse_small_polls_are_discarded_when_the_foreground_returns_to_idle',
+                'a_presentation_after_the_deadline_seals_the_whole_interval',
+                'note_lost_is_reported_on_the_next_snapshot_only',
+                'losses_alone_seal_a_snapshot_at_the_next_boundary',
+                'interval_event_cap_counts_overflowing_events',
+                'draw_waits_for_its_presentation_boundary',
+                'visibility_and_power_changes_clear_pending_frames',
+            ),
+        },
+        'limitation': ('The candidate models the foreground journal writer state machine '
+                       '(turns, runnables, pending frames, small-poll folding, skips, power and '
+                       'visibility transitions) and the pure interval sealer with occupancy '
+                       'apportionment. The candidate drives explicit timestamps rather than the '
+                       'thread-local install and test suspend clocks.'),
+    },
     'journal-ring': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/profiler/journal.rs',
