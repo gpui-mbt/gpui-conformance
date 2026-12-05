@@ -59,7 +59,7 @@ def main():
             or journal_writer.get('source_path') != 'crates/gpui/src/profiler/journal.rs'
             or journal_writer.get('upstream_tests_passed') is not True
             or journal_writer.get('upstream_tests_failed') != 0
-            or len(journal_writer.get('upstream_tests_ran', [])) != 21
+            or len(journal_writer.get('upstream_tests_ran', [])) != 27
             or journal_writer.get('cases_sha256') != sha(ROOT / 'journal_writer_cases.json')
             or journal_writer.get('reference_sha256') != sha(ROOT / 'journal-writer-reference.ndjson')):
         raise ValueError('journal writer assertion evidence is invalid')

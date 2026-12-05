@@ -61,6 +61,12 @@ FAMILIES = {
                 'interval_event_cap_counts_overflowing_events',
                 'draw_waits_for_its_presentation_boundary',
                 'visibility_and_power_changes_clear_pending_frames',
+                'power_interruption_drops_the_poll_before_small_poll_folding',
+                'a_poll_spanning_an_unnotified_suspend_is_dropped',
+                'suspend_clock_ignores_jitter_and_notified_suspends',
+                'a_presentation_seals_exactly_once_regardless_of_delay',
+                'occupancy_matches_interval_union_and_fold_apportionment',
+                'writer_matches_state_model_across_turn_frame_and_runnable_transitions',
             ),
         },
         'limitation': ('The candidate models the foreground journal writer state machine '

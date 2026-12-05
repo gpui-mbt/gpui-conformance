@@ -19,3 +19,9 @@
 {"id":"interval_event_cap_counts_overflowing_events","value":{"snapshot":{"boundary":"idle","start":0,"end":16390,"occupancy":16384,"events":16384,"dropped":5,"dirty":null,"last_duration":1}}}
 {"id":"draw_waits_for_its_presentation_boundary","value":{"first":0,"snapshot":{"boundary":"presented","start":1000,"end":6000,"occupancy":3000,"events":3,"dropped":0,"dirty":5000,"last_duration":1000}}}
 {"id":"visibility_and_power_changes_clear_pending_frames","value":{"hidden_blocked":true,"second_pending":true,"second_hidden":true,"visible_pending":true,"cleared":true,"suspended_blocked":true,"changed_at":0,"awake_pending":true,"present_cleared":true,"closed":true}}
+{"id":"power_interruption_drops_the_poll_before_small_poll_folding","value":{"interrupted1":true,"all_power":true,"small_none":true,"interrupted2":false,"task_poll":true}}
+{"id":"a_poll_spanning_an_unnotified_suspend_is_dropped","value":{"power":true,"no_task_poll":true,"dirty_cleared":true,"second_task_poll":true,"no_second_power":true}}
+{"id":"suspend_clock_ignores_jitter_and_notified_suspends","value":{"power_transitions":2,"task_poll":true}}
+{"id":"a_presentation_seals_exactly_once_regardless_of_delay","value":{"all_ok":true,"checks":8}}
+{"id":"occupancy_matches_interval_union_and_fold_apportionment","value":{"all_match":true,"cases":200}}
+{"id":"writer_matches_state_model_across_turn_frame_and_runnable_transitions","value":{"all_match":true,"checks":12800}}

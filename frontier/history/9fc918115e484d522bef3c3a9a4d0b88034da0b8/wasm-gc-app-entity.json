@@ -1,0 +1,76 @@
+{
+  "family": "app-entity",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "create",
+      "expected": {
+        "live": true
+      },
+      "actual": {
+        "live": true
+      },
+      "match": true
+    },
+    {
+      "id": "read-initial",
+      "expected": {
+        "count": 42
+      },
+      "actual": {
+        "count": 42
+      },
+      "match": true
+    },
+    {
+      "id": "update",
+      "expected": {
+        "count": 43
+      },
+      "actual": {
+        "count": 43
+      },
+      "match": true
+    },
+    {
+      "id": "read-updated",
+      "expected": {
+        "count": 43
+      },
+      "actual": {
+        "count": 43
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "9fc918115e484d522bef3c3a9a4d0b88034da0b8",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_test": "test:crates/gpui/src/app/test_app.rs::test_entity_creation",
+  "cases_sha256": "b7c6a03aad8925e53cbf5b06634b52c29c25460c0f09e21e284073e9f915b444",
+  "reference_sha256": "63a4670da96e28a1ddbb481e8c33a9dd3c515765e29b45a1772d7ffaab7f0e3e",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- app::test_app::tests::test_entity_creation",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "app::test_app::tests::test_entity_creation"
+    ],
+    "upstream_tests_sha256": "e75f11747eb4983397ad13fa2a530f2431f79f2d1dd7ee216df6e8433349f015",
+    "provenance_sha256": "0f57d91a1bd1b80ad9a61b4281acc833217115cb79d7bddfc70272ba9e64085c",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "9fc918115e484d522bef3c3a9a4d0b88034da0b8"
+}
