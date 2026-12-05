@@ -1,0 +1,30 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/platform/app_menu.rs,crates/gpui/src/seeds.rs,crates/gpui/src/taffy.rs",
+  "source_sha256": {
+    "crates/gpui/src/platform/app_menu.rs": "c751e70bf50cf2366dad9d6b2a66fc3a8e9cd1547128173dbfc59520feb454cc",
+    "crates/gpui/src/seeds.rs": "5ee929b48bf3f5b0fa6ba0dd99cb87371ba4dfcf0c09814494b3af3b4fd5971c",
+    "crates/gpui/src/taffy.rs": "05a8f9edd5b3e6247672a3879220d6b36433b5bc223cf8ff2c431830f2bc6e86"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- platform::app_menu::tests:: seeds::tests:: taffy::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "platform::app_menu::tests::test_menu",
+    "platform::app_menu::tests::test_menu_item_builder",
+    "seeds::tests::seeds_follow_iterations_explicit_seeds_and_seed_variable",
+    "taffy::tests::border_widths_to_taffy_use_stroke_snapping"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "9e12005636dbcba7ec9f60660c68a4f4c42486148df3369eb59f658b268836c4",
+  "cases_sha256": "d4ed60f9da8b88b65ab82fe7df24bf7686a814a6282d4abd99c92eef556634aa",
+  "reference_sha256": "e7f6ac7afc0e5302d224f2d926e8a9a656e2f9cfe18271dc5f507f79be5d1656",
+  "limitation": "The candidate models the menu builders, seed schedule, and stroke-snapping border conversion as pure helpers. It observes builder state and numeric conversions, not native menu installation or layout."
+}

@@ -1,0 +1,41 @@
+[
+ {
+  "id": "caches_resolved_font_fallbacks",
+  "upstream_test": "test:crates/gpui/src/text_system.rs::caches_resolved_font_fallbacks",
+  "op": "fallback_cache",
+  "expected": {
+   "resolved": 42,
+   "font": "Arial",
+   "after_clear": 42
+  }
+ },
+ {
+  "id": "pooled_line_wrappers_do_not_retain_text_system",
+  "upstream_test": "test:crates/gpui/src/text_system.rs::pooled_line_wrappers_do_not_retain_text_system",
+  "op": "pooled_wrapper",
+  "expected": {
+   "retained": false,
+   "upgraded": false
+  }
+ },
+ {
+  "id": "bounds_retained_missing_glyphs",
+  "upstream_test": "test:crates/gpui/src/text_system.rs::bounds_retained_missing_glyphs",
+  "op": "missing_glyph_bounds",
+  "expected": {
+   "accepted": 1024,
+   "reported": 1024,
+   "order": 1024,
+   "contains_newest": true
+  }
+ },
+ {
+  "id": "dropping_receiver_closes_and_clears_reports",
+  "upstream_test": "test:crates/gpui/src/text_system.rs::dropping_receiver_closes_and_clears_reports",
+  "op": "dropping_receiver",
+  "expected": {
+   "closed": true,
+   "empty": true
+  }
+ }
+]

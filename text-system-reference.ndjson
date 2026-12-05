@@ -1,0 +1,4 @@
+{"id":"caches_resolved_font_fallbacks","value":{"resolved":42,"font":"Arial","after_clear":42}}
+{"id":"pooled_line_wrappers_do_not_retain_text_system","value":{"retained":false,"upgraded":false}}
+{"id":"bounds_retained_missing_glyphs","value":{"accepted":1024,"reported":1024,"order":1024,"contains_newest":true}}
+{"id":"dropping_receiver_closes_and_clears_reports","value":{"closed":true,"empty":true}}

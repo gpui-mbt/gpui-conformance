@@ -52,6 +52,31 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    text_system = json.loads((ROOT / 'results/provenance/text-system.json').read_text())
+    if (text_system.get('kind') != 'gpui-test-assertions'
+            or text_system.get('zed_revision') != PIN
+            or text_system.get('zed_clean') is not True
+            or text_system.get('source_path') != 'crates/gpui/src/text_system.rs'
+            or text_system.get('upstream_tests_passed') is not True
+            or text_system.get('upstream_tests_failed') != 0
+            or len(text_system.get('upstream_tests_ran', [])) != 4
+            or text_system.get('cases_sha256') != sha(ROOT / 'text_system_cases.json')
+            or text_system.get('reference_sha256') != sha(ROOT / 'text-system-reference.ndjson')):
+        raise ValueError('text system assertion evidence is invalid')
+    builder_helpers = json.loads((ROOT / 'results/provenance/builder-helpers.json').read_text())
+    builder_sources = builder_helpers.get('source_sha256')
+    if (builder_helpers.get('kind') != 'gpui-test-assertions'
+            or builder_helpers.get('zed_revision') != PIN
+            or builder_helpers.get('zed_clean') is not True
+            or builder_helpers.get('source_path') !=
+                'crates/gpui/src/platform/app_menu.rs,crates/gpui/src/seeds.rs,crates/gpui/src/taffy.rs'
+            or not isinstance(builder_sources, dict) or len(builder_sources) != 3
+            or builder_helpers.get('upstream_tests_passed') is not True
+            or builder_helpers.get('upstream_tests_failed') != 0
+            or len(builder_helpers.get('upstream_tests_ran', [])) != 4
+            or builder_helpers.get('cases_sha256') != sha(ROOT / 'builder_helpers_cases.json')
+            or builder_helpers.get('reference_sha256') != sha(ROOT / 'builder-helpers-reference.ndjson')):
+        raise ValueError('builder helpers assertion evidence is invalid')
     randomized_tree = json.loads((ROOT / 'results/provenance/randomized-tree.json').read_text())
     if (randomized_tree.get('kind') != 'gpui-test-assertions'
             or randomized_tree.get('zed_revision') != PIN
