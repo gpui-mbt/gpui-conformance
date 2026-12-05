@@ -1,0 +1,62 @@
+[
+ {
+  "id": "keyboard_activation_fires_click_on_same_element",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::keyboard_activation_fires_click_on_same_element",
+  "op": "fires_click",
+  "expected": {
+   "clicks": [
+    "a"
+   ]
+  }
+ },
+ {
+  "id": "keyboard_activation_does_not_leak_across_focus_change",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::keyboard_activation_does_not_leak_across_focus_change",
+  "op": "no_leak_across_focus",
+  "expected": {
+   "clicks": []
+  }
+ },
+ {
+  "id": "keyboard_activation_does_not_leak_when_focus_returns",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::keyboard_activation_does_not_leak_when_focus_returns",
+  "op": "no_leak_when_focus_returns",
+  "expected": {
+   "clicks": []
+  }
+ },
+ {
+  "id": "keyboard_activation_cleared_by_intervening_key_release",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::keyboard_activation_cleared_by_intervening_key_release",
+  "op": "cleared_by_key_release",
+  "expected": {
+   "clicks": []
+  }
+ },
+ {
+  "id": "keyboard_activation_does_not_distinguish_space_and_enter",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::keyboard_activation_does_not_distinguish_space_and_enter",
+  "op": "space_and_enter_mix",
+  "expected": {
+   "clicks": [
+    "a"
+   ]
+  }
+ },
+ {
+  "id": "keyboard_activation_cleared_by_intervening_keydown",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::keyboard_activation_cleared_by_intervening_keydown",
+  "op": "cleared_by_keydown",
+  "expected": {
+   "clicks": []
+  }
+ },
+ {
+  "id": "keyboard_activation_ignores_modified_keys",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::keyboard_activation_ignores_modified_keys",
+  "op": "ignores_modified",
+  "expected": {
+   "clicks": []
+  }
+ }
+]

@@ -1,0 +1,29 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/elements/div.rs",
+  "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::div::tests::pending_hoverable_tooltip_does_not_show_after_target_moves",
+    "elements::div::tests::tooltip_hides_after_mouse_leaves_origin",
+    "elements::div::tests::tooltip_hides_when_parent_clips_the_pointer",
+    "elements::div::tests::tooltip_is_released_when_its_owner_disappears",
+    "elements::div::tests::tooltip_respects_custom_show_delay",
+    "elements::div::tests::tooltip_waiting_for_show_is_cancelled_by_scroll",
+    "elements::div::tests::tooltip_waiting_for_show_is_released_when_its_owner_disappears"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "ef135a06f45931ae3c870031aeafd77860222382dd0c1d219591439ef901a9a8",
+  "cases_sha256": "3532b385c0dce1319184c1973aec0e26f8628943153f9a1aee699b739a3df9f2",
+  "reference_sha256": "39f35e85d817e926aedc8aaefb952ec70070c1207b6524ff4ccf63ffa6432c3a",
+  "limitation": "The candidate models the tooltip waiting/visible lifecycle, custom show delay, cancellation by scroll, clipping, target movement, owner removal, and mouse leave. It does not render tooltips or own windows."
+}

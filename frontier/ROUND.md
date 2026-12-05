@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `1603c22`
+## Measured result at `70f325c`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 440 | 0 | 197 | 464 |
-| js | 440 | 0 | 197 | 464 |
-| wasm | 440 | 0 | 197 | 464 |
-| wasm-gc | 440 | 0 | 197 | 464 |
+| native | 454 | 0 | 183 | 478 |
+| js | 454 | 0 | 183 | 478 |
+| wasm | 454 | 0 | 183 | 478 |
+| wasm-gc | 454 | 0 | 183 | 478 |
 
-Compatibility is 440/637 by the published denominator: seventy-nine raw-probe declarations, three hundred sixty-one test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 454/637 by the published denominator: seventy-nine raw-probe declarations, three hundred seventy-five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,15 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Keyboard activation and tooltip state
+
+The keyboard-activation family models the focus generation stamped on
+activation key-down, clearing by intervening key events, space/enter
+equivalence, and modified-key rejection. The tooltip-state family models the
+waiting/visible lifecycle, custom show delay, cancellation by scroll, clipping,
+target movement, owner removal, and mouse leave. Fourteen declarations are
+assertion observations bound to executed upstream tests.
 
 ## List insets and event routing
 

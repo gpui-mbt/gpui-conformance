@@ -70,6 +70,51 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'keyboard-activation': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/div.rs',
+        'module': '',
+        'cases': 'keyboard_activation_cases.json',
+        'reference': 'keyboard-activation-reference.ndjson',
+        'provenance': 'results/provenance/keyboard-activation.json',
+        'tests': {
+            'elements/div.rs::elements::div::tests::': (
+                'keyboard_activation_fires_click_on_same_element',
+                'keyboard_activation_does_not_leak_across_focus_change',
+                'keyboard_activation_does_not_leak_when_focus_returns',
+                'keyboard_activation_cleared_by_intervening_key_release',
+                'keyboard_activation_does_not_distinguish_space_and_enter',
+                'keyboard_activation_cleared_by_intervening_keydown',
+                'keyboard_activation_ignores_modified_keys',
+            ),
+        },
+        'limitation': ('The candidate models the focus generation stamped on keyboard '
+                       'activation key-down, clearing by intervening key events, space/enter '
+                       'equivalence, and modified-key rejection. It does not create a window '
+                       'or dispatch real platform input.'),
+    },
+    'tooltip-state': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/div.rs',
+        'module': '',
+        'cases': 'tooltip_state_cases.json',
+        'reference': 'tooltip-state-reference.ndjson',
+        'provenance': 'results/provenance/tooltip-state.json',
+        'tests': {
+            'elements/div.rs::elements::div::tests::': (
+                'tooltip_waiting_for_show_is_released_when_its_owner_disappears',
+                'tooltip_respects_custom_show_delay',
+                'tooltip_is_released_when_its_owner_disappears',
+                'tooltip_waiting_for_show_is_cancelled_by_scroll',
+                'tooltip_hides_when_parent_clips_the_pointer',
+                'pending_hoverable_tooltip_does_not_show_after_target_moves',
+                'tooltip_hides_after_mouse_leaves_origin',
+            ),
+        },
+        'limitation': ('The candidate models the tooltip waiting/visible lifecycle, custom '
+                       'show delay, cancellation by scroll, clipping, target movement, owner '
+                       'removal, and mouse leave. It does not render tooltips or own windows.'),
+    },
     'list-insets': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/list.rs',
