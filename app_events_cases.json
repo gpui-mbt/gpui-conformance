@@ -1,0 +1,94 @@
+[
+ {
+  "id": "test_mobile_lifecycle_subscriptions",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_mobile_lifecycle_subscriptions",
+  "op": "mobile_lifecycle",
+  "expected": {
+   "phases": 5,
+   "observed": true,
+   "last_disconnected": true,
+   "after_unsubscribe": 5
+  }
+ },
+ {
+  "id": "test_memory_warning_subscriptions",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_memory_warning_subscriptions",
+  "op": "memory_warnings",
+  "expected": {
+   "before": 2,
+   "after": 2
+  }
+ },
+ {
+  "id": "test_system_notifications_require_identity_and_replace_matching_tags",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_system_notifications_require_identity_and_replace_matching_tags",
+  "op": "notification_identity_tags",
+  "expected": {
+   "identity": "com.example.tasks",
+   "ignored_shows": 0,
+   "ignored_delivered": 0,
+   "shown": 2,
+   "delivered_after": 0,
+   "title": "Task finished",
+   "dismissed": [
+    "thread-1"
+   ]
+  }
+ },
+ {
+  "id": "test_system_notification_body_and_action_responses",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_system_notification_body_and_action_responses",
+  "op": "notification_responses",
+  "expected": {
+   "count": 2,
+   "actions": [
+    null,
+    "default"
+   ]
+  }
+ },
+ {
+  "id": "test_system_notification_response_handler_can_be_replaced",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_system_notification_response_handler_can_be_replaced",
+  "op": "notification_handler_replaced",
+  "expected": {
+   "first": 0,
+   "second": 1
+  }
+ },
+ {
+  "id": "test_system_notification_response_handler_can_reenter_app",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_system_notification_response_handler_can_reenter_app",
+  "op": "notification_reenter",
+  "expected": {
+   "delivered": 0,
+   "dismissed": [
+    "thread-1"
+   ]
+  }
+ },
+ {
+  "id": "test_simulate_path_prompt_response",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_simulate_path_prompt_response",
+  "op": "path_prompt_response",
+  "expected": {
+   "before": false,
+   "during": true,
+   "multiple": true,
+   "after": false,
+   "response": [
+    "/a",
+    "/b"
+   ]
+  }
+ },
+ {
+  "id": "test_simulate_path_prompt_cancellation",
+  "upstream_test": "test:crates/gpui/src/app/test_context.rs::test_simulate_path_prompt_cancellation",
+  "op": "path_prompt_cancelled",
+  "expected": {
+   "after": false,
+   "response": null
+  }
+ }
+]

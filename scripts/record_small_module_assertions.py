@@ -157,6 +157,30 @@ FAMILIES = {
                        'events and timer advances. It does not render elements or route platform '
                        'input through the real hitbox tree.'),
     },
+    'app-events': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/app/test_context.rs',
+        'module': '',
+        'cases': 'app_events_cases.json',
+        'reference': 'app-events-reference.ndjson',
+        'provenance': 'results/provenance/app-events.json',
+        'tests': {
+            'app/test_context.rs::app::test_context::tests::': (
+                'test_mobile_lifecycle_subscriptions',
+                'test_memory_warning_subscriptions',
+                'test_system_notifications_require_identity_and_replace_matching_tags',
+                'test_system_notification_body_and_action_responses',
+                'test_system_notification_response_handler_can_be_replaced',
+                'test_system_notification_response_handler_can_reenter_app',
+                'test_simulate_path_prompt_response',
+                'test_simulate_path_prompt_cancellation',
+            ),
+        },
+        'limitation': ('The candidate models lifecycle and memory subscriptions, notification '
+                       'identity/tag replacement/dismissal, response handler replacement and '
+                       're-entrancy, and path prompt response/cancellation. It does not create '
+                       'real platform notification or file dialog handles.'),
+    },
     'animation-timeline': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/animation.rs',

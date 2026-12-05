@@ -1,0 +1,8 @@
+{"id":"test_mobile_lifecycle_subscriptions","value":{"phases":5,"observed":true,"last_disconnected":true,"after_unsubscribe":5}}
+{"id":"test_memory_warning_subscriptions","value":{"before":2,"after":2}}
+{"id":"test_system_notifications_require_identity_and_replace_matching_tags","value":{"identity":"com.example.tasks","ignored_shows":0,"ignored_delivered":0,"shown":2,"delivered_after":0,"title":"Task finished","dismissed":["thread-1"]}}
+{"id":"test_system_notification_body_and_action_responses","value":{"count":2,"actions":[null,"default"]}}
+{"id":"test_system_notification_response_handler_can_be_replaced","value":{"first":0,"second":1}}
+{"id":"test_system_notification_response_handler_can_reenter_app","value":{"delivered":0,"dismissed":["thread-1"]}}
+{"id":"test_simulate_path_prompt_response","value":{"before":false,"during":true,"multiple":true,"after":false,"response":["/a","/b"]}}
+{"id":"test_simulate_path_prompt_cancellation","value":{"after":false,"response":null}}
