@@ -70,6 +70,27 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'list-remeasure': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/list.rs',
+        'module': '',
+        'cases': 'list_remeasure_cases.json',
+        'reference': 'list-remeasure-reference.ndjson',
+        'provenance': 'results/provenance/list-remeasure.json',
+        'tests': {
+            'elements/list.rs::elements::list::test::': (
+                'test_remeasure',
+                'test_remeasure_item_preserves_scroll_offset',
+                'test_remeasure_then_scroll_does_not_revert_scroll_position',
+                'test_scroll_after_remeasure_clamps_to_shrunk_item_height',
+                'test_measure_all_after_width_change',
+                'test_scrollbar_drag_with_growing_content',
+            ),
+        },
+        'limitation': ('The candidate models fraction-preserving remeasure, item-local offset '
+                       'preservation, shrunk-item clamping, width-change remeasure, and '
+                       'scrollbar drag with frozen maxima. It does not render list rows.'),
+    },
     'list-scroll': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/list.rs',

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "test_remeasure",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_remeasure",
+  "op": "remeasure_preserves_fraction",
+  "expected": {
+   "before": [
+    2,
+    40
+   ],
+   "after": [
+    2,
+    20
+   ]
+  }
+ },
+ {
+  "id": "test_remeasure_item_preserves_scroll_offset",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_remeasure_item_preserves_scroll_offset",
+  "op": "remeasure_item_preserves_offset",
+  "expected": {
+   "after": [
+    5,
+    40
+   ]
+  }
+ },
+ {
+  "id": "test_remeasure_then_scroll_does_not_revert_scroll_position",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_remeasure_then_scroll_does_not_revert_scroll_position",
+  "op": "remeasure_then_scroll",
+  "expected": {
+   "after": [
+    5,
+    70
+   ]
+  }
+ },
+ {
+  "id": "test_scroll_after_remeasure_clamps_to_shrunk_item_height",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_scroll_after_remeasure_clamps_to_shrunk_item_height",
+  "op": "scroll_after_shrunk_item",
+  "expected": {
+   "after": [
+    5,
+    50
+   ],
+   "next_top": 0
+  }
+ },
+ {
+  "id": "test_measure_all_after_width_change",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_measure_all_after_width_change",
+  "op": "measure_all_after_width_change",
+  "expected": {
+   "first": 300,
+   "after": 300
+  }
+ },
+ {
+  "id": "test_scrollbar_drag_with_growing_content",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_scrollbar_drag_with_growing_content",
+  "op": "scrollbar_drag_growing",
+  "expected": {
+   "maximum": 300,
+   "anchor": [
+    3,
+    0
+   ],
+   "scrollbar": 150,
+   "frozen_max": 300,
+   "preserved": 150,
+   "after": [
+    3,
+    0
+   ]
+  }
+ }
+]
