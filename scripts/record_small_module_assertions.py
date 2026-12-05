@@ -30,6 +30,28 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'list-query': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/list.rs',
+        'module': '',
+        'cases': 'list_query_cases.json',
+        'reference': 'list-query-reference.ndjson',
+        'provenance': 'results/provenance/list-query.json',
+        'tests': {
+            'elements/list.rs::elements::list::test::': (
+                'test_item_viewport_queries_return_none_before_layout',
+                'test_item_viewport_queries_before_logical_scroll_top',
+                'test_item_viewport_queries_measured_item_inside_viewport',
+                'test_item_viewport_queries_measured_item_above_viewport',
+                'test_item_viewport_queries_measured_item_below_viewport',
+                'test_item_viewport_queries_remain_stable_with_zero_height_viewport',
+                'test_item_viewport_queries_after_scroll_to_end_before_layout',
+            ),
+        },
+        'limitation': ('The candidate models uniform 20px list rows, the logical scroll top, '
+                       'and the painted viewport bounds needed to answer item viewport queries. '
+                       'It does not render the list or measure variable-height items.'),
+    },
     'window-atlas': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',
