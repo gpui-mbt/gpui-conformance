@@ -2,8 +2,10 @@
   "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
   "upstream_tests": [
     "test:crates/gpui/src/profiler/journal.rs::a_pending_frame_prevents_idle_until_presentation",
+    "test:crates/gpui/src/profiler/journal.rs::a_poll_spanning_an_unnotified_suspend_is_dropped",
     "test:crates/gpui/src/profiler/journal.rs::a_present_without_a_draw_clears_the_window_pending_state",
     "test:crates/gpui/src/profiler/journal.rs::a_presentation_after_the_deadline_seals_the_whole_interval",
+    "test:crates/gpui/src/profiler/journal.rs::a_presentation_seals_exactly_once_regardless_of_delay",
     "test:crates/gpui/src/profiler/journal.rs::an_expired_frame_no_longer_blocks_idle_boundaries",
     "test:crates/gpui/src/profiler/journal.rs::an_immediately_ready_runnable_prevents_an_idle_boundary_between_polls",
     "test:crates/gpui/src/profiler/journal.rs::closing_a_window_unblocks_idle_boundaries",
@@ -14,17 +16,21 @@
     "test:crates/gpui/src/profiler/journal.rs::losses_alone_seal_a_snapshot_at_the_next_boundary",
     "test:crates/gpui/src/profiler/journal.rs::nested_turns_only_seal_after_the_outermost_turn",
     "test:crates/gpui/src/profiler/journal.rs::note_lost_is_reported_on_the_next_snapshot_only",
+    "test:crates/gpui/src/profiler/journal.rs::occupancy_matches_interval_union_and_fold_apportionment",
     "test:crates/gpui/src/profiler/journal.rs::outermost_turn_seals_no_frame_work_when_idle",
     "test:crates/gpui/src/profiler/journal.rs::platform_signals_are_journaled_without_sealing_or_occupying_time",
+    "test:crates/gpui/src/profiler/journal.rs::power_interruption_drops_the_poll_before_small_poll_folding",
     "test:crates/gpui/src/profiler/journal.rs::presenting_one_window_does_not_clear_another_pending_window",
     "test:crates/gpui/src/profiler/journal.rs::reentrant_skip_does_not_seal_the_enclosing_draw",
     "test:crates/gpui/src/profiler/journal.rs::small_polls_are_flushed_before_frame_state_changes",
     "test:crates/gpui/src/profiler/journal.rs::small_polls_are_flushed_immediately_before_a_retained_event",
     "test:crates/gpui/src/profiler/journal.rs::sparse_small_polls_are_discarded_when_the_foreground_returns_to_idle",
-    "test:crates/gpui/src/profiler/journal.rs::visibility_and_power_changes_clear_pending_frames"
+    "test:crates/gpui/src/profiler/journal.rs::suspend_clock_ignores_jitter_and_notified_suspends",
+    "test:crates/gpui/src/profiler/journal.rs::visibility_and_power_changes_clear_pending_frames",
+    "test:crates/gpui/src/profiler/journal.rs::writer_matches_state_model_across_turn_frame_and_runnable_transitions"
   ],
-  "cases_sha256": "da16ad9c8b1eb24bf6b9cc67d1653a0c3c57b53ed7e6e98f514c6d632732b40d",
-  "reference_sha256": "caf898500148b68897f13073c95d57f0c0f0c82cd64ba41816796fe5b7c9737a",
+  "cases_sha256": "b5b3ebb405ca5212b947ef8a2ad055fb0c13a8335ccf4f919e0705e1664ecd25",
+  "reference_sha256": "b4eb037786ff051275973893f02445f011acaebc52b4cce1dd7948d003fe3aac",
   "oracle": {
     "kind": "gpui-test-assertions",
     "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
@@ -39,8 +45,10 @@
     "upstream_tests_passed": true,
     "upstream_tests_ran": [
       "profiler::journal::tests::a_pending_frame_prevents_idle_until_presentation",
+      "profiler::journal::tests::a_poll_spanning_an_unnotified_suspend_is_dropped",
       "profiler::journal::tests::a_present_without_a_draw_clears_the_window_pending_state",
       "profiler::journal::tests::a_presentation_after_the_deadline_seals_the_whole_interval",
+      "profiler::journal::tests::a_presentation_seals_exactly_once_regardless_of_delay",
       "profiler::journal::tests::an_expired_frame_no_longer_blocks_idle_boundaries",
       "profiler::journal::tests::an_immediately_ready_runnable_prevents_an_idle_boundary_between_polls",
       "profiler::journal::tests::closing_a_window_unblocks_idle_boundaries",
@@ -51,16 +59,20 @@
       "profiler::journal::tests::losses_alone_seal_a_snapshot_at_the_next_boundary",
       "profiler::journal::tests::nested_turns_only_seal_after_the_outermost_turn",
       "profiler::journal::tests::note_lost_is_reported_on_the_next_snapshot_only",
+      "profiler::journal::tests::occupancy_matches_interval_union_and_fold_apportionment",
       "profiler::journal::tests::outermost_turn_seals_no_frame_work_when_idle",
       "profiler::journal::tests::platform_signals_are_journaled_without_sealing_or_occupying_time",
+      "profiler::journal::tests::power_interruption_drops_the_poll_before_small_poll_folding",
       "profiler::journal::tests::presenting_one_window_does_not_clear_another_pending_window",
       "profiler::journal::tests::reentrant_skip_does_not_seal_the_enclosing_draw",
       "profiler::journal::tests::small_polls_are_flushed_before_frame_state_changes",
       "profiler::journal::tests::small_polls_are_flushed_immediately_before_a_retained_event",
       "profiler::journal::tests::sparse_small_polls_are_discarded_when_the_foreground_returns_to_idle",
-      "profiler::journal::tests::visibility_and_power_changes_clear_pending_frames"
+      "profiler::journal::tests::suspend_clock_ignores_jitter_and_notified_suspends",
+      "profiler::journal::tests::visibility_and_power_changes_clear_pending_frames",
+      "profiler::journal::tests::writer_matches_state_model_across_turn_frame_and_runnable_transitions"
     ],
-    "upstream_tests_sha256": "c0f4fd35455d5a5c2434b20fc8c511a090961ddd9d1701cbb8c4c405aed34065",
-    "provenance_sha256": "273b90184b42677f7f0a3a33d452a45a1d4f8ead19bacb2564955c5347d33bf9"
+    "upstream_tests_sha256": "d00e20e1b316f3e60722b1c920d12272dfa2adc9806f51618f7f6690776c2326",
+    "provenance_sha256": "caabe31f3bc7cb651d48033f394760a11ca9fcdb78855408bbd6bc6761616045"
   }
 }

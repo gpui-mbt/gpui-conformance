@@ -1,0 +1,80 @@
+{
+  "family": "pixels-to-i32",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "12.9",
+      "expected": 12,
+      "actual": 12,
+      "match": true
+    },
+    {
+      "id": "-12.9",
+      "expected": -12,
+      "actual": -12,
+      "match": true
+    },
+    {
+      "id": "f32::MAX",
+      "expected": 2147483647,
+      "actual": 2147483647,
+      "match": true
+    },
+    {
+      "id": "f32::MIN",
+      "expected": -2147483648,
+      "actual": -2147483648,
+      "match": true
+    },
+    {
+      "id": "INFINITY",
+      "expected": 2147483647,
+      "actual": 2147483647,
+      "match": true
+    },
+    {
+      "id": "NEG_INFINITY",
+      "expected": -2147483648,
+      "actual": -2147483648,
+      "match": true
+    },
+    {
+      "id": "NAN",
+      "expected": 0,
+      "actual": 0,
+      "match": true
+    }
+  ],
+  "candidate_revision": "e831fd797e663b93e2eec3550e8c9cb0c51aad50",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_test": "test:crates/gpui/src/geometry.rs::test_pixels_to_i32",
+  "cases_sha256": "38c57c7a68a54e952640ee1ab5e3b2c54992e1a95091f019ceb0aeae32ef5109",
+  "reference_sha256": "225bb0b5b89e156fc2227bd945dbd924d500c7ebd6ac76c7ac6441d7814ebeb0",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- geometry::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "geometry::tests::test_bounds_intersects",
+      "geometry::tests::test_bounds_join",
+      "geometry::tests::test_pixels_to_i32"
+    ],
+    "upstream_tests_sha256": "040bfa3836428945a4e424b1698ba57cd35e0f81124d19d284ad89dffe5c9243",
+    "provenance_sha256": "8449fd0eca02312bb2205104b67ecacf8238ab1dd74aac649fbb8d02bae295fe",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "e831fd797e663b93e2eec3550e8c9cb0c51aad50"
+}
