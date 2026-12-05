@@ -1,0 +1,142 @@
+[
+ {
+  "id": "test_follow_tail_stays_at_bottom_as_items_grow",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_follow_tail_stays_at_bottom_as_items_grow",
+  "op": "follow_tail_grows",
+  "expected": {
+   "before": [
+    6,
+    0
+   ],
+   "after": [
+    7,
+    40
+   ],
+   "following": true
+  }
+ },
+ {
+  "id": "test_pause_following_tail_reengages_when_still_at_bottom",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_pause_following_tail_reengages_when_still_at_bottom",
+  "op": "pause_reengages_at_bottom",
+  "expected": {
+   "paused": false,
+   "after": true
+  }
+ },
+ {
+  "id": "test_pause_following_tail_freezes_off_bottom",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_pause_following_tail_freezes_off_bottom",
+  "op": "pause_freezes_off_bottom",
+  "expected": {
+   "offset": [
+    6,
+    0
+   ],
+   "following": false,
+   "restored": true
+  }
+ },
+ {
+  "id": "test_follow_tail_disengages_on_user_scroll",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_follow_tail_disengages_on_user_scroll",
+  "op": "disengage_on_user_scroll",
+  "expected": {
+   "following": false
+  }
+ },
+ {
+  "id": "test_follow_tail_disengages_on_scrollbar_reposition",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_follow_tail_disengages_on_scrollbar_reposition",
+  "op": "disengage_on_scrollbar",
+  "expected": {
+   "offset": [
+    3,
+    0
+   ],
+   "following": false,
+   "preserved": [
+    3,
+    0
+   ]
+  }
+ },
+ {
+  "id": "test_set_follow_tail_snaps_to_bottom",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_set_follow_tail_snaps_to_bottom",
+  "op": "set_follow_snaps",
+  "expected": {
+   "before": [
+    3,
+    0
+   ],
+   "after": [
+    6,
+    0
+   ],
+   "following": true
+  }
+ },
+ {
+  "id": "test_follow_tail_reengages_when_scrolled_back_to_bottom",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengages_when_scrolled_back_to_bottom",
+  "op": "reengages_scrolled_back",
+  "expected": {
+   "suspended": false,
+   "reengaged": true
+  }
+ },
+ {
+  "id": "test_follow_tail_reengagement_not_fooled_by_unmeasured_items",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengagement_not_fooled_by_unmeasured_items",
+  "op": "reengagement_not_fooled",
+  "expected": {
+   "following": false
+  }
+ },
+ {
+  "id": "test_follow_tail_reengages_after_scrollbar_disengagement",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengages_after_scrollbar_disengagement",
+  "op": "scrollbar_back_to_bottom",
+  "expected": {
+   "middle": false,
+   "reengaged": true
+  }
+ },
+ {
+  "id": "test_follow_tail_reengages_after_scrollbar_drag_to_bottom_while_growing",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengages_after_scrollbar_drag_to_bottom_while_growing",
+  "op": "scrollbar_drag_growing",
+  "expected": {
+   "following": true
+  }
+ },
+ {
+  "id": "test_bottom_aligned_scrollbar_offset_at_end",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_bottom_aligned_scrollbar_offset_at_end",
+  "op": "bottom_aligned",
+  "expected": {
+   "item_ix": 10,
+   "equals": true
+  }
+ },
+ {
+  "id": "test_scroll_by_positive_and_negative_distance",
+  "upstream_test": "test:crates/gpui/src/elements/list.rs::test_scroll_by_positive_and_negative_distance",
+  "op": "scroll_by_distance",
+  "expected": {
+   "positive": [
+    1,
+    10
+   ],
+   "negative": [
+    0,
+    0
+   ],
+   "zero": [
+    0,
+    0
+   ]
+  }
+ }
+]

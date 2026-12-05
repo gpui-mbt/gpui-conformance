@@ -1,0 +1,12 @@
+{"id":"test_follow_tail_stays_at_bottom_as_items_grow","value":{"before":[6,0],"after":[7,40],"following":true}}
+{"id":"test_pause_following_tail_reengages_when_still_at_bottom","value":{"paused":false,"after":true}}
+{"id":"test_pause_following_tail_freezes_off_bottom","value":{"offset":[6,0],"following":false,"restored":true}}
+{"id":"test_follow_tail_disengages_on_user_scroll","value":{"following":false}}
+{"id":"test_follow_tail_disengages_on_scrollbar_reposition","value":{"offset":[3,0],"following":false,"preserved":[3,0]}}
+{"id":"test_set_follow_tail_snaps_to_bottom","value":{"before":[3,0],"after":[6,0],"following":true}}
+{"id":"test_follow_tail_reengages_when_scrolled_back_to_bottom","value":{"suspended":false,"reengaged":true}}
+{"id":"test_follow_tail_reengagement_not_fooled_by_unmeasured_items","value":{"following":false}}
+{"id":"test_follow_tail_reengages_after_scrollbar_disengagement","value":{"middle":false,"reengaged":true}}
+{"id":"test_follow_tail_reengages_after_scrollbar_drag_to_bottom_while_growing","value":{"following":true}}
+{"id":"test_bottom_aligned_scrollbar_offset_at_end","value":{"item_ix":10,"equals":true}}
+{"id":"test_scroll_by_positive_and_negative_distance","value":{"positive":[1,10],"negative":[0,0],"zero":[0,0]}}

@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    list_scroll = json.loads((ROOT / 'results/provenance/list-scroll.json').read_text())
+    if (list_scroll.get('kind') != 'gpui-test-assertions'
+            or list_scroll.get('zed_revision') != PIN
+            or list_scroll.get('zed_clean') is not True
+            or list_scroll.get('source_path') != 'crates/gpui/src/elements/list.rs'
+            or list_scroll.get('upstream_tests_passed') is not True
+            or list_scroll.get('upstream_tests_failed') != 0
+            or len(list_scroll.get('upstream_tests_ran', [])) != 12
+            or list_scroll.get('cases_sha256') != sha(ROOT / 'list_scroll_cases.json')
+            or list_scroll.get('reference_sha256') != sha(ROOT / 'list-scroll-reference.ndjson')):
+        raise ValueError('list scroll assertion evidence is invalid')
     list_query = json.loads((ROOT / 'results/provenance/list-query.json').read_text())
     if (list_query.get('kind') != 'gpui-test-assertions'
             or list_query.get('zed_revision') != PIN
