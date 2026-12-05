@@ -157,6 +157,25 @@ FAMILIES = {
                        'events and timer advances. It does not render elements or route platform '
                        'input through the real hitbox tree.'),
     },
+    'frame-pacing': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'frame_pacing_cases.json',
+        'reference': 'frame-pacing-reference.ndjson',
+        'provenance': 'results/provenance/frame-pacing.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'frame_throttle_tracks_display_refreshes',
+                'frame_throttle_preserves_cadence_without_catching_up_after_stalls',
+                'power_modes_preserve_frame_limits',
+                'frame_limits_combine_enabled_intervals',
+            ),
+        },
+        'limitation': ('The candidate models frame pacing deadlines and tolerance, cadence '
+                       'recovery after stalls, and minimum interval combination across power '
+                       'modes and thermal states. It does not drive a real display refresh loop.'),
+    },
     'app-events': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/app/test_context.rs',
