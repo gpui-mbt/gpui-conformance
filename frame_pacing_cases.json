@@ -1,0 +1,83 @@
+[
+ {
+  "id": "frame_throttle_tracks_display_refreshes",
+  "upstream_test": "test:crates/gpui/src/window.rs::frame_throttle_tracks_display_refreshes",
+  "op": "tracks_display_refreshes",
+  "expected": {
+   "outcomes": [
+    [
+     false,
+     true,
+     false
+    ],
+    [
+     false,
+     true,
+     false
+    ]
+   ]
+  }
+ },
+ {
+  "id": "frame_throttle_preserves_cadence_without_catching_up_after_stalls",
+  "upstream_test": "test:crates/gpui/src/window.rs::frame_throttle_preserves_cadence_without_catching_up_after_stalls",
+  "op": "preserves_cadence",
+  "expected": {
+   "deferred": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ]
+  }
+ },
+ {
+  "id": "power_modes_preserve_frame_limits",
+  "upstream_test": "test:crates/gpui/src/window.rs::power_modes_preserve_frame_limits",
+  "op": "power_modes",
+  "expected": {
+   "rows": [
+    [
+     33333,
+     33333
+    ],
+    [
+     null,
+     16667
+    ],
+    [
+     null,
+     16667
+    ],
+    [
+     null,
+     16667
+    ]
+   ]
+  }
+ },
+ {
+  "id": "frame_limits_combine_enabled_intervals",
+  "upstream_test": "test:crates/gpui/src/window.rs::frame_limits_combine_enabled_intervals",
+  "op": "combine_intervals",
+  "expected": {
+   "observed": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    null
+   ],
+   "disabled": [
+    null
+   ]
+  }
+ }
+]

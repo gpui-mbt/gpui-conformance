@@ -1,0 +1,4 @@
+{"id":"frame_throttle_tracks_display_refreshes","value":{"outcomes":[[false,true,false],[false,true,false]]}}
+{"id":"frame_throttle_preserves_cadence_without_catching_up_after_stalls","value":{"deferred":[false,false,true,false,false,true,false,false,true]}}
+{"id":"power_modes_preserve_frame_limits","value":{"rows":[[33333,33333],[null,16667],[null,16667],[null,16667]]}}
+{"id":"frame_limits_combine_enabled_intervals","value":{"observed":[100,100,100,100,100,100,null],"disabled":[null]}}
