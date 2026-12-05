@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    app_state = json.loads((ROOT / 'results/provenance/app-state.json').read_text())
+    if (app_state.get('kind') != 'gpui-test-assertions'
+            or app_state.get('zed_revision') != PIN
+            or app_state.get('zed_clean') is not True
+            or app_state.get('source_path') != 'crates/gpui/src/app.rs'
+            or app_state.get('upstream_tests_passed') is not True
+            or app_state.get('upstream_tests_failed') != 0
+            or len(app_state.get('upstream_tests_ran', [])) != 8
+            or app_state.get('cases_sha256') != sha(ROOT / 'app_state_cases.json')
+            or app_state.get('reference_sha256') != sha(ROOT / 'app-state-reference.ndjson')):
+        raise ValueError('app state assertion evidence is invalid')
     profiler_properties = json.loads((ROOT / 'results/provenance/profiler-properties.json').read_text())
     profiler_sources = profiler_properties.get('source_sha256')
     if (profiler_properties.get('kind') != 'gpui-test-assertions'

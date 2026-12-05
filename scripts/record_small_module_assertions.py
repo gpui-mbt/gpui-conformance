@@ -30,6 +30,30 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'app-state': {
+        'prefix': 'test:crates/gpui/',
+        'source': 'crates/gpui/src/app.rs',
+        'module': '',
+        'cases': 'app_state_cases.json',
+        'reference': 'app-state-reference.ndjson',
+        'provenance': 'results/provenance/app-state.json',
+        'tests': {
+            'src/app.rs::app::test::': (
+                'test_sync_tab_group_follows_platform_grouping',
+                'test_sync_tab_group_keeps_dragged_order',
+                'test_add_tab_after_sync_keeps_existing_groups',
+                'test_restart_preserves_path_and_arguments',
+                'test_restart_arguments_can_be_set_after_launch',
+                'app_borrow_diagnostics',
+                'test_gpui_borrow',
+                'missing_glyph_callbacks_follow_subscription_lifetime',
+            ),
+        },
+        'limitation': ('The candidate models system tab-group membership/ordering, restart path '
+                       'and argument capture, app borrow diagnostics and origins, observer counts, '
+                       'and a single active missing-glyph callback slot. It does not construct real '
+                       'windows or the async restart channel.'),
+    },
     'profiler-properties': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/profiler/journal.rs,crates/gpui/src/profiler/hang.rs',
