@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `717fff9`
+## Measured result at `e00f177`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 355 | 0 | 282 | 379 |
-| js | 355 | 0 | 282 | 379 |
-| wasm | 355 | 0 | 282 | 379 |
-| wasm-gc | 355 | 0 | 282 | 379 |
+| native | 359 | 0 | 278 | 383 |
+| js | 359 | 0 | 278 | 383 |
+| wasm | 359 | 0 | 278 | 383 |
+| wasm-gc | 359 | 0 | 278 | 383 |
 
-Compatibility is 355/637 by the published denominator: seventy-nine raw-probe declarations, two hundred seventy-six test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 359/637 by the published denominator: seventy-nine raw-probe declarations, two hundred eighty test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,13 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Underline exclusions and content masks
+
+The window-underline family reproduces device-pixel snapping for underlines at
+the tested scales, exclusion column filtering over adversarial permutations,
+content-mask segmentation with nested opacity, and empty content-mask snapping.
+Four declarations are assertion observations bound to executed upstream tests.
 
 ## Touch and back gestures
 

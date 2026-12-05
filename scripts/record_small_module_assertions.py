@@ -30,6 +30,26 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'window-underline': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_underline_cases.json',
+        'reference': 'window-underline-reference.ndjson',
+        'provenance': 'results/provenance/window-underline.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_underline_exclusions_adversarial_permutations',
+                'test_underline_exclusions_preserve_content_mask_and_opacity',
+                'test_empty_content_masks_remain_empty_when_snapped',
+                'test_underline_exclusions_preserve_device_geometry',
+            ),
+        },
+        'limitation': ('The candidate reproduces device-pixel snapping for underlines at the '
+                       'tested scales, exclusion column filtering, content-mask segmentation and '
+                       'opacity composition, and empty content-mask snapping. Scene painting and '
+                       'wavy geometry are modeled only at the bounds level.'),
+    },
     'window-touch': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',

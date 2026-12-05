@@ -71,6 +71,7 @@ REFERENCES = {
     'app-state': (None, 'app_state_cases.json', 'app-state-reference.ndjson'),
     'animation': (None, 'animation_cases.json', 'animation-reference.ndjson'),
     'window-touch': (None, 'window_touch_cases.json', 'window-touch-reference.ndjson'),
+    'window-underline': (None, 'window_underline_cases.json', 'window-underline-reference.ndjson'),
 }
 # Symbol-level probes that do not correspond to a discovered upstream test.
 SYMBOL_PROBES = {
@@ -201,7 +202,7 @@ def verify_rows(family, cases, ref, rows):
         if family in ('util-rounding', 'keymap-context', 'keymap-bindings',
                       'platform-window', 'rgba-float', 'line-wrapper',
                       'line-wrap-assertions', 'subscription-set', 'elements-a11y',
-                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries', 'app-harness', 'core-lifecycle', 'profiler-properties', 'app-state', 'animation', 'window-touch'):
+                      'line-split', 'line-layout', 'color-background', 'key-dispatch', 'spring', 'a11y-tree', 'arena', 'bounds-tree', 'debug-overlay', 'entity-map', 'platform-atlas', 'profiler-window', 'gestures', 'observer-subscriptions', 'priority-queue', 'hang-incidents', 'paint-scene', 'randomized-tree', 'highlight-style', 'text-system', 'builder-helpers', 'journal-ring', 'svg-fonts', 'journal-writer', 'path-winding', 'core-identity', 'hang-boundaries', 'app-harness', 'core-lifecycle', 'profiler-properties', 'app-state', 'animation', 'window-touch', 'window-underline'):
             expected = o['value']
         elif family in ('app-entity', 'tab-stop', 'color-hex'):
             expected = {k: v for k, v in o.items() if k != 'id'}

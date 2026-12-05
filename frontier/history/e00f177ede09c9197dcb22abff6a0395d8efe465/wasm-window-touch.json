@@ -1,0 +1,215 @@
+{
+  "family": "window-touch",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "claimed_touch_drag_receives_movement_and_release",
+      "expected": {
+        "events": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            30
+          ],
+          [
+            2,
+            40
+          ]
+        ]
+      },
+      "actual": {
+        "events": [
+          [
+            0,
+            10
+          ],
+          [
+            1,
+            30
+          ],
+          [
+            2,
+            40
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "back_gesture_is_claimed_by_the_innermost_listener",
+      "expected": {
+        "prevented": [
+          true,
+          true,
+          false
+        ],
+        "claims": [
+          "inner",
+          "outer"
+        ]
+      },
+      "actual": {
+        "prevented": [
+          true,
+          true,
+          false
+        ],
+        "claims": [
+          "inner",
+          "outer"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "long_press_is_claimed_only_when_started_prevents_default",
+      "expected": {
+        "responses": [
+          {
+            "captured": true,
+            "phases": [
+              0,
+              1,
+              2
+            ],
+            "cleared": true
+          },
+          {
+            "captured": false,
+            "phases": [
+              0
+            ],
+            "cleared": true
+          },
+          {
+            "captured": false,
+            "phases": [
+              0
+            ],
+            "cleared": true
+          }
+        ]
+      },
+      "actual": {
+        "responses": [
+          {
+            "captured": true,
+            "phases": [
+              0,
+              1,
+              2
+            ],
+            "cleared": true
+          },
+          {
+            "captured": false,
+            "phases": [
+              0
+            ],
+            "cleared": true
+          },
+          {
+            "captured": false,
+            "phases": [
+              0
+            ],
+            "cleared": true
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "stale_default_prevention_does_not_claim_long_press",
+      "expected": {
+        "captured": false,
+        "phases": [
+          0
+        ]
+      },
+      "actual": {
+        "captured": false,
+        "phases": [
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "resolved_touch_cancels_scheduled_long_press",
+      "expected": {
+        "outcomes": [
+          [],
+          [],
+          []
+        ]
+      },
+      "actual": {
+        "outcomes": [
+          [],
+          [],
+          []
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "stale_long_press_timer_cannot_affect_replacement_touch",
+      "expected": {
+        "after_stale": true,
+        "final": [
+          0
+        ]
+      },
+      "actual": {
+        "after_stale": true,
+        "final": [
+          0
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "e00f177ede09c9197dcb22abff6a0395d8efe465",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::back_gesture_is_claimed_by_the_innermost_listener",
+    "test:crates/gpui/src/window.rs::claimed_touch_drag_receives_movement_and_release",
+    "test:crates/gpui/src/window.rs::long_press_is_claimed_only_when_started_prevents_default",
+    "test:crates/gpui/src/window.rs::resolved_touch_cancels_scheduled_long_press",
+    "test:crates/gpui/src/window.rs::stale_default_prevention_does_not_claim_long_press",
+    "test:crates/gpui/src/window.rs::stale_long_press_timer_cannot_affect_replacement_touch"
+  ],
+  "cases_sha256": "d7cde7260cbbbe8860c64076331fbff031f96e88a573fddbff65feead32a6bd1",
+  "reference_sha256": "ae54ce7a048c5ec535727c3820a7d082db06aeec32fa92955618dbab5bfa756b",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::back_gesture_is_claimed_by_the_innermost_listener",
+      "window::tests::claimed_touch_drag_receives_movement_and_release",
+      "window::tests::long_press_is_claimed_only_when_started_prevents_default",
+      "window::tests::resolved_touch_cancels_scheduled_long_press",
+      "window::tests::stale_default_prevention_does_not_claim_long_press",
+      "window::tests::stale_long_press_timer_cannot_affect_replacement_touch"
+    ],
+    "upstream_tests_sha256": "d8b382e7ee2924d581fabc6bf7fb8795664f0f164267162edcbf9fab4a0dda79",
+    "provenance_sha256": "86e190ca88357d255d5a3ffb55d242e93e9a95d675782e6f36f33d48e39a8af1"
+  },
+  "baseline_revision": "60b0077bfff5e317d1c58c2c994d27d5a9627bb5"
+}
