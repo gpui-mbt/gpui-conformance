@@ -1,0 +1,93 @@
+[
+ {
+  "id": "default_hover_listener_updates_when_layout_changes_under_stationary_mouse",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::default_hover_listener_updates_when_layout_changes_under_stationary_mouse",
+  "op": "hover_layout_change",
+  "expected": {
+   "transitions": [
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "id": "default_hover_listener_ends_after_key_press",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::default_hover_listener_ends_after_key_press",
+  "op": "hover_ends_after_key",
+  "expected": {
+   "transitions": [
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "id": "input_modality_independent_hover_listener_updates_after_key_press",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::input_modality_independent_hover_listener_updates_after_key_press",
+  "op": "hover_modality_independent",
+  "expected": {
+   "transitions": [
+    true,
+    false,
+    true,
+    false
+   ]
+  }
+ },
+ {
+  "id": "default_hover_listener_remains_hovered_during_stationary_mouse_press",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::default_hover_listener_remains_hovered_during_stationary_mouse_press",
+  "op": "hover_stationary_press",
+  "expected": {
+   "transitions": [
+    true
+   ]
+  }
+ },
+ {
+  "id": "group_hover_styles_update_only_on_transitions",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::group_hover_styles_update_only_on_transitions",
+  "op": "group_hover_transitions",
+  "expected": {
+   "renders": 2,
+   "paints": 1,
+   "width": 10
+  }
+ },
+ {
+  "id": "grid_cols_max_content_sizes_columns_to_their_content",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::grid_cols_max_content_sizes_columns_to_their_content",
+  "op": "grid_content_columns",
+  "expected": {
+   "origins": [
+    0,
+    100,
+    300
+   ]
+  }
+ },
+ {
+  "id": "focus_next_from_tab_group_container_enters_that_group",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::focus_next_from_tab_group_container_enters_that_group",
+  "op": "tab_group_focus_next",
+  "expected": {
+   "focused": "item_b"
+  }
+ },
+ {
+  "id": "test_fractional_padding_does_not_make_a_fitting_container_scrollable",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::test_fractional_padding_does_not_make_a_fitting_container_scrollable",
+  "op": "fractional_padding",
+  "expected": {
+   "maximum": 0
+  }
+ },
+ {
+  "id": "test_scrolls_to_an_item_requested_before_the_first_frame",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::test_scrolls_to_an_item_requested_before_the_first_frame",
+  "op": "scroll_before_first_frame",
+  "expected": {
+   "offset": -100
+  }
+ }
+]

@@ -70,6 +70,32 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'div-interaction': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/div.rs',
+        'module': '',
+        'cases': 'div_interaction_cases.json',
+        'reference': 'div-interaction-reference.ndjson',
+        'provenance': 'results/provenance/div-interaction.json',
+        'tests': {
+            'elements/div.rs::elements::div::tests::': (
+                'default_hover_listener_updates_when_layout_changes_under_stationary_mouse',
+                'default_hover_listener_ends_after_key_press',
+                'input_modality_independent_hover_listener_updates_after_key_press',
+                'default_hover_listener_remains_hovered_during_stationary_mouse_press',
+                'group_hover_styles_update_only_on_transitions',
+                'grid_cols_max_content_sizes_columns_to_their_content',
+                'focus_next_from_tab_group_container_enters_that_group',
+                'test_fractional_padding_does_not_make_a_fitting_container_scrollable',
+                'test_scrolls_to_an_item_requested_before_the_first_frame',
+            ),
+        },
+        'limitation': ('The candidate models hover transitions from pointer movement, layout '
+                       'changes and key presses, modality-independent hover, group hover '
+                       'transitions, content-sized grid columns, tab-group focus traversal, '
+                       'fractional padding snapping, and pre-frame item scrolling. It does not '
+                       'create windows or render elements.'),
+    },
     'keyboard-activation': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/div.rs',

@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `70f325c`
+## Measured result at `b1d4502`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 454 | 0 | 183 | 478 |
-| js | 454 | 0 | 183 | 478 |
-| wasm | 454 | 0 | 183 | 478 |
-| wasm-gc | 454 | 0 | 183 | 478 |
+| native | 463 | 0 | 174 | 487 |
+| js | 463 | 0 | 174 | 487 |
+| wasm | 463 | 0 | 174 | 487 |
+| wasm-gc | 463 | 0 | 174 | 487 |
 
-Compatibility is 454/637 by the published denominator: seventy-nine raw-probe declarations, three hundred seventy-five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 463/637 by the published denominator: seventy-nine raw-probe declarations, three hundred eighty-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,14 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Div hover, focus, and layout interactions
+
+The div-interaction family models hover transitions from pointer movement,
+layout changes and key presses, modality-independent hover, group-hover
+transitions, content-sized grid columns, tab-group focus traversal, fractional
+padding snapping, and pre-frame item scrolling. Nine declarations are assertion
+observations bound to executed upstream tests.
 
 ## Keyboard activation and tooltip state
 

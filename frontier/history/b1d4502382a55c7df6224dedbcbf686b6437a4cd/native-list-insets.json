@@ -1,0 +1,155 @@
+{
+  "family": "list-insets",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_horizontal_padding_insets_items",
+      "expected": {
+        "insets": {
+          "x": 10,
+          "width": 60,
+          "height": 30
+        },
+        "total": 300,
+        "maximum": 200
+      },
+      "actual": {
+        "insets": {
+          "x": 10,
+          "width": 60,
+          "height": 30
+        },
+        "total": 300,
+        "maximum": 200
+      },
+      "match": true
+    },
+    {
+      "id": "test_inferred_width_includes_horizontal_padding",
+      "expected": {
+        "x": 10,
+        "width": 50,
+        "list_width": 90
+      },
+      "actual": {
+        "x": 10,
+        "width": 50,
+        "list_width": 90
+      },
+      "match": true
+    },
+    {
+      "id": "test_autoscroll_above_item_top_with_horizontal_padding",
+      "expected": {
+        "item": 1,
+        "offset": 0
+      },
+      "actual": {
+        "item": 1,
+        "offset": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_horizontal_padding_change_remeasures_items",
+      "expected": {
+        "first": 200,
+        "second": 300,
+        "height_first": 30,
+        "height_second": 40
+      },
+      "actual": {
+        "first": 200,
+        "second": 300,
+        "height_first": 30,
+        "height_second": 40
+      },
+      "match": true
+    },
+    {
+      "id": "test_border_and_padding_inset_items",
+      "expected": {
+        "insets": {
+          "x": 10,
+          "width": 60,
+          "height": 30
+        },
+        "maximum": 200
+      },
+      "actual": {
+        "insets": {
+          "x": 10,
+          "width": 60,
+          "height": 30
+        },
+        "maximum": 200
+      },
+      "match": true
+    },
+    {
+      "id": "test_reset_after_paint_before_scroll",
+      "expected": {
+        "applied": false,
+        "offset": 0
+      },
+      "actual": {
+        "applied": false,
+        "offset": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_child_scroll_handler_can_stop_list_scroll",
+      "expected": {
+        "applied": false,
+        "offset": 0
+      },
+      "actual": {
+        "applied": false,
+        "offset": 0
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "b1d4502382a55c7df6224dedbcbf686b6437a4cd",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/list.rs::test_autoscroll_above_item_top_with_horizontal_padding",
+    "test:crates/gpui/src/elements/list.rs::test_border_and_padding_inset_items",
+    "test:crates/gpui/src/elements/list.rs::test_child_scroll_handler_can_stop_list_scroll",
+    "test:crates/gpui/src/elements/list.rs::test_horizontal_padding_change_remeasures_items",
+    "test:crates/gpui/src/elements/list.rs::test_horizontal_padding_insets_items",
+    "test:crates/gpui/src/elements/list.rs::test_inferred_width_includes_horizontal_padding",
+    "test:crates/gpui/src/elements/list.rs::test_reset_after_paint_before_scroll"
+  ],
+  "cases_sha256": "a36be3cd75accc720464fa31ac89bda010a4615595e96cce5cf94880ca257ed5",
+  "reference_sha256": "9a76c33137a90c77a5c0704c7691b297d04cecf2fe679dea446d34e74cea32c0",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/list.rs",
+    "source_sha256": "2d56ee380ba0b78af54e65d1568982276622618d5b3ad606f7c9f4714f0bf8b3",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::list::test::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::list::test::test_autoscroll_above_item_top_with_horizontal_padding",
+      "elements::list::test::test_border_and_padding_inset_items",
+      "elements::list::test::test_child_scroll_handler_can_stop_list_scroll",
+      "elements::list::test::test_horizontal_padding_change_remeasures_items",
+      "elements::list::test::test_horizontal_padding_insets_items",
+      "elements::list::test::test_inferred_width_includes_horizontal_padding",
+      "elements::list::test::test_reset_after_paint_before_scroll"
+    ],
+    "upstream_tests_sha256": "c6b0f72c753fa73352d69cbd25a3c868aa65289f88967df8c789c83462589768",
+    "provenance_sha256": "d29f790328652cfd81500f0a8a22e55e04d17b8a57d87529361417c5d3ff2314"
+  },
+  "baseline_revision": "5a1c9f6030ed35751154ec80287bdc38467da048"
+}
