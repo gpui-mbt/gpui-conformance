@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/profiler/journal.rs,crates/gpui/src/profiler/hang.rs",
+  "source_sha256": {
+    "crates/gpui/src/profiler/journal.rs": "0901feeefd010c6f3cfc872a308133d729fdcb18c4a50057975473b793d24ec9",
+    "crates/gpui/src/profiler/hang.rs": "1d32f5e43c0b61ddbd8083662ad3a129f67f66c9c607dd555c98c9cefa041c7e"
+  },
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- profiler::hang::tests:: profiler::journal::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "profiler::hang::tests::completed_skips_preserve_real_hangs_and_serialize_their_boundary",
+    "profiler::hang::tests::detection_matches_threshold_and_blocking_work_model_at_boundaries",
+    "profiler::journal::tests::completion_order_sealer_matches_reference_under_arbitrary_batching"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "626b251b201624825c7a1e8e51985e81ab7c99a291ea08f402333956cf1e6bdb",
+  "cases_sha256": "cf53b38a59fba8fbfc1069ac857a4c8450c11e3a0c6bee7044ca23f31bee0b1c",
+  "reference_sha256": "28bb13d7e7e6c2d81c18fe0b10973b36307e2011b6b5768664429321f813c93f",
+  "limitation": "The candidate compares its sealer against an independently written reference sealer under deterministic batching, its hang detector against the threshold/blocking-work formula over deterministic durations, and its serialized frame-skipped incident fields. Property inputs are deterministic instead of proptest-generated."
+}
