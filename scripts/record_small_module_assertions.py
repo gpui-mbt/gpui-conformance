@@ -30,6 +30,29 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'animation': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/animation.rs',
+        'module': '',
+        'cases': 'animation_cases.json',
+        'reference': 'animation-reference.ndjson',
+        'provenance': 'results/provenance/animation.json',
+        'tests': {
+            'elements/animation.rs::elements::animation::tests::': (
+                'test_spring_animation_preserves_velocity_when_retargeted',
+                'test_paused_spring_resumes_with_its_velocity',
+                'test_stopped_spring_resumes_without_velocity',
+                'test_cancelled_and_completed_springs_resolve_their_endpoints',
+                'test_spring_animation_respects_reduced_motion',
+                'test_reduce_motion_renders_single_static_frame',
+                'test_repeating_animation_schedules_animation_frames',
+            ),
+        },
+        'limitation': ('The candidate models spring playback with the shared spring solver '
+                       '(retarget, pause, stop, cancel, complete, reduced motion) and explicit '
+                       'pending-frame accounting, plus delta-animation frame counts. It does not '
+                       'run the element renderer or the real frame scheduler.'),
+    },
     'app-state': {
         'prefix': 'test:crates/gpui/',
         'source': 'crates/gpui/src/app.rs',
