@@ -1,0 +1,33 @@
+[
+ {
+  "id": "completion_order_sealer_matches_reference_under_arbitrary_batching",
+  "upstream_test": "test:crates/gpui/src/profiler/journal.rs::completion_order_sealer_matches_reference_under_arbitrary_batching",
+  "op": "sealer_batching",
+  "expected": {
+   "all_match": true,
+   "rounds": 200
+  }
+ },
+ {
+  "id": "detection_matches_threshold_and_blocking_work_model_at_boundaries",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::detection_matches_threshold_and_blocking_work_model_at_boundaries",
+  "op": "detection_property",
+  "expected": {
+   "all_match": true,
+   "checks": 300
+  }
+ },
+ {
+  "id": "completed_skips_preserve_real_hangs_and_serialize_their_boundary",
+  "upstream_test": "test:crates/gpui/src/profiler/hang.rs::completed_skips_preserve_real_hangs_and_serialize_their_boundary",
+  "op": "skip_serialize",
+  "expected": {
+   "sealed_by": "frame_skipped",
+   "dirty": null,
+   "start": 10,
+   "active": 50,
+   "discontinuous": true,
+   "event_count": 1
+  }
+ }
+]

@@ -1,0 +1,3 @@
+{"id":"completion_order_sealer_matches_reference_under_arbitrary_batching","value":{"all_match":true,"rounds":200}}
+{"id":"detection_matches_threshold_and_blocking_work_model_at_boundaries","value":{"all_match":true,"checks":300}}
+{"id":"completed_skips_preserve_real_hangs_and_serialize_their_boundary","value":{"sealed_by":"frame_skipped","dirty":null,"start":10,"active":50,"discontinuous":true,"event_count":1}}

@@ -30,6 +30,29 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'profiler-properties': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/profiler/journal.rs,crates/gpui/src/profiler/hang.rs',
+        'module': '',
+        'features': 'profiler',
+        'cases': 'profiler_properties_cases.json',
+        'reference': 'profiler-properties-reference.ndjson',
+        'provenance': 'results/provenance/profiler-properties.json',
+        'tests': {
+            'profiler/journal.rs::profiler::journal::tests::': (
+                'completion_order_sealer_matches_reference_under_arbitrary_batching',
+            ),
+            'profiler/hang.rs::profiler::hang::tests::': (
+                'detection_matches_threshold_and_blocking_work_model_at_boundaries',
+                'completed_skips_preserve_real_hangs_and_serialize_their_boundary',
+            ),
+        },
+        'limitation': ('The candidate compares its sealer against an independently written '
+                       'reference sealer under deterministic batching, its hang detector against '
+                       'the threshold/blocking-work formula over deterministic durations, and its '
+                       'serialized frame-skipped incident fields. Property inputs are deterministic '
+                       'instead of proptest-generated.'),
+    },
     'app-harness': {
         'prefix': 'test:crates/gpui/',
         'source': 'crates/gpui/src/app/test_app.rs',

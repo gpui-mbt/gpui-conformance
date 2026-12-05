@@ -52,6 +52,20 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    profiler_properties = json.loads((ROOT / 'results/provenance/profiler-properties.json').read_text())
+    profiler_sources = profiler_properties.get('source_sha256')
+    if (profiler_properties.get('kind') != 'gpui-test-assertions'
+            or profiler_properties.get('zed_revision') != PIN
+            or profiler_properties.get('zed_clean') is not True
+            or profiler_properties.get('source_path') !=
+                'crates/gpui/src/profiler/journal.rs,crates/gpui/src/profiler/hang.rs'
+            or not isinstance(profiler_sources, dict) or len(profiler_sources) != 2
+            or profiler_properties.get('upstream_tests_passed') is not True
+            or profiler_properties.get('upstream_tests_failed') != 0
+            or len(profiler_properties.get('upstream_tests_ran', [])) != 3
+            or profiler_properties.get('cases_sha256') != sha(ROOT / 'profiler_properties_cases.json')
+            or profiler_properties.get('reference_sha256') != sha(ROOT / 'profiler-properties-reference.ndjson')):
+        raise ValueError('profiler properties assertion evidence is invalid')
     app_harness = json.loads((ROOT / 'results/provenance/app-harness.json').read_text())
     if (app_harness.get('kind') != 'gpui-test-assertions'
             or app_harness.get('zed_revision') != PIN
