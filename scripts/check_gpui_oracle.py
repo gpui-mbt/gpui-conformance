@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    window_atlas = json.loads((ROOT / 'results/provenance/window-atlas.json').read_text())
+    if (window_atlas.get('kind') != 'gpui-test-assertions'
+            or window_atlas.get('zed_revision') != PIN
+            or window_atlas.get('zed_clean') is not True
+            or window_atlas.get('source_path') != 'crates/gpui/src/window.rs'
+            or window_atlas.get('upstream_tests_passed') is not True
+            or window_atlas.get('upstream_tests_failed') != 0
+            or len(window_atlas.get('upstream_tests_ran', [])) != 7
+            or window_atlas.get('cases_sha256') != sha(ROOT / 'window_atlas_cases.json')
+            or window_atlas.get('reference_sha256') != sha(ROOT / 'window-atlas-reference.ndjson')):
+        raise ValueError('window atlas assertion evidence is invalid')
     window_underline = json.loads((ROOT / 'results/provenance/window-underline.json').read_text())
     if (window_underline.get('kind') != 'gpui-test-assertions'
             or window_underline.get('zed_revision') != PIN

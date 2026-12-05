@@ -30,6 +30,29 @@ FAMILIES = {
                        'stable identity/mutation rules, observing ranges, reproducibility, '
                        'topology shapes, and identity sets rather than rendered pixels.'),
     },
+    'window-atlas': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_atlas_cases.json',
+        'reference': 'window-atlas-reference.ndjson',
+        'provenance': 'results/provenance/window-atlas.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_large_animated_image_evicts_inactive_frames',
+                'test_small_animated_image_retains_frames_within_budget',
+                'test_inactive_static_images_evict_lru_above_budget',
+                'test_inactive_budget_accounts_for_retained_texture_bytes',
+                'test_dropping_last_render_image_arc_reaps_atlas_entry',
+                'test_app_drop_image_with_none_reaches_current_window_and_respects_cached_paint',
+                'test_scale_factor_change_evicts_stale_glyphs_and_svgs',
+            ),
+        },
+        'limitation': ('The candidate models the window image atlas cache: frame paint '
+                       'recording, inactive-tile eviction, animated-frame eviction thresholds, '
+                       'LRU ordering, retained texture-byte accounting, drop-image caching, and '
+                       'scale-factor key eviction. It does not rasterize images.'),
+    },
     'window-underline': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',

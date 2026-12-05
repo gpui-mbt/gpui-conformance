@@ -1,0 +1,7 @@
+{"id":"test_large_animated_image_evicts_inactive_frames","value":{"stages":[[true,false,false],[false,true,false],[false,false,true]]}}
+{"id":"test_small_animated_image_retains_frames_within_budget","value":{"frames":[true,true,true]}}
+{"id":"test_inactive_static_images_evict_lru_above_budget","value":{"stages":[[true,false,false],[true,true,false],[false,true,true]]}}
+{"id":"test_inactive_budget_accounts_for_retained_texture_bytes","value":{"retained":[true,true],"after_idle":[false,true]}}
+{"id":"test_dropping_last_render_image_arc_reaps_atlas_entry","value":{"after_first":true,"after_unpainted":true,"after_reap":false}}
+{"id":"test_app_drop_image_with_none_reaches_current_window_and_respects_cached_paint","value":{"painted_once":true,"cached":true,"uncached":false}}
+{"id":"test_scale_factor_change_evicts_stale_glyphs_and_svgs","value":{"kept":["image:1"],"glyph":false,"svg":false,"image":true}}
