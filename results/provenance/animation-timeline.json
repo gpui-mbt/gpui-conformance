@@ -1,0 +1,26 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/elements/animation.rs",
+  "source_sha256": "cc20534ef8a4ce307176a432768c398f6a7b9626851e8623abd7427dcc286267",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::animation::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::animation::tests::test_chain_can_get_shorter_after_a_hand_off",
+    "elements::animation::tests::test_max_fps_schedules_timer_driven_frames",
+    "elements::animation::tests::test_steps_finish_and_repeat_on_time",
+    "elements::animation::tests::test_synced_animations_share_phase_across_elements"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "ddaef81448cee6c10e51850d2c83be728a3623e14ebb28a3b9702c20649d9819",
+  "cases_sha256": "ca6e05954645a0bf8c3a9e5c8eba9e7986a56a5d217a6c52651d258bccbddec7",
+  "reference_sha256": "06e5cc8d6c0d3317c52bafbb04c81c62524b50b33235b7210cfd8f34f4f0ed6b",
+  "limitation": "The candidate models frame callbacks, timer-driven capped renders, stepped animation deadlines, hand-offs that shorten chains, and shared synced phase. It does not render elements or run the real window scheduler."
+}

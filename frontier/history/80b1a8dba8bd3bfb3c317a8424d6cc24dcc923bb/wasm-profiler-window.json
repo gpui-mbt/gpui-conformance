@@ -1,0 +1,449 @@
+{
+  "family": "profiler-window",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "frame_work_starts_at_the_later_of_signal_and_invalidation",
+      "expected": {
+        "waiting_late_signal": 42.0,
+        "waiting_short_signal": 10.0,
+        "needed_after_signal": 45.0,
+        "animation": 50.0,
+        "no_signal": null,
+        "missed": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "actual": {
+        "waiting_late_signal": 42,
+        "waiting_short_signal": 10,
+        "needed_after_signal": 45,
+        "animation": 50,
+        "no_signal": null,
+        "missed": [
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "interruptions_drop_latency_samples_but_hiding_keeps_draw_work",
+      "expected": {
+        "sleep": {
+          "draw": 1,
+          "input": 0,
+          "dirty": 1,
+          "interval": 0,
+          "final_dirty": 2
+        },
+        "hidden": {
+          "draw": 2,
+          "input": 0,
+          "dirty": 1,
+          "interval": 0,
+          "final_dirty": 2
+        }
+      },
+      "actual": {
+        "sleep": {
+          "draw": 1,
+          "input": 0,
+          "dirty": 1,
+          "interval": 0,
+          "final_dirty": 2
+        },
+        "hidden": {
+          "draw": 2,
+          "input": 0,
+          "dirty": 1,
+          "interval": 0,
+          "final_dirty": 2
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "frames_are_split_by_refresh_interval_and_classified",
+      "expected": {
+        "sixty": {
+          "frames_drawn": 4,
+          "frames_on_time": 2,
+          "frames_late": 1,
+          "missed": 2,
+          "unmeasured": 1,
+          "input_on_time": 1,
+          "input_late": 1,
+          "work": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "input_work": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "one_twenty": {
+          "frames_drawn": 1,
+          "frames_on_time": 0,
+          "frames_late": 1,
+          "missed": 1,
+          "unmeasured": 0,
+          "input_on_time": 0,
+          "input_late": 0
+        },
+        "three_sixty": {
+          "frames_drawn": 2,
+          "frames_on_time": 1,
+          "frames_late": 1,
+          "missed": 5,
+          "unmeasured": 0,
+          "input_on_time": 0,
+          "input_late": 0
+        },
+        "unknown": {
+          "frames_drawn": 1,
+          "frames_on_time": 1,
+          "frames_late": 0,
+          "missed": 0,
+          "unmeasured": 0,
+          "input_on_time": 0,
+          "input_late": 0
+        },
+        "delta_sum": 0,
+        "delta_hist": 0
+      },
+      "actual": {
+        "sixty": {
+          "frames_drawn": 4,
+          "frames_on_time": 2,
+          "frames_late": 1,
+          "missed": 2,
+          "unmeasured": 1,
+          "input_on_time": 1,
+          "input_late": 1,
+          "work": [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "input_work": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "one_twenty": {
+          "frames_drawn": 1,
+          "frames_on_time": 0,
+          "frames_late": 1,
+          "missed": 1,
+          "unmeasured": 0,
+          "input_on_time": 0,
+          "input_late": 0
+        },
+        "three_sixty": {
+          "frames_drawn": 2,
+          "frames_on_time": 1,
+          "frames_late": 1,
+          "missed": 5,
+          "unmeasured": 0,
+          "input_on_time": 0,
+          "input_late": 0
+        },
+        "unknown": {
+          "frames_drawn": 1,
+          "frames_on_time": 1,
+          "frames_late": 0,
+          "missed": 0,
+          "unmeasured": 0,
+          "input_on_time": 0,
+          "input_late": 0
+        },
+        "delta_sum": 0,
+        "delta_hist": 0
+      },
+      "match": true
+    },
+    {
+      "id": "records_draw_events_only_while_tracing",
+      "expected": {
+        "off_events": 0,
+        "on_events": 1,
+        "dirty": 108.0,
+        "invalidations": 3,
+        "start_ge_dirty": true
+      },
+      "actual": {
+        "off_events": 0,
+        "on_events": 1,
+        "dirty": 108,
+        "invalidations": 3,
+        "start_ge_dirty": true
+      },
+      "match": true
+    },
+    {
+      "id": "records_present_events_for_newly_drawn_frames",
+      "expected": {
+        "present_count": 2,
+        "first_interval_none": true,
+        "second_interval": 16.0,
+        "hist_len": 1,
+        "hist_max_ge": true
+      },
+      "actual": {
+        "present_count": 2,
+        "first_interval_none": true,
+        "second_interval": 16,
+        "hist_len": 1,
+        "hist_max_ge": true
+      },
+      "match": true
+    },
+    {
+      "id": "disabling_tracing_clears_frame_events",
+      "expected": {
+        "recorded": true,
+        "after_disable": false
+      },
+      "actual": {
+        "recorded": true,
+        "after_disable": false
+      },
+      "match": true
+    },
+    {
+      "id": "records_intervals_only_between_animation_frames",
+      "expected": {
+        "lens": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      "actual": {
+        "lens": [
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "missed_frames_stretch_the_recorded_interval",
+      "expected": {
+        "max_ge_64": true
+      },
+      "actual": {
+        "max_ge_64": true
+      },
+      "match": true
+    },
+    {
+      "id": "ignores_re_presents_of_unchanged_frames",
+      "expected": {
+        "len": 1,
+        "max_ge_12": true
+      },
+      "actual": {
+        "len": 1,
+        "max_ge_12": true
+      },
+      "match": true
+    },
+    {
+      "id": "records_intervals_between_presents_of_gpu_scene_animations",
+      "expected": {
+        "during": 3,
+        "max_lt_32": true,
+        "after_end": 4,
+        "final": 4
+      },
+      "actual": {
+        "during": 3,
+        "max_lt_32": true,
+        "after_end": 4,
+        "final": 4
+      },
+      "match": true
+    },
+    {
+      "id": "skips_intervals_for_inactive_windows",
+      "expected": {
+        "lens": [
+          0,
+          0,
+          1
+        ]
+      },
+      "actual": {
+        "lens": [
+          0,
+          0,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "records_dirty_to_present_durations",
+      "expected": {
+        "len": 1,
+        "max_ge_10": true
+      },
+      "actual": {
+        "len": 1,
+        "max_ge_10": true
+      },
+      "match": true
+    },
+    {
+      "id": "records_every_draw_duration",
+      "expected": {
+        "len": 2,
+        "max_ge_39": true
+      },
+      "actual": {
+        "len": 2,
+        "max_ge_39": true
+      },
+      "match": true
+    },
+    {
+      "id": "records_input_latency_at_the_frame_presentation_timestamp",
+      "expected": {
+        "latency_len": 1,
+        "latency_max_ge_12": true,
+        "events_len": 1,
+        "events_max": 2,
+        "mid_draw": 0
+      },
+      "actual": {
+        "latency_len": 1,
+        "latency_max_ge_12": true,
+        "events_len": 1,
+        "events_max": 2,
+        "mid_draw": 0
+      },
+      "match": true
+    },
+    {
+      "id": "excludes_input_that_arrives_during_a_draw",
+      "expected": {
+        "latency_empty": true,
+        "events_empty": true,
+        "mid_draw": 1
+      },
+      "actual": {
+        "latency_empty": true,
+        "events_empty": true,
+        "mid_draw": 1
+      },
+      "match": true
+    },
+    {
+      "id": "overlapping_trace_scopes_keep_tracing_enabled",
+      "expected": {
+        "both": true,
+        "after_first": true,
+        "after_second": false
+      },
+      "actual": {
+        "both": true,
+        "after_first": true,
+        "after_second": false
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "80b1a8dba8bd3bfb3c317a8424d6cc24dcc923bb",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/profiler.rs::disabling_tracing_clears_frame_events",
+    "test:crates/gpui/src/profiler.rs::excludes_input_that_arrives_during_a_draw",
+    "test:crates/gpui/src/profiler.rs::frame_work_starts_at_the_later_of_signal_and_invalidation",
+    "test:crates/gpui/src/profiler.rs::frames_are_split_by_refresh_interval_and_classified",
+    "test:crates/gpui/src/profiler.rs::ignores_re_presents_of_unchanged_frames",
+    "test:crates/gpui/src/profiler.rs::interruptions_drop_latency_samples_but_hiding_keeps_draw_work",
+    "test:crates/gpui/src/profiler.rs::missed_frames_stretch_the_recorded_interval",
+    "test:crates/gpui/src/profiler.rs::overlapping_trace_scopes_keep_tracing_enabled",
+    "test:crates/gpui/src/profiler.rs::records_dirty_to_present_durations",
+    "test:crates/gpui/src/profiler.rs::records_draw_events_only_while_tracing",
+    "test:crates/gpui/src/profiler.rs::records_every_draw_duration",
+    "test:crates/gpui/src/profiler.rs::records_input_latency_at_the_frame_presentation_timestamp",
+    "test:crates/gpui/src/profiler.rs::records_intervals_between_presents_of_gpu_scene_animations",
+    "test:crates/gpui/src/profiler.rs::records_intervals_only_between_animation_frames",
+    "test:crates/gpui/src/profiler.rs::records_present_events_for_newly_drawn_frames",
+    "test:crates/gpui/src/profiler.rs::skips_intervals_for_inactive_windows"
+  ],
+  "cases_sha256": "a49e33c523d5848a2f7bbfc54a780b5a3d17f5d3ead4edbb536a6e7c1ef5c93c",
+  "reference_sha256": "f707b07946a8ac72b009c59a1d6d30534e724da1caadde65622a55fe01405495",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/profiler.rs",
+    "source_sha256": "8c1c704fdf4ababa7451fed47e51125f4d78161578011849eec20cfc9bb3874d",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked --features profiler -- profiler::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "profiler::tests::disabling_tracing_clears_frame_events",
+      "profiler::tests::excludes_input_that_arrives_during_a_draw",
+      "profiler::tests::frame_work_starts_at_the_later_of_signal_and_invalidation",
+      "profiler::tests::frames_are_split_by_refresh_interval_and_classified",
+      "profiler::tests::ignores_re_presents_of_unchanged_frames",
+      "profiler::tests::interruptions_drop_latency_samples_but_hiding_keeps_draw_work",
+      "profiler::tests::missed_frames_stretch_the_recorded_interval",
+      "profiler::tests::overlapping_trace_scopes_keep_tracing_enabled",
+      "profiler::tests::records_dirty_to_present_durations",
+      "profiler::tests::records_draw_events_only_while_tracing",
+      "profiler::tests::records_every_draw_duration",
+      "profiler::tests::records_input_latency_at_the_frame_presentation_timestamp",
+      "profiler::tests::records_intervals_between_presents_of_gpu_scene_animations",
+      "profiler::tests::records_intervals_only_between_animation_frames",
+      "profiler::tests::records_present_events_for_newly_drawn_frames",
+      "profiler::tests::skips_intervals_for_inactive_windows"
+    ],
+    "upstream_tests_sha256": "b37c48fb88a604c9e87c2f36692698c046d0d68f68eb32cb73d984c7fc82a9f3",
+    "provenance_sha256": "b258e8c4a4b1348bcde44b7e9f1c479e5b6a967743c3e2f36bfaeb4041eca8f1"
+  },
+  "baseline_revision": "7db29939efae9e72ddb3223bbee432fa9370e01f"
+}

@@ -118,6 +118,17 @@ def main():
             or window_touch.get('cases_sha256') != sha(ROOT / 'window_touch_cases.json')
             or window_touch.get('reference_sha256') != sha(ROOT / 'window-touch-reference.ndjson')):
         raise ValueError('window touch assertion evidence is invalid')
+    animation_timeline = json.loads((ROOT / 'results/provenance/animation-timeline.json').read_text())
+    if (animation_timeline.get('kind') != 'gpui-test-assertions'
+            or animation_timeline.get('zed_revision') != PIN
+            or animation_timeline.get('zed_clean') is not True
+            or animation_timeline.get('source_path') != 'crates/gpui/src/elements/animation.rs'
+            or animation_timeline.get('upstream_tests_passed') is not True
+            or animation_timeline.get('upstream_tests_failed') != 0
+            or len(animation_timeline.get('upstream_tests_ran', [])) != 4
+            or animation_timeline.get('cases_sha256') != sha(ROOT / 'animation_timeline_cases.json')
+            or animation_timeline.get('reference_sha256') != sha(ROOT / 'animation-timeline-reference.ndjson')):
+        raise ValueError('animation timeline assertion evidence is invalid')
     animation = json.loads((ROOT / 'results/provenance/animation.json').read_text())
     if (animation.get('kind') != 'gpui-test-assertions'
             or animation.get('zed_revision') != PIN
