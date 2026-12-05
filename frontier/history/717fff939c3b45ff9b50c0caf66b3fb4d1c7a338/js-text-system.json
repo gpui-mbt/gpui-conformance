@@ -1,0 +1,95 @@
+{
+  "family": "text-system",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "caches_resolved_font_fallbacks",
+      "expected": {
+        "resolved": 42,
+        "font": "Arial",
+        "after_clear": 42
+      },
+      "actual": {
+        "resolved": 42,
+        "font": "Arial",
+        "after_clear": 42
+      },
+      "match": true
+    },
+    {
+      "id": "pooled_line_wrappers_do_not_retain_text_system",
+      "expected": {
+        "retained": false,
+        "upgraded": false
+      },
+      "actual": {
+        "retained": false,
+        "upgraded": false
+      },
+      "match": true
+    },
+    {
+      "id": "bounds_retained_missing_glyphs",
+      "expected": {
+        "accepted": 1024,
+        "reported": 1024,
+        "order": 1024,
+        "contains_newest": true
+      },
+      "actual": {
+        "accepted": 1024,
+        "reported": 1024,
+        "order": 1024,
+        "contains_newest": true
+      },
+      "match": true
+    },
+    {
+      "id": "dropping_receiver_closes_and_clears_reports",
+      "expected": {
+        "closed": true,
+        "empty": true
+      },
+      "actual": {
+        "closed": true,
+        "empty": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "717fff939c3b45ff9b50c0caf66b3fb4d1c7a338",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/text_system.rs::bounds_retained_missing_glyphs",
+    "test:crates/gpui/src/text_system.rs::caches_resolved_font_fallbacks",
+    "test:crates/gpui/src/text_system.rs::dropping_receiver_closes_and_clears_reports",
+    "test:crates/gpui/src/text_system.rs::pooled_line_wrappers_do_not_retain_text_system"
+  ],
+  "cases_sha256": "97e2cca82f717ba8a9d301154362ae550b4b5db0703cd8060356e3e3a108442c",
+  "reference_sha256": "14aea3d3040d661d681f6164de259f526865dff3637d3b282c742baf9f7ac935",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/text_system.rs",
+    "source_sha256": "0b641613d3a59b5b88891e7e6f819833c5312702cb59280134f1f383fdb69073",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::font_resolution_tests:: text_system::line_wrapper_pool_tests:: text_system::missing_glyph_tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "text_system::font_resolution_tests::caches_resolved_font_fallbacks",
+      "text_system::line_wrapper_pool_tests::pooled_line_wrappers_do_not_retain_text_system",
+      "text_system::missing_glyph_tests::bounds_retained_missing_glyphs",
+      "text_system::missing_glyph_tests::dropping_receiver_closes_and_clears_reports"
+    ],
+    "upstream_tests_sha256": "01a83e25d52e7bd65fee6eb41458b420516e0bc82ee372263ed158b7ced3ee93",
+    "provenance_sha256": "1be6d45ef80e543aa054eda2e1a1ed5572ab08896cfbc27c303e498d6fcf079e"
+  },
+  "baseline_revision": "218aa9fbbc45c28d3ad9b0a7e6bc38f41651a580"
+}

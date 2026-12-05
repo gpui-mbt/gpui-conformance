@@ -52,6 +52,17 @@ def main():
         seen.add(family)
     if seen != set(FAMILIES):
         raise ValueError('missing family evidence')
+    window_touch = json.loads((ROOT / 'results/provenance/window-touch.json').read_text())
+    if (window_touch.get('kind') != 'gpui-test-assertions'
+            or window_touch.get('zed_revision') != PIN
+            or window_touch.get('zed_clean') is not True
+            or window_touch.get('source_path') != 'crates/gpui/src/window.rs'
+            or window_touch.get('upstream_tests_passed') is not True
+            or window_touch.get('upstream_tests_failed') != 0
+            or len(window_touch.get('upstream_tests_ran', [])) != 6
+            or window_touch.get('cases_sha256') != sha(ROOT / 'window_touch_cases.json')
+            or window_touch.get('reference_sha256') != sha(ROOT / 'window-touch-reference.ndjson')):
+        raise ValueError('window touch assertion evidence is invalid')
     animation = json.loads((ROOT / 'results/provenance/animation.json').read_text())
     if (animation.get('kind') != 'gpui-test-assertions'
             or animation.get('zed_revision') != PIN

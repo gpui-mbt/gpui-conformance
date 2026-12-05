@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/window.rs",
+  "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "window::tests::back_gesture_is_claimed_by_the_innermost_listener",
+    "window::tests::claimed_touch_drag_receives_movement_and_release",
+    "window::tests::long_press_is_claimed_only_when_started_prevents_default",
+    "window::tests::resolved_touch_cancels_scheduled_long_press",
+    "window::tests::stale_default_prevention_does_not_claim_long_press",
+    "window::tests::stale_long_press_timer_cannot_affect_replacement_touch"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "d8b382e7ee2924d581fabc6bf7fb8795664f0f164267162edcbf9fab4a0dda79",
+  "cases_sha256": "d7cde7260cbbbe8860c64076331fbff031f96e88a573fddbff65feead32a6bd1",
+  "reference_sha256": "ae54ce7a048c5ec535727c3820a7d082db06aeec32fa92955618dbab5bfa756b",
+  "limitation": "The candidate models long-press timer/capture/replacement semantics, touch-drag capture, and nested back-gesture hit testing with explicit events and timer advances. It does not render elements or route platform input through the real hitbox tree."
+}

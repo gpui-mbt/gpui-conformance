@@ -1,0 +1,79 @@
+{
+  "family": "app-harness",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_basic_usage",
+      "expected": {
+        "count": 1
+      },
+      "actual": {
+        "count": 1
+      },
+      "match": true
+    },
+    {
+      "id": "test_globals",
+      "expected": {
+        "before": false,
+        "after": true,
+        "first": "hello",
+        "second": "world"
+      },
+      "actual": {
+        "before": false,
+        "after": true,
+        "first": "hello",
+        "second": "world"
+      },
+      "match": true
+    },
+    {
+      "id": "test_simulate_scale_factor_change",
+      "expected": {
+        "before": 2,
+        "after": 1,
+        "viewport_unchanged": true
+      },
+      "actual": {
+        "before": 2,
+        "after": 1,
+        "viewport_unchanged": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "717fff939c3b45ff9b50c0caf66b3fb4d1c7a338",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/app/test_app.rs::test_basic_usage",
+    "test:crates/gpui/src/app/test_app.rs::test_globals",
+    "test:crates/gpui/src/app/test_app.rs::test_simulate_scale_factor_change"
+  ],
+  "cases_sha256": "ec1f7fd1bcca9902743bed20e83ade8f5f24df916a490ddc321851ca1d4948b6",
+  "reference_sha256": "91e58281d8bb4314b0986d1a30b5dddf86f2d71d5d6e99a07231964cdb1a55f8",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/app/test_app.rs",
+    "source_sha256": "b911a8e2568554588ddad12ee890a40eb992494826d12a28f2e55ea7e5f264cf",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- app::test_app::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "app::test_app::tests::test_basic_usage",
+      "app::test_app::tests::test_globals",
+      "app::test_app::tests::test_simulate_scale_factor_change"
+    ],
+    "upstream_tests_sha256": "489336fcb2873292c7b2bf0479cae2c3329b9ee541633b7ffcd69cf5a96d32bd",
+    "provenance_sha256": "7483d8b675a9ebd21e5ed1c4687ed55db964bd6f919417d617653fc534502660"
+  },
+  "baseline_revision": "218aa9fbbc45c28d3ad9b0a7e6bc38f41651a580"
+}
