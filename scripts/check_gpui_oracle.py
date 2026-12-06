@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    core_async_image = json.loads((ROOT / 'results/provenance/core-async-image.json').read_text())
+    if (core_async_image.get('kind') != 'gpui-test-assertions'
+            or core_async_image.get('zed_revision') != PIN
+            or core_async_image.get('zed_clean') is not True
+            or core_async_image.get('source_path') != 'crates/gpui/src/executor.rs'
+            or core_async_image.get('upstream_tests_passed') is not True
+            or core_async_image.get('upstream_tests_failed') != 0
+            or len(core_async_image.get('upstream_tests_ran', [])) != 7
+            or core_async_image.get('cases_sha256') != sha(ROOT / 'core_async_image_cases.json')
+            or core_async_image.get('reference_sha256') != sha(ROOT / 'core-async-image-reference.ndjson')):
+        raise ValueError('core async image assertion evidence is invalid')
     core_semantics = json.loads((ROOT / 'results/provenance/core-semantics.json').read_text())
     if (core_semantics.get('kind') != 'gpui-test-assertions'
             or core_semantics.get('zed_revision') != PIN

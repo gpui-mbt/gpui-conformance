@@ -1,0 +1,469 @@
+{
+  "family": "hang-incidents",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "serialized_incident_reports_presented_seal_fields",
+      "expected": {
+        "phase": "steady",
+        "trigger": "threshold",
+        "during_active_use": false,
+        "start_ms": 100.0,
+        "active_ms": 300.0,
+        "stall_ms": 150.0,
+        "dirty_to_present_ms": 300.0,
+        "sealed_by": "present",
+        "busy_fraction": 0.72,
+        "event_count": 4,
+        "small_poll_count": 2,
+        "small_poll_total_ms": 1.0,
+        "dropped_events": 0,
+        "journal_discontinuous": false,
+        "contributors": [
+          {
+            "kind": "task_poll",
+            "start": 150.0,
+            "duration": 150.0,
+            "depth": 0
+          }
+        ],
+        "contributors_elided": 2
+      },
+      "actual": {
+        "phase": "steady",
+        "trigger": "threshold",
+        "during_active_use": false,
+        "start_ms": 100,
+        "active_ms": 300,
+        "stall_ms": 150,
+        "dirty_to_present_ms": 300,
+        "sealed_by": "present",
+        "busy_fraction": 0.72,
+        "event_count": 4,
+        "small_poll_count": 2,
+        "small_poll_total_ms": 1,
+        "dropped_events": 0,
+        "journal_discontinuous": false,
+        "contributors": [
+          {
+            "kind": "task_poll",
+            "start": 150,
+            "duration": 150,
+            "depth": 0
+          }
+        ],
+        "contributors_elided": 2
+      },
+      "match": true
+    },
+    {
+      "id": "serialized_incident_reports_idle_seal_fields",
+      "expected": {
+        "phase": "startup",
+        "trigger": "threshold",
+        "during_active_use": false,
+        "start_ms": 200.0,
+        "active_ms": 60.0,
+        "stall_ms": 60.0,
+        "dirty_to_present_ms": null,
+        "sealed_by": "idle",
+        "busy_fraction": 1.0,
+        "event_count": 1,
+        "small_poll_count": 0,
+        "small_poll_total_ms": 0.0,
+        "dropped_events": 0,
+        "journal_discontinuous": false,
+        "contributors": [
+          {
+            "kind": "task_poll",
+            "start": 200.0,
+            "duration": 60.0,
+            "depth": 0
+          }
+        ],
+        "contributors_elided": 0
+      },
+      "actual": {
+        "phase": "startup",
+        "trigger": "threshold",
+        "during_active_use": false,
+        "start_ms": 200,
+        "active_ms": 60,
+        "stall_ms": 60,
+        "dirty_to_present_ms": null,
+        "sealed_by": "idle",
+        "busy_fraction": 1,
+        "event_count": 1,
+        "small_poll_count": 0,
+        "small_poll_total_ms": 0,
+        "dropped_events": 0,
+        "journal_discontinuous": false,
+        "contributors": [
+          {
+            "kind": "task_poll",
+            "start": 200,
+            "duration": 60,
+            "depth": 0
+          }
+        ],
+        "contributors_elided": 0
+      },
+      "match": true
+    },
+    {
+      "id": "phase_is_startup_until_the_first_present",
+      "expected": {
+        "none": "startup",
+        "after": "startup",
+        "equal": "steady",
+        "before": "steady"
+      },
+      "actual": {
+        "none": "startup",
+        "after": "startup",
+        "equal": "steady",
+        "before": "steady"
+      },
+      "match": true
+    },
+    {
+      "id": "busy_fraction_excludes_small_polls_outside_the_active_window",
+      "expected": {
+        "busy": 0.5
+      },
+      "actual": {
+        "busy": 0.5
+      },
+      "match": true
+    },
+    {
+      "id": "an_interval_of_small_work_over_budget_is_an_incident",
+      "expected": {
+        "trigger": "late_frame",
+        "contributors": 3,
+        "first_duration": 8.0,
+        "stall": 8.0,
+        "dirty": 150.0,
+        "sealed_by": "present"
+      },
+      "actual": {
+        "trigger": "late_frame",
+        "contributors": 3,
+        "first_duration": 8,
+        "stall": 8,
+        "dirty": 150,
+        "sealed_by": "present"
+      },
+      "match": true
+    },
+    {
+      "id": "a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+      "expected": {
+        "budget_none": true,
+        "observed_some": true,
+        "observed_contributors": 1,
+        "observed_discontinuous": true,
+        "clean_some": true
+      },
+      "actual": {
+        "budget_none": true,
+        "observed_some": true,
+        "observed_contributors": 1,
+        "observed_discontinuous": true,
+        "clean_some": true
+      },
+      "match": true
+    },
+    {
+      "id": "a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+      "expected": {
+        "none": true
+      },
+      "actual": {
+        "none": true
+      },
+      "match": true
+    },
+    {
+      "id": "active_use_counts_time_within_a_minute_of_deliberate_input",
+      "expected": {
+        "values": [
+          0.0,
+          0.0,
+          3000.0,
+          8000.0,
+          1000.0,
+          0.0,
+          0.0,
+          4000.0,
+          10000.0
+        ],
+        "active_79_80": true,
+        "active_100_101": true,
+        "active_141_142": false,
+        "active_66_70": false
+      },
+      "actual": {
+        "values": [
+          0,
+          0,
+          3000,
+          8000,
+          1000,
+          0,
+          0,
+          4000,
+          10000
+        ],
+        "active_79_80": true,
+        "active_100_101": true,
+        "active_141_142": false,
+        "active_66_70": false
+      },
+      "match": true
+    },
+    {
+      "id": "only_single_events_over_the_frame_budget_are_blocking_work",
+      "expected": {
+        "none": true,
+        "some": true,
+        "trigger": "blocking_work",
+        "contributors": 1
+      },
+      "actual": {
+        "none": true,
+        "some": true,
+        "trigger": "blocking_work",
+        "contributors": 1
+      },
+      "match": true
+    },
+    {
+      "id": "late_frames_are_budget_hangs",
+      "expected": {
+        "late": {
+          "some": true,
+          "trigger": "late_frame",
+          "contributors": 2
+        },
+        "signal_late": {
+          "some": true,
+          "trigger": "late_frame",
+          "contributors": 1
+        },
+        "on_time": {
+          "some": false,
+          "trigger": "none",
+          "contributors": 0
+        },
+        "no_signal": {
+          "some": false,
+          "trigger": "none",
+          "contributors": 0
+        },
+        "fast_on_time": {
+          "some": false,
+          "trigger": "none",
+          "contributors": 0
+        },
+        "fast_late": {
+          "some": true,
+          "trigger": "late_frame",
+          "contributors": 1
+        }
+      },
+      "actual": {
+        "late": {
+          "some": true,
+          "trigger": "late_frame",
+          "contributors": 2
+        },
+        "signal_late": {
+          "some": true,
+          "trigger": "late_frame",
+          "contributors": 1
+        },
+        "on_time": {
+          "some": false,
+          "trigger": "none",
+          "contributors": 0
+        },
+        "no_signal": {
+          "some": false,
+          "trigger": "none",
+          "contributors": 0
+        },
+        "fast_on_time": {
+          "some": false,
+          "trigger": "none",
+          "contributors": 0
+        },
+        "fast_late": {
+          "some": true,
+          "trigger": "late_frame",
+          "contributors": 1
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "serialized_contributors_are_chronological_with_nesting_depths",
+      "expected": {
+        "stall": 40.0,
+        "serialized": {
+          "phase": "steady",
+          "trigger": "threshold",
+          "during_active_use": false,
+          "start_ms": 0.0,
+          "active_ms": 80.0,
+          "stall_ms": 40.0,
+          "dirty_to_present_ms": null,
+          "sealed_by": "idle",
+          "busy_fraction": 1.0,
+          "event_count": 3,
+          "small_poll_count": 0,
+          "small_poll_total_ms": 0.0,
+          "dropped_events": 0,
+          "journal_discontinuous": false,
+          "contributors": [
+            {
+              "kind": "input",
+              "input_kind": "mouse_move",
+              "start": 0.0,
+              "duration": 40.0,
+              "caused_invalidation": true,
+              "depth": 0
+            },
+            {
+              "kind": "draw",
+              "window_id": 3037165,
+              "start": 1.0,
+              "duration": 38.0,
+              "dirty_to_draw": 39.0,
+              "invalidations": 1,
+              "depth": 1
+            },
+            {
+              "kind": "task_poll",
+              "start": 50.0,
+              "duration": 20.0,
+              "depth": 0
+            }
+          ],
+          "contributors_elided": 0
+        }
+      },
+      "actual": {
+        "stall": 40,
+        "serialized": {
+          "phase": "steady",
+          "trigger": "threshold",
+          "during_active_use": false,
+          "start_ms": 0,
+          "active_ms": 80,
+          "stall_ms": 40,
+          "dirty_to_present_ms": null,
+          "sealed_by": "idle",
+          "busy_fraction": 1,
+          "event_count": 3,
+          "small_poll_count": 0,
+          "small_poll_total_ms": 0,
+          "dropped_events": 0,
+          "journal_discontinuous": false,
+          "contributors": [
+            {
+              "kind": "input",
+              "input_kind": "mouse_move",
+              "start": 0,
+              "duration": 40,
+              "caused_invalidation": true,
+              "depth": 0
+            },
+            {
+              "kind": "draw",
+              "window_id": 3037165,
+              "start": 1,
+              "duration": 38,
+              "dirty_to_draw": 39,
+              "invalidations": 1,
+              "depth": 1
+            },
+            {
+              "kind": "task_poll",
+              "start": 50,
+              "duration": 20,
+              "depth": 0
+            }
+          ],
+          "contributors_elided": 0
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "first_present_at_latches_on_the_first_observed_presentation",
+      "expected": {
+        "before_none": true,
+        "latched": 100.0,
+        "still": 100.0
+      },
+      "actual": {
+        "before_none": true,
+        "latched": 100,
+        "still": 100
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/profiler/hang.rs::a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+    "test:crates/gpui/src/profiler/hang.rs::a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+    "test:crates/gpui/src/profiler/hang.rs::active_use_counts_time_within_a_minute_of_deliberate_input",
+    "test:crates/gpui/src/profiler/hang.rs::an_interval_of_small_work_over_budget_is_an_incident",
+    "test:crates/gpui/src/profiler/hang.rs::busy_fraction_excludes_small_polls_outside_the_active_window",
+    "test:crates/gpui/src/profiler/hang.rs::first_present_at_latches_on_the_first_observed_presentation",
+    "test:crates/gpui/src/profiler/hang.rs::late_frames_are_budget_hangs",
+    "test:crates/gpui/src/profiler/hang.rs::only_single_events_over_the_frame_budget_are_blocking_work",
+    "test:crates/gpui/src/profiler/hang.rs::phase_is_startup_until_the_first_present",
+    "test:crates/gpui/src/profiler/hang.rs::serialized_contributors_are_chronological_with_nesting_depths",
+    "test:crates/gpui/src/profiler/hang.rs::serialized_incident_reports_idle_seal_fields",
+    "test:crates/gpui/src/profiler/hang.rs::serialized_incident_reports_presented_seal_fields"
+  ],
+  "cases_sha256": "13fd04aff1c70dd66fc4a12d249c76ca48efb3c0fc4be6cbfa1fe21b9093e15a",
+  "reference_sha256": "648aca4b663f0ac26b72b35d0170bf39855c444b022d59ad0b3545b27fe67bde",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/profiler/hang.rs",
+    "source_sha256": "1d32f5e43c0b61ddbd8083662ad3a129f67f66c9c607dd555c98c9cefa041c7e",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked --features profiler -- profiler::hang::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "profiler::hang::tests::a_journal_gap_suppresses_budget_inference_but_retains_observed_hangs",
+      "profiler::hang::tests::a_slow_frame_with_little_foreground_spend_is_not_an_incident",
+      "profiler::hang::tests::active_use_counts_time_within_a_minute_of_deliberate_input",
+      "profiler::hang::tests::an_interval_of_small_work_over_budget_is_an_incident",
+      "profiler::hang::tests::busy_fraction_excludes_small_polls_outside_the_active_window",
+      "profiler::hang::tests::first_present_at_latches_on_the_first_observed_presentation",
+      "profiler::hang::tests::late_frames_are_budget_hangs",
+      "profiler::hang::tests::only_single_events_over_the_frame_budget_are_blocking_work",
+      "profiler::hang::tests::phase_is_startup_until_the_first_present",
+      "profiler::hang::tests::serialized_contributors_are_chronological_with_nesting_depths",
+      "profiler::hang::tests::serialized_incident_reports_idle_seal_fields",
+      "profiler::hang::tests::serialized_incident_reports_presented_seal_fields"
+    ],
+    "upstream_tests_sha256": "9ad377a1523c10ef53a60996f43506cac7106f56c8f4150c44acdbf5e6731ce1",
+    "provenance_sha256": "dfeba2afa60df6a1ce7c126863b224f2c05f011cb76ac96cee472de81f18a78c"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}

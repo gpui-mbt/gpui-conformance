@@ -70,6 +70,34 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'core-async-image': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/executor.rs',
+        'module': '',
+        'cases': 'core_async_image_cases.json',
+        'reference': 'core-async-image-reference.ndjson',
+        'provenance': 'results/provenance/core-async-image.json',
+        'tests': {
+            'elements/uniform_list.rs::elements::uniform_list::test::': (
+                'test_item_positions_far_down_long_list',
+                'test_scroll_strategy_nearest',
+            ),
+            'executor.rs::executor::test::': (
+                'sanity_test_tasks_run',
+                'send_foreground_executor_submits_from_worker',
+            ),
+            'platform.rs::platform::image_tests::': (
+                'test_image_to_image_data_applies_exif_orientation',
+                'test_svg_image_to_image_data_converts_to_bgra',
+                'test_animated_webp_image_to_image_data_decodes_frames',
+            ),
+        },
+        'limitation': ('The candidate models uniform-list item tops past the f32 precision '
+                       'boundary and nearest visible ranges, foreground executor task '
+                       'submission, and image conversion outcomes (EXIF rotation, BGRA order '
+                       'and animated WebP frame metadata). It does not execute the async '
+                       'runtime or decode images.'),
+    },
     'core-semantics': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/util.rs',

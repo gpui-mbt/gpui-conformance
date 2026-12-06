@@ -1,0 +1,161 @@
+{
+  "family": "animation-state",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_animation_parent",
+      "expected": {
+        "chain": "div.id.with_animation.child",
+        "parent": true
+      },
+      "actual": {
+        "chain": "div.id.with_animation.child",
+        "parent": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_spring_animation_parent",
+      "expected": {
+        "chain": "div.id.with_spring.child",
+        "parent": true
+      },
+      "actual": {
+        "chain": "div.id.with_spring.child",
+        "parent": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_capped_animation_hands_off_without_its_cap",
+      "expected": {
+        "deltas": [
+          0.0,
+          1.0,
+          0.0,
+          0.5
+        ]
+      },
+      "actual": {
+        "deltas": [
+          0,
+          1,
+          0,
+          0.5
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_sooner_cap_replaces_the_pending_one",
+      "expected": {
+        "deltas": [
+          0.0,
+          0.25,
+          0.375,
+          0.5
+        ]
+      },
+      "actual": {
+        "deltas": [
+          0,
+          0.25,
+          0.375,
+          0.5
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_synced_steps_render_once_each",
+      "expected": {
+        "deltas": [
+          0.0,
+          0.0,
+          0.14285714285714285,
+          0.2857142857142857,
+          0.42857142857142855,
+          0.5714285714285714,
+          0.7142857142857143,
+          0.8571428571428571,
+          0.0
+        ]
+      },
+      "actual": {
+        "deltas": [
+          0,
+          0,
+          0.14285714285714285,
+          0.2857142857142857,
+          0.42857142857142855,
+          0.5714285714285714,
+          0.7142857142857143,
+          0.8571428571428571,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_sooner_step_replaces_the_pending_one",
+      "expected": {
+        "deltas": [
+          0.0,
+          0.1,
+          0.2,
+          0.2,
+          0.3
+        ]
+      },
+      "actual": {
+        "deltas": [
+          0,
+          0.1,
+          0.2,
+          0.2,
+          0.3
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/animation.rs::test_animation_parent",
+    "test:crates/gpui/src/elements/animation.rs::test_capped_animation_hands_off_without_its_cap",
+    "test:crates/gpui/src/elements/animation.rs::test_sooner_cap_replaces_the_pending_one",
+    "test:crates/gpui/src/elements/animation.rs::test_sooner_step_replaces_the_pending_one",
+    "test:crates/gpui/src/elements/animation.rs::test_spring_animation_parent",
+    "test:crates/gpui/src/elements/animation.rs::test_synced_steps_render_once_each"
+  ],
+  "cases_sha256": "15991093b7f868e917ea9d9059536b60cd3bd8d41d5e70a3bc6e9d4f587398c6",
+  "reference_sha256": "1d096d86cd3e9ecf85f23fcf83f5ccf3cc07afc85b3d975664b40962102ae0be",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/animation.rs",
+    "source_sha256": "cc20534ef8a4ce307176a432768c398f6a7b9626851e8623abd7427dcc286267",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::animation::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::animation::tests::test_animation_parent",
+      "elements::animation::tests::test_capped_animation_hands_off_without_its_cap",
+      "elements::animation::tests::test_sooner_cap_replaces_the_pending_one",
+      "elements::animation::tests::test_sooner_step_replaces_the_pending_one",
+      "elements::animation::tests::test_spring_animation_parent",
+      "elements::animation::tests::test_synced_steps_render_once_each"
+    ],
+    "upstream_tests_sha256": "eac1768bf8923c2e8473ee91fedf4661896c2c72f1c58d279e6b263bffebca32",
+    "provenance_sha256": "6ddeab4c3c557f734cae923117135b2407ab8009b3e6e6ad4c0b8aa0c7e6fc45"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}

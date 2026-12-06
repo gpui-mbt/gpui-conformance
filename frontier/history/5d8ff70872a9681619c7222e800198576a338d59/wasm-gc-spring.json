@@ -1,0 +1,207 @@
+{
+  "family": "spring",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "spring_targets_resolve_typed_outputs",
+      "expected": {
+        "float_target": true,
+        "float_resolve": true,
+        "pixels_target": true,
+        "pixels_resolve": true,
+        "bool_false": true,
+        "bool_true": true,
+        "phase_resolve": true
+      },
+      "actual": {
+        "float_target": true,
+        "float_resolve": true,
+        "pixels_target": true,
+        "pixels_resolve": true,
+        "bool_false": true,
+        "bool_true": true,
+        "phase_resolve": true
+      },
+      "match": true
+    },
+    {
+      "id": "animation_phases_interpolate_over_arbitrary_ranges",
+      "expected": {
+        "stretched": true,
+        "clamped": true,
+        "extrapolated": true
+      },
+      "actual": {
+        "stretched": true,
+        "clamped": true,
+        "extrapolated": true
+      },
+      "match": true
+    },
+    {
+      "id": "hsla_interpolation_takes_the_shortest_hue_path",
+      "expected": {
+        "hue": true,
+        "saturation": true,
+        "lightness": true,
+        "alpha": true
+      },
+      "actual": {
+        "hue": true,
+        "saturation": true,
+        "lightness": true,
+        "alpha": true
+      },
+      "match": true
+    },
+    {
+      "id": "propagators_compose_and_have_expected_determinant",
+      "expected": {
+        "composed": true,
+        "determinant": true
+      },
+      "actual": {
+        "composed": true,
+        "determinant": true
+      },
+      "match": true
+    },
+    {
+      "id": "step_preserves_semigroup_for_every_damping_regime",
+      "expected": {
+        "positions": true,
+        "velocities": true
+      },
+      "actual": {
+        "positions": true,
+        "velocities": true
+      },
+      "match": true
+    },
+    {
+      "id": "ramp_tracks_steady_state_lag",
+      "expected": {
+        "position": true,
+        "velocity": true
+      },
+      "actual": {
+        "position": true,
+        "velocity": true
+      },
+      "match": true
+    },
+    {
+      "id": "settling_requires_low_velocity",
+      "expected": {
+        "moving": true,
+        "slow": true
+      },
+      "actual": {
+        "moving": true,
+        "slow": true
+      },
+      "match": true
+    },
+    {
+      "id": "settle_time_is_conservative_for_every_damping_regime",
+      "expected": {
+        "finite": true,
+        "settled": true
+      },
+      "actual": {
+        "finite": true,
+        "settled": true
+      },
+      "match": true
+    },
+    {
+      "id": "settle_time_accounts_for_motion_outside_an_instantaneous_tolerance",
+      "expected": {
+        "initially_settled": true,
+        "positive": true,
+        "settled_after": true
+      },
+      "actual": {
+        "initially_settled": true,
+        "positive": true,
+        "settled_after": true
+      },
+      "match": true
+    },
+    {
+      "id": "undamped_spring_never_settles",
+      "expected": {
+        "never_settles": true
+      },
+      "actual": {
+        "never_settles": true
+      },
+      "match": true
+    },
+    {
+      "id": "sampled_easing_has_exact_endpoints_and_can_overshoot",
+      "expected": {
+        "finite": true,
+        "start": true,
+        "end": true,
+        "overshoot": true
+      },
+      "actual": {
+        "finite": true,
+        "start": true,
+        "end": true,
+        "overshoot": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/spring.rs::animation_phases_interpolate_over_arbitrary_ranges",
+    "test:crates/gpui/src/spring.rs::hsla_interpolation_takes_the_shortest_hue_path",
+    "test:crates/gpui/src/spring.rs::propagators_compose_and_have_expected_determinant",
+    "test:crates/gpui/src/spring.rs::ramp_tracks_steady_state_lag",
+    "test:crates/gpui/src/spring.rs::sampled_easing_has_exact_endpoints_and_can_overshoot",
+    "test:crates/gpui/src/spring.rs::settle_time_accounts_for_motion_outside_an_instantaneous_tolerance",
+    "test:crates/gpui/src/spring.rs::settle_time_is_conservative_for_every_damping_regime",
+    "test:crates/gpui/src/spring.rs::settling_requires_low_velocity",
+    "test:crates/gpui/src/spring.rs::spring_targets_resolve_typed_outputs",
+    "test:crates/gpui/src/spring.rs::step_preserves_semigroup_for_every_damping_regime",
+    "test:crates/gpui/src/spring.rs::undamped_spring_never_settles"
+  ],
+  "cases_sha256": "c6f61e2d49f18f9c03e4d4283f84f6a962b3086612377ee315b3e3c777ff798c",
+  "reference_sha256": "7c430938b92f9a02d3cbece90fb81005737f8a006471457f92dc6df0dfaa8ea4",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/spring.rs",
+    "source_sha256": "1cdc32dc3fd2d2b8cbdc7809e51c276ced938592dd08083fe7cc063a02086663",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- spring::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "spring::tests::animation_phases_interpolate_over_arbitrary_ranges",
+      "spring::tests::hsla_interpolation_takes_the_shortest_hue_path",
+      "spring::tests::propagators_compose_and_have_expected_determinant",
+      "spring::tests::ramp_tracks_steady_state_lag",
+      "spring::tests::sampled_easing_has_exact_endpoints_and_can_overshoot",
+      "spring::tests::settle_time_accounts_for_motion_outside_an_instantaneous_tolerance",
+      "spring::tests::settle_time_is_conservative_for_every_damping_regime",
+      "spring::tests::settling_requires_low_velocity",
+      "spring::tests::spring_targets_resolve_typed_outputs",
+      "spring::tests::step_preserves_semigroup_for_every_damping_regime",
+      "spring::tests::undamped_spring_never_settles"
+    ],
+    "upstream_tests_sha256": "4bff29d967ad6487c75032f3b1d1b0d7ddede8d8c2b7ebc260393a9468c8cda2",
+    "provenance_sha256": "bfe27b59288300c6cdaa5e70e72516a7f8d73e74aa4f7884ebf7b5abff394de3"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}

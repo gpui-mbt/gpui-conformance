@@ -1,0 +1,7 @@
+{"id":"test_item_positions_far_down_long_list","value":{"pairs":[[9000002,-16],[9000003,8],[9000004,32],[9000005,56],[9000006,80],[9000007,104],[9000008,128],[9000009,152],[9000010,176]]}}
+{"id":"test_scroll_strategy_nearest","value":{"next_no_scroll":9,"next_scroll":37,"prev_no_scroll":9,"prev_scroll":37,"wrap_range":[0,10],"prev_last_range":[37,47]}}
+{"id":"sanity_test_tasks_run","value":{"ran":true}}
+{"id":"send_foreground_executor_submits_from_worker","value":{"submitted":true,"on_main":true,"value":42}}
+{"id":"test_image_to_image_data_applies_exif_orientation","value":{"size":[16,32],"first":[255,255,255,255],"last":[0,0,0,255]}}
+{"id":"test_svg_image_to_image_data_converts_to_bgra","value":{"pixel":[248,189,56,255]}}
+{"id":"test_animated_webp_image_to_image_data_decodes_frames","value":{"frames":2,"size":[1,1],"delay0":100,"delay1":100}}

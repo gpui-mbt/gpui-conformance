@@ -1,0 +1,135 @@
+{
+  "family": "core-semantics",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_with_timeout",
+      "expected": {
+        "ready_ok": true,
+        "timer_err": true,
+        "advanced_err": true
+      },
+      "actual": {
+        "ready_ok": true,
+        "timer_err": true,
+        "advanced_err": true
+      },
+      "match": true
+    },
+    {
+      "id": "endpoints_balance",
+      "expected": {
+        "curves_nonempty": true,
+        "balanced": true
+      },
+      "actual": {
+        "curves_nonempty": true,
+        "balanced": true
+      },
+      "match": true
+    },
+    {
+      "id": "text_measurement_depends_only_on_its_inputs",
+      "expected": {
+        "probe_matches_fresh": true,
+        "unconstrained_wider": true,
+        "probe_keeeps_paint_lines": true,
+        "wide_shorter": true,
+        "final_takes_wide": true,
+        "reuse_same": true,
+        "reuse_changed": false
+      },
+      "actual": {
+        "probe_matches_fresh": true,
+        "unconstrained_wider": true,
+        "probe_keeeps_paint_lines": true,
+        "wide_shorter": true,
+        "final_takes_wide": true,
+        "reuse_same": true,
+        "reuse_changed": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_into_element_for",
+      "expected": {
+        "static_str": true,
+        "owned_string": true,
+        "cow": true,
+        "shared": true
+      },
+      "actual": {
+        "static_str": true,
+        "owned_string": true,
+        "cow": true,
+        "shared": true
+      },
+      "match": true
+    },
+    {
+      "id": "text_macro_id",
+      "expected": {
+        "stable_equal": true,
+        "unstable_unequal": true
+      },
+      "actual": {
+        "stable_equal": true,
+        "unstable_unequal": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_actions_definition",
+      "expected": {
+        "first": 7,
+        "second": 7,
+        "compiles": true
+      },
+      "actual": {
+        "first": 7,
+        "second": 7,
+        "compiles": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/text.rs::test_into_element_for",
+    "test:crates/gpui/src/elements/text.rs::text_macro_id",
+    "test:crates/gpui/src/elements/text.rs::text_measurement_depends_only_on_its_inputs",
+    "test:crates/gpui/src/keymap/context.rs::test_actions_definition",
+    "test:crates/gpui/src/path_winding.rs::endpoints_balance",
+    "test:crates/gpui/src/util.rs::test_with_timeout"
+  ],
+  "cases_sha256": "fbd1d370c0ddc5a05ccb3de58b39fcc508d0b5f39680ec2be0ea393fd2441038",
+  "reference_sha256": "011d8369ebf2737f91f767b3b2c9202da7f0840f8c97a3ccd7728024cbac5342",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/util.rs",
+    "source_sha256": "04397f667bf5d890cce690b96441cd5b8f5eb0a5dd2942ce27b0314be38fa636",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::text::tests:: keymap::context::tests:: path_winding::tests:: util::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::text::tests::test_into_element_for",
+      "elements::text::tests::text_macro_id",
+      "elements::text::tests::text_measurement_depends_only_on_its_inputs",
+      "keymap::context::tests::test_actions_definition",
+      "path_winding::tests::endpoints_balance",
+      "util::tests::test_with_timeout"
+    ],
+    "upstream_tests_sha256": "98f263c5bed2796642d1fcea630a001d40559dd63c5161e1d8d8e3640f9e8aa9",
+    "provenance_sha256": "7f48754efd047eea9457cbca53b95432feac96caacb5660b5adddfa1c99a5d6b"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}

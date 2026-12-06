@@ -1,0 +1,197 @@
+{
+  "family": "window-paint",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_empty_shadow_bounds_are_not_painted",
+      "expected": {
+        "degenerate_empty": true,
+        "collapsed_empty": true,
+        "normal_painted": true
+      },
+      "actual": {
+        "degenerate_empty": true,
+        "collapsed_empty": true,
+        "normal_painted": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid",
+      "expected": {
+        "holes_empty": true
+      },
+      "actual": {
+        "holes_empty": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_nonempty_content_masks_keep_covering_fractional_edges",
+      "expected": {
+        "scale1": {
+          "left": 30,
+          "top": 40,
+          "right": 31,
+          "bottom": 41
+        },
+        "scale2": {
+          "left": 60,
+          "top": 80,
+          "right": 61,
+          "bottom": 81
+        }
+      },
+      "actual": {
+        "scale1": {
+          "left": 30,
+          "top": 40,
+          "right": 31,
+          "bottom": 41
+        },
+        "scale2": {
+          "left": 60,
+          "top": 80,
+          "right": 61,
+          "bottom": 81
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "test_underline_exclusions_preserve_helvetica_warning_edge",
+      "expected": {
+        "bounds": [
+          6,
+          48
+        ],
+        "point": [
+          6,
+          28
+        ],
+        "first_column": 28,
+        "last_column": 47,
+        "count": 20
+      },
+      "actual": {
+        "bounds": [
+          6,
+          48
+        ],
+        "point": [
+          6,
+          28
+        ],
+        "first_column": 28,
+        "last_column": 47,
+        "count": 20
+      },
+      "match": true
+    },
+    {
+      "id": "test_underline_exclusions_preserve_content_mask_and_opacity",
+      "expected": {
+        "scale1": [
+          [
+            4,
+            6
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "scale2": [
+          [
+            8,
+            12
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "vertical1": [
+          10,
+          12
+        ],
+        "vertical2": [
+          20,
+          24
+        ],
+        "alpha": 0.125,
+        "restored": true
+      },
+      "actual": {
+        "scale1": [
+          [
+            4,
+            6
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "scale2": [
+          [
+            8,
+            12
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "vertical1": [
+          10,
+          12
+        ],
+        "vertical2": [
+          20,
+          24
+        ],
+        "alpha": 0.125,
+        "restored": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid",
+    "test:crates/gpui/src/window.rs::test_empty_shadow_bounds_are_not_painted",
+    "test:crates/gpui/src/window.rs::test_nonempty_content_masks_keep_covering_fractional_edges",
+    "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_content_mask_and_opacity",
+    "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_helvetica_warning_edge"
+  ],
+  "cases_sha256": "a86961544827594b4eb76e8c70ae3ddcd3e9a44c4be29ed7f3d3ae67c873465e",
+  "reference_sha256": "70a15a37ae5e9c710769b860028135bbf6b07e22d6bbf514a2d1efd6e55f5061",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid",
+      "window::tests::test_empty_shadow_bounds_are_not_painted",
+      "window::tests::test_nonempty_content_masks_keep_covering_fractional_edges",
+      "window::tests::test_underline_exclusions_preserve_content_mask_and_opacity",
+      "window::tests::test_underline_exclusions_preserve_helvetica_warning_edge"
+    ],
+    "upstream_tests_sha256": "7f975c777da5b1d9db998b8c6037e925bd1d2f5c9374eefe245159eb161a4449",
+    "provenance_sha256": "4236674e5f26e2eb6e73258e713ceccba72c74ff546934ce3569fe0197799d95"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}

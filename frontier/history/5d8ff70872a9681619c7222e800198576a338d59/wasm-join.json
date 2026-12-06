@@ -1,0 +1,294 @@
+{
+  "family": "bounds-join",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "disjoint-nonempty",
+      "expected": {
+        "join": [
+          5.0,
+          0.0,
+          20.0,
+          10.0
+        ],
+        "union": [
+          5.0,
+          0.0,
+          20.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          0,
+          20,
+          10
+        ],
+        "union": [
+          5,
+          0,
+          20,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "empty-right",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          0,
+          0,
+          10,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "empty-left",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          0,
+          0,
+          10,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "default-left",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          10.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          0,
+          0,
+          10,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "zero-height-right",
+      "expected": {
+        "join": [
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ],
+        "union": [
+          2.0,
+          0.0,
+          8.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "union": [
+          2,
+          0,
+          8,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "both-empty",
+      "expected": {
+        "join": [
+          2.0,
+          0.0,
+          7.0,
+          0.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          9.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          2,
+          0,
+          7,
+          0
+        ],
+        "union": [
+          0,
+          0,
+          9,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "both-empty-swapped",
+      "expected": {
+        "join": [
+          0.0,
+          0.0,
+          0.0,
+          10.0
+        ],
+        "union": [
+          0.0,
+          0.0,
+          9.0,
+          10.0
+        ]
+      },
+      "actual": {
+        "join": [
+          0,
+          0,
+          0,
+          10
+        ],
+        "union": [
+          0,
+          0,
+          9,
+          10
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "fractional-overlap",
+      "expected": {
+        "join": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ],
+        "union": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ]
+      },
+      "actual": {
+        "join": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ],
+        "union": [
+          -2.5,
+          -1.25,
+          3.75,
+          2.5
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_test": "test:crates/gpui/src/geometry.rs::test_bounds_join",
+  "cases_sha256": "ab32f6f223ddfc7f1230ac395c245ec12a09217795d35d76b3b28426f53e7b08",
+  "reference_sha256": "53e6661535692532dc60a31122b9e94afb094e5e0a8158d6794dcbe0c52f5437",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- geometry::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "geometry::tests::test_bounds_intersects",
+      "geometry::tests::test_bounds_join",
+      "geometry::tests::test_pixels_to_i32"
+    ],
+    "upstream_tests_sha256": "040bfa3836428945a4e424b1698ba57cd35e0f81124d19d284ad89dffe5c9243",
+    "provenance_sha256": "a7deed1d1e8e33711647e674aec52c244b44b31251407115f6cff75904168057",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}

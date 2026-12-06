@@ -1,0 +1,269 @@
+{
+  "family": "core-async-image",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_item_positions_far_down_long_list",
+      "expected": {
+        "pairs": [
+          [
+            9000002,
+            -16
+          ],
+          [
+            9000003,
+            8
+          ],
+          [
+            9000004,
+            32
+          ],
+          [
+            9000005,
+            56
+          ],
+          [
+            9000006,
+            80
+          ],
+          [
+            9000007,
+            104
+          ],
+          [
+            9000008,
+            128
+          ],
+          [
+            9000009,
+            152
+          ],
+          [
+            9000010,
+            176
+          ]
+        ]
+      },
+      "actual": {
+        "pairs": [
+          [
+            9000002,
+            -16
+          ],
+          [
+            9000003,
+            8
+          ],
+          [
+            9000004,
+            32
+          ],
+          [
+            9000005,
+            56
+          ],
+          [
+            9000006,
+            80
+          ],
+          [
+            9000007,
+            104
+          ],
+          [
+            9000008,
+            128
+          ],
+          [
+            9000009,
+            152
+          ],
+          [
+            9000010,
+            176
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_scroll_strategy_nearest",
+      "expected": {
+        "next_no_scroll": 9,
+        "next_scroll": 37,
+        "prev_no_scroll": 9,
+        "prev_scroll": 37,
+        "wrap_range": [
+          0,
+          10
+        ],
+        "prev_last_range": [
+          37,
+          47
+        ]
+      },
+      "actual": {
+        "next_no_scroll": 9,
+        "next_scroll": 37,
+        "prev_no_scroll": 9,
+        "prev_scroll": 37,
+        "wrap_range": [
+          0,
+          10
+        ],
+        "prev_last_range": [
+          37,
+          47
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "sanity_test_tasks_run",
+      "expected": {
+        "ran": true
+      },
+      "actual": {
+        "ran": true
+      },
+      "match": true
+    },
+    {
+      "id": "send_foreground_executor_submits_from_worker",
+      "expected": {
+        "submitted": true,
+        "on_main": true,
+        "value": 42
+      },
+      "actual": {
+        "submitted": true,
+        "on_main": true,
+        "value": 42
+      },
+      "match": true
+    },
+    {
+      "id": "test_image_to_image_data_applies_exif_orientation",
+      "expected": {
+        "size": [
+          16,
+          32
+        ],
+        "first": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "last": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "actual": {
+        "size": [
+          16,
+          32
+        ],
+        "first": [
+          255,
+          255,
+          255,
+          255
+        ],
+        "last": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_svg_image_to_image_data_converts_to_bgra",
+      "expected": {
+        "pixel": [
+          248,
+          189,
+          56,
+          255
+        ]
+      },
+      "actual": {
+        "pixel": [
+          248,
+          189,
+          56,
+          255
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_animated_webp_image_to_image_data_decodes_frames",
+      "expected": {
+        "frames": 2,
+        "size": [
+          1,
+          1
+        ],
+        "delay0": 100,
+        "delay1": 100
+      },
+      "actual": {
+        "frames": 2,
+        "size": [
+          1,
+          1
+        ],
+        "delay0": 100,
+        "delay1": 100
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/uniform_list.rs::test_item_positions_far_down_long_list",
+    "test:crates/gpui/src/elements/uniform_list.rs::test_scroll_strategy_nearest",
+    "test:crates/gpui/src/executor.rs::sanity_test_tasks_run",
+    "test:crates/gpui/src/executor.rs::send_foreground_executor_submits_from_worker",
+    "test:crates/gpui/src/platform.rs::test_animated_webp_image_to_image_data_decodes_frames",
+    "test:crates/gpui/src/platform.rs::test_image_to_image_data_applies_exif_orientation",
+    "test:crates/gpui/src/platform.rs::test_svg_image_to_image_data_converts_to_bgra"
+  ],
+  "cases_sha256": "fe7b82e29bbbcdeac7410407fac2d73c4ee60bce82d5281a6ade37ede04f01bc",
+  "reference_sha256": "30841523ed58d775370678160f10eb02c2baa795e16e75408cb313d2cae32f29",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/executor.rs",
+    "source_sha256": "b13aff39d4731ef657f9f91b4870f2bcf0bccc8433499ae6370ef1875ff00e12",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::uniform_list::test:: executor::test:: platform::image_tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::uniform_list::test::test_item_positions_far_down_long_list",
+      "elements::uniform_list::test::test_scroll_strategy_nearest",
+      "executor::test::sanity_test_tasks_run",
+      "executor::test::send_foreground_executor_submits_from_worker",
+      "platform::image_tests::test_animated_webp_image_to_image_data_decodes_frames",
+      "platform::image_tests::test_image_to_image_data_applies_exif_orientation",
+      "platform::image_tests::test_svg_image_to_image_data_converts_to_bgra"
+    ],
+    "upstream_tests_sha256": "2ac7c44dd37f30d38743620cea971908ab4da774c5d413f12d864828c5755ed0",
+    "provenance_sha256": "8b5ea4cf749eb9be4941ed4975bc3eae3ba6da3c1b363466223f76be357be120"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}
