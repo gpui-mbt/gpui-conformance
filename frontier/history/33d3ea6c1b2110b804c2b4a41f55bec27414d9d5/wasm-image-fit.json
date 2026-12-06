@@ -1,0 +1,131 @@
+{
+  "family": "image-fit",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "image_object_fit_cover_crops_to_element_bounds",
+      "expected": {
+        "full": {
+          "x": 0,
+          "y": 0,
+          "width": 200,
+          "height": 100
+        },
+        "cropped": {
+          "x": 50,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "actual": {
+        "full": {
+          "x": 0,
+          "y": 0,
+          "width": 200,
+          "height": 100
+        },
+        "cropped": {
+          "x": 50,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "explicit_aspect_ratio_is_not_overridden_by_intrinsic_ratio",
+      "expected": {
+        "bounds": {
+          "x": 25,
+          "y": 0,
+          "width": 50,
+          "height": 100
+        }
+      },
+      "actual": {
+        "bounds": {
+          "x": 25,
+          "y": 0,
+          "width": 50,
+          "height": 100
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "image_object_fit_cover_clamps_corner_radii_to_visible_bounds",
+      "expected": {
+        "radius": 50
+      },
+      "actual": {
+        "radius": 50
+      },
+      "match": true
+    },
+    {
+      "id": "stale_frame_index_is_clamped_when_image_changes",
+      "expected": {
+        "clamped": 0,
+        "normal": 2,
+        "empty": -1
+      },
+      "actual": {
+        "clamped": 0,
+        "normal": 2,
+        "empty": -1
+      },
+      "match": true
+    },
+    {
+      "id": "zero_frame_image_does_not_panic_on_paint",
+      "expected": {
+        "sprites": 0,
+        "panicked": false
+      },
+      "actual": {
+        "sprites": 0,
+        "panicked": false
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "33d3ea6c1b2110b804c2b4a41f55bec27414d9d5",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/img.rs::explicit_aspect_ratio_is_not_overridden_by_intrinsic_ratio",
+    "test:crates/gpui/src/elements/img.rs::image_object_fit_cover_clamps_corner_radii_to_visible_bounds",
+    "test:crates/gpui/src/elements/img.rs::image_object_fit_cover_crops_to_element_bounds",
+    "test:crates/gpui/src/elements/img.rs::stale_frame_index_is_clamped_when_image_changes",
+    "test:crates/gpui/src/elements/img.rs::zero_frame_image_does_not_panic_on_paint"
+  ],
+  "cases_sha256": "28e0b73d882c777a59377a808eb0373a153e082231113783e52672952d7aaa8e",
+  "reference_sha256": "fce9de29838479d50b2cf345e03c7a94adc4c270500e6c3c470e385fa0400e18",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/img.rs",
+    "source_sha256": "0a35ee1fcfb5524c52641b38379f17e471e29b1da7e01b23e3aa81466c7fa5b1",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::img::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::img::tests::explicit_aspect_ratio_is_not_overridden_by_intrinsic_ratio",
+      "elements::img::tests::image_object_fit_cover_clamps_corner_radii_to_visible_bounds",
+      "elements::img::tests::image_object_fit_cover_crops_to_element_bounds",
+      "elements::img::tests::stale_frame_index_is_clamped_when_image_changes",
+      "elements::img::tests::zero_frame_image_does_not_panic_on_paint"
+    ],
+    "upstream_tests_sha256": "38bf2b237a5399204f539e765cf68ae4a3a82e5c498edb89f56929ae6bd2b378",
+    "provenance_sha256": "20152556b4d4e594ccd3248359a2d088fe7e3ff26695c296ed428035c6809b17"
+  },
+  "baseline_revision": "6b3658f8dda21051777f43aa2c4a688e51658d49"
+}

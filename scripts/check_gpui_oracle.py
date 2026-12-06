@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    window_focus = json.loads((ROOT / 'results/provenance/window-focus.json').read_text())
+    if (window_focus.get('kind') != 'gpui-test-assertions'
+            or window_focus.get('zed_revision') != PIN
+            or window_focus.get('zed_clean') is not True
+            or window_focus.get('source_path') != 'crates/gpui/src/window.rs'
+            or window_focus.get('upstream_tests_passed') is not True
+            or window_focus.get('upstream_tests_failed') != 0
+            or len(window_focus.get('upstream_tests_ran', [])) != 6
+            or window_focus.get('cases_sha256') != sha(ROOT / 'window_focus_cases.json')
+            or window_focus.get('reference_sha256') != sha(ROOT / 'window-focus-reference.ndjson')):
+        raise ValueError('window focus assertion evidence is invalid')
     native_view_state = json.loads((ROOT / 'results/provenance/native-view-state.json').read_text())
     if (native_view_state.get('kind') != 'gpui-test-assertions'
             or native_view_state.get('zed_revision') != PIN

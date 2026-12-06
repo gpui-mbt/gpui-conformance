@@ -1,0 +1,87 @@
+[
+ {
+  "id": "test_focus_handle_release",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_focus_handle_release",
+  "op": "focus_handle_release",
+  "expected": {
+   "weak_after_drop": false,
+   "dropped": 1,
+   "handles_after_update": 1
+  }
+ },
+ {
+  "id": "test_dropped_focus_handle_blurs_only_its_windows",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_dropped_focus_handle_blurs_only_its_windows",
+  "op": "dropped_handle_blurs_only_its_windows",
+  "expected": {
+   "focus": [
+    null,
+    null,
+    null,
+    "survivor",
+    null
+   ],
+   "generations": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "id": "test_focus_moved_by_focus_listener_is_dispatched",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_focus_moved_by_focus_listener_is_dispatched",
+  "op": "focus_listener_dispatched",
+  "expected": {
+   "focused": true,
+   "count": 1
+  }
+ },
+ {
+  "id": "auto_sized_window_root_fills_the_window",
+  "upstream_test": "test:crates/gpui/src/window.rs::auto_sized_window_root_fills_the_window",
+  "op": "auto_root_fills",
+  "expected": {
+   "size": [
+    400,
+    800
+   ]
+  }
+ },
+ {
+  "id": "explicitly_sized_window_root_keeps_its_size",
+  "upstream_test": "test:crates/gpui/src/window.rs::explicitly_sized_window_root_keeps_its_size",
+  "op": "explicit_root_keeps_size",
+  "expected": {
+   "size": [
+    300,
+    200
+   ]
+  }
+ },
+ {
+  "id": "test_fully_visible_bounds_preserve_layout_viewport",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_fully_visible_bounds_preserve_layout_viewport",
+  "op": "fully_visible_bounds",
+  "expected": {
+   "first": {
+    "x": 0,
+    "y": 0,
+    "width": 400,
+    "height": 800
+   },
+   "second": {
+    "x": 10,
+    "y": 60,
+    "width": 370,
+    "height": 390
+   },
+   "empty": [
+    0,
+    0
+   ]
+  }
+ }
+]

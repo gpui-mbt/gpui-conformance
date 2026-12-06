@@ -1,0 +1,71 @@
+{
+  "family": "elements-a11y",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_accessibility_id_builder_writes_author_id",
+      "expected": {
+        "author_id": "settings.buffer-font-size"
+      },
+      "actual": {
+        "author_id": "settings.buffer-font-size"
+      },
+      "match": true
+    },
+    {
+      "id": "test_write_a11y_info_string_and_numeric_properties",
+      "expected": {
+        "author_id": "settings.buffer-font-size",
+        "label": "Buffer Font Size",
+        "value": "15",
+        "placeholder": "Search",
+        "numeric_value": 15.0,
+        "min_numeric_value": 6.0,
+        "max_numeric_value": 72.0,
+        "numeric_value_step": 1.0
+      },
+      "actual": {
+        "author_id": "settings.buffer-font-size",
+        "label": "Buffer Font Size",
+        "value": "15",
+        "placeholder": "Search",
+        "numeric_value": 15,
+        "min_numeric_value": 6,
+        "max_numeric_value": 72,
+        "numeric_value_step": 1
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "33d3ea6c1b2110b804c2b4a41f55bec27414d9d5",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/div.rs::test_accessibility_id_builder_writes_author_id",
+    "test:crates/gpui/src/elements/div.rs::test_write_a11y_info_string_and_numeric_properties"
+  ],
+  "cases_sha256": "c15a4945322a8a1aaeede5b4bdf6cb3cb0791b178ff3c3cdad7d04a6a03bbe53",
+  "reference_sha256": "348c52f7cf14acaac129f52b3e0369dbeec1c14f290ac12c9ac84318fa2e2b59",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/div.rs",
+    "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::div::tests::test_accessibility_id_builder_writes_author_id",
+      "elements::div::tests::test_write_a11y_info_string_and_numeric_properties"
+    ],
+    "upstream_tests_sha256": "e21f785a356befc9274fc10020ff64f50bbef29a4847e8d3499f32c58182a2fa",
+    "provenance_sha256": "b259bf58edffb2a11804a23554ca431da0ea5502d2fbb42bbef47efb09eea2a9"
+  },
+  "baseline_revision": "6b3658f8dda21051777f43aa2c4a688e51658d49"
+}
