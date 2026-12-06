@@ -1,0 +1,8 @@
+{"id":"is_idle_tracks_queued_work_but_ignores_undue_timers","value":{"sequence":[true,false,true,true,true]}}
+{"id":"run_ready_main_tasks_does_not_wait_for_background_handoffs","value":{"ran":true,"completed_early":false,"completed_after_idle":true}}
+{"id":"run_until_idle_completes_background_to_main_handoffs","value":{"completed":true}}
+{"id":"run_until_waits_for_untracked_external_wakes","value":{"completed":true}}
+{"id":"run_until_returns_at_readiness_despite_requeuing_main_work","value":{"iterations":1,"completed":true}}
+{"id":"run_ready_main_tasks_advances_requeuing_work_one_batch_per_call","value":{"first":true,"first_count":1,"second":true,"second_count":2}}
+{"id":"timers_fire_in_real_time","value":{"fired":true}}
+{"id":"cancel_pending_timers_wakes_waiters_without_waiting_for_deadline","value":{"first_cancel":1,"fired":true,"second_cancel":0}}

@@ -1,0 +1,405 @@
+{
+  "family": "highlight-style",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_basic_highlight_style_combination",
+      "expected": {
+        "empty_default": true,
+        "empty_then_style": {
+          "color": {
+            "h": 0.0,
+            "s": 1.0,
+            "l": 0.5,
+            "a": 1.0
+          },
+          "font_weight": 300.0,
+          "font_style": "italic",
+          "background_color": {
+            "h": 0.166667,
+            "s": 1.0,
+            "l": 0.5,
+            "a": 1.0
+          },
+          "underline": {
+            "thickness": 2.0,
+            "color": {
+              "h": 0.0,
+              "s": 1.0,
+              "l": 0.5,
+              "a": 1.0
+            },
+            "wavy": true
+          },
+          "strikethrough": {
+            "thickness": 2.0,
+            "color": {
+              "h": 0.666667,
+              "s": 1.0,
+              "l": 0.5,
+              "a": 1.0
+            }
+          },
+          "fade_out": 0.0
+        },
+        "style_then_empty": {
+          "color": {
+            "h": 0.0,
+            "s": 1.0,
+            "l": 0.5,
+            "a": 1.0
+          },
+          "font_weight": 300.0,
+          "font_style": "italic",
+          "background_color": {
+            "h": 0.166667,
+            "s": 1.0,
+            "l": 0.5,
+            "a": 1.0
+          },
+          "underline": {
+            "thickness": 2.0,
+            "color": {
+              "h": 0.0,
+              "s": 1.0,
+              "l": 0.5,
+              "a": 1.0
+            },
+            "wavy": true
+          },
+          "strikethrough": {
+            "thickness": 2.0,
+            "color": {
+              "h": 0.666667,
+              "s": 1.0,
+              "l": 0.5,
+              "a": 1.0
+            }
+          },
+          "fade_out": 0.0
+        },
+        "blended": {
+          "color": {
+            "h": 0.738095,
+            "s": 1.0,
+            "l": 0.35,
+            "a": 1.0
+          },
+          "font_weight": 800.0,
+          "font_style": "oblique",
+          "background_color": {
+            "h": 0.333333,
+            "s": 1.0,
+            "l": 0.25,
+            "a": 1.0
+          },
+          "underline": {
+            "thickness": 4.0,
+            "color": null,
+            "wavy": false
+          },
+          "strikethrough": {
+            "thickness": 4.0,
+            "color": {
+              "h": 0.0,
+              "s": 1.0,
+              "l": 0.5,
+              "a": 1.0
+            }
+          },
+          "fade_out": 0.0
+        }
+      },
+      "actual": {
+        "empty_default": true,
+        "empty_then_style": {
+          "color": {
+            "h": 0,
+            "s": 1,
+            "l": 0.5,
+            "a": 1
+          },
+          "font_weight": 300,
+          "font_style": "italic",
+          "background_color": {
+            "h": 0.166667,
+            "s": 1,
+            "l": 0.5,
+            "a": 1
+          },
+          "underline": {
+            "thickness": 2,
+            "color": {
+              "h": 0,
+              "s": 1,
+              "l": 0.5,
+              "a": 1
+            },
+            "wavy": true
+          },
+          "strikethrough": {
+            "thickness": 2,
+            "color": {
+              "h": 0.666667,
+              "s": 1,
+              "l": 0.5,
+              "a": 1
+            }
+          },
+          "fade_out": 0
+        },
+        "style_then_empty": {
+          "color": {
+            "h": 0,
+            "s": 1,
+            "l": 0.5,
+            "a": 1
+          },
+          "font_weight": 300,
+          "font_style": "italic",
+          "background_color": {
+            "h": 0.166667,
+            "s": 1,
+            "l": 0.5,
+            "a": 1
+          },
+          "underline": {
+            "thickness": 2,
+            "color": {
+              "h": 0,
+              "s": 1,
+              "l": 0.5,
+              "a": 1
+            },
+            "wavy": true
+          },
+          "strikethrough": {
+            "thickness": 2,
+            "color": {
+              "h": 0.666667,
+              "s": 1,
+              "l": 0.5,
+              "a": 1
+            }
+          },
+          "fade_out": 0
+        },
+        "blended": {
+          "color": {
+            "h": 0.738095,
+            "s": 1,
+            "l": 0.35,
+            "a": 1
+          },
+          "font_weight": 800,
+          "font_style": "oblique",
+          "background_color": {
+            "h": 0.333333,
+            "s": 1,
+            "l": 0.25,
+            "a": 1
+          },
+          "underline": {
+            "thickness": 4,
+            "color": null,
+            "wavy": false
+          },
+          "strikethrough": {
+            "thickness": 4,
+            "color": {
+              "h": 0,
+              "s": 1,
+              "l": 0.5,
+              "a": 1
+            }
+          },
+          "fade_out": 0
+        }
+      },
+      "match": true
+    },
+    {
+      "id": "test_combine_highlights",
+      "expected": {
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "color": "green",
+            "font_weight": null,
+            "italic": false
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "color": "blue",
+            "font_weight": null,
+            "italic": false
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "color": "blue",
+            "font_weight": null,
+            "italic": true
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "color": "green",
+            "font_weight": null,
+            "italic": true
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "color": "green",
+            "font_weight": 700.0,
+            "italic": true
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "color": null,
+            "font_weight": 700.0,
+            "italic": true
+          },
+          {
+            "start": 6,
+            "end": 10,
+            "color": null,
+            "font_weight": 700.0,
+            "italic": false
+          },
+          {
+            "start": 15,
+            "end": 20,
+            "color": "yellow",
+            "font_weight": null,
+            "italic": false
+          },
+          {
+            "start": 21,
+            "end": 23,
+            "color": "red",
+            "font_weight": null,
+            "italic": false
+          }
+        ]
+      },
+      "actual": {
+        "segments": [
+          {
+            "start": 0,
+            "end": 1,
+            "color": "green",
+            "font_weight": null,
+            "italic": false
+          },
+          {
+            "start": 1,
+            "end": 2,
+            "color": "blue",
+            "font_weight": null,
+            "italic": false
+          },
+          {
+            "start": 2,
+            "end": 3,
+            "color": "blue",
+            "font_weight": null,
+            "italic": true
+          },
+          {
+            "start": 3,
+            "end": 4,
+            "color": "green",
+            "font_weight": null,
+            "italic": true
+          },
+          {
+            "start": 4,
+            "end": 5,
+            "color": "green",
+            "font_weight": 700,
+            "italic": true
+          },
+          {
+            "start": 5,
+            "end": 6,
+            "color": null,
+            "font_weight": 700,
+            "italic": true
+          },
+          {
+            "start": 6,
+            "end": 10,
+            "color": null,
+            "font_weight": 700,
+            "italic": false
+          },
+          {
+            "start": 15,
+            "end": 20,
+            "color": "yellow",
+            "font_weight": null,
+            "italic": false
+          },
+          {
+            "start": 21,
+            "end": 23,
+            "color": "red",
+            "font_weight": null,
+            "italic": false
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_text_style_refinement",
+      "expected": {
+        "font_size": 20.0,
+        "font_weight": 600.0
+      },
+      "actual": {
+        "font_size": 20,
+        "font_weight": 600
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3f7da4c087a85ede43fc257fccc50a1338dc5d20",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/style.rs::test_basic_highlight_style_combination",
+    "test:crates/gpui/src/style.rs::test_combine_highlights",
+    "test:crates/gpui/src/style.rs::test_text_style_refinement"
+  ],
+  "cases_sha256": "db593b117a4c3c57199572c839b2299a172c06fef6ba6790595147019023a279",
+  "reference_sha256": "ba7e1ae46174273e9e629c1828b68014f2a7b5d9d027b9bf0c8a873506b75f0a",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/style.rs",
+    "source_sha256": "3f90c0668df1b491003a97bc4043f990d8d0df66b03cc8ffba593e19532321a8",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- style::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "style::tests::test_basic_highlight_style_combination",
+      "style::tests::test_combine_highlights",
+      "style::tests::test_text_style_refinement"
+    ],
+    "upstream_tests_sha256": "619d64a7fe83609f555edc44791080649f4d7ee1ddc3af961199f997f3d6d661",
+    "provenance_sha256": "d435d15e37bd679ef8ef36428a458ca8a2dc6ad10ade91d18d1fe1162f23b0ab"
+  },
+  "baseline_revision": "1f1f96718989672dcfc99d5039958e91477f9d5b"
+}

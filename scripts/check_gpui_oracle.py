@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    threaded_dispatcher = json.loads((ROOT / 'results/provenance/threaded-dispatcher.json').read_text())
+    if (threaded_dispatcher.get('kind') != 'gpui-test-assertions'
+            or threaded_dispatcher.get('zed_revision') != PIN
+            or threaded_dispatcher.get('zed_clean') is not True
+            or threaded_dispatcher.get('source_path') != 'crates/gpui/src/platform/threaded_dispatcher.rs'
+            or threaded_dispatcher.get('upstream_tests_passed') is not True
+            or threaded_dispatcher.get('upstream_tests_failed') != 0
+            or len(threaded_dispatcher.get('upstream_tests_ran', [])) != 8
+            or threaded_dispatcher.get('cases_sha256') != sha(ROOT / 'threaded_dispatcher_cases.json')
+            or threaded_dispatcher.get('reference_sha256') != sha(ROOT / 'threaded-dispatcher-reference.ndjson')):
+        raise ValueError('threaded dispatcher assertion evidence is invalid')
     modifier_observation = json.loads((ROOT / 'results/provenance/modifier-observation.json').read_text())
     if (modifier_observation.get('kind') != 'gpui-test-assertions'
             or modifier_observation.get('zed_revision') != PIN

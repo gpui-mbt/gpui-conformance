@@ -1,0 +1,30 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/platform/threaded_dispatcher.rs",
+  "source_sha256": "aff57da6e74ddb0dbdb57f2c58b08236c1b78a4971e0c6d2f095f0746096f09c",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- platform::threaded_dispatcher::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "platform::threaded_dispatcher::tests::cancel_pending_timers_wakes_waiters_without_waiting_for_deadline",
+    "platform::threaded_dispatcher::tests::is_idle_tracks_queued_work_but_ignores_undue_timers",
+    "platform::threaded_dispatcher::tests::run_ready_main_tasks_advances_requeuing_work_one_batch_per_call",
+    "platform::threaded_dispatcher::tests::run_ready_main_tasks_does_not_wait_for_background_handoffs",
+    "platform::threaded_dispatcher::tests::run_until_idle_completes_background_to_main_handoffs",
+    "platform::threaded_dispatcher::tests::run_until_returns_at_readiness_despite_requeuing_main_work",
+    "platform::threaded_dispatcher::tests::run_until_waits_for_untracked_external_wakes",
+    "platform::threaded_dispatcher::tests::timers_fire_in_real_time"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "3503f19456623216c083eebecbd8f85305adb1f76121834143a359bdf59212dd",
+  "cases_sha256": "cd9fe6cdf7336cd9efd43fc0e929bd68a618cb4eeba940ca998702544353ae63",
+  "reference_sha256": "8dfb577e634e6f465a4b15b8fd592611bd96298a8e6bed8e362fc708cee2ce2a",
+  "limitation": "The candidate models dispatcher idleness, one-batch main task draining, background handoffs, run-until readiness, re-queued work, timer firing and timer cancellation wakeups. It does not run threads or a real reactor."
+}
