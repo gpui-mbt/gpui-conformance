@@ -70,6 +70,27 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'window-paint': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_paint_cases.json',
+        'reference': 'window-paint-reference.ndjson',
+        'provenance': 'results/provenance/window-paint.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_empty_shadow_bounds_are_not_painted',
+                'test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid',
+                'test_nonempty_content_masks_keep_covering_fractional_edges',
+                'test_underline_exclusions_preserve_helvetica_warning_edge',
+                'test_underline_exclusions_preserve_content_mask_and_opacity',
+            ),
+        },
+        'limitation': ('The candidate models device-pixel snapping for cover bounds, empty '
+                       'spread and inset shadow shapes, fractional content masks, and '
+                       'underline exclusion columns plus mask/opacity preservation. It does '
+                       'not rasterize scenes.'),
+    },
     'window-focus': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',

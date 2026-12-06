@@ -1,0 +1,5 @@
+{"id":"test_empty_shadow_bounds_are_not_painted","value":{"degenerate_empty":true,"collapsed_empty":true,"normal_painted":true}}
+{"id":"test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid","value":{"holes_empty":true}}
+{"id":"test_nonempty_content_masks_keep_covering_fractional_edges","value":{"scale1":{"left":30,"top":40,"right":31,"bottom":41},"scale2":{"left":60,"top":80,"right":61,"bottom":81}}}
+{"id":"test_underline_exclusions_preserve_helvetica_warning_edge","value":{"bounds":[6,48],"point":[6,28],"first_column":28,"last_column":47,"count":20}}
+{"id":"test_underline_exclusions_preserve_content_mask_and_opacity","value":{"scale1":[[4,6],[8,16]],"scale2":[[8,12],[16,32]],"vertical1":[10,12],"vertical2":[20,24],"alpha":0.125,"restored":true}}

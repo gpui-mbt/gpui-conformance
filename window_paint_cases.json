@@ -1,0 +1,94 @@
+[
+ {
+  "id": "test_empty_shadow_bounds_are_not_painted",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_empty_shadow_bounds_are_not_painted",
+  "op": "empty_shadow_bounds",
+  "expected": {
+   "degenerate_empty": true,
+   "collapsed_empty": true,
+   "normal_painted": true
+  }
+ },
+ {
+  "id": "test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid",
+  "op": "collapsed_inset_hole",
+  "expected": {
+   "holes_empty": true
+  }
+ },
+ {
+  "id": "test_nonempty_content_masks_keep_covering_fractional_edges",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_nonempty_content_masks_keep_covering_fractional_edges",
+  "op": "fractional_content_mask",
+  "expected": {
+   "scale1": {
+    "left": 30,
+    "top": 40,
+    "right": 31,
+    "bottom": 41
+   },
+   "scale2": {
+    "left": 60,
+    "top": 80,
+    "right": 61,
+    "bottom": 81
+   }
+  }
+ },
+ {
+  "id": "test_underline_exclusions_preserve_helvetica_warning_edge",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_helvetica_warning_edge",
+  "op": "helvetica_underline_edge",
+  "expected": {
+   "bounds": [
+    6,
+    48
+   ],
+   "point": [
+    6,
+    28
+   ],
+   "first_column": 28,
+   "last_column": 47,
+   "count": 20
+  }
+ },
+ {
+  "id": "test_underline_exclusions_preserve_content_mask_and_opacity",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_content_mask_and_opacity",
+  "op": "underline_mask_and_opacity",
+  "expected": {
+   "scale1": [
+    [
+     4,
+     6
+    ],
+    [
+     8,
+     16
+    ]
+   ],
+   "scale2": [
+    [
+     8,
+     12
+    ],
+    [
+     16,
+     32
+    ]
+   ],
+   "vertical1": [
+    10,
+    12
+   ],
+   "vertical2": [
+    20,
+    24
+   ],
+   "alpha": 0.125,
+   "restored": true
+  }
+ }
+]

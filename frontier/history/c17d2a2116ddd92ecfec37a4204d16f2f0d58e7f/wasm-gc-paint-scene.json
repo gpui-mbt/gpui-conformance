@@ -1,0 +1,139 @@
+{
+  "family": "paint-scene",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "a_native_view_in_a_layer_is_covered_by_what_the_layer_paints_after_it",
+      "expected": {
+        "labels": [
+          "quads (1)",
+          "native views (1)",
+          "quads (2)"
+        ]
+      },
+      "actual": {
+        "labels": [
+          "quads (1)",
+          "native views (1)",
+          "quads (2)"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "a_native_view_painted_twice_is_kept_where_it_was_painted_first",
+      "expected": {
+        "native_xs": [
+          0.0
+        ]
+      },
+      "actual": {
+        "native_xs": [
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "layers_are_drawn_in_paint_order",
+      "expected": {
+        "first": [
+          "quads (1)",
+          "underlines (2)",
+          "quads (1)"
+        ],
+        "second": [
+          "underlines (1)",
+          "quads (1)"
+        ]
+      },
+      "actual": {
+        "first": [
+          "quads (1)",
+          "underlines (2)",
+          "quads (1)"
+        ],
+        "second": [
+          "underlines (1)",
+          "quads (1)"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "nested_layers_are_drawn_above_their_parents",
+      "expected": {
+        "first": [
+          "underlines (2)",
+          "quads (1)"
+        ],
+        "second": [
+          "quads (3)"
+        ],
+        "second_quads": [
+          0.0,
+          8.0,
+          5.0
+        ],
+        "third": [
+          "underlines (1)",
+          "quads (1)"
+        ]
+      },
+      "actual": {
+        "first": [
+          "underlines (2)",
+          "quads (1)"
+        ],
+        "second": [
+          "quads (3)"
+        ],
+        "second_quads": [
+          0,
+          8,
+          5
+        ],
+        "third": [
+          "underlines (1)",
+          "quads (1)"
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "c17d2a2116ddd92ecfec37a4204d16f2f0d58e7f",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/scene.rs::a_native_view_in_a_layer_is_covered_by_what_the_layer_paints_after_it",
+    "test:crates/gpui/src/scene.rs::a_native_view_painted_twice_is_kept_where_it_was_painted_first",
+    "test:crates/gpui/src/scene.rs::layers_are_drawn_in_paint_order",
+    "test:crates/gpui/src/scene.rs::nested_layers_are_drawn_above_their_parents"
+  ],
+  "cases_sha256": "3c294a085e3942182e94c07a21701704f5bd28f462437214e552c7d3998a4758",
+  "reference_sha256": "ac30124c987d2d834f5810476b19d0dac1338418db136f584ac1bba272622ce1",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/scene.rs",
+    "source_sha256": "ab0f7e206bf5895f3a76e4f26a6c160f7356a12768a7752cae70d4ec75fcc5b0",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- scene::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "scene::tests::a_native_view_in_a_layer_is_covered_by_what_the_layer_paints_after_it",
+      "scene::tests::a_native_view_painted_twice_is_kept_where_it_was_painted_first",
+      "scene::tests::layers_are_drawn_in_paint_order",
+      "scene::tests::nested_layers_are_drawn_above_their_parents"
+    ],
+    "upstream_tests_sha256": "a39f1f1a178c448fc20343ef778329cffec3f026e4f609c9c6430a21ff1ba264",
+    "provenance_sha256": "64c50c583cc9d59038d82bb52642812558aa97b7ba365908a54876d866b8c99a"
+  },
+  "baseline_revision": "447ecbc4c90a615fab60e7075e73e75e20b17ef5"
+}

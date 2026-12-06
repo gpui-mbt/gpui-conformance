@@ -1,0 +1,34 @@
+{
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid",
+    "test:crates/gpui/src/window.rs::test_empty_shadow_bounds_are_not_painted",
+    "test:crates/gpui/src/window.rs::test_nonempty_content_masks_keep_covering_fractional_edges",
+    "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_content_mask_and_opacity",
+    "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_helvetica_warning_edge"
+  ],
+  "cases_sha256": "a86961544827594b4eb76e8c70ae3ddcd3e9a44c4be29ed7f3d3ae67c873465e",
+  "reference_sha256": "70a15a37ae5e9c710769b860028135bbf6b07e22d6bbf514a2d1efd6e55f5061",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::test_collapsed_inset_shadow_hole_is_an_empty_point_on_the_pixel_grid",
+      "window::tests::test_empty_shadow_bounds_are_not_painted",
+      "window::tests::test_nonempty_content_masks_keep_covering_fractional_edges",
+      "window::tests::test_underline_exclusions_preserve_content_mask_and_opacity",
+      "window::tests::test_underline_exclusions_preserve_helvetica_warning_edge"
+    ],
+    "upstream_tests_sha256": "7f975c777da5b1d9db998b8c6037e925bd1d2f5c9374eefe245159eb161a4449",
+    "provenance_sha256": "4236674e5f26e2eb6e73258e713ceccba72c74ff546934ce3569fe0197799d95"
+  }
+}
