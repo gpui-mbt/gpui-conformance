@@ -1,0 +1,103 @@
+{
+  "family": "randomized-tree",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "bounds_sample_within_range_and_reproduce_from_the_seed",
+      "expected": {
+        "in_range": true,
+        "tall": true,
+        "entity_ok": true,
+        "handler_ok": true,
+        "reproducible": true,
+        "both_topologies": true,
+        "seed_diff": true
+      },
+      "actual": {
+        "in_range": true,
+        "tall": true,
+        "entity_ok": true,
+        "handler_ok": true,
+        "reproducible": true,
+        "both_topologies": true,
+        "seed_diff": true
+      },
+      "match": true
+    },
+    {
+      "id": "generated_topologies_include_wide_deep_narrow_and_empty_trees",
+      "expected": {
+        "wide_children": 64,
+        "wide_depth": 1,
+        "deep_children": 1,
+        "deep_depth": 64,
+        "narrow_descendants": 64,
+        "narrow_depth_gt_1": true,
+        "empty_descendants": 0,
+        "empty_depth": 0
+      },
+      "actual": {
+        "wide_children": 64,
+        "wide_depth": 1,
+        "deep_children": 1,
+        "deep_depth": 64,
+        "narrow_descendants": 64,
+        "narrow_depth_gt_1": true,
+        "empty_descendants": 0,
+        "empty_depth": 0
+      },
+      "match": true
+    },
+    {
+      "id": "randomized_element_ids_are_unique_and_stable",
+      "expected": {
+        "initial_unique": true,
+        "mutation_stable": true,
+        "reorder_same_set": true,
+        "inserted_ok": true,
+        "remaining_ok": true
+      },
+      "actual": {
+        "initial_unique": true,
+        "mutation_stable": true,
+        "reorder_same_set": true,
+        "inserted_ok": true,
+        "remaining_ok": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "00fb145f8ea5452121a39a821810fd82cb1c04c1",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/randomized_element_tree.rs::bounds_sample_within_range_and_reproduce_from_the_seed",
+    "test:crates/gpui/src/randomized_element_tree.rs::generated_topologies_include_wide_deep_narrow_and_empty_trees",
+    "test:crates/gpui/src/randomized_element_tree.rs::randomized_element_ids_are_unique_and_stable"
+  ],
+  "cases_sha256": "b0b2ede01ab4da1f63d93e6d5db557282d4f3102a1571c0fde349bd136b6eb1e",
+  "reference_sha256": "e97101f8050aed0b38ceaf7b3ce47d37537e83aea470d545676b2ae61c64381d",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/randomized_element_tree.rs",
+    "source_sha256": "36a75e13d6f0a418b44b8dccc183757aaf91608c4551f8bc3eafda4463bb5fa9",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- randomized_element_tree::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "randomized_element_tree::tests::bounds_sample_within_range_and_reproduce_from_the_seed",
+      "randomized_element_tree::tests::generated_topologies_include_wide_deep_narrow_and_empty_trees",
+      "randomized_element_tree::tests::randomized_element_ids_are_unique_and_stable"
+    ],
+    "upstream_tests_sha256": "87e4c21c7a28712e313463582b987243f8a8f1d372e875b74954d0c981e848a4",
+    "provenance_sha256": "280a4692275434478d366fdfdb2843029076bbf6a9a6a300d8cfd5ace0229a7d"
+  },
+  "baseline_revision": "963420724d4018b5f17144ae3b289cb7da485358"
+}

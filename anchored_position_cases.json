@@ -1,0 +1,85 @@
+[
+ {
+  "id": "test_anchored_position_without_scroll",
+  "upstream_test": "test:crates/gpui/src/elements/anchored.rs::test_anchored_position_without_scroll",
+  "op": "position_without_scroll",
+  "expected": {
+   "origin": [
+    100,
+    100
+   ],
+   "size": [
+    200,
+    300
+   ]
+  }
+ },
+ {
+  "id": "test_anchored_position_when_scrolled",
+  "upstream_test": "test:crates/gpui/src/elements/anchored.rs::test_anchored_position_when_scrolled",
+  "op": "position_when_scrolled",
+  "expected": {
+   "origin": [
+    100,
+    100
+   ],
+   "scrolled": true
+  }
+ },
+ {
+  "id": "test_anchored_snaps_to_window",
+  "upstream_test": "test:crates/gpui/src/elements/anchored.rs::test_anchored_snaps_to_window",
+  "op": "snaps_to_window",
+  "expected": {
+   "origin": [
+    100,
+    300
+   ],
+   "size": [
+    200,
+    300
+   ]
+  }
+ },
+ {
+  "id": "test_anchored_attach_moves_to_the_side_with_room",
+  "upstream_test": "test:crates/gpui/src/elements/anchored.rs::test_anchored_attach_moves_to_the_side_with_room",
+  "op": "attach_moves_to_side_with_room",
+  "expected": {
+   "origins": [
+    [
+     198,
+     104
+    ],
+    [
+     352,
+     104
+    ],
+    [
+     596,
+     104
+    ],
+    [
+     8,
+     104
+    ],
+    [
+     592,
+     104
+    ],
+    [
+     98,
+     96
+    ],
+    [
+     592,
+     124
+    ],
+    [
+     48,
+     96
+    ]
+   ]
+  }
+ }
+]

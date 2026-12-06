@@ -70,6 +70,26 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'anchored-position': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/anchored.rs',
+        'module': '',
+        'cases': 'anchored_position_cases.json',
+        'reference': 'anchored-position-reference.ndjson',
+        'provenance': 'results/provenance/anchored-position.json',
+        'tests': {
+            'elements/anchored.rs::elements::anchored::tests::': (
+                'test_anchored_position_without_scroll',
+                'test_anchored_position_when_scrolled',
+                'test_anchored_snaps_to_window',
+                'test_anchored_attach_moves_to_the_side_with_room',
+            ),
+        },
+        'limitation': ('The candidate models snap-to-window clamping, scroll-independent '
+                       'positioning, and attach-side selection with margin snapping for '
+                       'submenu, dropdown and centered placements. It does not render '
+                       'overlays or defer painting.'),
+    },
     'div-gestures': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/div.rs',

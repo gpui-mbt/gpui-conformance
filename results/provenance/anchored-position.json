@@ -1,0 +1,26 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/elements/anchored.rs",
+  "source_sha256": "8c9ad44d7d34292d75789df672c83545e7ea7bf35eff14f658c4e0402daa686e",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::anchored::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::anchored::tests::test_anchored_attach_moves_to_the_side_with_room",
+    "elements::anchored::tests::test_anchored_position_when_scrolled",
+    "elements::anchored::tests::test_anchored_position_without_scroll",
+    "elements::anchored::tests::test_anchored_snaps_to_window"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "cb4b467836838275c3db2b6a15317b6e0eb9903ea68f26ba944b8dff6b956270",
+  "cases_sha256": "35a9aca2431360ebde1d30013cd82373b6e1509ae3841b06585e968c3377e79b",
+  "reference_sha256": "e540352f75221800fe270322a620cb719bafd4400b795147e5a2859596c44c4e",
+  "limitation": "The candidate models snap-to-window clamping, scroll-independent positioning, and attach-side selection with margin snapping for submenu, dropdown and centered placements. It does not render overlays or defer painting."
+}
