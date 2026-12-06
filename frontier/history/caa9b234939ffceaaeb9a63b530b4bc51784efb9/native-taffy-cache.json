@@ -1,0 +1,205 @@
+{
+  "family": "taffy-cache",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "stretched_root_style_is_restored_when_its_node_is_reused",
+      "expected": {
+        "matches": true
+      },
+      "actual": {
+        "matches": true
+      },
+      "match": true
+    },
+    {
+      "id": "root_is_detached_from_a_parent_no_longer_requested",
+      "expected": {
+        "matches": true
+      },
+      "actual": {
+        "matches": true
+      },
+      "match": true
+    },
+    {
+      "id": "hidden_element_is_laid_out_again_when_shown",
+      "expected": {
+        "matches": true
+      },
+      "actual": {
+        "matches": true
+      },
+      "match": true
+    },
+    {
+      "id": "measured_leaf_is_measured_again_only_when_its_key_changes",
+      "expected": {
+        "measured": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "actual": {
+        "measured": [
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "rem_size_changes_resolve_lengths_again",
+      "expected": {
+        "matches": true,
+        "widths": [
+          40,
+          32.5,
+          32.5
+        ]
+      },
+      "actual": {
+        "matches": true,
+        "widths": [
+          40,
+          32.5,
+          32.5
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "element_ids_reused_by_different_elements",
+      "expected": {
+        "matches": true
+      },
+      "actual": {
+        "matches": true
+      },
+      "match": true
+    },
+    {
+      "id": "text_is_measured_again_only_when_it_changes",
+      "expected": {
+        "measured": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "actual": {
+        "measured": [
+          false,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "measured_leaf_updates_when_scale_factor_changes",
+      "expected": {
+        "matches": true
+      },
+      "actual": {
+        "matches": true
+      },
+      "match": true
+    },
+    {
+      "id": "text_is_measured_again_when_fonts_are_added",
+      "expected": {
+        "measured": [
+          false,
+          true,
+          false
+        ]
+      },
+      "actual": {
+        "measured": [
+          false,
+          true,
+          false
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "evicted_nodes_do_not_accumulate_when_ids_change_every_frame",
+      "expected": {
+        "equal": true,
+        "count": 64
+      },
+      "actual": {
+        "equal": true,
+        "count": 64
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "caa9b234939ffceaaeb9a63b530b4bc51784efb9",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/taffy.rs::element_ids_reused_by_different_elements",
+    "test:crates/gpui/src/taffy.rs::evicted_nodes_do_not_accumulate_when_ids_change_every_frame",
+    "test:crates/gpui/src/taffy.rs::hidden_element_is_laid_out_again_when_shown",
+    "test:crates/gpui/src/taffy.rs::measured_leaf_is_measured_again_only_when_its_key_changes",
+    "test:crates/gpui/src/taffy.rs::measured_leaf_updates_when_scale_factor_changes",
+    "test:crates/gpui/src/taffy.rs::rem_size_changes_resolve_lengths_again",
+    "test:crates/gpui/src/taffy.rs::root_is_detached_from_a_parent_no_longer_requested",
+    "test:crates/gpui/src/taffy.rs::stretched_root_style_is_restored_when_its_node_is_reused",
+    "test:crates/gpui/src/taffy.rs::text_is_measured_again_only_when_it_changes",
+    "test:crates/gpui/src/taffy.rs::text_is_measured_again_when_fonts_are_added"
+  ],
+  "cases_sha256": "607d5be5a807bdc453c871d540d441678ca046fca913492d405f2426c87ba513",
+  "reference_sha256": "55c14741c1bbfbd7456f185867f1338e276cf4b35c6c17e1d5e1c9d9b4284af8",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/taffy.rs",
+    "source_sha256": "05a8f9edd5b3e6247672a3879220d6b36433b5bc223cf8ff2c431830f2bc6e86",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- taffy::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "taffy::tests::element_ids_reused_by_different_elements",
+      "taffy::tests::evicted_nodes_do_not_accumulate_when_ids_change_every_frame",
+      "taffy::tests::hidden_element_is_laid_out_again_when_shown",
+      "taffy::tests::measured_leaf_is_measured_again_only_when_its_key_changes",
+      "taffy::tests::measured_leaf_updates_when_scale_factor_changes",
+      "taffy::tests::rem_size_changes_resolve_lengths_again",
+      "taffy::tests::root_is_detached_from_a_parent_no_longer_requested",
+      "taffy::tests::stretched_root_style_is_restored_when_its_node_is_reused",
+      "taffy::tests::text_is_measured_again_only_when_it_changes",
+      "taffy::tests::text_is_measured_again_when_fonts_are_added"
+    ],
+    "upstream_tests_sha256": "9e192d84036140b8ab2d418f011d46627651f188577d1a445543d85b7e7ab855",
+    "provenance_sha256": "7eb3133737a4844d8f0e267c56b34fdffe7f16e4ead1290de2d29268ffcdbbd4"
+  },
+  "baseline_revision": "3abf4aa32349cfab3b460d8730e4d50c190d9389"
+}
