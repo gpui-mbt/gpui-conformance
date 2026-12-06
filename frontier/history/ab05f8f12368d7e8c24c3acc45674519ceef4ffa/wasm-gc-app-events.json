@@ -1,0 +1,185 @@
+{
+  "family": "app-events",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_mobile_lifecycle_subscriptions",
+      "expected": {
+        "phases": 5,
+        "observed": true,
+        "last_disconnected": true,
+        "after_unsubscribe": 5
+      },
+      "actual": {
+        "phases": 5,
+        "observed": true,
+        "last_disconnected": true,
+        "after_unsubscribe": 5
+      },
+      "match": true
+    },
+    {
+      "id": "test_memory_warning_subscriptions",
+      "expected": {
+        "before": 2,
+        "after": 2
+      },
+      "actual": {
+        "before": 2,
+        "after": 2
+      },
+      "match": true
+    },
+    {
+      "id": "test_system_notifications_require_identity_and_replace_matching_tags",
+      "expected": {
+        "identity": "com.example.tasks",
+        "ignored_shows": 0,
+        "ignored_delivered": 0,
+        "shown": 2,
+        "delivered_after": 0,
+        "title": "Task finished",
+        "dismissed": [
+          "thread-1"
+        ]
+      },
+      "actual": {
+        "identity": "com.example.tasks",
+        "ignored_shows": 0,
+        "ignored_delivered": 0,
+        "shown": 2,
+        "delivered_after": 0,
+        "title": "Task finished",
+        "dismissed": [
+          "thread-1"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_system_notification_body_and_action_responses",
+      "expected": {
+        "count": 2,
+        "actions": [
+          null,
+          "default"
+        ]
+      },
+      "actual": {
+        "count": 2,
+        "actions": [
+          null,
+          "default"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_system_notification_response_handler_can_be_replaced",
+      "expected": {
+        "first": 0,
+        "second": 1
+      },
+      "actual": {
+        "first": 0,
+        "second": 1
+      },
+      "match": true
+    },
+    {
+      "id": "test_system_notification_response_handler_can_reenter_app",
+      "expected": {
+        "delivered": 0,
+        "dismissed": [
+          "thread-1"
+        ]
+      },
+      "actual": {
+        "delivered": 0,
+        "dismissed": [
+          "thread-1"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_simulate_path_prompt_response",
+      "expected": {
+        "before": false,
+        "during": true,
+        "multiple": true,
+        "after": false,
+        "response": [
+          "/a",
+          "/b"
+        ]
+      },
+      "actual": {
+        "before": false,
+        "during": true,
+        "multiple": true,
+        "after": false,
+        "response": [
+          "/a",
+          "/b"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_simulate_path_prompt_cancellation",
+      "expected": {
+        "after": false,
+        "response": null
+      },
+      "actual": {
+        "after": false,
+        "response": null
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "ab05f8f12368d7e8c24c3acc45674519ceef4ffa",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/app/test_context.rs::test_memory_warning_subscriptions",
+    "test:crates/gpui/src/app/test_context.rs::test_mobile_lifecycle_subscriptions",
+    "test:crates/gpui/src/app/test_context.rs::test_simulate_path_prompt_cancellation",
+    "test:crates/gpui/src/app/test_context.rs::test_simulate_path_prompt_response",
+    "test:crates/gpui/src/app/test_context.rs::test_system_notification_body_and_action_responses",
+    "test:crates/gpui/src/app/test_context.rs::test_system_notification_response_handler_can_be_replaced",
+    "test:crates/gpui/src/app/test_context.rs::test_system_notification_response_handler_can_reenter_app",
+    "test:crates/gpui/src/app/test_context.rs::test_system_notifications_require_identity_and_replace_matching_tags"
+  ],
+  "cases_sha256": "a75d474c1f4af1b3afc74c22c1a950f84e204943ee7015ed477f7372f1678cb1",
+  "reference_sha256": "66a82359e9d697e35c97981dcef253836a784e29a5d46f977bb89b4d8bb025cb",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/app/test_context.rs",
+    "source_sha256": "a92b1bbbe96942bde4a9dcc75ec6cfce491b738c9c803d45015ddce253243452",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- app::test_context::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "app::test_context::tests::test_memory_warning_subscriptions",
+      "app::test_context::tests::test_mobile_lifecycle_subscriptions",
+      "app::test_context::tests::test_simulate_path_prompt_cancellation",
+      "app::test_context::tests::test_simulate_path_prompt_response",
+      "app::test_context::tests::test_system_notification_body_and_action_responses",
+      "app::test_context::tests::test_system_notification_response_handler_can_be_replaced",
+      "app::test_context::tests::test_system_notification_response_handler_can_reenter_app",
+      "app::test_context::tests::test_system_notifications_require_identity_and_replace_matching_tags"
+    ],
+    "upstream_tests_sha256": "e9553fbcf66bb6092897aaa26ffe9d8f93a618646699f9175bbf3416154914c0",
+    "provenance_sha256": "b8eabba03fc597467e3ea81b81e81f89e6254947fb5ce4f556c25d76dd0f80ed"
+  },
+  "baseline_revision": "3632c39f5dac3ce957d3b1d2ac021b3ae8f1d829"
+}

@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `caa9b23`
+## Measured result at `ab05f8f`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 505 | 0 | 132 | 529 |
-| js | 505 | 0 | 132 | 529 |
-| wasm | 505 | 0 | 132 | 529 |
-| wasm-gc | 505 | 0 | 132 | 529 |
+| native | 514 | 0 | 123 | 538 |
+| js | 514 | 0 | 123 | 538 |
+| wasm | 514 | 0 | 123 | 538 |
+| wasm-gc | 514 | 0 | 123 | 538 |
 
-Compatibility is 505/637 by the published denominator: seventy-nine raw-probe declarations, four hundred twenty-six test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 514/637 by the published denominator: seventy-nine raw-probe declarations, four hundred thirty-five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,15 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Standalone modifier observation and input preference
+
+The modifier-observation family models standalone modifier release interception,
+observer notification, raw modifier handler suppression, pending modifier
+resolution, combined shortcut behavior and pending-input observer counts. The
+input-preference family models character-input/key-binding preference,
+rechecking after interception and consuming interceptors. Nine declarations are
+assertion observations bound to executed upstream tests.
 
 ## Pending key input and timeouts
 
