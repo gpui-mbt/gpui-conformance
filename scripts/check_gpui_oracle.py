@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    animation_state = json.loads((ROOT / 'results/provenance/animation-state.json').read_text())
+    if (animation_state.get('kind') != 'gpui-test-assertions'
+            or animation_state.get('zed_revision') != PIN
+            or animation_state.get('zed_clean') is not True
+            or animation_state.get('source_path') != 'crates/gpui/src/elements/animation.rs'
+            or animation_state.get('upstream_tests_passed') is not True
+            or animation_state.get('upstream_tests_failed') != 0
+            or len(animation_state.get('upstream_tests_ran', [])) != 6
+            or animation_state.get('cases_sha256') != sha(ROOT / 'animation_state_cases.json')
+            or animation_state.get('reference_sha256') != sha(ROOT / 'animation-state-reference.ndjson')):
+        raise ValueError('animation state assertion evidence is invalid')
     threaded_dispatcher = json.loads((ROOT / 'results/provenance/threaded-dispatcher.json').read_text())
     if (threaded_dispatcher.get('kind') != 'gpui-test-assertions'
             or threaded_dispatcher.get('zed_revision') != PIN

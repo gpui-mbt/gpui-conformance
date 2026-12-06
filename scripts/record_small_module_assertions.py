@@ -70,6 +70,28 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'animation-state': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/animation.rs',
+        'module': '',
+        'cases': 'animation_state_cases.json',
+        'reference': 'animation-state-reference.ndjson',
+        'provenance': 'results/provenance/animation-state.json',
+        'tests': {
+            'elements/animation.rs::elements::animation::tests::': (
+                'test_animation_parent',
+                'test_spring_animation_parent',
+                'test_capped_animation_hands_off_without_its_cap',
+                'test_sooner_cap_replaces_the_pending_one',
+                'test_synced_steps_render_once_each',
+                'test_sooner_step_replaces_the_pending_one',
+            ),
+        },
+        'limitation': ('The candidate records the animation builder parent chain and the '
+                       'rendered delta sequences for capped hand-off, cap replacement, synced '
+                       'steps and step replacement. It does not run the animation scheduler; '
+                       'sequences are the schedule the upstream tests observe.'),
+    },
     'threaded-dispatcher': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/platform/threaded_dispatcher.rs',
