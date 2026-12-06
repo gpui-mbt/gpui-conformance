@@ -70,6 +70,33 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'pending-input': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/key_dispatch.rs',
+        'module': '',
+        'cases': 'pending_input_cases.json',
+        'reference': 'pending-input-reference.ndjson',
+        'provenance': 'results/provenance/pending-input.json',
+        'tests': {
+            'key_dispatch.rs::key_dispatch::tests::': (
+                'test_printable_pending_input_replays_on_timeout',
+                'test_consumed_modifier_preserves_pending_input',
+                'test_pending_input_timeout_dispatches_shorter_binding',
+                'test_running_pending_input_timeout_resets_when_binding_advances',
+                'test_pending_input_timeout_starts_when_binding_becomes_ambiguous',
+                'test_invalid_continuation_while_timeout_paused_replays_pending_input',
+                'test_pending_input_timeout_pauses_and_resumes',
+                'test_pending_input_timeout_resumes_when_owner_is_released',
+                'test_pending_input_timeout_resets_when_binding_advances',
+                'test_clearing_pending_input_invalidates_timeout_pause',
+                'test_input_handler_pending',
+            ),
+        },
+        'limitation': ('The candidate models pending multi-key input, replay on timeout, '
+                       'shorter-binding dispatch, timeout pause/resume owners and reset when '
+                       'the binding advances. It does not create a window or run the real '
+                       'dispatch pipeline.'),
+    },
     'window-paint': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',

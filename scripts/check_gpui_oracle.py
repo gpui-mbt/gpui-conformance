@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    pending_input = json.loads((ROOT / 'results/provenance/pending-input.json').read_text())
+    if (pending_input.get('kind') != 'gpui-test-assertions'
+            or pending_input.get('zed_revision') != PIN
+            or pending_input.get('zed_clean') is not True
+            or pending_input.get('source_path') != 'crates/gpui/src/key_dispatch.rs'
+            or pending_input.get('upstream_tests_passed') is not True
+            or pending_input.get('upstream_tests_failed') != 0
+            or len(pending_input.get('upstream_tests_ran', [])) != 11
+            or pending_input.get('cases_sha256') != sha(ROOT / 'pending_input_cases.json')
+            or pending_input.get('reference_sha256') != sha(ROOT / 'pending-input-reference.ndjson')):
+        raise ValueError('pending input assertion evidence is invalid')
     window_paint = json.loads((ROOT / 'results/provenance/window-paint.json').read_text())
     if (window_paint.get('kind') != 'gpui-test-assertions'
             or window_paint.get('zed_revision') != PIN

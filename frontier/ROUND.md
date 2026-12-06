@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `c17d2a2`
+## Measured result at `caa9b23`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 494 | 0 | 143 | 518 |
-| js | 494 | 0 | 143 | 518 |
-| wasm | 494 | 0 | 143 | 518 |
-| wasm-gc | 494 | 0 | 143 | 518 |
+| native | 505 | 0 | 132 | 529 |
+| js | 505 | 0 | 132 | 529 |
+| wasm | 505 | 0 | 132 | 529 |
+| wasm-gc | 505 | 0 | 132 | 529 |
 
-Compatibility is 494/637 by the published denominator: seventy-nine raw-probe declarations, four hundred fifteen test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 505/637 by the published denominator: seventy-nine raw-probe declarations, four hundred twenty-six test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,13 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Pending key input and timeouts
+
+The pending-input family models multi-key input accumulation, replay on timeout,
+shorter-binding dispatch, timeout start when a binding becomes ambiguous,
+pause/resume owners and timeout reset when the binding advances. Eleven
+declarations are assertion observations bound to executed upstream tests.
 
 ## Window paint geometry
 

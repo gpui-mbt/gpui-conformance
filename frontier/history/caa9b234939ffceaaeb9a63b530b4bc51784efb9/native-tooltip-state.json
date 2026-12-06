@@ -1,0 +1,123 @@
+{
+  "family": "tooltip-state",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "tooltip_waiting_for_show_is_released_when_its_owner_disappears",
+      "expected": {
+        "waiting": "waiting",
+        "after": "none"
+      },
+      "actual": {
+        "waiting": "waiting",
+        "after": "none"
+      },
+      "match": true
+    },
+    {
+      "id": "tooltip_respects_custom_show_delay",
+      "expected": {
+        "at_default": "waiting",
+        "after": "visible"
+      },
+      "actual": {
+        "at_default": "waiting",
+        "after": "visible"
+      },
+      "match": true
+    },
+    {
+      "id": "tooltip_is_released_when_its_owner_disappears",
+      "expected": {
+        "visible": "visible",
+        "after": "none"
+      },
+      "actual": {
+        "visible": "visible",
+        "after": "none"
+      },
+      "match": true
+    },
+    {
+      "id": "tooltip_waiting_for_show_is_cancelled_by_scroll",
+      "expected": {
+        "state": "none"
+      },
+      "actual": {
+        "state": "none"
+      },
+      "match": true
+    },
+    {
+      "id": "tooltip_hides_when_parent_clips_the_pointer",
+      "expected": {
+        "state": "none"
+      },
+      "actual": {
+        "state": "none"
+      },
+      "match": true
+    },
+    {
+      "id": "pending_hoverable_tooltip_does_not_show_after_target_moves",
+      "expected": {
+        "state": "none"
+      },
+      "actual": {
+        "state": "none"
+      },
+      "match": true
+    },
+    {
+      "id": "tooltip_hides_after_mouse_leaves_origin",
+      "expected": {
+        "state": "none"
+      },
+      "actual": {
+        "state": "none"
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "caa9b234939ffceaaeb9a63b530b4bc51784efb9",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/div.rs::pending_hoverable_tooltip_does_not_show_after_target_moves",
+    "test:crates/gpui/src/elements/div.rs::tooltip_hides_after_mouse_leaves_origin",
+    "test:crates/gpui/src/elements/div.rs::tooltip_hides_when_parent_clips_the_pointer",
+    "test:crates/gpui/src/elements/div.rs::tooltip_is_released_when_its_owner_disappears",
+    "test:crates/gpui/src/elements/div.rs::tooltip_respects_custom_show_delay",
+    "test:crates/gpui/src/elements/div.rs::tooltip_waiting_for_show_is_cancelled_by_scroll",
+    "test:crates/gpui/src/elements/div.rs::tooltip_waiting_for_show_is_released_when_its_owner_disappears"
+  ],
+  "cases_sha256": "3532b385c0dce1319184c1973aec0e26f8628943153f9a1aee699b739a3df9f2",
+  "reference_sha256": "39f35e85d817e926aedc8aaefb952ec70070c1207b6524ff4ccf63ffa6432c3a",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/div.rs",
+    "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::div::tests::pending_hoverable_tooltip_does_not_show_after_target_moves",
+      "elements::div::tests::tooltip_hides_after_mouse_leaves_origin",
+      "elements::div::tests::tooltip_hides_when_parent_clips_the_pointer",
+      "elements::div::tests::tooltip_is_released_when_its_owner_disappears",
+      "elements::div::tests::tooltip_respects_custom_show_delay",
+      "elements::div::tests::tooltip_waiting_for_show_is_cancelled_by_scroll",
+      "elements::div::tests::tooltip_waiting_for_show_is_released_when_its_owner_disappears"
+    ],
+    "upstream_tests_sha256": "ef135a06f45931ae3c870031aeafd77860222382dd0c1d219591439ef901a9a8",
+    "provenance_sha256": "cdf13df28f66f7b7b691ee5f5f3dd1a38790d66b6d0833ae85762ff8ff43cbeb"
+  },
+  "baseline_revision": "3abf4aa32349cfab3b460d8730e4d50c190d9389"
+}

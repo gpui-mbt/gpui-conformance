@@ -1,0 +1,11 @@
+{"id":"test_printable_pending_input_replays_on_timeout","value":{"before":{"length":1,"timeout":true},"actions_before":[0,0],"text_before":"","after_pending":false,"after_text":"j","after_actions":[0,0]}}
+{"id":"test_consumed_modifier_preserves_pending_input","value":{"before":{"length":1,"timeout":true},"after_shift":{"length":1,"timeout":true},"actions":[0,0],"text":"j","after_pending":false,"after_text":"j"}}
+{"id":"test_pending_input_timeout_dispatches_shorter_binding","value":{"before":{"length":1,"timeout":true},"actions_before":[0,0],"after_pending":false,"after_actions":[1,0]}}
+{"id":"test_running_pending_input_timeout_resets_when_binding_advances","value":{"after_advance":{"length":2,"timeout":true},"remaining":1000,"paused":false,"mid_pending":true,"after_actions":[0,1]}}
+{"id":"test_pending_input_timeout_starts_when_binding_becomes_ambiguous","value":{"initial":{"length":1,"timeout":false},"after_h":{"length":2,"timeout":true},"remaining":1000,"after_actions":[0,1]}}
+{"id":"test_invalid_continuation_while_timeout_paused_replays_pending_input","value":{"pending_cleared":true,"actions":[1,1],"after_actions":[1,1]}}
+{"id":"test_pending_input_timeout_pauses_and_resumes","value":{"first":true,"second":false,"other":false,"remaining":300,"paused":true,"mid_pending":true,"unpaused":true,"remaining_after":300,"paused_after":false,"after_actions":[1,0]}}
+{"id":"test_pending_input_timeout_resumes_when_owner_is_released","value":{"remaining":300,"paused":false,"after_actions":[1,0]}}
+{"id":"test_pending_input_timeout_resets_when_binding_advances","value":{"remaining_before":500,"after_advance":{"length":2,"timeout":true},"paused":true,"remaining_full":1000,"mid_pending":true,"after_actions":[0,1]}}
+{"id":"test_clearing_pending_input_invalidates_timeout_pause","value":{"pending_cleared":true,"final_pending":false,"final_actions":[0,0]}}
+{"id":"test_input_handler_pending","value":{"prefs":[true,false,true],"after_actions":[1,0],"text":"","ctrl_b_text":"["}}
