@@ -1,0 +1,3 @@
+{"id":"test_window_opened_during_draw_defers_arena_clear","value":{"opened":true,"windows":2,"redraw_ok":true}}
+{"id":"test_pending_next_frame_callbacks_are_not_stranded","value":{"armed_or_ran":true}}
+{"id":"inspector_only_tracks_its_open_window","value":{"both_closed":true,"open_states":[true,false],"child_widths":[10,10,10]}}

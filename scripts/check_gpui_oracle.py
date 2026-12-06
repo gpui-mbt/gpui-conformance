@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    window_frame = json.loads((ROOT / 'results/provenance/window-frame.json').read_text())
+    if (window_frame.get('kind') != 'gpui-test-assertions'
+            or window_frame.get('zed_revision') != PIN
+            or window_frame.get('zed_clean') is not True
+            or window_frame.get('source_path') != 'crates/gpui/src/window.rs'
+            or window_frame.get('upstream_tests_passed') is not True
+            or window_frame.get('upstream_tests_failed') != 0
+            or len(window_frame.get('upstream_tests_ran', [])) != 3
+            or window_frame.get('cases_sha256') != sha(ROOT / 'window_frame_cases.json')
+            or window_frame.get('reference_sha256') != sha(ROOT / 'window-frame-reference.ndjson')):
+        raise ValueError('window frame assertion evidence is invalid')
     anchored_position = json.loads((ROOT / 'results/provenance/anchored-position.json').read_text())
     if (anchored_position.get('kind') != 'gpui-test-assertions'
             or anchored_position.get('zed_revision') != PIN

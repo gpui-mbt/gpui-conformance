@@ -1,0 +1,121 @@
+{
+  "family": "journal-ring",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "collect_unseen_returns_each_entry_once_in_order",
+      "expected": {
+        "first": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "second_empty": true,
+        "lost": 0
+      },
+      "actual": {
+        "first": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "second_empty": true,
+        "lost": 0
+      },
+      "match": true
+    },
+    {
+      "id": "concurrent_collection_preserves_the_complete_logical_sequence",
+      "expected": {
+        "count": 20000,
+        "complete": true,
+        "lost": 0
+      },
+      "actual": {
+        "count": 20000,
+        "complete": true,
+        "lost": 0
+      },
+      "match": true
+    },
+    {
+      "id": "ring_matches_reference_model_under_wrap_collisions_and_independent_cursors",
+      "expected": {
+        "all_match": true,
+        "operations": 1024,
+        "max_collectors": 4
+      },
+      "actual": {
+        "all_match": true,
+        "operations": 1024,
+        "max_collectors": 4
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "520e04677cb3936501456a13c4c427adcdede0e6",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/profiler/journal.rs::collect_unseen_returns_each_entry_once_in_order",
+    "test:crates/gpui/src/profiler/journal.rs::concurrent_collection_preserves_the_complete_logical_sequence",
+    "test:crates/gpui/src/profiler/journal.rs::ring_matches_reference_model_under_wrap_collisions_and_independent_cursors"
+  ],
+  "cases_sha256": "725c2a82a16309ab05c297f50d46c4d8a8ff2c7e96fdc31c778d8381f9399923",
+  "reference_sha256": "6d30c746d689cfdce17ab98e5cf8cdc06702b05d5619895ec8a78294fa893456",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/profiler/journal.rs",
+    "source_sha256": "0901feeefd010c6f3cfc872a308133d729fdcb18c4a50057975473b793d24ec9",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- profiler::journal::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "profiler::journal::tests::collect_unseen_returns_each_entry_once_in_order",
+      "profiler::journal::tests::concurrent_collection_preserves_the_complete_logical_sequence",
+      "profiler::journal::tests::ring_matches_reference_model_under_wrap_collisions_and_independent_cursors"
+    ],
+    "upstream_tests_sha256": "65b39dcf9c5f650f78e988acc07aaf22597488e90af8ff4908a4a7747d2f6a63",
+    "provenance_sha256": "29f4ad29caac365e431c49855e42ae994fac9a7c8740f27e553e98a2149817c2"
+  },
+  "baseline_revision": "85e407d99e052df2c1d8cca1874f177d1054834d"
+}
