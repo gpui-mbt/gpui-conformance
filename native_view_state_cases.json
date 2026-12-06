@@ -1,0 +1,136 @@
+[
+ {
+  "id": "focusing_a_native_view_gives_it_keyboard_input",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::focusing_a_native_view_gives_it_keyboard_input",
+  "op": "focus_gives_keyboard_input",
+  "expected": {
+   "focused": "native-1",
+   "other": null,
+   "blurred": null
+  }
+ },
+ {
+  "id": "platform_focus_of_a_native_view_focuses_its_handle",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::platform_focus_of_a_native_view_focuses_its_handle",
+  "op": "platform_focus_focuses_handle",
+  "expected": {
+   "handle": true,
+   "platform": "native-1"
+  }
+ },
+ {
+  "id": "only_reserved_and_pending_bindings_apply_before_a_native_view",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::only_reserved_and_pending_bindings_apply_before_a_native_view",
+  "op": "reserved_and_pending_before_view",
+  "expected": {
+   "booleans": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    true
+   ],
+   "actions": [
+    "reserved"
+   ],
+   "keys": [
+    "k",
+    "x"
+   ],
+   "no_focus": false
+  }
+ },
+ {
+  "id": "mouse_reaches_a_native_view_only_where_nothing_blocks_it",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::mouse_reaches_a_native_view_only_where_nothing_blocks_it",
+  "op": "mouse_hit_test",
+  "expected": {
+   "hits": [
+    "native-1",
+    null,
+    null,
+    "native-1",
+    null
+   ]
+  }
+ },
+ {
+  "id": "mouse_press_on_a_native_view_reaches_nothing_behind_it",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::mouse_press_on_a_native_view_reaches_nothing_behind_it",
+  "op": "mouse_press_reaches_nothing",
+  "expected": {
+   "presses": [
+    "outside cover"
+   ]
+  }
+ },
+ {
+  "id": "changing_the_background_repaints_the_native_view",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::changing_the_background_repaints_the_native_view",
+  "op": "background_repaints",
+  "expected": {
+   "backgrounds": [
+    "#00ff00"
+   ]
+  }
+ },
+ {
+  "id": "native_view_painted_twice_shows_where_it_was_painted_first",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::native_view_painted_twice_shows_where_it_was_painted_first",
+  "op": "painted_twice_first_wins",
+  "expected": {
+   "bounds": [
+    0
+   ],
+   "first": "native-1",
+   "again": null,
+   "presses": [
+    "outside cover",
+    "behind second occurrence"
+   ]
+  }
+ },
+ {
+  "id": "native_view_is_drawn_in_paint_order",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::native_view_is_drawn_in_paint_order",
+  "op": "paint_order",
+  "expected": {
+   "labels": [
+    "quads (1)",
+    "native views (1)",
+    "quads (1)"
+   ]
+  }
+ },
+ {
+  "id": "native_view_stays_attached_until_its_last_handle_is_dropped",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::native_view_stays_attached_until_its_last_handle_is_dropped",
+  "op": "attached_until_last_handle",
+  "expected": {
+   "counts": [
+    1,
+    2,
+    1
+   ]
+  }
+ },
+ {
+  "id": "native_view_shows_nothing_in_another_window",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::native_view_shows_nothing_in_another_window",
+  "op": "shows_nothing_in_other_window",
+  "expected": {
+   "other_window_empty": true,
+   "original_count": 1
+  }
+ },
+ {
+  "id": "focusing_a_native_view_ends_a_composition",
+  "upstream_test": "test:crates/gpui/src/window/native_view.rs::focusing_a_native_view_ends_a_composition",
+  "op": "focus_ends_composition",
+  "expected": {
+   "unmark_count": 1
+  }
+ }
+]

@@ -1,0 +1,46 @@
+{
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window/native_view.rs::changing_the_background_repaints_the_native_view",
+    "test:crates/gpui/src/window/native_view.rs::focusing_a_native_view_ends_a_composition",
+    "test:crates/gpui/src/window/native_view.rs::focusing_a_native_view_gives_it_keyboard_input",
+    "test:crates/gpui/src/window/native_view.rs::mouse_press_on_a_native_view_reaches_nothing_behind_it",
+    "test:crates/gpui/src/window/native_view.rs::mouse_reaches_a_native_view_only_where_nothing_blocks_it",
+    "test:crates/gpui/src/window/native_view.rs::native_view_is_drawn_in_paint_order",
+    "test:crates/gpui/src/window/native_view.rs::native_view_painted_twice_shows_where_it_was_painted_first",
+    "test:crates/gpui/src/window/native_view.rs::native_view_shows_nothing_in_another_window",
+    "test:crates/gpui/src/window/native_view.rs::native_view_stays_attached_until_its_last_handle_is_dropped",
+    "test:crates/gpui/src/window/native_view.rs::only_reserved_and_pending_bindings_apply_before_a_native_view",
+    "test:crates/gpui/src/window/native_view.rs::platform_focus_of_a_native_view_focuses_its_handle"
+  ],
+  "cases_sha256": "3ec1f1b3e2413d06fd05bfd930ac491623ec7b5de09d2b2ed88555b9530327a9",
+  "reference_sha256": "f3e8e7b1cb38219144806a5ea16a0f57a3388c316f0dfb113da4476d5a619348",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window/native_view.rs",
+    "source_sha256": "b75b9f0c64f1898e9105d6e5bb097d30efd88f402f070f37c20ffe2fc56eb611",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::native_view::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::native_view::tests::changing_the_background_repaints_the_native_view",
+      "window::native_view::tests::focusing_a_native_view_ends_a_composition",
+      "window::native_view::tests::focusing_a_native_view_gives_it_keyboard_input",
+      "window::native_view::tests::mouse_press_on_a_native_view_reaches_nothing_behind_it",
+      "window::native_view::tests::mouse_reaches_a_native_view_only_where_nothing_blocks_it",
+      "window::native_view::tests::native_view_is_drawn_in_paint_order",
+      "window::native_view::tests::native_view_painted_twice_shows_where_it_was_painted_first",
+      "window::native_view::tests::native_view_shows_nothing_in_another_window",
+      "window::native_view::tests::native_view_stays_attached_until_its_last_handle_is_dropped",
+      "window::native_view::tests::only_reserved_and_pending_bindings_apply_before_a_native_view",
+      "window::native_view::tests::platform_focus_of_a_native_view_focuses_its_handle"
+    ],
+    "upstream_tests_sha256": "63ed1cfa3cbe3208ab76e88f1147a3441313ba81d350bffaa27d6078074364ab",
+    "provenance_sha256": "2dc51077a867abb954bbf8b914458a4bf62ee939fc65df31e8ccae4da647ad3b"
+  }
+}
