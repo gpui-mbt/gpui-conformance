@@ -1,0 +1,57 @@
+[
+ {
+  "id": "test_on_events",
+  "upstream_test": "test:crates/gpui/src/interactive.rs::test_on_events",
+  "op": "on_events",
+  "expected": {
+   "saw_key_down": true,
+   "saw_action": true,
+   "either": true
+  }
+ },
+ {
+  "id": "test_multi_modifier_gesture_does_not_dispatch_standalone_modifier_binding",
+  "upstream_test": "test:crates/gpui/src/interactive.rs::test_multi_modifier_gesture_does_not_dispatch_standalone_modifier_binding",
+  "op": "multi_modifier",
+  "expected": {
+   "gesture_action": false,
+   "plain_action": true
+  }
+ },
+ {
+  "id": "text_input_configuration_and_focus_state_are_forwarded_on_change",
+  "upstream_test": "test:crates/gpui/src/input.rs::text_input_configuration_and_focus_state_are_forwarded_on_change",
+  "op": "config_counts",
+  "expected": {
+   "configs": [
+    1,
+    2,
+    2,
+    3,
+    4
+   ],
+   "states": [
+    "FocusGained",
+    "FocusLost"
+   ],
+   "last_default": true
+  }
+ },
+ {
+  "id": "text_notifications_require_a_focused_input_and_track_field_changes",
+  "upstream_test": "test:crates/gpui/src/input.rs::text_notifications_require_a_focused_input_and_track_field_changes",
+  "op": "notifications",
+  "expected": {
+   "states": [
+    "FocusGained",
+    "ContentChanged",
+    "SelectionChanged",
+    "SelectionChanged",
+    "FocusLost"
+   ],
+   "accepts_initial": true,
+   "accepts_after_second_focus": false,
+   "handler_focus_changes": true
+  }
+ }
+]

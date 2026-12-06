@@ -1,0 +1,127 @@
+{
+  "family": "input-hot-reload",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_on_events",
+      "expected": {
+        "saw_key_down": true,
+        "saw_action": true,
+        "either": true
+      },
+      "actual": {
+        "saw_key_down": true,
+        "saw_action": true,
+        "either": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_multi_modifier_gesture_does_not_dispatch_standalone_modifier_binding",
+      "expected": {
+        "gesture_action": false,
+        "plain_action": true
+      },
+      "actual": {
+        "gesture_action": false,
+        "plain_action": true
+      },
+      "match": true
+    },
+    {
+      "id": "text_input_configuration_and_focus_state_are_forwarded_on_change",
+      "expected": {
+        "configs": [
+          1,
+          2,
+          2,
+          3,
+          4
+        ],
+        "states": [
+          "FocusGained",
+          "FocusLost"
+        ],
+        "last_default": true
+      },
+      "actual": {
+        "configs": [
+          1,
+          2,
+          2,
+          3,
+          4
+        ],
+        "states": [
+          "FocusGained",
+          "FocusLost"
+        ],
+        "last_default": true
+      },
+      "match": true
+    },
+    {
+      "id": "text_notifications_require_a_focused_input_and_track_field_changes",
+      "expected": {
+        "states": [
+          "FocusGained",
+          "ContentChanged",
+          "SelectionChanged",
+          "SelectionChanged",
+          "FocusLost"
+        ],
+        "accepts_initial": true,
+        "accepts_after_second_focus": false,
+        "handler_focus_changes": true
+      },
+      "actual": {
+        "states": [
+          "FocusGained",
+          "ContentChanged",
+          "SelectionChanged",
+          "SelectionChanged",
+          "FocusLost"
+        ],
+        "accepts_initial": true,
+        "accepts_after_second_focus": false,
+        "handler_focus_changes": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "efe4693b345fca2e8a25d3f6bcc1d54abd50cefb",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/input.rs::text_input_configuration_and_focus_state_are_forwarded_on_change",
+    "test:crates/gpui/src/input.rs::text_notifications_require_a_focused_input_and_track_field_changes",
+    "test:crates/gpui/src/interactive.rs::test_multi_modifier_gesture_does_not_dispatch_standalone_modifier_binding",
+    "test:crates/gpui/src/interactive.rs::test_on_events"
+  ],
+  "cases_sha256": "30a4d7e7e975a530cd3f64732a7c94561c4e320dfbc803ed54a583c1974a3843",
+  "reference_sha256": "1a43ab02d2d6f3ed6a321bf9163742e9d5a1701d0df14ffb1bb2158ae764740d",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/input.rs",
+    "source_sha256": "0cec4099126edf35806ede65a80c73ead8bf3db464c5a5cc02bae1f64f20130c",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- input::tests:: interactive::test::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "input::tests::text_input_configuration_and_focus_state_are_forwarded_on_change",
+      "input::tests::text_notifications_require_a_focused_input_and_track_field_changes",
+      "interactive::test::test_multi_modifier_gesture_does_not_dispatch_standalone_modifier_binding",
+      "interactive::test::test_on_events"
+    ],
+    "upstream_tests_sha256": "948787bbad3b9fde352beaec058aefb245d666f6d25f287fc4e0bbba4b1bf040",
+    "provenance_sha256": "fd5d79eaa3b4d3a9b60a575fff115152eec23bd099cfad4c7f32f55087d5f6f8"
+  },
+  "baseline_revision": "a5463b1fde1038a0ccfd82b4fc5bb0e6e49e882f"
+}

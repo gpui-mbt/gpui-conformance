@@ -1,0 +1,175 @@
+{
+  "family": "animation",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_spring_animation_preserves_velocity_when_retargeted",
+      "expected": {
+        "initial": 0,
+        "first_frame": 1,
+        "moved": true,
+        "second_frame": 1,
+        "after_retarget": true
+      },
+      "actual": {
+        "initial": 0,
+        "first_frame": 1,
+        "moved": true,
+        "second_frame": 1,
+        "after_retarget": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_paused_spring_resumes_with_its_velocity",
+      "expected": {
+        "first_frame": 1,
+        "holds": true,
+        "second_frame": 0,
+        "resume_frame": 1,
+        "resumed_gt": true
+      },
+      "actual": {
+        "first_frame": 1,
+        "holds": true,
+        "second_frame": 0,
+        "resume_frame": 1,
+        "resumed_gt": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_stopped_spring_resumes_without_velocity",
+      "expected": {
+        "first_frame": 1,
+        "holds": true,
+        "second_frame": 0,
+        "resumed_same": true,
+        "resume_frame": 0
+      },
+      "actual": {
+        "first_frame": 1,
+        "holds": true,
+        "second_frame": 0,
+        "resumed_same": true,
+        "resume_frame": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_cancelled_and_completed_springs_resolve_their_endpoints",
+      "expected": {
+        "initial": 20,
+        "moved": true,
+        "cancelled": 20,
+        "cancel_frame": 1,
+        "after_cancel_frame": 0,
+        "completed": 100,
+        "complete_frame": 0
+      },
+      "actual": {
+        "initial": 20,
+        "moved": true,
+        "cancelled": 20,
+        "cancel_frame": 1,
+        "after_cancel_frame": 0,
+        "completed": 100,
+        "complete_frame": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_spring_animation_respects_reduced_motion",
+      "expected": {
+        "initial": 100,
+        "frame": 0
+      },
+      "actual": {
+        "initial": 100,
+        "frame": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_reduce_motion_renders_single_static_frame",
+      "expected": {
+        "frames": 1,
+        "follow_up": 0,
+        "delta": 0
+      },
+      "actual": {
+        "frames": 1,
+        "follow_up": 0,
+        "delta": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_repeating_animation_schedules_animation_frames",
+      "expected": {
+        "initial": 1,
+        "counts": [
+          2,
+          3
+        ],
+        "frames": [
+          1,
+          1
+        ]
+      },
+      "actual": {
+        "initial": 1,
+        "counts": [
+          2,
+          3
+        ],
+        "frames": [
+          1,
+          1
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "efe4693b345fca2e8a25d3f6bcc1d54abd50cefb",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/animation.rs::test_cancelled_and_completed_springs_resolve_their_endpoints",
+    "test:crates/gpui/src/elements/animation.rs::test_paused_spring_resumes_with_its_velocity",
+    "test:crates/gpui/src/elements/animation.rs::test_reduce_motion_renders_single_static_frame",
+    "test:crates/gpui/src/elements/animation.rs::test_repeating_animation_schedules_animation_frames",
+    "test:crates/gpui/src/elements/animation.rs::test_spring_animation_preserves_velocity_when_retargeted",
+    "test:crates/gpui/src/elements/animation.rs::test_spring_animation_respects_reduced_motion",
+    "test:crates/gpui/src/elements/animation.rs::test_stopped_spring_resumes_without_velocity"
+  ],
+  "cases_sha256": "405339ab222f25ef72bd493b93b4cf04b3e7fd559971b62a40db35ebf22c48d4",
+  "reference_sha256": "8467f789f01e80333861a0b14ac5e36786ad5861f3d20fcfe801b84a3621657b",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/animation.rs",
+    "source_sha256": "cc20534ef8a4ce307176a432768c398f6a7b9626851e8623abd7427dcc286267",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::animation::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::animation::tests::test_cancelled_and_completed_springs_resolve_their_endpoints",
+      "elements::animation::tests::test_paused_spring_resumes_with_its_velocity",
+      "elements::animation::tests::test_reduce_motion_renders_single_static_frame",
+      "elements::animation::tests::test_repeating_animation_schedules_animation_frames",
+      "elements::animation::tests::test_spring_animation_preserves_velocity_when_retargeted",
+      "elements::animation::tests::test_spring_animation_respects_reduced_motion",
+      "elements::animation::tests::test_stopped_spring_resumes_without_velocity"
+    ],
+    "upstream_tests_sha256": "7f2b7fc68926ef817451c7f106d797e193dfad4afa172a7e475f097ea4cc36cb",
+    "provenance_sha256": "67e73beca525ae9ccd41956fe7f9f7174325ebe24ab5a694c4c3260322f89301"
+  },
+  "baseline_revision": "a5463b1fde1038a0ccfd82b4fc5bb0e6e49e882f"
+}
