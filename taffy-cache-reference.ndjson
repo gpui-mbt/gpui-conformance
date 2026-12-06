@@ -1,0 +1,10 @@
+{"id":"stretched_root_style_is_restored_when_its_node_is_reused","value":{"matches":true}}
+{"id":"root_is_detached_from_a_parent_no_longer_requested","value":{"matches":true}}
+{"id":"hidden_element_is_laid_out_again_when_shown","value":{"matches":true}}
+{"id":"measured_leaf_is_measured_again_only_when_its_key_changes","value":{"measured":[false,false,true,false,true]}}
+{"id":"rem_size_changes_resolve_lengths_again","value":{"matches":true,"widths":[40,32.5,32.5]}}
+{"id":"element_ids_reused_by_different_elements","value":{"matches":true}}
+{"id":"text_is_measured_again_only_when_it_changes","value":{"measured":[false,false,true,true,false,true,true,false,true]}}
+{"id":"measured_leaf_updates_when_scale_factor_changes","value":{"matches":true}}
+{"id":"text_is_measured_again_when_fonts_are_added","value":{"measured":[false,true,false]}}
+{"id":"evicted_nodes_do_not_accumulate_when_ids_change_every_frame","value":{"equal":true,"count":64}}

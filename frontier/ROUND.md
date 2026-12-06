@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `b1d4502`
+## Measured result at `d31fc40`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 463 | 0 | 174 | 487 |
-| js | 463 | 0 | 174 | 487 |
-| wasm | 463 | 0 | 174 | 487 |
-| wasm-gc | 463 | 0 | 174 | 487 |
+| native | 473 | 0 | 164 | 497 |
+| js | 473 | 0 | 164 | 497 |
+| wasm | 473 | 0 | 164 | 497 |
+| wasm-gc | 473 | 0 | 164 | 497 |
 
-Compatibility is 463/637 by the published denominator: seventy-nine raw-probe declarations, three hundred eighty-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 473/637 by the published denominator: seventy-nine raw-probe declarations, three hundred ninety-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,13 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Taffy layout cache invalidation
+
+The taffy-cache family models cache-key invalidation for measured leaves, text,
+rem size, scale factor and font additions, plus node-id reuse, hidden elements,
+root detachment, style restoration and node eviction. Ten declarations are
+assertion observations bound to executed upstream tests.
 
 ## Div hover, focus, and layout interactions
 

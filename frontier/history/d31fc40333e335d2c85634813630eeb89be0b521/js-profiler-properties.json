@@ -1,0 +1,86 @@
+{
+  "family": "profiler-properties",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "completion_order_sealer_matches_reference_under_arbitrary_batching",
+      "expected": {
+        "all_match": true,
+        "rounds": 200
+      },
+      "actual": {
+        "all_match": true,
+        "rounds": 200
+      },
+      "match": true
+    },
+    {
+      "id": "detection_matches_threshold_and_blocking_work_model_at_boundaries",
+      "expected": {
+        "all_match": true,
+        "checks": 300
+      },
+      "actual": {
+        "all_match": true,
+        "checks": 300
+      },
+      "match": true
+    },
+    {
+      "id": "completed_skips_preserve_real_hangs_and_serialize_their_boundary",
+      "expected": {
+        "sealed_by": "frame_skipped",
+        "dirty": null,
+        "start": 10,
+        "active": 50,
+        "discontinuous": true,
+        "event_count": 1
+      },
+      "actual": {
+        "sealed_by": "frame_skipped",
+        "dirty": null,
+        "start": 10,
+        "active": 50,
+        "discontinuous": true,
+        "event_count": 1
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "d31fc40333e335d2c85634813630eeb89be0b521",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/profiler/hang.rs::completed_skips_preserve_real_hangs_and_serialize_their_boundary",
+    "test:crates/gpui/src/profiler/hang.rs::detection_matches_threshold_and_blocking_work_model_at_boundaries",
+    "test:crates/gpui/src/profiler/journal.rs::completion_order_sealer_matches_reference_under_arbitrary_batching"
+  ],
+  "cases_sha256": "cf53b38a59fba8fbfc1069ac857a4c8450c11e3a0c6bee7044ca23f31bee0b1c",
+  "reference_sha256": "28bb13d7e7e6c2d81c18fe0b10973b36307e2011b6b5768664429321f813c93f",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/profiler/journal.rs,crates/gpui/src/profiler/hang.rs",
+    "source_sha256": {
+      "crates/gpui/src/profiler/journal.rs": "0901feeefd010c6f3cfc872a308133d729fdcb18c4a50057975473b793d24ec9",
+      "crates/gpui/src/profiler/hang.rs": "1d32f5e43c0b61ddbd8083662ad3a129f67f66c9c607dd555c98c9cefa041c7e"
+    },
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- profiler::hang::tests:: profiler::journal::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "profiler::hang::tests::completed_skips_preserve_real_hangs_and_serialize_their_boundary",
+      "profiler::hang::tests::detection_matches_threshold_and_blocking_work_model_at_boundaries",
+      "profiler::journal::tests::completion_order_sealer_matches_reference_under_arbitrary_batching"
+    ],
+    "upstream_tests_sha256": "626b251b201624825c7a1e8e51985e81ab7c99a291ea08f402333956cf1e6bdb",
+    "provenance_sha256": "53a709de6db02c596fc36a558ce51aae81847631a24fb8beed6d98afea5988ae"
+  },
+  "baseline_revision": "9c618d15fc710f4448779fdb648bac3919227942"
+}
