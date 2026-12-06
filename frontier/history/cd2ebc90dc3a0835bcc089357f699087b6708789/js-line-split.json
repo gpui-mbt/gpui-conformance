@@ -1,0 +1,315 @@
+{
+  "family": "line-split",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_split_at_invariants",
+      "expected": {
+        "all_true": true,
+        "left_runs_at_0": 0,
+        "right_glyphs_at_0": 6,
+        "left_glyphs_at_6": 6,
+        "right_runs_at_6": 0
+      },
+      "actual": {
+        "all_true": true,
+        "left_runs_at_0": 0,
+        "right_glyphs_at_0": 6,
+        "left_glyphs_at_6": 6,
+        "right_runs_at_6": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_split_at_glyph_rebasing",
+      "expected": {
+        "first_text": "ab",
+        "first_runs": 1,
+        "first_font": 0,
+        "remainder_text": "cdef",
+        "remainder_runs": 2,
+        "rem0_font": 0,
+        "rem0_glyphs": 1,
+        "rem0_index": 0,
+        "rem0_x": 0.0,
+        "rem1_font": 1,
+        "rem1_first_index": 1,
+        "rem1_first_x": 10.0,
+        "second_text": "cd",
+        "final_text": "ef",
+        "final_first_index": 0,
+        "final_first_x": 0.0,
+        "width_sum_ok": true
+      },
+      "actual": {
+        "first_text": "ab",
+        "first_runs": 1,
+        "first_font": 0,
+        "remainder_text": "cdef",
+        "remainder_runs": 2,
+        "rem0_font": 0,
+        "rem0_glyphs": 1,
+        "rem0_index": 0,
+        "rem0_x": 0,
+        "rem1_font": 1,
+        "rem1_first_index": 1,
+        "rem1_first_x": 10,
+        "second_text": "cd",
+        "final_text": "ef",
+        "final_first_index": 0,
+        "final_first_x": 0,
+        "width_sum_ok": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_split_at_decorations",
+      "expected": {
+        "left_lens": [
+          2,
+          1
+        ],
+        "left_colors": [
+          1,
+          2
+        ],
+        "right_lens": [
+          2,
+          1
+        ],
+        "right_colors": [
+          2,
+          3
+        ]
+      },
+      "actual": {
+        "left_lens": [
+          2,
+          1
+        ],
+        "left_colors": [
+          1,
+          2
+        ],
+        "right_lens": [
+          2,
+          1
+        ],
+        "right_colors": [
+          2,
+          3
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_cursor_preserves_shaping_metadata_across_runs",
+      "expected": {
+        "first_text": "a\ud83d\ude00",
+        "first_font": 3,
+        "first_ids": [
+          11,
+          12,
+          13
+        ],
+        "first_indices": [
+          0,
+          1,
+          1
+        ],
+        "first_xs": [
+          0.0,
+          17.0,
+          19.0
+        ],
+        "first_ys": [
+          1.0,
+          1.0,
+          -1.0
+        ],
+        "first_emoji": [
+          true,
+          false,
+          false
+        ],
+        "first_offset": 25.0,
+        "second_text": "bc",
+        "second_font": 8,
+        "second_id": 21,
+        "second_index": 0,
+        "second_x": 0.0,
+        "second_offset": 41.0,
+        "final_text": "def",
+        "final_font": 8,
+        "final_id": 22,
+        "final_index": 0,
+        "final_x": 0.0
+      },
+      "actual": {
+        "first_text": "a\ud83d\ude00",
+        "first_font": 3,
+        "first_ids": [
+          11,
+          12,
+          13
+        ],
+        "first_indices": [
+          0,
+          1,
+          1
+        ],
+        "first_xs": [
+          0,
+          17,
+          19
+        ],
+        "first_ys": [
+          1,
+          1,
+          -1
+        ],
+        "first_emoji": [
+          true,
+          false,
+          false
+        ],
+        "first_offset": 25,
+        "second_text": "bc",
+        "second_font": 8,
+        "second_id": 21,
+        "second_index": 0,
+        "second_x": 0,
+        "second_offset": 41,
+        "final_text": "def",
+        "final_font": 8,
+        "final_id": 22,
+        "final_index": 0,
+        "final_x": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_cursor_preserves_existing_visual_order_splitting",
+      "expected": {
+        "all_match": true,
+        "offsets_ok": true
+      },
+      "actual": {
+        "all_match": true,
+        "offsets_ok": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_cursor_partitions_one_decoration_across_three_chunks",
+      "expected": {
+        "lens": [
+          2,
+          2,
+          2
+        ]
+      },
+      "actual": {
+        "lens": [
+          2,
+          2,
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_cursor_matches_successive_splits_at_ordered_boundaries",
+      "expected": {
+        "all_match": true
+      },
+      "actual": {
+        "all_match": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_cursor_empty_chunks_and_repeated_boundaries",
+      "expected": {
+        "texts": [
+          "",
+          "",
+          "a",
+          "b",
+          ""
+        ],
+        "empty_ok": true
+      },
+      "actual": {
+        "texts": [
+          "",
+          "",
+          "a",
+          "b",
+          ""
+        ],
+        "empty_ok": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_cursor_rejects_invalid_boundaries",
+      "expected": {
+        "inside_rejected": true,
+        "beyond_rejected": true,
+        "backwards_rejected": true
+      },
+      "actual": {
+        "inside_rejected": true,
+        "beyond_rejected": true,
+        "backwards_rejected": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "cd2ebc90dc3a0835bcc089357f699087b6708789",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_empty_chunks_and_repeated_boundaries",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_matches_successive_splits_at_ordered_boundaries",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_partitions_one_decoration_across_three_chunks",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_existing_visual_order_splitting",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_preserves_shaping_metadata_across_runs",
+    "test:crates/gpui/src/text_system/line.rs::test_cursor_rejects_invalid_boundaries",
+    "test:crates/gpui/src/text_system/line.rs::test_split_at_decorations",
+    "test:crates/gpui/src/text_system/line.rs::test_split_at_glyph_rebasing",
+    "test:crates/gpui/src/text_system/line.rs::test_split_at_invariants"
+  ],
+  "cases_sha256": "426fc70e2f8b6355a64b9389f1d00093f3a78248d1417b718cfc581ea360ed90",
+  "reference_sha256": "e6b7a059a5b8d636b6419068489601be71dac3bfc6d73afb74d89ef26ac61c1c",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/text_system/line.rs",
+    "source_sha256": "01d8ae325880fd49e6cc713d19afb348f75b15c69d48f384d76061aa53be32b6",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- text_system::line::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "text_system::line::tests::test_cursor_empty_chunks_and_repeated_boundaries",
+      "text_system::line::tests::test_cursor_matches_successive_splits_at_ordered_boundaries",
+      "text_system::line::tests::test_cursor_partitions_one_decoration_across_three_chunks",
+      "text_system::line::tests::test_cursor_preserves_existing_visual_order_splitting",
+      "text_system::line::tests::test_cursor_preserves_shaping_metadata_across_runs",
+      "text_system::line::tests::test_cursor_rejects_invalid_boundaries",
+      "text_system::line::tests::test_split_at_decorations",
+      "text_system::line::tests::test_split_at_glyph_rebasing",
+      "text_system::line::tests::test_split_at_invariants"
+    ],
+    "upstream_tests_sha256": "be7d1795a970c18da21d02407cfcc3e8d7bc245d61d03666c0e7e4b4aebe09aa",
+    "provenance_sha256": "eaa5b8e6c06b24fc2347e39f1c9583e6a4c90f432c537287d4b293b631de9549"
+  },
+  "baseline_revision": "6d7b9e7b5723bdc6872e67cf4049a238f967a153"
+}

@@ -1,0 +1,6 @@
+{"id":"test_with_timeout","value":{"ready_ok":true,"timer_err":true,"advanced_err":true}}
+{"id":"endpoints_balance","value":{"curves_nonempty":true,"balanced":true}}
+{"id":"text_measurement_depends_only_on_its_inputs","value":{"probe_matches_fresh":true,"unconstrained_wider":true,"probe_keeeps_paint_lines":true,"wide_shorter":true,"final_takes_wide":true,"reuse_same":true,"reuse_changed":false}}
+{"id":"test_into_element_for","value":{"static_str":true,"owned_string":true,"cow":true,"shared":true}}
+{"id":"text_macro_id","value":{"stable_equal":true,"unstable_unequal":true}}
+{"id":"test_actions_definition","value":{"first":7,"second":7,"compiles":true}}
