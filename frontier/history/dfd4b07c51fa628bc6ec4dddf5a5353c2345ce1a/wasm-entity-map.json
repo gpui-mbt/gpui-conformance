@@ -1,0 +1,135 @@
+{
+  "family": "entity-map",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_accessed_entity_scopes",
+      "expected": {
+        "inner": [
+          1
+        ],
+        "outer": [
+          0,
+          1
+        ],
+        "taken": [
+          0,
+          1
+        ],
+        "after_release": [
+          0
+        ]
+      },
+      "actual": {
+        "inner": [
+          1
+        ],
+        "outer": [
+          0,
+          1
+        ],
+        "taken": [
+          0,
+          1
+        ],
+        "after_release": [
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_entity_map_slot_assignment_before_cleanup",
+      "expected": {
+        "len": 2,
+        "values": [
+          1,
+          2
+        ]
+      },
+      "actual": {
+        "len": 2,
+        "values": [
+          1,
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_entity_map_weak_upgrade_before_cleanup",
+      "expected": {
+        "upgrade_none": true,
+        "len": 1,
+        "values": [
+          1
+        ]
+      },
+      "actual": {
+        "upgrade_none": true,
+        "len": 1,
+        "values": [
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_leak_detector_snapshot_no_leaks",
+      "expected": {
+        "no_leaks": true
+      },
+      "actual": {
+        "no_leaks": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_leak_detector_snapshot_detects_new_leak",
+      "expected": {
+        "detected": true
+      },
+      "actual": {
+        "detected": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "dfd4b07c51fa628bc6ec4dddf5a5353c2345ce1a",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/app/entity_map.rs::test_accessed_entity_scopes",
+    "test:crates/gpui/src/app/entity_map.rs::test_entity_map_slot_assignment_before_cleanup",
+    "test:crates/gpui/src/app/entity_map.rs::test_entity_map_weak_upgrade_before_cleanup",
+    "test:crates/gpui/src/app/entity_map.rs::test_leak_detector_snapshot_detects_new_leak",
+    "test:crates/gpui/src/app/entity_map.rs::test_leak_detector_snapshot_no_leaks"
+  ],
+  "cases_sha256": "02f9f645c59d3bfbedbbf642b40a9d32d52b9f29ca8abe76d3a3ddb2774b46be",
+  "reference_sha256": "2bbee23ca1fc9f65ba74e8202431393d613cbb647d48fdcbc08a7bcca71d5fb8",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/app/entity_map.rs",
+    "source_sha256": "9acc6634ba1ed8a129d6e297dab3369dfd7fb33e8c7c35fc8634a53da526c988",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- app::entity_map::test::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "app::entity_map::test::test_accessed_entity_scopes",
+      "app::entity_map::test::test_entity_map_slot_assignment_before_cleanup",
+      "app::entity_map::test::test_entity_map_weak_upgrade_before_cleanup",
+      "app::entity_map::test::test_leak_detector_snapshot_detects_new_leak",
+      "app::entity_map::test::test_leak_detector_snapshot_no_leaks"
+    ],
+    "upstream_tests_sha256": "14124538c5231c11dd43ad5101cfb7a1b31dcf8ea3c8be9f64f024fcc3d86b37",
+    "provenance_sha256": "3c24bbb557419b864a9311f5da6336b0268d0943eff3348766f9857a41d9e625"
+  },
+  "baseline_revision": "b7778b36ca05f1d4f77074098c0c6bfb2cc278cd"
+}

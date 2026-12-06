@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/elements/div.rs",
+  "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::div::tests::long_press_shows_tooltip_until_touch_ends",
+    "elements::div::tests::mouse_down_out_is_suppressed_while_window_prompt_is_active",
+    "elements::div::tests::scroll_handle_aligns_tall_children_to_top_edge",
+    "elements::div::tests::scroll_handle_aligns_wide_children_to_left_edge",
+    "elements::div::tests::touch_pan_and_cancel_do_not_fire_mouse_down_out",
+    "elements::div::tests::touch_tap_out_fires_once_after_release"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "0b67809f5c28d2721563be02058bca45d2b1f363e6ff1e6199bfa218d7f72cb8",
+  "cases_sha256": "4c678d0df453ee7e0cc086d301e368d21d7884cea3603404ccbf30c066af691b",
+  "reference_sha256": "410bd64c7820ab633a2e6fc60a378d159e04192929a109f3a2c539283ff29150",
+  "limitation": "The candidate models scroll-handle alignment to the child start edge, mouse-down-out suppression under an active prompt, touch tap release behavior, pan/cancel suppression and long-press tooltip visibility until release. It does not dispatch platform touch events."
+}

@@ -1,0 +1,179 @@
+{
+  "family": "div-interaction",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "default_hover_listener_updates_when_layout_changes_under_stationary_mouse",
+      "expected": {
+        "transitions": [
+          true,
+          false
+        ]
+      },
+      "actual": {
+        "transitions": [
+          true,
+          false
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "default_hover_listener_ends_after_key_press",
+      "expected": {
+        "transitions": [
+          true,
+          false
+        ]
+      },
+      "actual": {
+        "transitions": [
+          true,
+          false
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "input_modality_independent_hover_listener_updates_after_key_press",
+      "expected": {
+        "transitions": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "actual": {
+        "transitions": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "default_hover_listener_remains_hovered_during_stationary_mouse_press",
+      "expected": {
+        "transitions": [
+          true
+        ]
+      },
+      "actual": {
+        "transitions": [
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "group_hover_styles_update_only_on_transitions",
+      "expected": {
+        "renders": 2,
+        "paints": 1,
+        "width": 10
+      },
+      "actual": {
+        "renders": 2,
+        "paints": 1,
+        "width": 10
+      },
+      "match": true
+    },
+    {
+      "id": "grid_cols_max_content_sizes_columns_to_their_content",
+      "expected": {
+        "origins": [
+          0,
+          100,
+          300
+        ]
+      },
+      "actual": {
+        "origins": [
+          0,
+          100,
+          300
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "focus_next_from_tab_group_container_enters_that_group",
+      "expected": {
+        "focused": "item_b"
+      },
+      "actual": {
+        "focused": "item_b"
+      },
+      "match": true
+    },
+    {
+      "id": "test_fractional_padding_does_not_make_a_fitting_container_scrollable",
+      "expected": {
+        "maximum": 0
+      },
+      "actual": {
+        "maximum": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_scrolls_to_an_item_requested_before_the_first_frame",
+      "expected": {
+        "offset": -100
+      },
+      "actual": {
+        "offset": -100
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "dfd4b07c51fa628bc6ec4dddf5a5353c2345ce1a",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/div.rs::default_hover_listener_ends_after_key_press",
+    "test:crates/gpui/src/elements/div.rs::default_hover_listener_remains_hovered_during_stationary_mouse_press",
+    "test:crates/gpui/src/elements/div.rs::default_hover_listener_updates_when_layout_changes_under_stationary_mouse",
+    "test:crates/gpui/src/elements/div.rs::focus_next_from_tab_group_container_enters_that_group",
+    "test:crates/gpui/src/elements/div.rs::grid_cols_max_content_sizes_columns_to_their_content",
+    "test:crates/gpui/src/elements/div.rs::group_hover_styles_update_only_on_transitions",
+    "test:crates/gpui/src/elements/div.rs::input_modality_independent_hover_listener_updates_after_key_press",
+    "test:crates/gpui/src/elements/div.rs::test_fractional_padding_does_not_make_a_fitting_container_scrollable",
+    "test:crates/gpui/src/elements/div.rs::test_scrolls_to_an_item_requested_before_the_first_frame"
+  ],
+  "cases_sha256": "2ebc92b0fa7e49b6f6020d20f0280a6d53bf9f823508533cdfb1ef4a56e616d5",
+  "reference_sha256": "7c4ea17f1f31276a11a4bb89b579f0d727f347eaaf8037199d21d3eff750ef44",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/div.rs",
+    "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::div::tests::default_hover_listener_ends_after_key_press",
+      "elements::div::tests::default_hover_listener_remains_hovered_during_stationary_mouse_press",
+      "elements::div::tests::default_hover_listener_updates_when_layout_changes_under_stationary_mouse",
+      "elements::div::tests::focus_next_from_tab_group_container_enters_that_group",
+      "elements::div::tests::grid_cols_max_content_sizes_columns_to_their_content",
+      "elements::div::tests::group_hover_styles_update_only_on_transitions",
+      "elements::div::tests::input_modality_independent_hover_listener_updates_after_key_press",
+      "elements::div::tests::test_fractional_padding_does_not_make_a_fitting_container_scrollable",
+      "elements::div::tests::test_scrolls_to_an_item_requested_before_the_first_frame"
+    ],
+    "upstream_tests_sha256": "916d2a4aba685a77ccee39f8a71da5f8d1dbea9a589b1d5542e18513d4ff1d0b",
+    "provenance_sha256": "749d01b4896551214397556f550c0f2efde1f56518313d3b89c0cbc539a0e5f1"
+  },
+  "baseline_revision": "b7778b36ca05f1d4f77074098c0c6bfb2cc278cd"
+}

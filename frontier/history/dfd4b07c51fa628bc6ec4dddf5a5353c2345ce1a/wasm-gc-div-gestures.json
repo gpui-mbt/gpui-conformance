@@ -1,0 +1,127 @@
+{
+  "family": "div-gestures",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "scroll_handle_aligns_wide_children_to_left_edge",
+      "expected": {
+        "offset_x": -25
+      },
+      "actual": {
+        "offset_x": -25
+      },
+      "match": true
+    },
+    {
+      "id": "scroll_handle_aligns_tall_children_to_top_edge",
+      "expected": {
+        "offset_y": -25
+      },
+      "actual": {
+        "offset_y": -25
+      },
+      "match": true
+    },
+    {
+      "id": "mouse_down_out_is_suppressed_while_window_prompt_is_active",
+      "expected": {
+        "counts": [
+          1,
+          0
+        ],
+        "prompt": true
+      },
+      "actual": {
+        "counts": [
+          1,
+          0
+        ],
+        "prompt": true
+      },
+      "match": true
+    },
+    {
+      "id": "touch_tap_out_fires_once_after_release",
+      "expected": {
+        "before": 0,
+        "after": 1
+      },
+      "actual": {
+        "before": 0,
+        "after": 1
+      },
+      "match": true
+    },
+    {
+      "id": "touch_pan_and_cancel_do_not_fire_mouse_down_out",
+      "expected": {
+        "pan_fires": false,
+        "cancel_fires": false,
+        "count": 0
+      },
+      "actual": {
+        "pan_fires": false,
+        "cancel_fires": false,
+        "count": 0
+      },
+      "match": true
+    },
+    {
+      "id": "long_press_shows_tooltip_until_touch_ends",
+      "expected": {
+        "states": [
+          "visible",
+          "visible",
+          "none"
+        ]
+      },
+      "actual": {
+        "states": [
+          "visible",
+          "visible",
+          "none"
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "dfd4b07c51fa628bc6ec4dddf5a5353c2345ce1a",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/div.rs::long_press_shows_tooltip_until_touch_ends",
+    "test:crates/gpui/src/elements/div.rs::mouse_down_out_is_suppressed_while_window_prompt_is_active",
+    "test:crates/gpui/src/elements/div.rs::scroll_handle_aligns_tall_children_to_top_edge",
+    "test:crates/gpui/src/elements/div.rs::scroll_handle_aligns_wide_children_to_left_edge",
+    "test:crates/gpui/src/elements/div.rs::touch_pan_and_cancel_do_not_fire_mouse_down_out",
+    "test:crates/gpui/src/elements/div.rs::touch_tap_out_fires_once_after_release"
+  ],
+  "cases_sha256": "4c678d0df453ee7e0cc086d301e368d21d7884cea3603404ccbf30c066af691b",
+  "reference_sha256": "410bd64c7820ab633a2e6fc60a378d159e04192929a109f3a2c539283ff29150",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/div.rs",
+    "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::div::tests::long_press_shows_tooltip_until_touch_ends",
+      "elements::div::tests::mouse_down_out_is_suppressed_while_window_prompt_is_active",
+      "elements::div::tests::scroll_handle_aligns_tall_children_to_top_edge",
+      "elements::div::tests::scroll_handle_aligns_wide_children_to_left_edge",
+      "elements::div::tests::touch_pan_and_cancel_do_not_fire_mouse_down_out",
+      "elements::div::tests::touch_tap_out_fires_once_after_release"
+    ],
+    "upstream_tests_sha256": "0b67809f5c28d2721563be02058bca45d2b1f363e6ff1e6199bfa218d7f72cb8",
+    "provenance_sha256": "735c6bec05670bee48efcf6907ae071aaee3ff863a3d2dccb78020c4adb08f7c"
+  },
+  "baseline_revision": "b7778b36ca05f1d4f77074098c0c6bfb2cc278cd"
+}
