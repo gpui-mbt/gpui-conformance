@@ -1,0 +1,6 @@
+{"id":"test_focus_handle_release","value":{"weak_after_drop":false,"dropped":1,"handles_after_update":1}}
+{"id":"test_dropped_focus_handle_blurs_only_its_windows","value":{"focus":[null,null,null,"survivor",null],"generations":[0,0,0,1,0]}}
+{"id":"test_focus_moved_by_focus_listener_is_dispatched","value":{"focused":true,"count":1}}
+{"id":"auto_sized_window_root_fills_the_window","value":{"size":[400,800]}}
+{"id":"explicitly_sized_window_root_keeps_its_size","value":{"size":[300,200]}}
+{"id":"test_fully_visible_bounds_preserve_layout_viewport","value":{"first":{"x":0,"y":0,"width":400,"height":800},"second":{"x":10,"y":60,"width":370,"height":390},"empty":[0,0]}}

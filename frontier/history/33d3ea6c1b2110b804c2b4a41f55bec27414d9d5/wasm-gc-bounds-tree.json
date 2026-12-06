@@ -1,0 +1,275 @@
+{
+  "family": "bounds-tree",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_insert",
+      "expected": {
+        "orderings": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          2
+        ]
+      },
+      "actual": {
+        "orderings": [
+          1,
+          2,
+          3,
+          1,
+          1,
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_random_iterations",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_overlap",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_nested_shrinking",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_nested_growing",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_clusters",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_grid",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_stripes",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_overlay",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_oracle_random",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_union_keeps_exact_corners",
+      "expected": {
+        "orderings": [
+          1,
+          1,
+          2
+        ]
+      },
+      "actual": {
+        "orderings": [
+          1,
+          1,
+          2
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_nested_bounds_are_subsumed",
+      "expected": {
+        "shrinking_orderings": true,
+        "shrinking_stored": 1,
+        "growing_orderings": true,
+        "growing_stored": 1,
+        "incrementing_orderings": true,
+        "incrementing_stored": 1,
+        "disjoint_stored": 2500
+      },
+      "actual": {
+        "shrinking_orderings": true,
+        "shrinking_stored": 1,
+        "growing_orderings": true,
+        "growing_stored": 1,
+        "incrementing_orderings": true,
+        "incrementing_stored": 1,
+        "disjoint_stored": 2500
+      },
+      "match": true
+    },
+    {
+      "id": "test_touching_edges",
+      "expected": {
+        "prefix_ok": true,
+        "all": true
+      },
+      "actual": {
+        "prefix_ok": true,
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_zero_and_negative_sizes",
+      "expected": {
+        "prefix_ok": true,
+        "all": true
+      },
+      "actual": {
+        "prefix_ok": true,
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_negative_coordinates",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_clear_reuse",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_scaled_pixels_edge_values",
+      "expected": {
+        "all": true
+      },
+      "actual": {
+        "all": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "33d3ea6c1b2110b804c2b4a41f55bec27414d9d5",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/bounds_tree.rs::test_clear_reuse",
+    "test:crates/gpui/src/bounds_tree.rs::test_insert",
+    "test:crates/gpui/src/bounds_tree.rs::test_negative_coordinates",
+    "test:crates/gpui/src/bounds_tree.rs::test_nested_bounds_are_subsumed",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_clusters",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_grid",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_nested_growing",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_nested_shrinking",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_overlap",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_overlay",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_random",
+    "test:crates/gpui/src/bounds_tree.rs::test_oracle_stripes",
+    "test:crates/gpui/src/bounds_tree.rs::test_random_iterations",
+    "test:crates/gpui/src/bounds_tree.rs::test_scaled_pixels_edge_values",
+    "test:crates/gpui/src/bounds_tree.rs::test_touching_edges",
+    "test:crates/gpui/src/bounds_tree.rs::test_union_keeps_exact_corners",
+    "test:crates/gpui/src/bounds_tree.rs::test_zero_and_negative_sizes"
+  ],
+  "cases_sha256": "b72ddf8b365cc8a916134ec6651c878d33931da0d258cf444774fa92b33b1720",
+  "reference_sha256": "3b2977fcc612b097e7d20aef0c8b01369fc8fc597537e386f4c2b11e7bfd791c",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/bounds_tree.rs",
+    "source_sha256": "fa15ecc28895b09a655958e342459064b2a2d5b22e3673f9a6026fc358475b10",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- bounds_tree::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "bounds_tree::tests::test_clear_reuse",
+      "bounds_tree::tests::test_insert",
+      "bounds_tree::tests::test_negative_coordinates",
+      "bounds_tree::tests::test_nested_bounds_are_subsumed",
+      "bounds_tree::tests::test_oracle_clusters",
+      "bounds_tree::tests::test_oracle_grid",
+      "bounds_tree::tests::test_oracle_nested_growing",
+      "bounds_tree::tests::test_oracle_nested_shrinking",
+      "bounds_tree::tests::test_oracle_overlap",
+      "bounds_tree::tests::test_oracle_overlay",
+      "bounds_tree::tests::test_oracle_random",
+      "bounds_tree::tests::test_oracle_stripes",
+      "bounds_tree::tests::test_random_iterations",
+      "bounds_tree::tests::test_scaled_pixels_edge_values",
+      "bounds_tree::tests::test_touching_edges",
+      "bounds_tree::tests::test_union_keeps_exact_corners",
+      "bounds_tree::tests::test_zero_and_negative_sizes"
+    ],
+    "upstream_tests_sha256": "ec9621f45839126e4a0763b190e1e6eedf5dc971abb72fd800575b5efe43a25a",
+    "provenance_sha256": "d6739a2acef42660332dc9abd526b6631c0fe22e5a962c99fbaf65c901c36edb"
+  },
+  "baseline_revision": "6b3658f8dda21051777f43aa2c4a688e51658d49"
+}

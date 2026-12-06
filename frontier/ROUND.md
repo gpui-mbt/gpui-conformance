@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `97f6983`
+## Measured result at `33d3ea6`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 484 | 0 | 153 | 508 |
-| js | 484 | 0 | 153 | 508 |
-| wasm | 484 | 0 | 153 | 508 |
-| wasm-gc | 484 | 0 | 153 | 508 |
+| native | 490 | 0 | 147 | 514 |
+| js | 490 | 0 | 147 | 514 |
+| wasm | 490 | 0 | 147 | 514 |
+| wasm-gc | 490 | 0 | 147 | 514 |
 
-Compatibility is 484/637 by the published denominator: seventy-nine raw-probe declarations, four hundred five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 490/637 by the published denominator: seventy-nine raw-probe declarations, four hundred eleven test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,13 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Window focus handles, root sizing and visible bounds
+
+The window-focus family models focus-handle release cleanup, per-window blur on
+handle drop, focus-listener dispatch, auto/explicit root sizing and
+fully-visible bounds from visual viewport and insets. Six declarations are
+assertion observations bound to executed upstream tests.
 
 ## Native view focus, routing and paint state
 

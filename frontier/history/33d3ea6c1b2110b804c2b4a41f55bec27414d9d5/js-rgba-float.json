@@ -1,0 +1,104 @@
+{
+  "family": "rgba-float",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_rgba_alpha:0",
+      "expected": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1.0,
+        "alpha": 0.25
+      },
+      "actual": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1,
+        "alpha": 0.25
+      },
+      "match": true
+    },
+    {
+      "id": "test_rgba_alpha:1",
+      "expected": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1.0,
+        "alpha": 1.0
+      },
+      "actual": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1,
+        "alpha": 1
+      },
+      "match": true
+    },
+    {
+      "id": "test_rgba_opacity:2",
+      "expected": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1.0,
+        "alpha": 0.4
+      },
+      "actual": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1,
+        "alpha": 0.4
+      },
+      "match": true
+    },
+    {
+      "id": "test_rgba_opacity:3",
+      "expected": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1.0,
+        "alpha": 0.8
+      },
+      "actual": {
+        "red": 0.2,
+        "green": 0.6,
+        "blue": 1,
+        "alpha": 0.8
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "33d3ea6c1b2110b804c2b4a41f55bec27414d9d5",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/color.rs::test_rgba_alpha",
+    "test:crates/gpui/src/color.rs::test_rgba_opacity"
+  ],
+  "cases_sha256": "89465e12e7166f2799548bf53eae89174bc1c9b94ba479c372d0edeb559694b0",
+  "reference_sha256": "37f22eb11274b451deb670329129a7f9dee9487286aab0bda1eda286b3f1a2a9",
+  "oracle": {
+    "kind": "gpui-crate",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "gpui_features": [
+      "test-support"
+    ],
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- color::tests::test_rgba_alpha; cargo test -p gpui --lib --locked -- color::tests::test_rgba_opacity",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "color::tests::test_rgba_alpha",
+      "color::tests::test_rgba_opacity"
+    ],
+    "upstream_tests_sha256": "99e40486d9215c14d8ab18ee59e24f29784970525ca3e49dc59ba456a2c8eabf",
+    "provenance_sha256": "71ea046ba0385cf07d30b669c9b29dd25a0ea8f96784f0c47761ddd9642d97c7",
+    "oracle_lock_sha256": "f074fb28a6b55ada6135baaf699b53bf215810e09a8279d0c1270390f52f5073",
+    "zed_lock_sha256": "3471e6336cd1baa1753be8a7d611a672db27adbbb48b67063b570315714830eb"
+  },
+  "baseline_revision": "6b3658f8dda21051777f43aa2c4a688e51658d49"
+}

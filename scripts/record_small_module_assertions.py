@@ -70,6 +70,28 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'window-focus': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_focus_cases.json',
+        'reference': 'window-focus-reference.ndjson',
+        'provenance': 'results/provenance/window-focus.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_focus_handle_release',
+                'test_dropped_focus_handle_blurs_only_its_windows',
+                'test_focus_moved_by_focus_listener_is_dispatched',
+                'auto_sized_window_root_fills_the_window',
+                'explicitly_sized_window_root_keeps_its_size',
+                'test_fully_visible_bounds_preserve_layout_viewport',
+            ),
+        },
+        'limitation': ('The candidate models focus-handle release cleanup, per-window focus '
+                       'blur on handle drop, focus-listener dispatch, window root sizing and '
+                       'fully-visible bounds from visual viewport and insets. It does not '
+                       'create platform windows.'),
+    },
     'native-view-state': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window/native_view.rs',

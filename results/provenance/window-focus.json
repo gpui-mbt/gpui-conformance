@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/window.rs",
+  "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "window::tests::auto_sized_window_root_fills_the_window",
+    "window::tests::explicitly_sized_window_root_keeps_its_size",
+    "window::tests::test_dropped_focus_handle_blurs_only_its_windows",
+    "window::tests::test_focus_handle_release",
+    "window::tests::test_focus_moved_by_focus_listener_is_dispatched",
+    "window::tests::test_fully_visible_bounds_preserve_layout_viewport"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "6b9bcd4eab6efbf0e9260810a6dc71703906886e30e6b751d5256bb42b27e163",
+  "cases_sha256": "49b15e59b634f4e5ee4b2fb04b3a325f64e3c05b6bf09477462af4901f11f594",
+  "reference_sha256": "90a74a3b060d9aa62eacc8351663e389f1e4f96cc051ad76c42a29215573a402",
+  "limitation": "The candidate models focus-handle release cleanup, per-window focus blur on handle drop, focus-listener dispatch, window root sizing and fully-visible bounds from visual viewport and insets. It does not create platform windows."
+}
