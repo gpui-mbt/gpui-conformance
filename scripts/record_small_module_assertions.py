@@ -70,6 +70,29 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'input-hot-reload': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/input.rs',
+        'module': '',
+        'cases': 'input_hot_reload_cases.json',
+        'reference': 'input-hot-reload-reference.ndjson',
+        'provenance': 'results/provenance/input-hot-reload.json',
+        'tests': {
+            'interactive.rs::interactive::test::': (
+                'test_on_events',
+                'test_multi_modifier_gesture_does_not_dispatch_standalone_modifier_binding',
+            ),
+            'input.rs::input::tests::': (
+                'text_input_configuration_and_focus_state_are_forwarded_on_change',
+                'text_notifications_require_a_focused_input_and_track_field_changes',
+            ),
+
+        },
+        'limitation': ('The candidate models interactive on_events delivery, multi-modifier '
+                       'gesture suppression, text-input configuration forwarding and '
+                       'notification state changes. It does not run the platform input '
+                       'pipeline.'),
+    },
     'core-async-image': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/executor.rs',

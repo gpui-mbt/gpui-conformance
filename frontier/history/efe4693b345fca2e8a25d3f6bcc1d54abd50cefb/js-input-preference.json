@@ -1,0 +1,197 @@
+{
+  "family": "input-preference",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_keystroke_input_preference",
+      "expected": {
+        "rows": [
+          {
+            "preference": "CharacterInput",
+            "propagate": true,
+            "actions": 0,
+            "intercepted": [
+              "CharacterInput"
+            ],
+            "observed": [
+              "CharacterInput"
+            ]
+          },
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "intercepted": [
+              "KeyBindings"
+            ],
+            "observed": [
+              "KeyBindings"
+            ]
+          },
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "intercepted": [
+              "KeyBindings"
+            ],
+            "observed": [
+              "KeyBindings"
+            ]
+          },
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "intercepted": [
+              "KeyBindings"
+            ],
+            "observed": [
+              "KeyBindings"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "rows": [
+          {
+            "preference": "CharacterInput",
+            "propagate": true,
+            "actions": 0,
+            "intercepted": [
+              "CharacterInput"
+            ],
+            "observed": [
+              "CharacterInput"
+            ]
+          },
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "intercepted": [
+              "KeyBindings"
+            ],
+            "observed": [
+              "KeyBindings"
+            ]
+          },
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "intercepted": [
+              "KeyBindings"
+            ],
+            "observed": [
+              "KeyBindings"
+            ]
+          },
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "intercepted": [
+              "KeyBindings"
+            ],
+            "observed": [
+              "KeyBindings"
+            ]
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_input_preference_rechecked_after_interception",
+      "expected": {
+        "rows": [
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "observed": [
+              "KeyBindings"
+            ]
+          },
+          {
+            "preference": "CharacterInput",
+            "propagate": true,
+            "actions": 0,
+            "observed": [
+              "CharacterInput"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "rows": [
+          {
+            "preference": "KeyBindings",
+            "propagate": false,
+            "actions": 1,
+            "observed": [
+              "KeyBindings"
+            ]
+          },
+          {
+            "preference": "CharacterInput",
+            "propagate": true,
+            "actions": 0,
+            "observed": [
+              "CharacterInput"
+            ]
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_keystroke_interceptors_can_consume_preferred_character_input",
+      "expected": {
+        "intercepted": true,
+        "propagate": false,
+        "actions": 0
+      },
+      "actual": {
+        "intercepted": true,
+        "propagate": false,
+        "actions": 0
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "efe4693b345fca2e8a25d3f6bcc1d54abd50cefb",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/key_dispatch.rs::test_input_preference_rechecked_after_interception",
+    "test:crates/gpui/src/key_dispatch.rs::test_keystroke_input_preference",
+    "test:crates/gpui/src/key_dispatch.rs::test_keystroke_interceptors_can_consume_preferred_character_input"
+  ],
+  "cases_sha256": "a4e052dd4d8489652ea714075a0ddf4cc8375fb5f0303968037131d20cc81c6c",
+  "reference_sha256": "ede2fe6aad5a5ebaceed7659d8c6526c8ebf24cbcd29d7945af7c994a4cf5bf1",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/key_dispatch.rs",
+    "source_sha256": "71fec6b948c1f997b4b3bf58e52b8d24ca5d9079c7341d73ce9154b83ebf81c4",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- key_dispatch::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "key_dispatch::tests::test_input_preference_rechecked_after_interception",
+      "key_dispatch::tests::test_keystroke_input_preference",
+      "key_dispatch::tests::test_keystroke_interceptors_can_consume_preferred_character_input"
+    ],
+    "upstream_tests_sha256": "91c77629269e233d682379abf9a1400e670b35c44e18b204b0d7e3dd2f0f691b",
+    "provenance_sha256": "b9050c5f3d9d5ae4935e105f99cecbd317c33c539fb85391d2bee92c75631d96"
+  },
+  "baseline_revision": "a5463b1fde1038a0ccfd82b4fc5bb0e6e49e882f"
+}

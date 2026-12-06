@@ -1,0 +1,91 @@
+{
+  "family": "window-frame",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_window_opened_during_draw_defers_arena_clear",
+      "expected": {
+        "opened": true,
+        "windows": 2,
+        "redraw_ok": true
+      },
+      "actual": {
+        "opened": true,
+        "windows": 2,
+        "redraw_ok": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_next_frame_callbacks_are_not_stranded",
+      "expected": {
+        "armed_or_ran": true
+      },
+      "actual": {
+        "armed_or_ran": true
+      },
+      "match": true
+    },
+    {
+      "id": "inspector_only_tracks_its_open_window",
+      "expected": {
+        "both_closed": true,
+        "open_states": [
+          true,
+          false
+        ],
+        "child_widths": [
+          10,
+          10,
+          10
+        ]
+      },
+      "actual": {
+        "both_closed": true,
+        "open_states": [
+          true,
+          false
+        ],
+        "child_widths": [
+          10,
+          10,
+          10
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "efe4693b345fca2e8a25d3f6bcc1d54abd50cefb",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::inspector_only_tracks_its_open_window",
+    "test:crates/gpui/src/window.rs::test_pending_next_frame_callbacks_are_not_stranded",
+    "test:crates/gpui/src/window.rs::test_window_opened_during_draw_defers_arena_clear"
+  ],
+  "cases_sha256": "7c90fae064f41ca3e38391a0e321dce7524303e640228e28ce814a3256c11704",
+  "reference_sha256": "cb6856152d87ce95cba7b7b76a67d6d6cfb525b25d6c93ab82624bafe443e66e",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::inspector_tests:: window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::inspector_tests::inspector_only_tracks_its_open_window",
+      "window::tests::test_pending_next_frame_callbacks_are_not_stranded",
+      "window::tests::test_window_opened_during_draw_defers_arena_clear"
+    ],
+    "upstream_tests_sha256": "8ca92315e63d5cd8e70f9d37d1c97135f551e741866363619604d6473d91c03f",
+    "provenance_sha256": "01b25d118db1cbcca747d158761d1c2014693ee88c2793374ef847908586473b"
+  },
+  "baseline_revision": "a5463b1fde1038a0ccfd82b4fc5bb0e6e49e882f"
+}

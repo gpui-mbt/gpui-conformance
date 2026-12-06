@@ -1,0 +1,185 @@
+{
+  "family": "svg-renderer-state",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "renders_parsed_svg_at_requested_size",
+      "expected": {
+        "size": [
+          24,
+          12
+        ]
+      },
+      "actual": {
+        "size": [
+          24,
+          12
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "preserves_aspect_ratio_for_width_constrained_size",
+      "expected": {
+        "size": [
+          24,
+          12
+        ]
+      },
+      "actual": {
+        "size": [
+          24,
+          12
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "displacement_map_with_layer_wider_than_filter_region_does_not_panic",
+      "expected": {
+        "size": [
+          1600,
+          1066
+        ],
+        "alpha": 255
+      },
+      "actual": {
+        "size": [
+          1600,
+          1066
+        ],
+        "alpha": 255
+      },
+      "match": true
+    },
+    {
+      "id": "renders_gzip_compressed_svg",
+      "expected": {
+        "size": [
+          6,
+          4
+        ]
+      },
+      "actual": {
+        "size": [
+          6,
+          4
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "measured_text_width_matches_rasterized_advance",
+      "expected": {
+        "positive": true,
+        "matches": true,
+        "zero_width": true,
+        "escaped": true
+      },
+      "actual": {
+        "positive": true,
+        "matches": true,
+        "zero_width": true,
+        "escaped": true
+      },
+      "match": true
+    },
+    {
+      "id": "owns_font_bytes_within_budget",
+      "expected": {
+        "original_changed": true,
+        "owned_kept": true,
+        "lilex_shared": true,
+        "remaining_zero": true,
+        "owned_cached": true
+      },
+      "actual": {
+        "original_changed": true,
+        "owned_kept": true,
+        "lilex_shared": true,
+        "remaining_zero": true,
+        "owned_cached": true
+      },
+      "match": true
+    },
+    {
+      "id": "fallback_faces_are_remembered_until_excluded",
+      "expected": {
+        "first": true,
+        "second_cached": true,
+        "selections_one": 1,
+        "excluded_none": true,
+        "selections_two": 2,
+        "other_none": true,
+        "selections_four": 4,
+        "base_again": true,
+        "selections_last": 4
+      },
+      "actual": {
+        "first": true,
+        "second_cached": true,
+        "selections_one": 1,
+        "excluded_none": true,
+        "selections_two": 2,
+        "other_none": true,
+        "selections_four": 4,
+        "base_again": true,
+        "selections_last": 4
+      },
+      "match": true
+    },
+    {
+      "id": "text_with_split_glyph_clusters_in_mixed_fonts_does_not_panic",
+      "expected": {
+        "parses": true
+      },
+      "actual": {
+        "parses": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "efe4693b345fca2e8a25d3f6bcc1d54abd50cefb",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/svg_renderer.rs::displacement_map_with_layer_wider_than_filter_region_does_not_panic",
+    "test:crates/gpui/src/svg_renderer.rs::fallback_faces_are_remembered_until_excluded",
+    "test:crates/gpui/src/svg_renderer.rs::measured_text_width_matches_rasterized_advance",
+    "test:crates/gpui/src/svg_renderer.rs::owns_font_bytes_within_budget",
+    "test:crates/gpui/src/svg_renderer.rs::preserves_aspect_ratio_for_width_constrained_size",
+    "test:crates/gpui/src/svg_renderer.rs::renders_gzip_compressed_svg",
+    "test:crates/gpui/src/svg_renderer.rs::renders_parsed_svg_at_requested_size",
+    "test:crates/gpui/src/svg_renderer.rs::text_with_split_glyph_clusters_in_mixed_fonts_does_not_panic"
+  ],
+  "cases_sha256": "7250ac85b129883321b62d8500f5f9d54af9d7f070d948f78febd853640d805a",
+  "reference_sha256": "6e8a0d1b9f245a4a7ebaf755c4e387b24ab41f2dd3e9e8ba8f5b41cc3b6e8e69",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/svg_renderer.rs",
+    "source_sha256": "0f51bd829874ac2187f7b4718d5d8032bf8bf5372e70f1fca483320863cb124e",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- svg_renderer::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "svg_renderer::tests::displacement_map_with_layer_wider_than_filter_region_does_not_panic",
+      "svg_renderer::tests::fallback_faces_are_remembered_until_excluded",
+      "svg_renderer::tests::measured_text_width_matches_rasterized_advance",
+      "svg_renderer::tests::owns_font_bytes_within_budget",
+      "svg_renderer::tests::preserves_aspect_ratio_for_width_constrained_size",
+      "svg_renderer::tests::renders_gzip_compressed_svg",
+      "svg_renderer::tests::renders_parsed_svg_at_requested_size",
+      "svg_renderer::tests::text_with_split_glyph_clusters_in_mixed_fonts_does_not_panic"
+    ],
+    "upstream_tests_sha256": "10b92d68fe69d5833a76c9f4e83d8cf37ed53f1b6375da79ca2d91219517fb0c",
+    "provenance_sha256": "96fc3992f230f38c8d679f77bf96dd2666a0537073e68de58e9cb040b38e1e25"
+  },
+  "baseline_revision": "a5463b1fde1038a0ccfd82b4fc5bb0e6e49e882f"
+}
