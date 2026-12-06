@@ -70,6 +70,28 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'div-gestures': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/div.rs',
+        'module': '',
+        'cases': 'div_gestures_cases.json',
+        'reference': 'div-gestures-reference.ndjson',
+        'provenance': 'results/provenance/div-gestures.json',
+        'tests': {
+            'elements/div.rs::elements::div::tests::': (
+                'scroll_handle_aligns_wide_children_to_left_edge',
+                'scroll_handle_aligns_tall_children_to_top_edge',
+                'mouse_down_out_is_suppressed_while_window_prompt_is_active',
+                'touch_tap_out_fires_once_after_release',
+                'touch_pan_and_cancel_do_not_fire_mouse_down_out',
+                'long_press_shows_tooltip_until_touch_ends',
+            ),
+        },
+        'limitation': ('The candidate models scroll-handle alignment to the child start '
+                       'edge, mouse-down-out suppression under an active prompt, touch tap '
+                       'release behavior, pan/cancel suppression and long-press tooltip '
+                       'visibility until release. It does not dispatch platform touch events.'),
+    },
     'animation-state': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/animation.rs',

@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    div_gestures = json.loads((ROOT / 'results/provenance/div-gestures.json').read_text())
+    if (div_gestures.get('kind') != 'gpui-test-assertions'
+            or div_gestures.get('zed_revision') != PIN
+            or div_gestures.get('zed_clean') is not True
+            or div_gestures.get('source_path') != 'crates/gpui/src/elements/div.rs'
+            or div_gestures.get('upstream_tests_passed') is not True
+            or div_gestures.get('upstream_tests_failed') != 0
+            or len(div_gestures.get('upstream_tests_ran', [])) != 6
+            or div_gestures.get('cases_sha256') != sha(ROOT / 'div_gestures_cases.json')
+            or div_gestures.get('reference_sha256') != sha(ROOT / 'div-gestures-reference.ndjson')):
+        raise ValueError('div gestures assertion evidence is invalid')
     animation_state = json.loads((ROOT / 'results/provenance/animation-state.json').read_text())
     if (animation_state.get('kind') != 'gpui-test-assertions'
             or animation_state.get('zed_revision') != PIN

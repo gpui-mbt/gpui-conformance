@@ -1,0 +1,61 @@
+[
+ {
+  "id": "scroll_handle_aligns_wide_children_to_left_edge",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::scroll_handle_aligns_wide_children_to_left_edge",
+  "op": "scroll_align_wide",
+  "expected": {
+   "offset_x": -25
+  }
+ },
+ {
+  "id": "scroll_handle_aligns_tall_children_to_top_edge",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::scroll_handle_aligns_tall_children_to_top_edge",
+  "op": "scroll_align_tall",
+  "expected": {
+   "offset_y": -25
+  }
+ },
+ {
+  "id": "mouse_down_out_is_suppressed_while_window_prompt_is_active",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::mouse_down_out_is_suppressed_while_window_prompt_is_active",
+  "op": "mouse_down_out_prompt",
+  "expected": {
+   "counts": [
+    1,
+    0
+   ],
+   "prompt": true
+  }
+ },
+ {
+  "id": "touch_tap_out_fires_once_after_release",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::touch_tap_out_fires_once_after_release",
+  "op": "touch_tap_out",
+  "expected": {
+   "before": 0,
+   "after": 1
+  }
+ },
+ {
+  "id": "touch_pan_and_cancel_do_not_fire_mouse_down_out",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::touch_pan_and_cancel_do_not_fire_mouse_down_out",
+  "op": "touch_pan_cancel",
+  "expected": {
+   "pan_fires": false,
+   "cancel_fires": false,
+   "count": 0
+  }
+ },
+ {
+  "id": "long_press_shows_tooltip_until_touch_ends",
+  "upstream_test": "test:crates/gpui/src/elements/div.rs::long_press_shows_tooltip_until_touch_ends",
+  "op": "long_press_tooltip",
+  "expected": {
+   "states": [
+    "visible",
+    "visible",
+    "none"
+   ]
+  }
+ }
+]
