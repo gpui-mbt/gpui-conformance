@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    svg_renderer_state = json.loads((ROOT / 'results/provenance/svg-renderer-state.json').read_text())
+    if (svg_renderer_state.get('kind') != 'gpui-test-assertions'
+            or svg_renderer_state.get('zed_revision') != PIN
+            or svg_renderer_state.get('zed_clean') is not True
+            or svg_renderer_state.get('source_path') != 'crates/gpui/src/svg_renderer.rs'
+            or svg_renderer_state.get('upstream_tests_passed') is not True
+            or svg_renderer_state.get('upstream_tests_failed') != 0
+            or len(svg_renderer_state.get('upstream_tests_ran', [])) != 8
+            or svg_renderer_state.get('cases_sha256') != sha(ROOT / 'svg_renderer_state_cases.json')
+            or svg_renderer_state.get('reference_sha256') != sha(ROOT / 'svg-renderer-state-reference.ndjson')):
+        raise ValueError('svg renderer assertion evidence is invalid')
     window_frame = json.loads((ROOT / 'results/provenance/window-frame.json').read_text())
     if (window_frame.get('kind') != 'gpui-test-assertions'
             or window_frame.get('zed_revision') != PIN

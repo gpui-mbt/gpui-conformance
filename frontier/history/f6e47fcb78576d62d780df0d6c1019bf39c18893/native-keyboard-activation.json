@@ -1,0 +1,125 @@
+{
+  "family": "keyboard-activation",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "keyboard_activation_fires_click_on_same_element",
+      "expected": {
+        "clicks": [
+          "a"
+        ]
+      },
+      "actual": {
+        "clicks": [
+          "a"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "keyboard_activation_does_not_leak_across_focus_change",
+      "expected": {
+        "clicks": []
+      },
+      "actual": {
+        "clicks": []
+      },
+      "match": true
+    },
+    {
+      "id": "keyboard_activation_does_not_leak_when_focus_returns",
+      "expected": {
+        "clicks": []
+      },
+      "actual": {
+        "clicks": []
+      },
+      "match": true
+    },
+    {
+      "id": "keyboard_activation_cleared_by_intervening_key_release",
+      "expected": {
+        "clicks": []
+      },
+      "actual": {
+        "clicks": []
+      },
+      "match": true
+    },
+    {
+      "id": "keyboard_activation_does_not_distinguish_space_and_enter",
+      "expected": {
+        "clicks": [
+          "a"
+        ]
+      },
+      "actual": {
+        "clicks": [
+          "a"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "keyboard_activation_cleared_by_intervening_keydown",
+      "expected": {
+        "clicks": []
+      },
+      "actual": {
+        "clicks": []
+      },
+      "match": true
+    },
+    {
+      "id": "keyboard_activation_ignores_modified_keys",
+      "expected": {
+        "clicks": []
+      },
+      "actual": {
+        "clicks": []
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "f6e47fcb78576d62d780df0d6c1019bf39c18893",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/div.rs::keyboard_activation_cleared_by_intervening_key_release",
+    "test:crates/gpui/src/elements/div.rs::keyboard_activation_cleared_by_intervening_keydown",
+    "test:crates/gpui/src/elements/div.rs::keyboard_activation_does_not_distinguish_space_and_enter",
+    "test:crates/gpui/src/elements/div.rs::keyboard_activation_does_not_leak_across_focus_change",
+    "test:crates/gpui/src/elements/div.rs::keyboard_activation_does_not_leak_when_focus_returns",
+    "test:crates/gpui/src/elements/div.rs::keyboard_activation_fires_click_on_same_element",
+    "test:crates/gpui/src/elements/div.rs::keyboard_activation_ignores_modified_keys"
+  ],
+  "cases_sha256": "c01e26612fa23bfe40d301b3173de26a6b11bd3f7873a3d1441514fdf9752963",
+  "reference_sha256": "d959e838eb7843dc105113c586f23d5ee9b31747756629bd13c358ecd60690ff",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/div.rs",
+    "source_sha256": "05bcdb3106783301b6a7525d452b14bbc5c05897a53ff076fe9e1ec6d7768968",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::div::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::div::tests::keyboard_activation_cleared_by_intervening_key_release",
+      "elements::div::tests::keyboard_activation_cleared_by_intervening_keydown",
+      "elements::div::tests::keyboard_activation_does_not_distinguish_space_and_enter",
+      "elements::div::tests::keyboard_activation_does_not_leak_across_focus_change",
+      "elements::div::tests::keyboard_activation_does_not_leak_when_focus_returns",
+      "elements::div::tests::keyboard_activation_fires_click_on_same_element",
+      "elements::div::tests::keyboard_activation_ignores_modified_keys"
+    ],
+    "upstream_tests_sha256": "2c569fabeb7e6ffd9e2e0710a4602148a2fe6e3f2d6d24321cd68d1f8d7c5a20",
+    "provenance_sha256": "a1598d4e9d2422a7cb8a577d0d2eddf68d8880b34631f45ed0fe6fb1eeec4d64"
+  },
+  "baseline_revision": "0d8ae12a74cbfdb27b64efa6b5a241b3be0e2d65"
+}

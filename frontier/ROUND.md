@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `520e046`
+## Measured result at `f6e47fc`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 541 | 0 | 96 | 565 |
-| js | 541 | 0 | 96 | 565 |
-| wasm | 541 | 0 | 96 | 565 |
-| wasm-gc | 541 | 0 | 96 | 565 |
+| native | 549 | 0 | 88 | 573 |
+| js | 549 | 0 | 88 | 573 |
+| wasm | 549 | 0 | 88 | 573 |
+| wasm-gc | 549 | 0 | 88 | 573 |
 
-Compatibility is 541/637 by the published denominator: seventy-nine raw-probe declarations, four hundred sixty-two test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 549/637 by the published denominator: seventy-nine raw-probe declarations, four hundred seventy test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,14 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## SVG renderer sizing and font ownership
+
+The svg-renderer-state family models requested and aspect-constrained SVG sizes,
+a displacement-map render size and center alpha, gzip intrinsic size, measured
+text width invariants, font-byte ownership accounting, fallback-face caching
+counts and split-glyph parsing. Eight declarations are assertion observations
+bound to executed upstream tests.
 
 ## Window frame and inspector state
 

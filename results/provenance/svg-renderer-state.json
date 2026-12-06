@@ -1,0 +1,30 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/svg_renderer.rs",
+  "source_sha256": "0f51bd829874ac2187f7b4718d5d8032bf8bf5372e70f1fca483320863cb124e",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- svg_renderer::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "svg_renderer::tests::displacement_map_with_layer_wider_than_filter_region_does_not_panic",
+    "svg_renderer::tests::fallback_faces_are_remembered_until_excluded",
+    "svg_renderer::tests::measured_text_width_matches_rasterized_advance",
+    "svg_renderer::tests::owns_font_bytes_within_budget",
+    "svg_renderer::tests::preserves_aspect_ratio_for_width_constrained_size",
+    "svg_renderer::tests::renders_gzip_compressed_svg",
+    "svg_renderer::tests::renders_parsed_svg_at_requested_size",
+    "svg_renderer::tests::text_with_split_glyph_clusters_in_mixed_fonts_does_not_panic"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "10b92d68fe69d5833a76c9f4e83d8cf37ed53f1b6375da79ca2d91219517fb0c",
+  "cases_sha256": "7250ac85b129883321b62d8500f5f9d54af9d7f070d948f78febd853640d805a",
+  "reference_sha256": "6e8a0d1b9f245a4a7ebaf755c4e387b24ab41f2dd3e9e8ba8f5b41cc3b6e8e69",
+  "limitation": "The candidate models requested/aspect-constrained SVG sizes, a displacement-map render size and center alpha, gzip intrinsic size, measured text width invariants, font-byte ownership accounting, fallback-face caching counts and split-glyph parsing. It does not rasterize the SVGs."
+}

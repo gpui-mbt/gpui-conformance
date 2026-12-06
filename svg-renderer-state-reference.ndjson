@@ -1,0 +1,8 @@
+{"id":"renders_parsed_svg_at_requested_size","value":{"size":[24,12]}}
+{"id":"preserves_aspect_ratio_for_width_constrained_size","value":{"size":[24,12]}}
+{"id":"displacement_map_with_layer_wider_than_filter_region_does_not_panic","value":{"size":[1600,1066],"alpha":255}}
+{"id":"renders_gzip_compressed_svg","value":{"size":[6,4]}}
+{"id":"measured_text_width_matches_rasterized_advance","value":{"positive":true,"matches":true,"zero_width":true,"escaped":true}}
+{"id":"owns_font_bytes_within_budget","value":{"original_changed":true,"owned_kept":true,"lilex_shared":true,"remaining_zero":true,"owned_cached":true}}
+{"id":"fallback_faces_are_remembered_until_excluded","value":{"first":true,"second_cached":true,"selections_one":1,"excluded_none":true,"selections_two":2,"other_none":true,"selections_four":4,"base_again":true,"selections_last":4}}
+{"id":"text_with_split_glyph_clusters_in_mixed_fonts_does_not_panic","value":{"parses":true}}

@@ -70,6 +70,31 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'svg-renderer-state': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/svg_renderer.rs',
+        'module': '',
+        'cases': 'svg_renderer_state_cases.json',
+        'reference': 'svg-renderer-state-reference.ndjson',
+        'provenance': 'results/provenance/svg-renderer-state.json',
+        'tests': {
+            'svg_renderer.rs::svg_renderer::tests::': (
+                'renders_parsed_svg_at_requested_size',
+                'preserves_aspect_ratio_for_width_constrained_size',
+                'displacement_map_with_layer_wider_than_filter_region_does_not_panic',
+                'renders_gzip_compressed_svg',
+                'measured_text_width_matches_rasterized_advance',
+                'owns_font_bytes_within_budget',
+                'fallback_faces_are_remembered_until_excluded',
+                'text_with_split_glyph_clusters_in_mixed_fonts_does_not_panic',
+            ),
+        },
+        'limitation': ('The candidate models requested/aspect-constrained SVG sizes, a '
+                       'displacement-map render size and center alpha, gzip intrinsic size, '
+                       'measured text width invariants, font-byte ownership accounting, '
+                       'fallback-face caching counts and split-glyph parsing. It does not '
+                       'rasterize the SVGs.'),
+    },
     'window-frame': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/window.rs',
