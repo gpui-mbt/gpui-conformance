@@ -74,6 +74,28 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    modifier_observation = json.loads((ROOT / 'results/provenance/modifier-observation.json').read_text())
+    if (modifier_observation.get('kind') != 'gpui-test-assertions'
+            or modifier_observation.get('zed_revision') != PIN
+            or modifier_observation.get('zed_clean') is not True
+            or modifier_observation.get('source_path') != 'crates/gpui/src/key_dispatch.rs'
+            or modifier_observation.get('upstream_tests_passed') is not True
+            or modifier_observation.get('upstream_tests_failed') != 0
+            or len(modifier_observation.get('upstream_tests_ran', [])) != 6
+            or modifier_observation.get('cases_sha256') != sha(ROOT / 'modifier_observation_cases.json')
+            or modifier_observation.get('reference_sha256') != sha(ROOT / 'modifier-observation-reference.ndjson')):
+        raise ValueError('modifier observation assertion evidence is invalid')
+    input_preference = json.loads((ROOT / 'results/provenance/input-preference.json').read_text())
+    if (input_preference.get('kind') != 'gpui-test-assertions'
+            or input_preference.get('zed_revision') != PIN
+            or input_preference.get('zed_clean') is not True
+            or input_preference.get('source_path') != 'crates/gpui/src/key_dispatch.rs'
+            or input_preference.get('upstream_tests_passed') is not True
+            or input_preference.get('upstream_tests_failed') != 0
+            or len(input_preference.get('upstream_tests_ran', [])) != 3
+            or input_preference.get('cases_sha256') != sha(ROOT / 'input_preference_cases.json')
+            or input_preference.get('reference_sha256') != sha(ROOT / 'input-preference-reference.ndjson')):
+        raise ValueError('input preference assertion evidence is invalid')
     pending_input = json.loads((ROOT / 'results/provenance/pending-input.json').read_text())
     if (pending_input.get('kind') != 'gpui-test-assertions'
             or pending_input.get('zed_revision') != PIN

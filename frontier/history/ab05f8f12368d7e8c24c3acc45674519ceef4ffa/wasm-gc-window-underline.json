@@ -1,0 +1,113 @@
+{
+  "family": "window-underline",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_underline_exclusions_adversarial_permutations",
+      "expected": {
+        "all_match": true,
+        "checked": 12005
+      },
+      "actual": {
+        "all_match": true,
+        "checked": 12005
+      },
+      "match": true
+    },
+    {
+      "id": "test_underline_exclusions_preserve_content_mask_and_opacity",
+      "expected": {
+        "count": 2,
+        "segments": [
+          [
+            8,
+            12
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "top": 20,
+        "bottom": 24,
+        "alpha": 0.125
+      },
+      "actual": {
+        "count": 2,
+        "segments": [
+          [
+            8,
+            12
+          ],
+          [
+            16,
+            32
+          ]
+        ],
+        "top": 20,
+        "bottom": 24,
+        "alpha": 0.125
+      },
+      "match": true
+    },
+    {
+      "id": "test_empty_content_masks_remain_empty_when_snapped",
+      "expected": {
+        "all_empty": true,
+        "checked": 20
+      },
+      "actual": {
+        "all_empty": true,
+        "checked": 20
+      },
+      "match": true
+    },
+    {
+      "id": "test_underline_exclusions_preserve_device_geometry",
+      "expected": {
+        "all_match": true,
+        "checked": 1440
+      },
+      "actual": {
+        "all_match": true,
+        "checked": 1440
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "ab05f8f12368d7e8c24c3acc45674519ceef4ffa",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::test_empty_content_masks_remain_empty_when_snapped",
+    "test:crates/gpui/src/window.rs::test_underline_exclusions_adversarial_permutations",
+    "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_content_mask_and_opacity",
+    "test:crates/gpui/src/window.rs::test_underline_exclusions_preserve_device_geometry"
+  ],
+  "cases_sha256": "a04f4bebfe1d4ff15bea8d5a96a28f63c0e0b3b74df87187aa27fbc13a16cc52",
+  "reference_sha256": "4d6c00573521e717435798336d59b8015ee4c700663ec163f70c4296109cda64",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::test_empty_content_masks_remain_empty_when_snapped",
+      "window::tests::test_underline_exclusions_adversarial_permutations",
+      "window::tests::test_underline_exclusions_preserve_content_mask_and_opacity",
+      "window::tests::test_underline_exclusions_preserve_device_geometry"
+    ],
+    "upstream_tests_sha256": "dcec92e4ffb198cacf66604fdff32822e389dbc75cd5ea81b4649972aa74e0aa",
+    "provenance_sha256": "8cc9e56d67786b872fe5c0c10b49b00dcd735381ac1a574d31c5e672b376ee70"
+  },
+  "baseline_revision": "3632c39f5dac3ce957d3b1d2ac021b3ae8f1d829"
+}

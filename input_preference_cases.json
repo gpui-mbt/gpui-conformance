@@ -1,0 +1,90 @@
+[
+ {
+  "id": "test_keystroke_input_preference",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_keystroke_input_preference",
+  "op": "keystroke_input_preference",
+  "expected": {
+   "rows": [
+    {
+     "preference": "CharacterInput",
+     "propagate": true,
+     "actions": 0,
+     "intercepted": [
+      "CharacterInput"
+     ],
+     "observed": [
+      "CharacterInput"
+     ]
+    },
+    {
+     "preference": "KeyBindings",
+     "propagate": false,
+     "actions": 1,
+     "intercepted": [
+      "KeyBindings"
+     ],
+     "observed": [
+      "KeyBindings"
+     ]
+    },
+    {
+     "preference": "KeyBindings",
+     "propagate": false,
+     "actions": 1,
+     "intercepted": [
+      "KeyBindings"
+     ],
+     "observed": [
+      "KeyBindings"
+     ]
+    },
+    {
+     "preference": "KeyBindings",
+     "propagate": false,
+     "actions": 1,
+     "intercepted": [
+      "KeyBindings"
+     ],
+     "observed": [
+      "KeyBindings"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "test_input_preference_rechecked_after_interception",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_input_preference_rechecked_after_interception",
+  "op": "preference_rechecked_after_interception",
+  "expected": {
+   "rows": [
+    {
+     "preference": "KeyBindings",
+     "propagate": false,
+     "actions": 1,
+     "observed": [
+      "KeyBindings"
+     ]
+    },
+    {
+     "preference": "CharacterInput",
+     "propagate": true,
+     "actions": 0,
+     "observed": [
+      "CharacterInput"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "test_keystroke_interceptors_can_consume_preferred_character_input",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_keystroke_interceptors_can_consume_preferred_character_input",
+  "op": "interceptors_consume_preferred",
+  "expected": {
+   "intercepted": true,
+   "propagate": false,
+   "actions": 0
+  }
+ }
+]

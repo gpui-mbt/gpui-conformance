@@ -1,0 +1,149 @@
+[
+ {
+  "id": "test_standalone_modifier_dispatch",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_standalone_modifier_dispatch",
+  "op": "standalone_modifier_dispatch",
+  "expected": {
+   "consumed_intercepted": [
+    "shift"
+   ],
+   "consumed_actions": 0,
+   "consumed_observed": [],
+   "unconsumed_actions": 1,
+   "unconsumed_observed": [
+    {
+     "keystroke": "shift",
+     "action": "TestAction",
+     "context": [
+      "Terminal"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "test_unbound_standalone_modifier_observation",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_unbound_standalone_modifier_observation",
+  "op": "unbound_standalone_observation",
+  "expected": {
+   "press_quiet": true,
+   "observed": [
+    {
+     "keystroke": "shift",
+     "action": null,
+     "context": [
+      "Terminal"
+     ]
+    },
+    {
+     "keystroke": "ctrl",
+     "action": null,
+     "context": [
+      "Terminal"
+     ]
+    },
+    {
+     "keystroke": "alt",
+     "action": null,
+     "context": [
+      "Terminal"
+     ]
+    },
+    {
+     "keystroke": "cmd",
+     "action": null,
+     "context": [
+      "Terminal"
+     ]
+    },
+    {
+     "keystroke": "fn",
+     "action": null,
+     "context": [
+      "Terminal"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "test_raw_modifier_handler_can_suppress_observation",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_raw_modifier_handler_can_suppress_observation",
+  "op": "raw_modifier_handler_suppresses",
+  "expected": {
+   "releases": 2,
+   "suppressed_observed": [],
+   "passed_observed": [
+    {
+     "keystroke": "shift",
+     "action": null,
+     "context": [
+      "Terminal"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "test_pending_modifier_observed_when_binding_resolves",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_pending_modifier_observed_when_binding_resolves",
+  "op": "pending_modifier_observed_when_resolved",
+  "expected": {
+   "tap_observed": [],
+   "tap_actions": 0,
+   "timeout_actions": 1,
+   "timeout_observed": [
+    {
+     "keystroke": "shift",
+     "action": "TestAction",
+     "context": []
+    }
+   ],
+   "sequence_observed": [
+    {
+     "keystroke": "f1",
+     "action": "SecondaryTestAction",
+     "context": [
+      "Terminal"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "id": "test_combined_shortcut_has_no_standalone_modifier",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_combined_shortcut_has_no_standalone_modifier",
+  "op": "combined_shortcut_no_standalone",
+  "expected": {
+   "intercepted": [
+    "shift-f1"
+   ],
+   "observed": [
+    {
+     "keystroke": "shift-f1",
+     "action": "TestAction",
+     "context": [
+      "Terminal"
+     ]
+    }
+   ],
+   "actions": 1
+  }
+ },
+ {
+  "id": "test_pending_input_observers_notified_on_focus_change_and_blur",
+  "upstream_test": "test:crates/gpui/src/key_dispatch.rs::test_pending_input_observers_notified_on_focus_change_and_blur",
+  "op": "pending_input_observers",
+  "expected": {
+   "count_after_pending": true,
+   "after_focus_increased": true,
+   "text_states": [
+    "FocusGained",
+    "FocusLost"
+   ],
+   "after_blur_increased": true,
+   "drop_cleared": true,
+   "drop_delta": 1
+  }
+ }
+]

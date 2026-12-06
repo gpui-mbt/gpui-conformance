@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/key_dispatch.rs",
+  "source_sha256": "71fec6b948c1f997b4b3bf58e52b8d24ca5d9079c7341d73ce9154b83ebf81c4",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- key_dispatch::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "key_dispatch::tests::test_combined_shortcut_has_no_standalone_modifier",
+    "key_dispatch::tests::test_pending_input_observers_notified_on_focus_change_and_blur",
+    "key_dispatch::tests::test_pending_modifier_observed_when_binding_resolves",
+    "key_dispatch::tests::test_raw_modifier_handler_can_suppress_observation",
+    "key_dispatch::tests::test_standalone_modifier_dispatch",
+    "key_dispatch::tests::test_unbound_standalone_modifier_observation"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "d98bd972a5ea1a405ad045fc13e210fe5403e2eab4cb45f242be253cc34c0450",
+  "cases_sha256": "5729b329462d401547c93f38b0543dc43a1f6d0748d8209a01c26c58978c69b8",
+  "reference_sha256": "5ab959847cf692a0d18f6566dd6a0963472b87db28ae70b76602853a3a0c3a09",
+  "limitation": "The candidate models standalone modifier release interception, observer notification, raw modifier handler suppression, pending modifier resolution and combined shortcut behavior, plus pending-input observer counts. It does not run the real event loop."
+}

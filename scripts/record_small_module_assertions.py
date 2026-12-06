@@ -70,6 +70,46 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'modifier-observation': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/key_dispatch.rs',
+        'module': '',
+        'cases': 'modifier_observation_cases.json',
+        'reference': 'modifier-observation-reference.ndjson',
+        'provenance': 'results/provenance/modifier-observation.json',
+        'tests': {
+            'key_dispatch.rs::key_dispatch::tests::': (
+                'test_standalone_modifier_dispatch',
+                'test_unbound_standalone_modifier_observation',
+                'test_raw_modifier_handler_can_suppress_observation',
+                'test_pending_modifier_observed_when_binding_resolves',
+                'test_combined_shortcut_has_no_standalone_modifier',
+                'test_pending_input_observers_notified_on_focus_change_and_blur',
+            ),
+        },
+        'limitation': ('The candidate models standalone modifier release interception, '
+                       'observer notification, raw modifier handler suppression, pending '
+                       'modifier resolution and combined shortcut behavior, plus pending-input '
+                       'observer counts. It does not run the real event loop.'),
+    },
+    'input-preference': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/key_dispatch.rs',
+        'module': '',
+        'cases': 'input_preference_cases.json',
+        'reference': 'input-preference-reference.ndjson',
+        'provenance': 'results/provenance/input-preference.json',
+        'tests': {
+            'key_dispatch.rs::key_dispatch::tests::': (
+                'test_keystroke_input_preference',
+                'test_input_preference_rechecked_after_interception',
+                'test_keystroke_interceptors_can_consume_preferred_character_input',
+            ),
+        },
+        'limitation': ('The candidate models the character-input/key-binding preference from '
+                       'text-input acceptance, rechecking after interception, and consuming '
+                       'interceptors stopping propagation. It does not dispatch platform keys.'),
+    },
     'pending-input': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/key_dispatch.rs',
