@@ -1,0 +1,179 @@
+{
+  "family": "window-focus",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_focus_handle_release",
+      "expected": {
+        "weak_after_drop": false,
+        "dropped": 1,
+        "handles_after_update": 1
+      },
+      "actual": {
+        "weak_after_drop": false,
+        "dropped": 1,
+        "handles_after_update": 1
+      },
+      "match": true
+    },
+    {
+      "id": "test_dropped_focus_handle_blurs_only_its_windows",
+      "expected": {
+        "focus": [
+          null,
+          null,
+          null,
+          "survivor",
+          null
+        ],
+        "generations": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "actual": {
+        "focus": [
+          null,
+          null,
+          null,
+          "survivor",
+          null
+        ],
+        "generations": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_focus_moved_by_focus_listener_is_dispatched",
+      "expected": {
+        "focused": true,
+        "count": 1
+      },
+      "actual": {
+        "focused": true,
+        "count": 1
+      },
+      "match": true
+    },
+    {
+      "id": "auto_sized_window_root_fills_the_window",
+      "expected": {
+        "size": [
+          400,
+          800
+        ]
+      },
+      "actual": {
+        "size": [
+          400,
+          800
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "explicitly_sized_window_root_keeps_its_size",
+      "expected": {
+        "size": [
+          300,
+          200
+        ]
+      },
+      "actual": {
+        "size": [
+          300,
+          200
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_fully_visible_bounds_preserve_layout_viewport",
+      "expected": {
+        "first": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 800
+        },
+        "second": {
+          "x": 10,
+          "y": 60,
+          "width": 370,
+          "height": 390
+        },
+        "empty": [
+          0,
+          0
+        ]
+      },
+      "actual": {
+        "first": {
+          "x": 0,
+          "y": 0,
+          "width": 400,
+          "height": 800
+        },
+        "second": {
+          "x": 10,
+          "y": 60,
+          "width": 370,
+          "height": 390
+        },
+        "empty": [
+          0,
+          0
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::auto_sized_window_root_fills_the_window",
+    "test:crates/gpui/src/window.rs::explicitly_sized_window_root_keeps_its_size",
+    "test:crates/gpui/src/window.rs::test_dropped_focus_handle_blurs_only_its_windows",
+    "test:crates/gpui/src/window.rs::test_focus_handle_release",
+    "test:crates/gpui/src/window.rs::test_focus_moved_by_focus_listener_is_dispatched",
+    "test:crates/gpui/src/window.rs::test_fully_visible_bounds_preserve_layout_viewport"
+  ],
+  "cases_sha256": "49b15e59b634f4e5ee4b2fb04b3a325f64e3c05b6bf09477462af4901f11f594",
+  "reference_sha256": "90a74a3b060d9aa62eacc8351663e389f1e4f96cc051ad76c42a29215573a402",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::auto_sized_window_root_fills_the_window",
+      "window::tests::explicitly_sized_window_root_keeps_its_size",
+      "window::tests::test_dropped_focus_handle_blurs_only_its_windows",
+      "window::tests::test_focus_handle_release",
+      "window::tests::test_focus_moved_by_focus_listener_is_dispatched",
+      "window::tests::test_fully_visible_bounds_preserve_layout_viewport"
+    ],
+    "upstream_tests_sha256": "6b9bcd4eab6efbf0e9260810a6dc71703906886e30e6b751d5256bb42b27e163",
+    "provenance_sha256": "345ba0b06ab57db9648b2c58a249776845a6fda953d0f6dfaddd4f5db66451aa"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}

@@ -1,0 +1,157 @@
+{
+  "family": "threaded-dispatcher",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "is_idle_tracks_queued_work_but_ignores_undue_timers",
+      "expected": {
+        "sequence": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "actual": {
+        "sequence": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "run_ready_main_tasks_does_not_wait_for_background_handoffs",
+      "expected": {
+        "ran": true,
+        "completed_early": false,
+        "completed_after_idle": true
+      },
+      "actual": {
+        "ran": true,
+        "completed_early": false,
+        "completed_after_idle": true
+      },
+      "match": true
+    },
+    {
+      "id": "run_until_idle_completes_background_to_main_handoffs",
+      "expected": {
+        "completed": true
+      },
+      "actual": {
+        "completed": true
+      },
+      "match": true
+    },
+    {
+      "id": "run_until_waits_for_untracked_external_wakes",
+      "expected": {
+        "completed": true
+      },
+      "actual": {
+        "completed": true
+      },
+      "match": true
+    },
+    {
+      "id": "run_until_returns_at_readiness_despite_requeuing_main_work",
+      "expected": {
+        "iterations": 1,
+        "completed": true
+      },
+      "actual": {
+        "iterations": 1,
+        "completed": true
+      },
+      "match": true
+    },
+    {
+      "id": "run_ready_main_tasks_advances_requeuing_work_one_batch_per_call",
+      "expected": {
+        "first": true,
+        "first_count": 1,
+        "second": true,
+        "second_count": 2
+      },
+      "actual": {
+        "first": true,
+        "first_count": 1,
+        "second": true,
+        "second_count": 2
+      },
+      "match": true
+    },
+    {
+      "id": "timers_fire_in_real_time",
+      "expected": {
+        "fired": true
+      },
+      "actual": {
+        "fired": true
+      },
+      "match": true
+    },
+    {
+      "id": "cancel_pending_timers_wakes_waiters_without_waiting_for_deadline",
+      "expected": {
+        "first_cancel": 1,
+        "fired": true,
+        "second_cancel": 0
+      },
+      "actual": {
+        "first_cancel": 1,
+        "fired": true,
+        "second_cancel": 0
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "5d8ff70872a9681619c7222e800198576a338d59",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::cancel_pending_timers_wakes_waiters_without_waiting_for_deadline",
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::is_idle_tracks_queued_work_but_ignores_undue_timers",
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_ready_main_tasks_advances_requeuing_work_one_batch_per_call",
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_ready_main_tasks_does_not_wait_for_background_handoffs",
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_until_idle_completes_background_to_main_handoffs",
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_until_returns_at_readiness_despite_requeuing_main_work",
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_until_waits_for_untracked_external_wakes",
+    "test:crates/gpui/src/platform/threaded_dispatcher.rs::timers_fire_in_real_time"
+  ],
+  "cases_sha256": "cd9fe6cdf7336cd9efd43fc0e929bd68a618cb4eeba940ca998702544353ae63",
+  "reference_sha256": "8dfb577e634e6f465a4b15b8fd592611bd96298a8e6bed8e362fc708cee2ce2a",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/platform/threaded_dispatcher.rs",
+    "source_sha256": "aff57da6e74ddb0dbdb57f2c58b08236c1b78a4971e0c6d2f095f0746096f09c",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- platform::threaded_dispatcher::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "platform::threaded_dispatcher::tests::cancel_pending_timers_wakes_waiters_without_waiting_for_deadline",
+      "platform::threaded_dispatcher::tests::is_idle_tracks_queued_work_but_ignores_undue_timers",
+      "platform::threaded_dispatcher::tests::run_ready_main_tasks_advances_requeuing_work_one_batch_per_call",
+      "platform::threaded_dispatcher::tests::run_ready_main_tasks_does_not_wait_for_background_handoffs",
+      "platform::threaded_dispatcher::tests::run_until_idle_completes_background_to_main_handoffs",
+      "platform::threaded_dispatcher::tests::run_until_returns_at_readiness_despite_requeuing_main_work",
+      "platform::threaded_dispatcher::tests::run_until_waits_for_untracked_external_wakes",
+      "platform::threaded_dispatcher::tests::timers_fire_in_real_time"
+    ],
+    "upstream_tests_sha256": "3503f19456623216c083eebecbd8f85305adb1f76121834143a359bdf59212dd",
+    "provenance_sha256": "f644e8827a5b1274992bcaaa8eae0ee77079b5e609de042c2c648ce6bda2265a"
+  },
+  "baseline_revision": "0a09933998129f91efd9a893f6abbb32eedd3fe5"
+}
