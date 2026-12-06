@@ -1,0 +1,151 @@
+{
+  "family": "list-query",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_item_viewport_queries_return_none_before_layout",
+      "expected": {
+        "above": null,
+        "below": null
+      },
+      "actual": {
+        "above": null,
+        "below": null
+      },
+      "match": true
+    },
+    {
+      "id": "test_item_viewport_queries_before_logical_scroll_top",
+      "expected": {
+        "above": true,
+        "below": false
+      },
+      "actual": {
+        "above": true,
+        "below": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_item_viewport_queries_measured_item_inside_viewport",
+      "expected": {
+        "above": false,
+        "below": false
+      },
+      "actual": {
+        "above": false,
+        "below": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_item_viewport_queries_measured_item_above_viewport",
+      "expected": {
+        "above": true,
+        "below": false
+      },
+      "actual": {
+        "above": true,
+        "below": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_item_viewport_queries_measured_item_below_viewport",
+      "expected": {
+        "above": false,
+        "below": true
+      },
+      "actual": {
+        "above": false,
+        "below": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_item_viewport_queries_remain_stable_with_zero_height_viewport",
+      "expected": {
+        "before": [
+          false,
+          true
+        ],
+        "after": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      "actual": {
+        "before": [
+          false,
+          true
+        ],
+        "after": [
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_item_viewport_queries_after_scroll_to_end_before_layout",
+      "expected": {
+        "top_item": 5,
+        "item_count": 5,
+        "above": true,
+        "below": false
+      },
+      "actual": {
+        "top_item": 5,
+        "item_count": 5,
+        "above": true,
+        "below": false
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3775374473301026927c48fecb1e96b085766559",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_after_scroll_to_end_before_layout",
+    "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_before_logical_scroll_top",
+    "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_measured_item_above_viewport",
+    "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_measured_item_below_viewport",
+    "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_measured_item_inside_viewport",
+    "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_remain_stable_with_zero_height_viewport",
+    "test:crates/gpui/src/elements/list.rs::test_item_viewport_queries_return_none_before_layout"
+  ],
+  "cases_sha256": "8b2f11e76a2647e4d67d9265381ce6bda24bff8abd9a8d98263342095293f757",
+  "reference_sha256": "d6ce577c4b39217954601c6790a3a5e2e3b84528f985c579976373ab5791d27b",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/list.rs",
+    "source_sha256": "2d56ee380ba0b78af54e65d1568982276622618d5b3ad606f7c9f4714f0bf8b3",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::list::test::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::list::test::test_item_viewport_queries_after_scroll_to_end_before_layout",
+      "elements::list::test::test_item_viewport_queries_before_logical_scroll_top",
+      "elements::list::test::test_item_viewport_queries_measured_item_above_viewport",
+      "elements::list::test::test_item_viewport_queries_measured_item_below_viewport",
+      "elements::list::test::test_item_viewport_queries_measured_item_inside_viewport",
+      "elements::list::test::test_item_viewport_queries_remain_stable_with_zero_height_viewport",
+      "elements::list::test::test_item_viewport_queries_return_none_before_layout"
+    ],
+    "upstream_tests_sha256": "02ac897a3e2b641c026ddb5607a5e85c4e2cdc10b2faa705bad24779f5b1895e",
+    "provenance_sha256": "8240750407c628328b8eb5107453934a651510086c4fa40a038ebb12e1712824"
+  },
+  "baseline_revision": "132cc78a095ebc599422ef4208d803dd71d50d03"
+}

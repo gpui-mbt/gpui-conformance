@@ -1,0 +1,68 @@
+[
+ {
+  "id": "test_rotation_advances_without_rerendering",
+  "upstream_test": "test:crates/gpui/src/elements/svg.rs::test_rotation_advances_without_rerendering",
+  "op": "rotation_advances",
+  "expected": {
+   "rotations": [
+    [
+     1,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     -1,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     -1,
+     0
+    ]
+   ],
+   "center_ok": true,
+   "renders_unchanged": true
+  }
+ },
+ {
+  "id": "test_timed_transformation_eases_each_value_separately",
+  "upstream_test": "test:crates/gpui/src/elements/svg.rs::test_timed_transformation_eases_each_value_separately",
+  "op": "eases_values_separately",
+  "expected": {
+   "start_scale": 1,
+   "start_alpha": 0.4,
+   "half_scale": 1.484375,
+   "half_alpha": 0.2,
+   "renders_unchanged": true
+  }
+ },
+ {
+  "id": "test_heartbeat_returns_to_its_start",
+  "upstream_test": "test:crates/gpui/src/elements/svg.rs::test_heartbeat_returns_to_its_start",
+  "op": "heartbeat_returns",
+  "expected": {
+   "start": true,
+   "peak": true,
+   "second_beat": true,
+   "end": true
+  }
+ },
+ {
+  "id": "test_scene_presents_as_often_as_its_least_capped_animation",
+  "upstream_test": "test:crates/gpui/src/elements/svg.rs::test_scene_presents_as_often_as_its_least_capped_animation",
+  "op": "scene_interval",
+  "expected": {
+   "interval_ms": 50
+  }
+ }
+]
