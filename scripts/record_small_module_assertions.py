@@ -70,6 +70,28 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'core-semantics': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/util.rs',
+        'module': '',
+        'cases': 'core_semantics_cases.json',
+        'reference': 'core-semantics-reference.ndjson',
+        'provenance': 'results/provenance/core-semantics.json',
+        'tests': {
+            'util.rs::util::tests::': ('test_with_timeout',),
+            'path_winding.rs::path_winding::tests::': ('endpoints_balance',),
+            'elements/text.rs::elements::text::tests::': (
+                'text_measurement_depends_only_on_its_inputs',
+                'test_into_element_for',
+                'text_macro_id',
+            ),
+            'keymap/context.rs::keymap::context::tests::': ('test_actions_definition',),
+        },
+        'limitation': ('The candidate models timeout/no-op outcomes, balanced path '
+                       'endpoints, text measurement probe/paint behavior and reuse, '
+                       'IntoElement string children, text! macro id stability and actions! '
+                       'group sizes. It does not execute the async runtime or rasterize.'),
+    },
     'svg-animation': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/svg.rs',

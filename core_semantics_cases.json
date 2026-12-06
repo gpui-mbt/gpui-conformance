@@ -1,0 +1,65 @@
+[
+ {
+  "id": "test_with_timeout",
+  "upstream_test": "test:crates/gpui/src/util.rs::test_with_timeout",
+  "op": "timeout_outcomes",
+  "expected": {
+   "ready_ok": true,
+   "timer_err": true,
+   "advanced_err": true
+  }
+ },
+ {
+  "id": "endpoints_balance",
+  "upstream_test": "test:crates/gpui/src/path_winding.rs::endpoints_balance",
+  "op": "path_endpoints",
+  "expected": {
+   "curves_nonempty": true,
+   "balanced": true
+  }
+ },
+ {
+  "id": "text_measurement_depends_only_on_its_inputs",
+  "upstream_test": "test:crates/gpui/src/elements/text.rs::text_measurement_depends_only_on_its_inputs",
+  "op": "text_measurement",
+  "expected": {
+   "probe_matches_fresh": true,
+   "unconstrained_wider": true,
+   "probe_keeeps_paint_lines": true,
+   "wide_shorter": true,
+   "final_takes_wide": true,
+   "reuse_same": true,
+   "reuse_changed": false
+  }
+ },
+ {
+  "id": "test_into_element_for",
+  "upstream_test": "test:crates/gpui/src/elements/text.rs::test_into_element_for",
+  "op": "text_child_types",
+  "expected": {
+   "static_str": true,
+   "owned_string": true,
+   "cow": true,
+   "shared": true
+  }
+ },
+ {
+  "id": "text_macro_id",
+  "upstream_test": "test:crates/gpui/src/elements/text.rs::text_macro_id",
+  "op": "text_macro_id",
+  "expected": {
+   "stable_equal": true,
+   "unstable_unequal": true
+  }
+ },
+ {
+  "id": "test_actions_definition",
+  "upstream_test": "test:crates/gpui/src/keymap/context.rs::test_actions_definition",
+  "op": "actions_definition",
+  "expected": {
+   "first": 7,
+   "second": 7,
+   "compiles": true
+  }
+ }
+]

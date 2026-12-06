@@ -1,0 +1,391 @@
+{
+  "family": "pending-input",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_printable_pending_input_replays_on_timeout",
+      "expected": {
+        "before": {
+          "length": 1,
+          "timeout": true
+        },
+        "actions_before": [
+          0,
+          0
+        ],
+        "text_before": "",
+        "after_pending": false,
+        "after_text": "j",
+        "after_actions": [
+          0,
+          0
+        ]
+      },
+      "actual": {
+        "before": {
+          "length": 1,
+          "timeout": true
+        },
+        "actions_before": [
+          0,
+          0
+        ],
+        "text_before": "",
+        "after_pending": false,
+        "after_text": "j",
+        "after_actions": [
+          0,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_consumed_modifier_preserves_pending_input",
+      "expected": {
+        "before": {
+          "length": 1,
+          "timeout": true
+        },
+        "after_shift": {
+          "length": 1,
+          "timeout": true
+        },
+        "actions": [
+          0,
+          0
+        ],
+        "text": "j",
+        "after_pending": false,
+        "after_text": "j"
+      },
+      "actual": {
+        "before": {
+          "length": 1,
+          "timeout": true
+        },
+        "after_shift": {
+          "length": 1,
+          "timeout": true
+        },
+        "actions": [
+          0,
+          0
+        ],
+        "text": "j",
+        "after_pending": false,
+        "after_text": "j"
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_input_timeout_dispatches_shorter_binding",
+      "expected": {
+        "before": {
+          "length": 1,
+          "timeout": true
+        },
+        "actions_before": [
+          0,
+          0
+        ],
+        "after_pending": false,
+        "after_actions": [
+          1,
+          0
+        ]
+      },
+      "actual": {
+        "before": {
+          "length": 1,
+          "timeout": true
+        },
+        "actions_before": [
+          0,
+          0
+        ],
+        "after_pending": false,
+        "after_actions": [
+          1,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_running_pending_input_timeout_resets_when_binding_advances",
+      "expected": {
+        "after_advance": {
+          "length": 2,
+          "timeout": true
+        },
+        "remaining": 1000,
+        "paused": false,
+        "mid_pending": true,
+        "after_actions": [
+          0,
+          1
+        ]
+      },
+      "actual": {
+        "after_advance": {
+          "length": 2,
+          "timeout": true
+        },
+        "remaining": 1000,
+        "paused": false,
+        "mid_pending": true,
+        "after_actions": [
+          0,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_input_timeout_starts_when_binding_becomes_ambiguous",
+      "expected": {
+        "initial": {
+          "length": 1,
+          "timeout": false
+        },
+        "after_h": {
+          "length": 2,
+          "timeout": true
+        },
+        "remaining": 1000,
+        "after_actions": [
+          0,
+          1
+        ]
+      },
+      "actual": {
+        "initial": {
+          "length": 1,
+          "timeout": false
+        },
+        "after_h": {
+          "length": 2,
+          "timeout": true
+        },
+        "remaining": 1000,
+        "after_actions": [
+          0,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_invalid_continuation_while_timeout_paused_replays_pending_input",
+      "expected": {
+        "pending_cleared": true,
+        "actions": [
+          1,
+          1
+        ],
+        "after_actions": [
+          1,
+          1
+        ]
+      },
+      "actual": {
+        "pending_cleared": true,
+        "actions": [
+          1,
+          1
+        ],
+        "after_actions": [
+          1,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_input_timeout_pauses_and_resumes",
+      "expected": {
+        "first": true,
+        "second": false,
+        "other": false,
+        "remaining": 300,
+        "paused": true,
+        "mid_pending": true,
+        "unpaused": true,
+        "remaining_after": 300,
+        "paused_after": false,
+        "after_actions": [
+          1,
+          0
+        ]
+      },
+      "actual": {
+        "first": true,
+        "second": false,
+        "other": false,
+        "remaining": 300,
+        "paused": true,
+        "mid_pending": true,
+        "unpaused": true,
+        "remaining_after": 300,
+        "paused_after": false,
+        "after_actions": [
+          1,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_input_timeout_resumes_when_owner_is_released",
+      "expected": {
+        "remaining": 300,
+        "paused": false,
+        "after_actions": [
+          1,
+          0
+        ]
+      },
+      "actual": {
+        "remaining": 300,
+        "paused": false,
+        "after_actions": [
+          1,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_input_timeout_resets_when_binding_advances",
+      "expected": {
+        "remaining_before": 500,
+        "after_advance": {
+          "length": 2,
+          "timeout": true
+        },
+        "paused": true,
+        "remaining_full": 1000,
+        "mid_pending": true,
+        "after_actions": [
+          0,
+          1
+        ]
+      },
+      "actual": {
+        "remaining_before": 500,
+        "after_advance": {
+          "length": 2,
+          "timeout": true
+        },
+        "paused": true,
+        "remaining_full": 1000,
+        "mid_pending": true,
+        "after_actions": [
+          0,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_clearing_pending_input_invalidates_timeout_pause",
+      "expected": {
+        "pending_cleared": true,
+        "final_pending": false,
+        "final_actions": [
+          0,
+          0
+        ]
+      },
+      "actual": {
+        "pending_cleared": true,
+        "final_pending": false,
+        "final_actions": [
+          0,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_input_handler_pending",
+      "expected": {
+        "prefs": [
+          true,
+          false,
+          true
+        ],
+        "after_actions": [
+          1,
+          0
+        ],
+        "text": "",
+        "ctrl_b_text": "["
+      },
+      "actual": {
+        "prefs": [
+          true,
+          false,
+          true
+        ],
+        "after_actions": [
+          1,
+          0
+        ],
+        "text": "",
+        "ctrl_b_text": "["
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "cd2ebc90dc3a0835bcc089357f699087b6708789",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/key_dispatch.rs::test_clearing_pending_input_invalidates_timeout_pause",
+    "test:crates/gpui/src/key_dispatch.rs::test_consumed_modifier_preserves_pending_input",
+    "test:crates/gpui/src/key_dispatch.rs::test_input_handler_pending",
+    "test:crates/gpui/src/key_dispatch.rs::test_invalid_continuation_while_timeout_paused_replays_pending_input",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_input_timeout_dispatches_shorter_binding",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_input_timeout_pauses_and_resumes",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_input_timeout_resets_when_binding_advances",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_input_timeout_resumes_when_owner_is_released",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_input_timeout_starts_when_binding_becomes_ambiguous",
+    "test:crates/gpui/src/key_dispatch.rs::test_printable_pending_input_replays_on_timeout",
+    "test:crates/gpui/src/key_dispatch.rs::test_running_pending_input_timeout_resets_when_binding_advances"
+  ],
+  "cases_sha256": "725558294323fdad9cd496d39b6d0739c972ecf0161c956611c874d5ded5c841",
+  "reference_sha256": "d8e8c247ec763a1538136339b5b0768614bc94f8caf86e8fb029bdf95b6496d4",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/key_dispatch.rs",
+    "source_sha256": "71fec6b948c1f997b4b3bf58e52b8d24ca5d9079c7341d73ce9154b83ebf81c4",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- key_dispatch::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "key_dispatch::tests::test_clearing_pending_input_invalidates_timeout_pause",
+      "key_dispatch::tests::test_consumed_modifier_preserves_pending_input",
+      "key_dispatch::tests::test_input_handler_pending",
+      "key_dispatch::tests::test_invalid_continuation_while_timeout_paused_replays_pending_input",
+      "key_dispatch::tests::test_pending_input_timeout_dispatches_shorter_binding",
+      "key_dispatch::tests::test_pending_input_timeout_pauses_and_resumes",
+      "key_dispatch::tests::test_pending_input_timeout_resets_when_binding_advances",
+      "key_dispatch::tests::test_pending_input_timeout_resumes_when_owner_is_released",
+      "key_dispatch::tests::test_pending_input_timeout_starts_when_binding_becomes_ambiguous",
+      "key_dispatch::tests::test_printable_pending_input_replays_on_timeout",
+      "key_dispatch::tests::test_running_pending_input_timeout_resets_when_binding_advances"
+    ],
+    "upstream_tests_sha256": "418a56410b15c1877da562affcd24b79116862d96fb04edc6ecb5c0bf0a9e7d7",
+    "provenance_sha256": "3a7e9f5a2a884471e705d70cc803fc06ef2783ac4ad6d75419bb1becaabc9c2d"
+  },
+  "baseline_revision": "6d7b9e7b5723bdc6872e67cf4049a238f967a153"
+}

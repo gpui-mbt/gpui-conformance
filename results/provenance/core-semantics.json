@@ -1,0 +1,28 @@
+{
+  "kind": "gpui-test-assertions",
+  "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "zed_clean": true,
+  "source_path": "crates/gpui/src/util.rs",
+  "source_sha256": "04397f667bf5d890cce690b96441cd5b8f5eb0a5dd2942ce27b0314be38fa636",
+  "toolchain": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "host": "aarch64-apple-darwin",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc_verbose": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+  },
+  "upstream_tests": "cargo test -p gpui --lib --locked -- elements::text::tests:: keymap::context::tests:: path_winding::tests:: util::tests::",
+  "upstream_tests_passed": true,
+  "upstream_tests_ran": [
+    "elements::text::tests::test_into_element_for",
+    "elements::text::tests::text_macro_id",
+    "elements::text::tests::text_measurement_depends_only_on_its_inputs",
+    "keymap::context::tests::test_actions_definition",
+    "path_winding::tests::endpoints_balance",
+    "util::tests::test_with_timeout"
+  ],
+  "upstream_tests_failed": 0,
+  "upstream_tests_sha256": "98f263c5bed2796642d1fcea630a001d40559dd63c5161e1d8d8e3640f9e8aa9",
+  "cases_sha256": "fbd1d370c0ddc5a05ccb3de58b39fcc508d0b5f39680ec2be0ea393fd2441038",
+  "reference_sha256": "011d8369ebf2737f91f767b3b2c9202da7f0840f8c97a3ccd7728024cbac5342",
+  "limitation": "The candidate models timeout/no-op outcomes, balanced path endpoints, text measurement probe/paint behavior and reuse, IntoElement string children, text! macro id stability and actions! group sizes. It does not execute the async runtime or rasterize."
+}

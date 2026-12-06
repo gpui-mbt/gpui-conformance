@@ -74,6 +74,17 @@ def main():
             or asset_cache.get('cases_sha256') != sha(ROOT / 'asset_cache_cases.json')
             or asset_cache.get('reference_sha256') != sha(ROOT / 'asset-cache-reference.ndjson')):
         raise ValueError('asset cache assertion evidence is invalid')
+    core_semantics = json.loads((ROOT / 'results/provenance/core-semantics.json').read_text())
+    if (core_semantics.get('kind') != 'gpui-test-assertions'
+            or core_semantics.get('zed_revision') != PIN
+            or core_semantics.get('zed_clean') is not True
+            or core_semantics.get('source_path') != 'crates/gpui/src/util.rs'
+            or core_semantics.get('upstream_tests_passed') is not True
+            or core_semantics.get('upstream_tests_failed') != 0
+            or len(core_semantics.get('upstream_tests_ran', [])) != 6
+            or core_semantics.get('cases_sha256') != sha(ROOT / 'core_semantics_cases.json')
+            or core_semantics.get('reference_sha256') != sha(ROOT / 'core-semantics-reference.ndjson')):
+        raise ValueError('core semantics assertion evidence is invalid')
     svg_animation = json.loads((ROOT / 'results/provenance/svg-animation.json').read_text())
     if (svg_animation.get('kind') != 'gpui-test-assertions'
             or svg_animation.get('zed_revision') != PIN
