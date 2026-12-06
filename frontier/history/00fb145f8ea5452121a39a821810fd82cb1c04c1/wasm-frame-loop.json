@@ -1,0 +1,121 @@
+{
+  "family": "frame-loop",
+  "target": "wasm",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_frame_waker_fires_on_frame_demand",
+      "expected": {
+        "open_woke": true,
+        "idle_stable": true,
+        "notify_woke": true,
+        "served_idle": true,
+        "callback_woke": true
+      },
+      "actual": {
+        "open_woke": true,
+        "idle_stable": true,
+        "notify_woke": true,
+        "served_idle": true,
+        "callback_woke": true
+      },
+      "match": true
+    },
+    {
+      "id": "queued_frame_callback_wakes_a_parked_render_loop",
+      "expected": {
+        "frames": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "actual": {
+        "frames": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "pending_presentation_wakes_a_parked_render_loop",
+      "expected": {
+        "drained": true,
+        "scheduled": true
+      },
+      "actual": {
+        "drained": true,
+        "scheduled": true
+      },
+      "match": true
+    },
+    {
+      "id": "callback_queued_during_a_frame_requests_a_follow_up",
+      "expected": {
+        "frames": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "actual": {
+        "frames": [
+          true,
+          false,
+          true,
+          true,
+          true
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "00fb145f8ea5452121a39a821810fd82cb1c04c1",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::callback_queued_during_a_frame_requests_a_follow_up",
+    "test:crates/gpui/src/window.rs::pending_presentation_wakes_a_parked_render_loop",
+    "test:crates/gpui/src/window.rs::queued_frame_callback_wakes_a_parked_render_loop",
+    "test:crates/gpui/src/window.rs::test_frame_waker_fires_on_frame_demand"
+  ],
+  "cases_sha256": "bb9c68104e2f820e3eb09b7a52d2651417c5841dc4494589ae3960d845168fa4",
+  "reference_sha256": "4d17febdea53693f485208b6955047b4c84ee2a11636f4d727dd118935a9a519",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::callback_queued_during_a_frame_requests_a_follow_up",
+      "window::tests::pending_presentation_wakes_a_parked_render_loop",
+      "window::tests::queued_frame_callback_wakes_a_parked_render_loop",
+      "window::tests::test_frame_waker_fires_on_frame_demand"
+    ],
+    "upstream_tests_sha256": "c5172c70c560ae03f779854ae9e56135248ff8457c3ebdbe41e08c74e66ae695",
+    "provenance_sha256": "a150297de7ac92d3537db786fe892798b4630bfbc76cadf415f99d6db1fcee8d"
+  },
+  "baseline_revision": "963420724d4018b5f17144ae3b289cb7da485358"
+}

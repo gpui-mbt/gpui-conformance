@@ -1,0 +1,303 @@
+{
+  "family": "modifier-observation",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_standalone_modifier_dispatch",
+      "expected": {
+        "consumed_intercepted": [
+          "shift"
+        ],
+        "consumed_actions": 0,
+        "consumed_observed": [],
+        "unconsumed_actions": 1,
+        "unconsumed_observed": [
+          {
+            "keystroke": "shift",
+            "action": "TestAction",
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "consumed_intercepted": [
+          "shift"
+        ],
+        "consumed_actions": 0,
+        "consumed_observed": [],
+        "unconsumed_actions": 1,
+        "unconsumed_observed": [
+          {
+            "keystroke": "shift",
+            "action": "TestAction",
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_unbound_standalone_modifier_observation",
+      "expected": {
+        "press_quiet": true,
+        "observed": [
+          {
+            "keystroke": "shift",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "ctrl",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "alt",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "cmd",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "fn",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "press_quiet": true,
+        "observed": [
+          {
+            "keystroke": "shift",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "ctrl",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "alt",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "cmd",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          },
+          {
+            "keystroke": "fn",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_raw_modifier_handler_can_suppress_observation",
+      "expected": {
+        "releases": 2,
+        "suppressed_observed": [],
+        "passed_observed": [
+          {
+            "keystroke": "shift",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "releases": 2,
+        "suppressed_observed": [],
+        "passed_observed": [
+          {
+            "keystroke": "shift",
+            "action": null,
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_modifier_observed_when_binding_resolves",
+      "expected": {
+        "tap_observed": [],
+        "tap_actions": 0,
+        "timeout_actions": 1,
+        "timeout_observed": [
+          {
+            "keystroke": "shift",
+            "action": "TestAction",
+            "context": []
+          }
+        ],
+        "sequence_observed": [
+          {
+            "keystroke": "f1",
+            "action": "SecondaryTestAction",
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "actual": {
+        "tap_observed": [],
+        "tap_actions": 0,
+        "timeout_actions": 1,
+        "timeout_observed": [
+          {
+            "keystroke": "shift",
+            "action": "TestAction",
+            "context": []
+          }
+        ],
+        "sequence_observed": [
+          {
+            "keystroke": "f1",
+            "action": "SecondaryTestAction",
+            "context": [
+              "Terminal"
+            ]
+          }
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_combined_shortcut_has_no_standalone_modifier",
+      "expected": {
+        "intercepted": [
+          "shift-f1"
+        ],
+        "observed": [
+          {
+            "keystroke": "shift-f1",
+            "action": "TestAction",
+            "context": [
+              "Terminal"
+            ]
+          }
+        ],
+        "actions": 1
+      },
+      "actual": {
+        "intercepted": [
+          "shift-f1"
+        ],
+        "observed": [
+          {
+            "keystroke": "shift-f1",
+            "action": "TestAction",
+            "context": [
+              "Terminal"
+            ]
+          }
+        ],
+        "actions": 1
+      },
+      "match": true
+    },
+    {
+      "id": "test_pending_input_observers_notified_on_focus_change_and_blur",
+      "expected": {
+        "count_after_pending": true,
+        "after_focus_increased": true,
+        "text_states": [
+          "FocusGained",
+          "FocusLost"
+        ],
+        "after_blur_increased": true,
+        "drop_cleared": true,
+        "drop_delta": 1
+      },
+      "actual": {
+        "count_after_pending": true,
+        "after_focus_increased": true,
+        "text_states": [
+          "FocusGained",
+          "FocusLost"
+        ],
+        "after_blur_increased": true,
+        "drop_cleared": true,
+        "drop_delta": 1
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "00fb145f8ea5452121a39a821810fd82cb1c04c1",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/key_dispatch.rs::test_combined_shortcut_has_no_standalone_modifier",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_input_observers_notified_on_focus_change_and_blur",
+    "test:crates/gpui/src/key_dispatch.rs::test_pending_modifier_observed_when_binding_resolves",
+    "test:crates/gpui/src/key_dispatch.rs::test_raw_modifier_handler_can_suppress_observation",
+    "test:crates/gpui/src/key_dispatch.rs::test_standalone_modifier_dispatch",
+    "test:crates/gpui/src/key_dispatch.rs::test_unbound_standalone_modifier_observation"
+  ],
+  "cases_sha256": "5729b329462d401547c93f38b0543dc43a1f6d0748d8209a01c26c58978c69b8",
+  "reference_sha256": "5ab959847cf692a0d18f6566dd6a0963472b87db28ae70b76602853a3a0c3a09",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/key_dispatch.rs",
+    "source_sha256": "71fec6b948c1f997b4b3bf58e52b8d24ca5d9079c7341d73ce9154b83ebf81c4",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- key_dispatch::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "key_dispatch::tests::test_combined_shortcut_has_no_standalone_modifier",
+      "key_dispatch::tests::test_pending_input_observers_notified_on_focus_change_and_blur",
+      "key_dispatch::tests::test_pending_modifier_observed_when_binding_resolves",
+      "key_dispatch::tests::test_raw_modifier_handler_can_suppress_observation",
+      "key_dispatch::tests::test_standalone_modifier_dispatch",
+      "key_dispatch::tests::test_unbound_standalone_modifier_observation"
+    ],
+    "upstream_tests_sha256": "d98bd972a5ea1a405ad045fc13e210fe5403e2eab4cb45f242be253cc34c0450",
+    "provenance_sha256": "45eaa8df5bf78ac34f35a7772a496f06aca6ce4ef958c31e21019a1efbb7dd82"
+  },
+  "baseline_revision": "963420724d4018b5f17144ae3b289cb7da485358"
+}

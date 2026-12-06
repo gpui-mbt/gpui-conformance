@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `dfd4b07`
+## Measured result at `00fb145`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 534 | 0 | 103 | 558 |
-| js | 534 | 0 | 103 | 558 |
-| wasm | 534 | 0 | 103 | 558 |
-| wasm-gc | 534 | 0 | 103 | 558 |
+| native | 538 | 0 | 99 | 562 |
+| js | 538 | 0 | 99 | 562 |
+| wasm | 538 | 0 | 99 | 562 |
+| wasm-gc | 538 | 0 | 99 | 562 |
 
-Compatibility is 534/637 by the published denominator: seventy-nine raw-probe declarations, four hundred fifty-five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 538/637 by the published denominator: seventy-nine raw-probe declarations, four hundred fifty-nine test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,13 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Anchored overlay positioning
+
+The anchored-position family models snap-to-window clamping, scroll-independent
+positioning, and attach-side selection with margin snapping for submenu,
+dropdown and centered placements. Four declarations are assertion observations
+bound to executed upstream tests.
 
 ## Div gestures and scroll alignment
 
