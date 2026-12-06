@@ -70,6 +70,34 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'native-view-state': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window/native_view.rs',
+        'module': '',
+        'cases': 'native_view_state_cases.json',
+        'reference': 'native-view-state-reference.ndjson',
+        'provenance': 'results/provenance/native-view-state.json',
+        'tests': {
+            'window/native_view.rs::window::native_view::tests::': (
+                'focusing_a_native_view_gives_it_keyboard_input',
+                'platform_focus_of_a_native_view_focuses_its_handle',
+                'only_reserved_and_pending_bindings_apply_before_a_native_view',
+                'mouse_reaches_a_native_view_only_where_nothing_blocks_it',
+                'mouse_press_on_a_native_view_reaches_nothing_behind_it',
+                'changing_the_background_repaints_the_native_view',
+                'native_view_painted_twice_shows_where_it_was_painted_first',
+                'native_view_is_drawn_in_paint_order',
+                'native_view_stays_attached_until_its_last_handle_is_dropped',
+                'native_view_shows_nothing_in_another_window',
+                'focusing_a_native_view_ends_a_composition',
+            ),
+        },
+        'limitation': ('The candidate models native-view focus/platform binding, reserved '
+                       'and pending binding routing before the view, hit testing through '
+                       'occlusion, mouse press capture, background repaint, paint order, '
+                       'attachment lifetime, cross-window visibility and composition ending. '
+                       'It does not create platform native views.'),
+    },
     'taffy-cache': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/taffy.rs',

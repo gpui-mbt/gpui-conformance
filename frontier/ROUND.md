@@ -42,16 +42,16 @@ python3 scripts/frontier_report.py --candidate-revision "$rev" --reports "$out" 
 
 Keep immutable snapshots under `frontier/history/<candidate SHA>/`. Each target has its own denominator. A missing upstream test observation is NOT_RUN, not UNSUPPORTED. Examples and supplemental cases are listed separately. Logical scene behavior, rasterized pixels, synthetic events, native integration, physical-device evidence and specification-only extensions must not be added to this geometry numerator. The scalar pixel conversion in `test_pixels_to_i32` is counted; rendering is not.
 
-## Measured result at `d31fc40`
+## Measured result at `97f6983`
 
 | Target | PASS | MISMATCH | NOT_RUN | Probes |
 |---|---:|---:|---:|---:|
-| native | 473 | 0 | 164 | 497 |
-| js | 473 | 0 | 164 | 497 |
-| wasm | 473 | 0 | 164 | 497 |
-| wasm-gc | 473 | 0 | 164 | 497 |
+| native | 484 | 0 | 153 | 508 |
+| js | 484 | 0 | 153 | 508 |
+| wasm | 484 | 0 | 153 | 508 |
+| wasm-gc | 484 | 0 | 153 | 508 |
 
-Compatibility is 473/637 by the published denominator: seventy-nine raw-probe declarations, three hundred ninety-four test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
+Compatibility is 484/637 by the published denominator: seventy-nine raw-probe declarations, four hundred five test assertions whose expected orders are translated from executed upstream tests. That number is low on purpose: it counts discovered upstream test declarations, not the probes that replay. The seven `Bounds::contains` probes do not raise it because no upstream test declaration covers them. The app-entity family adds `test_entity_creation` with four probes.
 
 ## Keymap bindings
 
@@ -72,6 +72,14 @@ sealing exactly once at arbitrary delays, occupancy union and fold
 apportionment, and the writer state model across turn/frame/runnable
 transitions. The previous 310/637 snapshot was archived under
 `frontier/history/legacy-source-slice/` because this reference changed.
+
+## Native view focus, routing and paint state
+
+The native-view-state family models focus/platform binding, reserved and pending
+binding routing before the view, hit testing through occlusion, mouse press
+capture, background repaint, paint order, attachment lifetime, cross-window
+visibility and composition ending. Eleven declarations are assertion
+observations bound to executed upstream tests.
 
 ## Taffy layout cache invalidation
 
