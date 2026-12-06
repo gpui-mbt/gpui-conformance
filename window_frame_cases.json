@@ -1,0 +1,37 @@
+[
+ {
+  "id": "test_window_opened_during_draw_defers_arena_clear",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_window_opened_during_draw_defers_arena_clear",
+  "op": "window_opened_during_draw",
+  "expected": {
+   "opened": true,
+   "windows": 2,
+   "redraw_ok": true
+  }
+ },
+ {
+  "id": "test_pending_next_frame_callbacks_are_not_stranded",
+  "upstream_test": "test:crates/gpui/src/window.rs::test_pending_next_frame_callbacks_are_not_stranded",
+  "op": "pending_callbacks_not_stranded",
+  "expected": {
+   "armed_or_ran": true
+  }
+ },
+ {
+  "id": "inspector_only_tracks_its_open_window",
+  "upstream_test": "test:crates/gpui/src/window.rs::inspector_only_tracks_its_open_window",
+  "op": "inspector_only_open_window",
+  "expected": {
+   "both_closed": true,
+   "open_states": [
+    true,
+    false
+   ],
+   "child_widths": [
+    10,
+    10,
+    10
+   ]
+  }
+ }
+]

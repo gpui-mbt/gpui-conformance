@@ -70,6 +70,26 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'window-frame': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/window.rs',
+        'module': '',
+        'cases': 'window_frame_cases.json',
+        'reference': 'window-frame-reference.ndjson',
+        'provenance': 'results/provenance/window-frame.json',
+        'tests': {
+            'window.rs::window::tests::': (
+                'test_window_opened_during_draw_defers_arena_clear',
+                'test_pending_next_frame_callbacks_are_not_stranded',
+            ),
+            'window.rs::window::inspector_tests::': (
+                'inspector_only_tracks_its_open_window',
+            ),
+        },
+        'limitation': ('The candidate models windows opened during draw, re-armed pending '
+                       'next-frame callbacks and inspector ownership per window. It does not '
+                       'run a real frame scheduler or inspector UI.'),
+    },
     'anchored-position': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/elements/anchored.rs',
