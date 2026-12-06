@@ -1,0 +1,265 @@
+{
+  "family": "list-scroll",
+  "target": "native",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_follow_tail_stays_at_bottom_as_items_grow",
+      "expected": {
+        "before": [
+          6,
+          0
+        ],
+        "after": [
+          7,
+          40
+        ],
+        "following": true
+      },
+      "actual": {
+        "before": [
+          6,
+          0
+        ],
+        "after": [
+          7,
+          40
+        ],
+        "following": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_pause_following_tail_reengages_when_still_at_bottom",
+      "expected": {
+        "paused": false,
+        "after": true
+      },
+      "actual": {
+        "paused": false,
+        "after": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_pause_following_tail_freezes_off_bottom",
+      "expected": {
+        "offset": [
+          6,
+          0
+        ],
+        "following": false,
+        "restored": true
+      },
+      "actual": {
+        "offset": [
+          6,
+          0
+        ],
+        "following": false,
+        "restored": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_follow_tail_disengages_on_user_scroll",
+      "expected": {
+        "following": false
+      },
+      "actual": {
+        "following": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_follow_tail_disengages_on_scrollbar_reposition",
+      "expected": {
+        "offset": [
+          3,
+          0
+        ],
+        "following": false,
+        "preserved": [
+          3,
+          0
+        ]
+      },
+      "actual": {
+        "offset": [
+          3,
+          0
+        ],
+        "following": false,
+        "preserved": [
+          3,
+          0
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_set_follow_tail_snaps_to_bottom",
+      "expected": {
+        "before": [
+          3,
+          0
+        ],
+        "after": [
+          6,
+          0
+        ],
+        "following": true
+      },
+      "actual": {
+        "before": [
+          3,
+          0
+        ],
+        "after": [
+          6,
+          0
+        ],
+        "following": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_follow_tail_reengages_when_scrolled_back_to_bottom",
+      "expected": {
+        "suspended": false,
+        "reengaged": true
+      },
+      "actual": {
+        "suspended": false,
+        "reengaged": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_follow_tail_reengagement_not_fooled_by_unmeasured_items",
+      "expected": {
+        "following": false
+      },
+      "actual": {
+        "following": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_follow_tail_reengages_after_scrollbar_disengagement",
+      "expected": {
+        "middle": false,
+        "reengaged": true
+      },
+      "actual": {
+        "middle": false,
+        "reengaged": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_follow_tail_reengages_after_scrollbar_drag_to_bottom_while_growing",
+      "expected": {
+        "following": true
+      },
+      "actual": {
+        "following": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_bottom_aligned_scrollbar_offset_at_end",
+      "expected": {
+        "item_ix": 10,
+        "equals": true
+      },
+      "actual": {
+        "item_ix": 10,
+        "equals": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_scroll_by_positive_and_negative_distance",
+      "expected": {
+        "positive": [
+          1,
+          10
+        ],
+        "negative": [
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0
+        ]
+      },
+      "actual": {
+        "positive": [
+          1,
+          10
+        ],
+        "negative": [
+          0,
+          0
+        ],
+        "zero": [
+          0,
+          0
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3f7da4c087a85ede43fc257fccc50a1338dc5d20",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/list.rs::test_bottom_aligned_scrollbar_offset_at_end",
+    "test:crates/gpui/src/elements/list.rs::test_follow_tail_disengages_on_scrollbar_reposition",
+    "test:crates/gpui/src/elements/list.rs::test_follow_tail_disengages_on_user_scroll",
+    "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengagement_not_fooled_by_unmeasured_items",
+    "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengages_after_scrollbar_disengagement",
+    "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengages_after_scrollbar_drag_to_bottom_while_growing",
+    "test:crates/gpui/src/elements/list.rs::test_follow_tail_reengages_when_scrolled_back_to_bottom",
+    "test:crates/gpui/src/elements/list.rs::test_follow_tail_stays_at_bottom_as_items_grow",
+    "test:crates/gpui/src/elements/list.rs::test_pause_following_tail_freezes_off_bottom",
+    "test:crates/gpui/src/elements/list.rs::test_pause_following_tail_reengages_when_still_at_bottom",
+    "test:crates/gpui/src/elements/list.rs::test_scroll_by_positive_and_negative_distance",
+    "test:crates/gpui/src/elements/list.rs::test_set_follow_tail_snaps_to_bottom"
+  ],
+  "cases_sha256": "bd74031fc53d9521fe29d1d4c64cdc3207d314e3ba6135dca2adbb7fcdba6281",
+  "reference_sha256": "05a626bbd5c8d674e4c1506e33533d2b21ceaa4d8c8cb72dd66057441c82465c",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/list.rs",
+    "source_sha256": "2d56ee380ba0b78af54e65d1568982276622618d5b3ad606f7c9f4714f0bf8b3",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::list::test::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::list::test::test_bottom_aligned_scrollbar_offset_at_end",
+      "elements::list::test::test_follow_tail_disengages_on_scrollbar_reposition",
+      "elements::list::test::test_follow_tail_disengages_on_user_scroll",
+      "elements::list::test::test_follow_tail_reengagement_not_fooled_by_unmeasured_items",
+      "elements::list::test::test_follow_tail_reengages_after_scrollbar_disengagement",
+      "elements::list::test::test_follow_tail_reengages_after_scrollbar_drag_to_bottom_while_growing",
+      "elements::list::test::test_follow_tail_reengages_when_scrolled_back_to_bottom",
+      "elements::list::test::test_follow_tail_stays_at_bottom_as_items_grow",
+      "elements::list::test::test_pause_following_tail_freezes_off_bottom",
+      "elements::list::test::test_pause_following_tail_reengages_when_still_at_bottom",
+      "elements::list::test::test_scroll_by_positive_and_negative_distance",
+      "elements::list::test::test_set_follow_tail_snaps_to_bottom"
+    ],
+    "upstream_tests_sha256": "450958fbe83276022ac9d027aeb4c1df39feff90a65f6b31e30ecaca06b7398e",
+    "provenance_sha256": "7dd1be8db0d419013886b6149ed6b0da9c961ebeda4847ed479835aa10d82b7f"
+  },
+  "baseline_revision": "1f1f96718989672dcfc99d5039958e91477f9d5b"
+}

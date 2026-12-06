@@ -1,0 +1,80 @@
+[
+ {
+  "id": "is_idle_tracks_queued_work_but_ignores_undue_timers",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::is_idle_tracks_queued_work_but_ignores_undue_timers",
+  "op": "idle_tracks_queued_work",
+  "expected": {
+   "sequence": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ]
+  }
+ },
+ {
+  "id": "run_ready_main_tasks_does_not_wait_for_background_handoffs",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_ready_main_tasks_does_not_wait_for_background_handoffs",
+  "op": "run_ready_does_not_wait",
+  "expected": {
+   "ran": true,
+   "completed_early": false,
+   "completed_after_idle": true
+  }
+ },
+ {
+  "id": "run_until_idle_completes_background_to_main_handoffs",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_until_idle_completes_background_to_main_handoffs",
+  "op": "run_until_idle_handoffs",
+  "expected": {
+   "completed": true
+  }
+ },
+ {
+  "id": "run_until_waits_for_untracked_external_wakes",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_until_waits_for_untracked_external_wakes",
+  "op": "run_until_external_wake",
+  "expected": {
+   "completed": true
+  }
+ },
+ {
+  "id": "run_until_returns_at_readiness_despite_requeuing_main_work",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_until_returns_at_readiness_despite_requeuing_main_work",
+  "op": "run_until_readiness",
+  "expected": {
+   "iterations": 1,
+   "completed": true
+  }
+ },
+ {
+  "id": "run_ready_main_tasks_advances_requeuing_work_one_batch_per_call",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::run_ready_main_tasks_advances_requeuing_work_one_batch_per_call",
+  "op": "requeue_batches",
+  "expected": {
+   "first": true,
+   "first_count": 1,
+   "second": true,
+   "second_count": 2
+  }
+ },
+ {
+  "id": "timers_fire_in_real_time",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::timers_fire_in_real_time",
+  "op": "timers_fire",
+  "expected": {
+   "fired": true
+  }
+ },
+ {
+  "id": "cancel_pending_timers_wakes_waiters_without_waiting_for_deadline",
+  "upstream_test": "test:crates/gpui/src/platform/threaded_dispatcher.rs::cancel_pending_timers_wakes_waiters_without_waiting_for_deadline",
+  "op": "cancel_timers_wakes",
+  "expected": {
+   "first_cancel": 1,
+   "fired": true,
+   "second_cancel": 0
+  }
+ }
+]

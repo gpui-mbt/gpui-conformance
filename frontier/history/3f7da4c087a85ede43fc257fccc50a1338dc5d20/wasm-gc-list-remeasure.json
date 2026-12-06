@@ -1,0 +1,163 @@
+{
+  "family": "list-remeasure",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_remeasure",
+      "expected": {
+        "before": [
+          2,
+          40
+        ],
+        "after": [
+          2,
+          20
+        ]
+      },
+      "actual": {
+        "before": [
+          2,
+          40
+        ],
+        "after": [
+          2,
+          20
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_remeasure_item_preserves_scroll_offset",
+      "expected": {
+        "after": [
+          5,
+          40
+        ]
+      },
+      "actual": {
+        "after": [
+          5,
+          40
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_remeasure_then_scroll_does_not_revert_scroll_position",
+      "expected": {
+        "after": [
+          5,
+          70
+        ]
+      },
+      "actual": {
+        "after": [
+          5,
+          70
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_scroll_after_remeasure_clamps_to_shrunk_item_height",
+      "expected": {
+        "after": [
+          5,
+          50
+        ],
+        "next_top": 0
+      },
+      "actual": {
+        "after": [
+          5,
+          50
+        ],
+        "next_top": 0
+      },
+      "match": true
+    },
+    {
+      "id": "test_measure_all_after_width_change",
+      "expected": {
+        "first": 300,
+        "after": 300
+      },
+      "actual": {
+        "first": 300,
+        "after": 300
+      },
+      "match": true
+    },
+    {
+      "id": "test_scrollbar_drag_with_growing_content",
+      "expected": {
+        "maximum": 300,
+        "anchor": [
+          3,
+          0
+        ],
+        "scrollbar": 150,
+        "frozen_max": 300,
+        "preserved": 150,
+        "after": [
+          3,
+          0
+        ]
+      },
+      "actual": {
+        "maximum": 300,
+        "anchor": [
+          3,
+          0
+        ],
+        "scrollbar": 150,
+        "frozen_max": 300,
+        "preserved": 150,
+        "after": [
+          3,
+          0
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3f7da4c087a85ede43fc257fccc50a1338dc5d20",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/list.rs::test_measure_all_after_width_change",
+    "test:crates/gpui/src/elements/list.rs::test_remeasure",
+    "test:crates/gpui/src/elements/list.rs::test_remeasure_item_preserves_scroll_offset",
+    "test:crates/gpui/src/elements/list.rs::test_remeasure_then_scroll_does_not_revert_scroll_position",
+    "test:crates/gpui/src/elements/list.rs::test_scroll_after_remeasure_clamps_to_shrunk_item_height",
+    "test:crates/gpui/src/elements/list.rs::test_scrollbar_drag_with_growing_content"
+  ],
+  "cases_sha256": "a2dc755db90687da0041194f6f8a1651dfd368595e898e3869b73e899dda6621",
+  "reference_sha256": "a22e52ceca05596aa5ce1730534af18146f7a1af4a738202a6f2e2596333d14a",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/list.rs",
+    "source_sha256": "2d56ee380ba0b78af54e65d1568982276622618d5b3ad606f7c9f4714f0bf8b3",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::list::test::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::list::test::test_measure_all_after_width_change",
+      "elements::list::test::test_remeasure",
+      "elements::list::test::test_remeasure_item_preserves_scroll_offset",
+      "elements::list::test::test_remeasure_then_scroll_does_not_revert_scroll_position",
+      "elements::list::test::test_scroll_after_remeasure_clamps_to_shrunk_item_height",
+      "elements::list::test::test_scrollbar_drag_with_growing_content"
+    ],
+    "upstream_tests_sha256": "d9d0a54b73ffed538c4c554c899d843581f841f5b907babd05b3f6169d0a6640",
+    "provenance_sha256": "4304f13c153d1b2c4cd03a532f43fca3aaccf189e85298c3c32d144b388dd086"
+  },
+  "baseline_revision": "1f1f96718989672dcfc99d5039958e91477f9d5b"
+}

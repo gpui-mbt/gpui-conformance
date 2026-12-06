@@ -70,6 +70,30 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'threaded-dispatcher': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/platform/threaded_dispatcher.rs',
+        'module': '',
+        'cases': 'threaded_dispatcher_cases.json',
+        'reference': 'threaded-dispatcher-reference.ndjson',
+        'provenance': 'results/provenance/threaded-dispatcher.json',
+        'tests': {
+            'platform/threaded_dispatcher.rs::platform::threaded_dispatcher::tests::': (
+                'is_idle_tracks_queued_work_but_ignores_undue_timers',
+                'run_ready_main_tasks_does_not_wait_for_background_handoffs',
+                'run_until_idle_completes_background_to_main_handoffs',
+                'run_until_waits_for_untracked_external_wakes',
+                'run_until_returns_at_readiness_despite_requeuing_main_work',
+                'run_ready_main_tasks_advances_requeuing_work_one_batch_per_call',
+                'timers_fire_in_real_time',
+                'cancel_pending_timers_wakes_waiters_without_waiting_for_deadline',
+            ),
+        },
+        'limitation': ('The candidate models dispatcher idleness, one-batch main task '
+                       'draining, background handoffs, run-until readiness, re-queued work, '
+                       'timer firing and timer cancellation wakeups. It does not run threads '
+                       'or a real reactor.'),
+    },
     'modifier-observation': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/key_dispatch.rs',

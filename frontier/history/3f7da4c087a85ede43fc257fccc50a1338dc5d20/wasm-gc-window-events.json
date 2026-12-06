@@ -1,0 +1,189 @@
+{
+  "family": "window-events",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_display_tracking",
+      "expected": {
+        "first": [
+          120
+        ],
+        "unchanged": 1,
+        "same_move": 1,
+        "notifications": [
+          [
+            2,
+            120
+          ],
+          [
+            2,
+            144
+          ]
+        ],
+        "events": [
+          "added:2",
+          "changed:2",
+          "changed:1",
+          "removed:1"
+        ]
+      },
+      "actual": {
+        "first": [
+          120
+        ],
+        "unchanged": 1,
+        "same_move": 1,
+        "notifications": [
+          [
+            2,
+            120
+          ],
+          [
+            2,
+            144
+          ]
+        ],
+        "events": [
+          "added:2",
+          "changed:2",
+          "changed:1",
+          "removed:1"
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_window_opened_from_bounds_observer_uses_new_bounds",
+      "expected": {
+        "opened": [
+          400,
+          300
+        ]
+      },
+      "actual": {
+        "opened": [
+          400,
+          300
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_native_close_defers_app_access",
+      "expected": {
+        "before": true,
+        "after": false
+      },
+      "actual": {
+        "before": true,
+        "after": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_drag_cursor_applies_before_next_paint",
+      "expected": {
+        "during": "ResizeColumn",
+        "after": "IBeam"
+      },
+      "actual": {
+        "during": "ResizeColumn",
+        "after": "IBeam"
+      },
+      "match": true
+    },
+    {
+      "id": "test_standalone_modifier_sequence_dispatches_before_timeout",
+      "expected": {
+        "first_pending": true,
+        "at_500": true,
+        "after_second": [
+          false,
+          1
+        ],
+        "final": [
+          false,
+          1
+        ]
+      },
+      "actual": {
+        "first_pending": true,
+        "at_500": true,
+        "after_second": [
+          false,
+          1
+        ],
+        "final": [
+          false,
+          1
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_standalone_modifier_sequence_timeout_and_recovery",
+      "expected": {
+        "after_timeout": [
+          false,
+          0
+        ],
+        "second_pending": true,
+        "final": [
+          false,
+          1
+        ]
+      },
+      "actual": {
+        "after_timeout": [
+          false,
+          0
+        ],
+        "second_pending": true,
+        "final": [
+          false,
+          1
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3f7da4c087a85ede43fc257fccc50a1338dc5d20",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::test_display_tracking",
+    "test:crates/gpui/src/window.rs::test_drag_cursor_applies_before_next_paint",
+    "test:crates/gpui/src/window.rs::test_native_close_defers_app_access",
+    "test:crates/gpui/src/window.rs::test_standalone_modifier_sequence_dispatches_before_timeout",
+    "test:crates/gpui/src/window.rs::test_standalone_modifier_sequence_timeout_and_recovery",
+    "test:crates/gpui/src/window.rs::test_window_opened_from_bounds_observer_uses_new_bounds"
+  ],
+  "cases_sha256": "05a5707f6471d21a60ff6931dc4f59542316f86ee99fd3c2022d018a03b69ba8",
+  "reference_sha256": "6b02e2365f2b6df19104d6c3f326622b85204d5a76b2cb724d396bc5ed50ce16",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::test_display_tracking",
+      "window::tests::test_drag_cursor_applies_before_next_paint",
+      "window::tests::test_native_close_defers_app_access",
+      "window::tests::test_standalone_modifier_sequence_dispatches_before_timeout",
+      "window::tests::test_standalone_modifier_sequence_timeout_and_recovery",
+      "window::tests::test_window_opened_from_bounds_observer_uses_new_bounds"
+    ],
+    "upstream_tests_sha256": "171e773f03187339e8fc23f25d2a80431b20cb6bc9e39451c845e7aca82a2a66",
+    "provenance_sha256": "eeb88ce0ece1a48dd5ebdf4edc5c3fa3362f649da2e6fd258f0134c3595525d5"
+  },
+  "baseline_revision": "1f1f96718989672dcfc99d5039958e91477f9d5b"
+}
