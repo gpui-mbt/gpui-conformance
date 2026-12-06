@@ -70,6 +70,26 @@ FAMILIES = {
                        'clamping to visible covered bounds, stale frame-index clamping, and '
                        'zero-frame paint outcome. It does not rasterize images.'),
     },
+    'svg-animation': {
+        'prefix': 'test:crates/gpui/src/',
+        'source': 'crates/gpui/src/elements/svg.rs',
+        'module': '',
+        'cases': 'svg_animation_cases.json',
+        'reference': 'svg-animation-reference.ndjson',
+        'provenance': 'results/provenance/svg-animation.json',
+        'tests': {
+            'elements/svg.rs::elements::svg::tests::': (
+                'test_rotation_advances_without_rerendering',
+                'test_timed_transformation_eases_each_value_separately',
+                'test_heartbeat_returns_to_its_start',
+                'test_scene_presents_as_often_as_its_least_capped_animation',
+            ),
+        },
+        'limitation': ('The candidate models quarter-turn rotation matrices without '
+                       're-rendering, per-value easing (EaseOutQuint scale with linear alpha), '
+                       'heartbeat amount samples and the scene animation frame interval. It '
+                       'does not rasterize the SVG sprites.'),
+    },
     'svg-renderer-state': {
         'prefix': 'test:crates/gpui/src/',
         'source': 'crates/gpui/src/svg_renderer.rs',

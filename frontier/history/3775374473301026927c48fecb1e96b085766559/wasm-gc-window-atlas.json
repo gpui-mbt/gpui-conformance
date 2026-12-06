@@ -1,0 +1,221 @@
+{
+  "family": "window-atlas",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_large_animated_image_evicts_inactive_frames",
+      "expected": {
+        "stages": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            true
+          ]
+        ]
+      },
+      "actual": {
+        "stages": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            true
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_small_animated_image_retains_frames_within_budget",
+      "expected": {
+        "frames": [
+          true,
+          true,
+          true
+        ]
+      },
+      "actual": {
+        "frames": [
+          true,
+          true,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_inactive_static_images_evict_lru_above_budget",
+      "expected": {
+        "stages": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ],
+          [
+            false,
+            true,
+            true
+          ]
+        ]
+      },
+      "actual": {
+        "stages": [
+          [
+            true,
+            false,
+            false
+          ],
+          [
+            true,
+            true,
+            false
+          ],
+          [
+            false,
+            true,
+            true
+          ]
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_inactive_budget_accounts_for_retained_texture_bytes",
+      "expected": {
+        "retained": [
+          true,
+          true
+        ],
+        "after_idle": [
+          false,
+          true
+        ]
+      },
+      "actual": {
+        "retained": [
+          true,
+          true
+        ],
+        "after_idle": [
+          false,
+          true
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_dropping_last_render_image_arc_reaps_atlas_entry",
+      "expected": {
+        "after_first": true,
+        "after_unpainted": true,
+        "after_reap": false
+      },
+      "actual": {
+        "after_first": true,
+        "after_unpainted": true,
+        "after_reap": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_app_drop_image_with_none_reaches_current_window_and_respects_cached_paint",
+      "expected": {
+        "painted_once": true,
+        "cached": true,
+        "uncached": false
+      },
+      "actual": {
+        "painted_once": true,
+        "cached": true,
+        "uncached": false
+      },
+      "match": true
+    },
+    {
+      "id": "test_scale_factor_change_evicts_stale_glyphs_and_svgs",
+      "expected": {
+        "kept": [
+          "image:1"
+        ],
+        "glyph": false,
+        "svg": false,
+        "image": true
+      },
+      "actual": {
+        "kept": [
+          "image:1"
+        ],
+        "glyph": false,
+        "svg": false,
+        "image": true
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3775374473301026927c48fecb1e96b085766559",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/window.rs::test_app_drop_image_with_none_reaches_current_window_and_respects_cached_paint",
+    "test:crates/gpui/src/window.rs::test_dropping_last_render_image_arc_reaps_atlas_entry",
+    "test:crates/gpui/src/window.rs::test_inactive_budget_accounts_for_retained_texture_bytes",
+    "test:crates/gpui/src/window.rs::test_inactive_static_images_evict_lru_above_budget",
+    "test:crates/gpui/src/window.rs::test_large_animated_image_evicts_inactive_frames",
+    "test:crates/gpui/src/window.rs::test_scale_factor_change_evicts_stale_glyphs_and_svgs",
+    "test:crates/gpui/src/window.rs::test_small_animated_image_retains_frames_within_budget"
+  ],
+  "cases_sha256": "2292e6a2eb805c7fecf2dd3b3b962fc5eb164c02fd565983756a66cbdbc5474a",
+  "reference_sha256": "1624f6090c101efd1107c49fd512aff5990fcbb2ae84a1de39ef9e5a9111aa4c",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/window.rs",
+    "source_sha256": "f4ddc0102ba2ce4f5751e0b81e8cd5d12d352c8285975f40482f762293532996",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- window::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "window::tests::test_app_drop_image_with_none_reaches_current_window_and_respects_cached_paint",
+      "window::tests::test_dropping_last_render_image_arc_reaps_atlas_entry",
+      "window::tests::test_inactive_budget_accounts_for_retained_texture_bytes",
+      "window::tests::test_inactive_static_images_evict_lru_above_budget",
+      "window::tests::test_large_animated_image_evicts_inactive_frames",
+      "window::tests::test_scale_factor_change_evicts_stale_glyphs_and_svgs",
+      "window::tests::test_small_animated_image_retains_frames_within_budget"
+    ],
+    "upstream_tests_sha256": "2f461b91b1948726141778cf7de460c1b0371dcd11250a11e33cbb7dfe04ed6c",
+    "provenance_sha256": "829766723cd28829929a0dd4934b465be6bbc3b409eab90744fd41df97cecfa6"
+  },
+  "baseline_revision": "132cc78a095ebc599422ef4208d803dd71d50d03"
+}

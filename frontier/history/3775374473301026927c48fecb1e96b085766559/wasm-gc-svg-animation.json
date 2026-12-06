@@ -1,0 +1,149 @@
+{
+  "family": "svg-animation",
+  "target": "wasm-gc",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_rotation_advances_without_rerendering",
+      "expected": {
+        "rotations": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            1,
+            -1,
+            0
+          ]
+        ],
+        "center_ok": true,
+        "renders_unchanged": true
+      },
+      "actual": {
+        "rotations": [
+          [
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            -1,
+            1,
+            0
+          ],
+          [
+            -1,
+            0,
+            0,
+            -1
+          ],
+          [
+            0,
+            1,
+            -1,
+            0
+          ]
+        ],
+        "center_ok": true,
+        "renders_unchanged": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_timed_transformation_eases_each_value_separately",
+      "expected": {
+        "start_scale": 1,
+        "start_alpha": 0.4,
+        "half_scale": 1.484375,
+        "half_alpha": 0.2,
+        "renders_unchanged": true
+      },
+      "actual": {
+        "start_scale": 1,
+        "start_alpha": 0.4,
+        "half_scale": 1.484375,
+        "half_alpha": 0.2,
+        "renders_unchanged": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_heartbeat_returns_to_its_start",
+      "expected": {
+        "start": true,
+        "peak": true,
+        "second_beat": true,
+        "end": true
+      },
+      "actual": {
+        "start": true,
+        "peak": true,
+        "second_beat": true,
+        "end": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_scene_presents_as_often_as_its_least_capped_animation",
+      "expected": {
+        "interval_ms": 50
+      },
+      "actual": {
+        "interval_ms": 50
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3775374473301026927c48fecb1e96b085766559",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/svg.rs::test_heartbeat_returns_to_its_start",
+    "test:crates/gpui/src/elements/svg.rs::test_rotation_advances_without_rerendering",
+    "test:crates/gpui/src/elements/svg.rs::test_scene_presents_as_often_as_its_least_capped_animation",
+    "test:crates/gpui/src/elements/svg.rs::test_timed_transformation_eases_each_value_separately"
+  ],
+  "cases_sha256": "3e4e7d5a7d19c9672aba6585c81c21124a53e09165e4885e4fe5af4047143001",
+  "reference_sha256": "755001538d2d0d9ff8ac1833544d08bced79082a70fcd7774b5110ec9f6188e7",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/svg.rs",
+    "source_sha256": "2b769a2618a7d0fc00f9168d4a104b7b9d43e81d665ab2aac537e808dbd2fc49",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::svg::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::svg::tests::test_heartbeat_returns_to_its_start",
+      "elements::svg::tests::test_rotation_advances_without_rerendering",
+      "elements::svg::tests::test_scene_presents_as_often_as_its_least_capped_animation",
+      "elements::svg::tests::test_timed_transformation_eases_each_value_separately"
+    ],
+    "upstream_tests_sha256": "5a8999468498cf7a0cd4ce435c5b6a54d233ddf3eb091bd96e80ea925a912b77",
+    "provenance_sha256": "00955d3def0c6eacd027957bf776b015a61bac66194840e2c12eabc5cbab9b7f"
+  },
+  "baseline_revision": "132cc78a095ebc599422ef4208d803dd71d50d03"
+}

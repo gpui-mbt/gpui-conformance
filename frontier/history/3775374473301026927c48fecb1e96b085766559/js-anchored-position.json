@@ -1,0 +1,183 @@
+{
+  "family": "anchored-position",
+  "target": "js",
+  "passed": true,
+  "results": [
+    {
+      "id": "test_anchored_position_without_scroll",
+      "expected": {
+        "origin": [
+          100,
+          100
+        ],
+        "size": [
+          200,
+          300
+        ]
+      },
+      "actual": {
+        "origin": [
+          100,
+          100
+        ],
+        "size": [
+          200,
+          300
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_anchored_position_when_scrolled",
+      "expected": {
+        "origin": [
+          100,
+          100
+        ],
+        "scrolled": true
+      },
+      "actual": {
+        "origin": [
+          100,
+          100
+        ],
+        "scrolled": true
+      },
+      "match": true
+    },
+    {
+      "id": "test_anchored_snaps_to_window",
+      "expected": {
+        "origin": [
+          100,
+          300
+        ],
+        "size": [
+          200,
+          300
+        ]
+      },
+      "actual": {
+        "origin": [
+          100,
+          300
+        ],
+        "size": [
+          200,
+          300
+        ]
+      },
+      "match": true
+    },
+    {
+      "id": "test_anchored_attach_moves_to_the_side_with_room",
+      "expected": {
+        "origins": [
+          [
+            198,
+            104
+          ],
+          [
+            352,
+            104
+          ],
+          [
+            596,
+            104
+          ],
+          [
+            8,
+            104
+          ],
+          [
+            592,
+            104
+          ],
+          [
+            98,
+            96
+          ],
+          [
+            592,
+            124
+          ],
+          [
+            48,
+            96
+          ]
+        ]
+      },
+      "actual": {
+        "origins": [
+          [
+            198,
+            104
+          ],
+          [
+            352,
+            104
+          ],
+          [
+            596,
+            104
+          ],
+          [
+            8,
+            104
+          ],
+          [
+            592,
+            104
+          ],
+          [
+            98,
+            96
+          ],
+          [
+            592,
+            124
+          ],
+          [
+            48,
+            96
+          ]
+        ]
+      },
+      "match": true
+    }
+  ],
+  "candidate_revision": "3775374473301026927c48fecb1e96b085766559",
+  "candidate_dirty": false,
+  "toolchain": "moon 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moon\nmoonc v1.0.0-rc1+3c0520448 (2026-11-26) ~/.moon/bin/moonc\nmoonrun 0.1.20261126 (ccd306a 2026-11-26) ~/.moon/bin/moonrun",
+  "source_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+  "upstream_tests": [
+    "test:crates/gpui/src/elements/anchored.rs::test_anchored_attach_moves_to_the_side_with_room",
+    "test:crates/gpui/src/elements/anchored.rs::test_anchored_position_when_scrolled",
+    "test:crates/gpui/src/elements/anchored.rs::test_anchored_position_without_scroll",
+    "test:crates/gpui/src/elements/anchored.rs::test_anchored_snaps_to_window"
+  ],
+  "cases_sha256": "35a9aca2431360ebde1d30013cd82373b6e1509ae3841b06585e968c3377e79b",
+  "reference_sha256": "e540352f75221800fe270322a620cb719bafd4400b795147e5a2859596c44c4e",
+  "oracle": {
+    "kind": "gpui-test-assertions",
+    "zed_revision": "990565e563c9973425dac6dd72606b0d2dd9e21f",
+    "source_path": "crates/gpui/src/elements/anchored.rs",
+    "source_sha256": "8c9ad44d7d34292d75789df672c83545e7ea7bf35eff14f658c4e0402daa686e",
+    "toolchain": {
+      "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+      "host": "aarch64-apple-darwin"
+    },
+    "upstream_tests": "cargo test -p gpui --lib --locked -- elements::anchored::tests::",
+    "upstream_tests_passed": true,
+    "upstream_tests_ran": [
+      "elements::anchored::tests::test_anchored_attach_moves_to_the_side_with_room",
+      "elements::anchored::tests::test_anchored_position_when_scrolled",
+      "elements::anchored::tests::test_anchored_position_without_scroll",
+      "elements::anchored::tests::test_anchored_snaps_to_window"
+    ],
+    "upstream_tests_sha256": "cb4b467836838275c3db2b6a15317b6e0eb9903ea68f26ba944b8dff6b956270",
+    "provenance_sha256": "74587332221849f4ccb0edb7305afc4c798a9871bbcdc1a14443329adadefb5c"
+  },
+  "baseline_revision": "132cc78a095ebc599422ef4208d803dd71d50d03"
+}
