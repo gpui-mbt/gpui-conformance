@@ -26,10 +26,10 @@ jobs:
       zed: ${{ steps.pins.outputs.zed }}
       inputs_sha256: ${{ steps.pins.outputs.inputs_sha256 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Verify build artifact provenance contracts
@@ -38,7 +38,7 @@ jobs:
         id: pins
         run: python3 web/scripts/browser_build_artifacts.py pin --out _build/browser-build-inputs.json
       - name: Upload common build inputs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-build-inputs
           path: _build/browser-build-inputs.json
@@ -53,18 +53,18 @@ jobs:
     env:
       BUILD_INPUTS_SHA256: ${{ needs.pins.outputs.inputs_sha256 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.pins.outputs.lab }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Download common build inputs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: browser-build-inputs
           path: _build
@@ -72,13 +72,13 @@ jobs:
         run: |
           python3 web/scripts/browser_build_artifacts.py verify-inputs \
             --inputs _build/browser-build-inputs.json --sha256 "$BUILD_INPUTS_SHA256"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: gpui-mbt/gpui.mbt
           ref: ${{ needs.pins.outputs.gpui }}
           path: _sources/gpui
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: zed-industries/zed
           ref: ${{ needs.pins.outputs.zed }}
@@ -104,7 +104,7 @@ jobs:
       - name: Compile intentional pattern source faults separately
         run: python3 web/scripts/build_pattern_controls.py --gpui _sources/gpui --baseline-site _build/browser-lab --out _build/pattern-compiled-controls
       - name: Upload separately declared compiled pattern faults
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: pattern-compiled-controls
           path: _build/pattern-compiled-controls
@@ -117,7 +117,7 @@ jobs:
             --inputs _build/browser-build-inputs.json --sha256 "$BUILD_INPUTS_SHA256" \
             --kind moonbit --site _build/browser-lab --out _build/browser-build-moonbit
       - name: Upload compiled MoonBit and provenance
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: browser-build-moonbit
           path: _build/browser-build-moonbit
@@ -133,15 +133,15 @@ jobs:
     env:
       BUILD_INPUTS_SHA256: ${{ needs.pins.outputs.inputs_sha256 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.pins.outputs.lab }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Download common build inputs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: browser-build-inputs
           path: _build
@@ -150,7 +150,7 @@ jobs:
           python3 web/scripts/browser_build_artifacts.py seed-rust \
             --inputs _build/browser-build-inputs.json --sha256 "$BUILD_INPUTS_SHA256" \
             --site _build/browser-rust-site
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: zed-industries/zed
           ref: ${{ needs.pins.outputs.zed }}
@@ -163,7 +163,7 @@ jobs:
           echo "82d12bb940e2d4e72e0d5605387fc1b8ca179044e012b620f0ce4e7440e8320e  $RUNNER_TEMP/bindgen.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/bindgen.tar.gz" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: |
             ~/.cargo/registry
@@ -182,7 +182,7 @@ jobs:
             --inputs _build/browser-build-inputs.json --sha256 "$BUILD_INPUTS_SHA256" \
             --kind rust --site _build/browser-rust-site --out _build/browser-build-rust
       - name: Upload compiled Rust, provenance and build log
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-build-rust
@@ -201,33 +201,33 @@ jobs:
     env:
       BUILD_INPUTS_SHA256: ${{ needs.pins.outputs.inputs_sha256 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.pins.outputs.lab }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Download common build inputs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: browser-build-inputs
           path: _build
       - name: Download compiled MoonBit and provenance
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: browser-build-moonbit
           path: _artifacts/moonbit
       - name: Download compiled Rust, provenance and build log
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: browser-build-rust
           path: _artifacts/rust
       - name: Download separately declared compiled pattern faults
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: pattern-compiled-controls
           path: _artifacts/pattern-compiled-controls
@@ -302,13 +302,13 @@ jobs:
           python3 -m unittest discover -s web/tests -p 'test_pixel_regions.py' -v
           python3 -m unittest discover -s web/tests -p 'test_text_layout_comparator.py' -v
       - name: Upload bounded pattern diagnostics without duplicate runtimes
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: pattern-browser-diagnostics
           path: _build/browser-example-evidence/pattern/diagnostics
           if-no-files-found: warn
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-example-evidence

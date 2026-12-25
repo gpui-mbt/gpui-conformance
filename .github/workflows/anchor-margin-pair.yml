@@ -114,7 +114,7 @@ jobs:
             --mutants _build/anchor-margin-mutants --suite-source . --suite-commit "$(git rev-parse HEAD)" \
             --upstream-source _build/upstream-source --core-source _build/core-source \
             --core-commit '${{ steps.pins.outputs.core }}' --output _build/anchor-margin-forensic-controls
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: supplemental-anchor-margin-pair-${{ github.sha }}-${{ github.run_attempt }}

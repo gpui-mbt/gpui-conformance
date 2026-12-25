@@ -98,7 +98,7 @@ jobs:
             --evidence _build/uniform-list-pair-evidence --output _build/uniform-list-checker-controls
           python3 diagnostics/uniform_list_pair/run_range_guard.py \
             --evidence _build/uniform-list-pair-evidence --output _build/uniform-list-range-unit
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: supplemental-uniform-list-${{ github.sha }}-${{ github.run_attempt }}
