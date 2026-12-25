@@ -53,7 +53,7 @@ jobs:
             --suite-commit "$(git rev-parse HEAD)" --suite-tree "$(git rev-parse HEAD^{tree})" \
             --suite-source . --upstream-source _build/upstream-source \
             > _build/deferred-priority-independent-verification.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: supplemental-deferred-priority-${{ github.sha }}-${{ github.run_attempt }}

@@ -87,7 +87,7 @@ jobs:
             --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
             --recorded-execution-root "$GITHUB_WORKSPACE/_build/popover-outside-pair" \
             > _build/popover-pair-logs/independent.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: popover-outside-pair-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}

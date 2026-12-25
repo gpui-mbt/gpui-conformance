@@ -66,7 +66,7 @@ jobs:
         run: python3 scripts/build_test_catalog.py
       - name: Validate generated catalog and evidence qualifications
         run: python3 -m unittest discover -s tests -p 'test_catalog_site.py' -v
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install catalog browser test runner

@@ -85,7 +85,7 @@ jobs:
             --repository "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
             --recorded-execution-root "$GITHUB_WORKSPACE/_build/padded-text-anchor-evidence" \
             > _build/padded-anchor-logs/reopen.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: padded-text-anchor-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
